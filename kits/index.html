@@ -1,0 +1,951 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Kits: DGX Spark Field Guide, Agent Eval, MCP, KDP Preflight &amp; Audio Studio | Spark OS Lab</title>
+  <meta name="description" content="Six hands-on kits from Spark OS Lab: a 39-page local AI field guide for one or two DGX Sparks, a glass dashboard for your home lab, an agent benchmark kit, an MCP server with memory and safe automation, a preflight studio for KDP book files, and a broadcast studio for audiobooks and audio drama." />
+<!-- seo -->
+<link rel="canonical" href="https://sparkoslab.github.io/kits/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Spark OS Lab" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://sparkoslab.github.io/kits/" />
+<meta property="og:title" content="Spark OS Lab Kits" />
+<meta property="og:description" content="A local AI field guide for DGX Spark, a glass dashboard, an agent benchmark kit, an MCP server, a KDP book preflight studio and an audiobook broadcast studio. Real files, measured numbers, honest limits." />
+<meta property="og:image" content="https://sparkoslab.github.io/kits/assets/field-guide-cover.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="720" />
+<meta property="og:image:alt" content="Cover of the Dual-DGX Spark Local AI Field Guide" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@sparkoslab" />
+<meta name="twitter:title" content="Spark OS Lab Kits" />
+<meta name="twitter:description" content="A local AI field guide for DGX Spark, a glass dashboard, an agent benchmark kit, an MCP server, a KDP book preflight studio and an audiobook broadcast studio. Real files, measured numbers, honest limits." />
+<meta name="twitter:image" content="https://sparkoslab.github.io/kits/assets/field-guide-cover.jpg" />
+<meta name="twitter:image:alt" content="Cover of the Dual-DGX Spark Local AI Field Guide" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://sparkoslab.github.io/#org",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/",
+   "logo": "https://sparkoslab.github.io/assets/orb.png",
+   "sameAs": [
+    "https://github.com/sparkoslab",
+    "https://x.com/sparkoslab",
+    "https://www.youtube.com/@SparkOSLab",
+    "https://www.instagram.com/sparkoslab/",
+    "https://www.tiktok.com/@sparkoslab",
+    "https://www.facebook.com/SparkOSLab"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://sparkoslab.github.io/#site",
+   "url": "https://sparkoslab.github.io/",
+   "name": "Spark OS Lab",
+   "inLanguage": "en-US",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   }
+  },
+  {
+   "@type": "CollectionPage",
+   "@id": "https://sparkoslab.github.io/kits/#page",
+   "url": "https://sparkoslab.github.io/kits/",
+   "name": "Kits: DGX Spark Field Guide, Agent Eval, MCP, KDP Preflight & Audio Studio | Spark OS Lab",
+   "description": "Six hands-on kits from Spark OS Lab: a 39-page local AI field guide for one or two DGX Sparks, a glass dashboard for your home lab, an agent benchmark kit, an MCP server with memory and safe automation, a preflight studio for KDP book files, and a broadcast studio for audiobooks and audio drama.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://sparkoslab.github.io/#site"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "primaryImageOfPage": "https://sparkoslab.github.io/kits/assets/field-guide-cover.jpg",
+   "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "item": {
+       "@id": "https://sparkoslab.github.io/kits/#field-guide"
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "item": {
+       "@id": "https://sparkoslab.github.io/kits/#glass-ops"
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "item": {
+       "@id": "https://sparkoslab.github.io/kits/#agent-eval"
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 4,
+      "item": {
+       "@id": "https://sparkoslab.github.io/kits/#mcp-kit"
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 5,
+      "item": {
+       "@id": "https://sparkoslab.github.io/kits/#kdp-studio"
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 6,
+      "item": {
+       "@id": "https://sparkoslab.github.io/kits/#audio-studio-kit"
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 7,
+      "item": {
+       "@id": "https://sparkoslab.github.io/kits/#all6-bundle"
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 8,
+      "item": {
+       "@id": "https://sparkoslab.github.io/kits/#all4-bundle"
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 9,
+      "item": {
+       "@id": "https://sparkoslab.github.io/kits/#master-bundle"
+      }
+     },
+     {
+      "@type": "ListItem",
+      "position": 10,
+      "item": {
+       "@id": "https://sparkoslab.github.io/kits/#bundle"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "@type": "Product",
+   "@id": "https://sparkoslab.github.io/kits/#field-guide",
+   "name": "The Dual-DGX Spark Local AI Field Guide",
+   "description": "What to run on one or two Sparks, how to link them, and the mistakes to skip. A 39-page PDF with 8 launch scripts.",
+   "image": [
+    "https://sparkoslab.github.io/kits/assets/field-guide-cover.jpg"
+   ],
+   "category": "Digital download",
+   "brand": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "19.00",
+    "priceCurrency": "USD",
+    "url": "https://payhip.com/b/shqkr",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "Product",
+   "@id": "https://sparkoslab.github.io/kits/#glass-ops",
+   "name": "Spark Glass UI & Homelab Ops Starter Kit",
+   "description": "One page on your phone that tells you whether anything in your home lab needs you. Working Python code and a 23-page PDF guide.",
+   "image": [
+    "https://sparkoslab.github.io/kits/assets/glass-kit-cover.jpg"
+   ],
+   "category": "Digital download",
+   "brand": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "15.00",
+    "priceCurrency": "USD",
+    "url": "https://payhip.com/b/ZPKbI",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "Product",
+   "@id": "https://sparkoslab.github.io/kits/#agent-eval",
+   "name": "Local AI Agent Benchmark & Multi-GPU Ops Kit",
+   "description": "Find out whether a local model finishes the job, not just how fast it types. Working Python code and a 28-page manual, for any OpenAI-compatible server.",
+   "image": [
+    "https://sparkoslab.github.io/kits/assets/agent-eval-cover.jpg"
+   ],
+   "category": "Digital download",
+   "brand": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "25.00",
+    "priceCurrency": "USD",
+    "url": "https://payhip.com/b/SRLB6",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "Product",
+   "@id": "https://sparkoslab.github.io/kits/#mcp-kit",
+   "name": "Local MCP Server & Agent Automation Kit",
+   "description": "Give a local model a memory and a pair of hands, without handing it the keys. A working MCP server in plain Python and a 21-page guide, for any MCP client.",
+   "image": [
+    "https://sparkoslab.github.io/kits/assets/mcp-kit-cover.jpg"
+   ],
+   "category": "Digital download",
+   "brand": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "29.00",
+    "priceCurrency": "USD",
+    "url": "https://payhip.com/b/UHRAz",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "Product",
+   "@id": "https://sparkoslab.github.io/kits/#kdp-studio",
+   "name": "KDP Print & Ebook Preflight Studio",
+   "description": "Find the mistakes in your book files before KDP does. 40 checks, a wrap cover builder and an EPUB builder on your own computer, with a 20-page manual.",
+   "image": [
+    "https://sparkoslab.github.io/kits/assets/kdp-studio-cover.jpg"
+   ],
+   "category": "Digital download",
+   "brand": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "39.00",
+    "priceCurrency": "USD",
+    "url": "https://payhip.com/b/V96dn",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "Product",
+   "@id": "https://sparkoslab.github.io/kits/#audio-studio-kit",
+   "name": "Audiobook & Audio Drama Broadcast Studio",
+   "description": "Turn a script and your own voice engine into store-ready audio. Text preparation, fault checks, loudness mastering and store checks on your own computer, with a 20-page manual.",
+   "image": [
+    "https://sparkoslab.github.io/kits/assets/audio-studio-cover.jpg"
+   ],
+   "category": "Digital download",
+   "brand": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "29.00",
+    "priceCurrency": "USD",
+    "url": "https://payhip.com/b/cyi6z",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "Product",
+   "@id": "https://sparkoslab.github.io/kits/#all6-bundle",
+   "name": "All-6 Complete Creator & Builder Suite",
+   "description": "Every kit on this page: four to run, watch, test and automate local AI, and two to check your book files and master your audio before a store sees them. 151 pages of guides and 188 files. The six cost $156 bought one at a time.",
+   "image": [
+    "https://sparkoslab.github.io/kits/assets/field-guide-cover.jpg",
+    "https://sparkoslab.github.io/kits/assets/glass-kit-cover.jpg",
+    "https://sparkoslab.github.io/kits/assets/agent-eval-cover.jpg",
+    "https://sparkoslab.github.io/kits/assets/mcp-kit-cover.jpg",
+    "https://sparkoslab.github.io/kits/assets/kdp-studio-cover.jpg",
+    "https://sparkoslab.github.io/kits/assets/audio-studio-cover.jpg"
+   ],
+   "category": "Digital download",
+   "brand": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "99.00",
+    "priceCurrency": "USD",
+    "url": "https://payhip.com/b/QCy4X",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "Product",
+   "@id": "https://sparkoslab.github.io/kits/#all4-bundle",
+   "name": "Complete All-4 Builder Bundle",
+   "description": "The four local AI kits: run local AI on your Sparks, see at a glance whether it is healthy, prove that it works, and put it to work. 111 pages of guides and 109 files.",
+   "image": [
+    "https://sparkoslab.github.io/kits/assets/field-guide-cover.jpg",
+    "https://sparkoslab.github.io/kits/assets/glass-kit-cover.jpg",
+    "https://sparkoslab.github.io/kits/assets/agent-eval-cover.jpg",
+    "https://sparkoslab.github.io/kits/assets/mcp-kit-cover.jpg"
+   ],
+   "category": "Digital download",
+   "brand": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "69.00",
+    "priceCurrency": "USD",
+    "url": "https://payhip.com/b/IT48p",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "Product",
+   "@id": "https://sparkoslab.github.io/kits/#master-bundle",
+   "name": "Complete All-3 Builder Bundle",
+   "description": "The first three kits: run local AI on your Sparks, see at a glance whether it is healthy, and prove that it works. 90 pages of guides and 73 files.",
+   "image": [
+    "https://sparkoslab.github.io/kits/assets/field-guide-cover.jpg",
+    "https://sparkoslab.github.io/kits/assets/glass-kit-cover.jpg",
+    "https://sparkoslab.github.io/kits/assets/agent-eval-cover.jpg"
+   ],
+   "category": "Digital download",
+   "brand": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "49.00",
+    "priceCurrency": "USD",
+    "url": "https://payhip.com/b/TmOPQ",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "Product",
+   "@id": "https://sparkoslab.github.io/kits/#bundle",
+   "name": "Field Guide + Glass UI Bundle",
+   "description": "The first two kits: run local AI on your Sparks, and see at a glance whether it is healthy. 62 pages of guides and 39 files.",
+   "image": [
+    "https://sparkoslab.github.io/kits/assets/field-guide-cover.jpg",
+    "https://sparkoslab.github.io/kits/assets/glass-kit-cover.jpg"
+   ],
+   "category": "Digital download",
+   "brand": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "29.00",
+    "priceCurrency": "USD",
+    "url": "https://payhip.com/b/c3Xxa",
+    "availability": "https://schema.org/InStock"
+   }
+  }
+ ]
+}
+</script>
+<!-- /seo -->
+  <link rel="icon" href="../assets/orb.png" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --p3-r: 20px;
+      --p3-r2: 14px;
+      --p3-spring: cubic-bezier(.22, 1, .36, 1);
+      --p3-ice: #50d7ff;
+      --p3-opal: #edf6ff;
+      --p3-txt: #f3f6fb;
+      --p3-dim: rgba(214, 224, 240, .68);
+      --p3-faint: rgba(214, 224, 240, .48);
+      --so-ok: #7dffc0;
+      --so-bad: #ff6a5a;
+      --so-line: rgba(206, 220, 244, .1);
+      --so-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Figtree", system-ui, sans-serif;
+      --so-mono: "SF Mono", ui-monospace, Menlo, monospace;
+
+      /* Spark OS Clear Liquid Glass v5 (pure black canvas + whisper-clear frosted glass, zero purple) */
+      --p3-panel: linear-gradient(180deg, rgba(228, 246, 255, .062), transparent min(20%, 24px)), rgba(205, 238, 255, .028);
+      --p3-sub: linear-gradient(180deg, rgba(228, 246, 255, .11), transparent min(20%, 10px)), rgba(205, 238, 255, .045);
+      --p3-on: linear-gradient(180deg, rgba(228, 246, 255, .17), transparent min(20%, 14px)), rgba(40, 155, 255, .20);
+      --p3-edge: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14), 0 12px 28px rgba(0, 0, 0, .55);
+      --p3-edge-sub: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14);
+      --p3-lit: inset 0 0 0 1px rgba(150, 226, 255, .44), inset 0 1px .5px rgba(255, 255, 255, .68), inset 0 -1px .5px rgba(100, 215, 255, .40), 0 0 22px -6px rgba(80, 205, 255, .45);
+      --p3-pearl: radial-gradient(circle at 34% 26%, #fff, #f2f5fb 42%, #cdd5e4 78%, #b4bed2);
+      --p3-bar: linear-gradient(90deg, rgba(20, 120, 205, .62), #62c8ff 58%, #edf6ff);
+      --p3-track: rgba(206, 220, 244, .11);
+      --p3-tip: 0 0 6px rgba(237, 246, 255, .82), 0 0 16px rgba(98, 200, 255, .56);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #000000 !important;
+      color: var(--p3-txt);
+      font-family: var(--so-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    ::selection { background: rgba(80, 215, 255, .28); color: #fff; }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 20px 68px;
+    }
+
+    /* Top Status Capsule */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge);
+      margin-bottom: 22px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--p3-dim);
+      font-variant-numeric: tabular-nums;
+    }
+    .topbar-left strong { color: var(--p3-txt); font-weight: 600; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex: none;
+    }
+    .dot.ok { background: var(--so-ok); box-shadow: 0 0 9px var(--so-ok); }
+    .dot.ice { background: var(--p3-ice); box-shadow: 0 0 9px var(--p3-ice); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--p3-opal);
+      background: var(--p3-sub);
+      box-shadow: var(--p3-edge-sub);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      transition: box-shadow .22s ease, transform .28s var(--p3-spring), background .22s ease;
+    }
+    .pill.ok { color: var(--so-ok); }
+    .pill.ice { color: var(--p3-ice); }
+    a.pill:hover { box-shadow: var(--p3-lit); transform: translateY(-1px); }
+
+    .cta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #fff;
+      background: var(--p3-on);
+      box-shadow: var(--p3-lit);
+      transition: transform .3s var(--p3-spring), box-shadow .22s ease;
+    }
+    .cta-pill:hover { transform: translateY(-1px); }
+    .cta-pill.ghost {
+      font-weight: 500;
+      color: var(--p3-opal);
+      background: var(--p3-sub);
+      box-shadow: var(--p3-edge-sub);
+    }
+    .cta-pill.ghost:hover { box-shadow: var(--p3-lit); }
+
+    /* Section labels */
+    .sec-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 26px 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      color: var(--p3-faint);
+    }
+    .sec-label .left { display: inline-flex; align-items: center; gap: 7px; }
+    .sec-label .right { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--p3-faint); font-size: 12px; }
+
+    footer {
+      margin-top: 16px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge-sub);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--p3-faint);
+    }
+    footer a { color: var(--p3-opal); }
+
+    
+    .topbar-left a { display: inline-flex; align-items: center; gap: 10px; }
+    .topbar-left img { width: 26px; height: 26px; border-radius: 50%; }
+    .pill[aria-current] { background: var(--p3-on); box-shadow: var(--p3-lit); color: #fff; }
+    .lead { padding: 26px 4px 22px; max-width: 760px; }
+    .lead h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.08; letter-spacing: -.03em; font-weight: 700; color: #fff; margin-bottom: 12px; }
+    .lead p { font-size: 16px; line-height: 1.55; color: var(--p3-dim); }
+    .kit { border-radius: var(--p3-r); background: var(--p3-panel); box-shadow: var(--p3-edge); overflow: hidden; margin-bottom: 20px; scroll-margin-top: 16px; }
+    .kit-top { display: grid; grid-template-columns: 1.1fr 1fr; }
+    .kit-top > img { width: 100%; height: 100%; object-fit: cover; object-position: left center; display: block; }
+    .kit-buy { padding: 26px 28px; display: flex; flex-direction: column; gap: 12px; }
+    .kit-status { font-size: 12px; font-weight: 600; color: var(--p3-ice); }
+    .kit h2 { font-size: 24px; line-height: 1.18; letter-spacing: -.02em; color: #fff; }
+    .kit-buy p { font-size: 14.5px; line-height: 1.5; color: var(--p3-dim); }
+    .price { font-size: 38px; font-weight: 700; letter-spacing: -.03em; color: #fff; line-height: 1; margin-top: auto; }
+    .price small { font-size: 13px; font-weight: 500; letter-spacing: 0; color: var(--so-ok); margin-left: 8px; }
+    .buy { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border-radius: 999px; font-size: 15px; font-weight: 600; color: #04121c; background: var(--p3-pearl); transition: transform .3s var(--p3-spring); }
+    .buy:hover { transform: translateY(-1px); }
+    .demo { display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); }
+    .buy:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--p3-ice); outline-offset: 3px; }
+    .kit-body { padding: 24px 28px 28px; border-top: 1px solid var(--so-line); display: grid; gap: 22px; }
+    .kit h3 { font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 9px; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+    .cols ul { list-style: none; display: grid; gap: 8px; font-size: 14px; line-height: 1.5; color: var(--p3-dim); }
+    .cols li { padding-left: 16px; position: relative; }
+    .cols li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: var(--p3-ice); }
+    .cols .limits li::before { background: var(--p3-faint); }
+    .cols strong, .note strong { color: var(--p3-txt); font-weight: 600; }
+    .tw { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+    th { text-align: left; font-weight: 500; color: var(--p3-dim); padding: 7px 14px 7px 0; }
+    td { padding: 9px 14px 9px 0; border-top: 1px solid var(--so-line); color: var(--p3-opal); }
+    .note { font-size: 12.5px; line-height: 1.5; color: var(--p3-dim); margin-top: 8px; }
+    .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .shots img { width: 100%; height: auto; display: block; border-radius: 8px; }
+    .shots.two { grid-template-columns: repeat(2, 1fr); max-width: calc((200% - 12px) / 3); }
+    details { border-radius: var(--p3-r2); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); padding: 0 16px; }
+    summary { cursor: pointer; min-height: 46px; display: flex; align-items: center; font-size: 14px; font-weight: 600; color: #fff; }
+    summary::after { content: "+"; margin-left: auto; font-size: 20px; font-weight: 400; color: var(--p3-ice); }
+    details[open] summary::after { content: "\2212"; }
+    .files { list-style: none; padding-bottom: 14px; font-size: 13px; line-height: 1.45; }
+    .files li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 14px; padding: 7px 0; border-top: 1px solid var(--so-line); }
+    .files code { font-family: var(--so-mono); font-size: 12px; color: var(--p3-opal); overflow-wrap: anywhere; }
+    .files span { color: var(--p3-dim); }
+    .bundle { background: var(--p3-on); box-shadow: var(--p3-lit); padding: 28px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: center; }
+    .bundle .kit-status { margin-bottom: 8px; }
+    .bundle p { font-size: 15px; line-height: 1.5; color: var(--p3-opal); margin-top: 10px; }
+    .bundle .side { display: flex; flex-direction: column; gap: 14px; }
+    .bundle.pair { background: var(--p3-panel); box-shadow: var(--p3-edge); }
+    .bundle ul { list-style: none; display: grid; gap: 6px; margin-top: 14px; font-size: 14px; line-height: 1.45; color: var(--p3-opal); }
+    .bundle li { display: flex; justify-content: space-between; gap: 16px; padding-top: 6px; border-top: 1px solid var(--so-line); }
+    .bundle li span { color: var(--p3-dim); font-variant-numeric: tabular-nums; }
+    .free { padding: 6px 4px 22px; font-size: 14.5px; line-height: 1.6; color: var(--p3-dim); max-width: 760px; }
+    .free a { color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 760px) {
+      .kit-top, .cols, .bundle { grid-template-columns: 1fr; }
+      .kit-top > img { height: auto; }
+      .kit-buy, .kit-body, .bundle { padding: 22px 18px; }
+      .topbar { border-radius: var(--p3-r); }
+      .topbar .pill, .topbar-left a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
+      footer { border-radius: var(--p3-r2); }
+      .price { margin-top: 4px; }
+      #field-guide table { min-width: 560px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="topbar" aria-label="Main">
+      <div class="topbar-left"><a href="../"><img src="../assets/orb.png" alt="" /><strong>Spark OS Lab</strong></a></div>
+      <div class="topbar-right">
+        <a class="pill" href="../">Leaderboard</a>
+        <a class="pill" href="https://github.com/sparkoslab/spark-recipes" target="_blank" rel="noopener">Free recipes</a>
+        <a class="pill" href="../tools/">Free tools</a>
+        <a class="pill" href="../guides/">Free guides</a>
+        <a class="pill" href="../prints/">3D prints</a>
+        <a class="pill" href="./" aria-current="page">Kits</a>
+      </div>
+    </nav>
+
+    <header class="lead">
+      <h1>Skip the crashes we already had.</h1>
+      <p>Six kits from our own lab. Four are for local AI: how to run it on one or two DGX Sparks, a dashboard that shows whether your machines are healthy, a benchmark kit that tells you whether a model finishes the job, and an MCP server that gives a model a memory and safe hands. Two are for publishing: a studio that finds the mistakes in your book files before KDP does, and one that turns a script and your own voice engine into store-ready audio. All six are available now as instant downloads, one at a time or in a bundle.</p>
+      <p style="margin-top: 10px">The calculators are free now. The newest one shows <a href="../tools/local-audio-video-hardware-calculator/" style="color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px">which voice, music, image and video models your hardware can run</a>, with a <a href="../guides/local-voice-audio-video-ai-hardware-guide/" style="color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px">guide to sizes, times and bills</a>. Another shows <a href="../tools/kv-cache-concurrent-users-calculator/" style="color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px">how many chats or agents your machine can hold at once</a>, with a <a href="../guides/local-llm-kv-cache-concurrent-users-guide/" style="color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px">guide to the KV cache</a>. A third shows <a href="../tools/fine-tune-lora-vram-time-calculator/" style="color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px">whether a LoRA fine-tune fits your machine, and how long it takes</a>, with a <a href="../guides/local-lora-fine-tuning-vram-time-guide/" style="color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px">guide to the memory math</a>. A fourth shows <a href="../tools/ai-server-power-cost-calculator/" style="color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px">what an AI server costs to leave on</a>, with a <a href="../guides/home-ai-server-power-cost-guide/" style="color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px">guide to watts, heat and the bill</a>. A fifth estimates <a href="../tools/llm-quant-speed-estimator/" style="color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px">how fast a local model will run on your hardware</a>, with a <a href="../guides/local-llm-quantization-speed-guide/" style="color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px">guide to the math</a>. A sixth works out <a href="../tools/3d-print-cost-profit.html" style="color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px">what a 3D print really costs</a>, with a <a href="../guides/3d-printing-cost-profit-guide.html" style="color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px">guide to pricing it</a>.</p>
+      <p style="margin-top: 10px">Own a 3D printer? See <a href="../prints/" style="color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px">six desk and homelab STL files that print with zero supports</a>.</p>
+    </header>
+
+    <article class="kit" id="field-guide">
+      <div class="kit-top">
+        <img src="assets/field-guide-cover.jpg" alt="Cover of The Dual-DGX Spark Local AI Field Guide" width="1280" height="720" />
+        <div class="kit-buy">
+          <div class="kit-status" data-status-for="gumroad-product-1">Available now</div>
+          <h2>The Dual-DGX Spark Local AI Field Guide</h2>
+          <p>What to run on one or two Sparks, how to link them, and the mistakes to skip. A 39-page PDF with 8 launch scripts.</p>
+          <div class="price">$19</div>
+          <a class="buy" data-checkout-slot="gumroad-product-1" data-price="$19" href="https://payhip.com/b/shqkr" target="_blank" rel="noopener">Buy now for $19</a>
+          <a class="demo" href="../tools/vram-calculator/">Try the free memory calculator</a>
+          <a class="demo" href="../guides/dgx-spark-local-llm-vram-kv-cache.html">Read the free VRAM guide</a>
+          <a class="demo" href="../tools/local-vs-api-breakeven.html">Will a Spark pay for itself?</a>
+        </div>
+      </div>
+      <div class="kit-body">
+        <div>
+          <h3>Measured on our own two Sparks</h3>
+          <div class="tw"><table><thead><tr><th>Model</th><th>Sparks</th><th>Agent score</th><th>Typical task</th><th>Speed, one user</th></tr></thead><tbody><tr><td>DeepSeek-V4.1-Flash</td><td>2</td><td>9.69 / 10</td><td>44.55 s</td><td>54.6 to 58.7 tok/s</td></tr><tr><td>NemoChonk-Flash-422B Derisked</td><td>2</td><td>9.69 / 10</td><td>90.0 s</td><td>46.4 tok/s</td></tr><tr><td>Muse-Glimmer-1.5-30B</td><td>1</td><td>9.66 / 10</td><td>82.15 s</td><td>46.0 tok/s on code</td></tr><tr><td>NemoChonk-Nano-95B</td><td>1</td><td>9.05 / 10</td><td>76.6 s</td><td>63.0 tok/s</td></tr></tbody></table></div>
+          <p class="note">December 2026. Our private 16-task agent suite, one run each. The guide compares 30 setups, including the ones that did badly.</p>
+        </div>
+        <div class="cols">
+          <div><h3>What you get</h3><ul>
+            <li><strong>22 chapters:</strong> picking a model, linking two Sparks, memory, storage, fine-tuning and fixing failures</li>
+            <li><strong>8 launch scripts:</strong> 3 for two Sparks, 5 for one</li>
+            <li><strong>4 Python tools:</strong> preflight check, speed test, KV calculator and agent test</li>
+            <li><strong>All four of our LoRA rounds,</strong> including the three that made the model worse</li>
+          </ul></div>
+          <div class="limits"><h3>Know before you buy</h3><ul>
+            <li>Most of our launch flags and scores are free on GitHub. You pay for the explanations, troubleshooting and tools in one place.</li>
+            <li>The settings are the ones we ran. The new wrapper scripts passed syntax checks but have not been started on a Spark yet.</li>
+            <li>The tools passed 13 of 13 tests on made-up data, not on a Spark.</li>
+            <li>No Mac chapter, and no model weights included.</li>
+          </ul></div>
+        </div>
+        <div><h3>Look inside</h3><div class="shots"><a href="assets/field-guide-page-02.png" target="_blank" rel="noopener"><img src="assets/field-guide-page-02.png" alt="Field guide contents page" width="935" height="1210" loading="lazy" /></a><a href="assets/field-guide-page-06.png" target="_blank" rel="noopener"><img src="assets/field-guide-page-06.png" alt="Field guide page 6: pick a model by the job" width="935" height="1210" loading="lazy" /></a><a href="assets/field-guide-page-08.png" target="_blank" rel="noopener"><img src="assets/field-guide-page-08.png" alt="Field guide page 8: two-Spark scoreboard" width="935" height="1210" loading="lazy" /></a></div></div>
+        <details><summary>See every file: 1 PDF and 19 files in the ZIP</summary><ul class="files"><li><code>DGX_Spark_Local_AI_Field_Guide_v1.pdf</code><span>39 pages, US Letter</span></li><li><code>launch/ (3 dual)</code><span>DeepSeek-V4.1-Flash, NemoChonk-Flash-422B Derisked, GLM-5.3-Flash Derisked</span></li><li><code>launch/ (5 single)</code><span>Muse-Glimmer-1.5, NemoChonk-Nano-95B, METAMUSIL-1.5, Qwen4-35B, DeepSeek-V4.1</span></li><li><code>compose/</code><span>Qwen3.8-27B on vLLM, plus an example .env</span></li><li><code>scripts/spark_preflight.py</code><span>Checks memory, storage and network before you load a model</span></li><li><code>scripts/bench_speed.py</code><span>Speed test</span></li><li><code>scripts/kv_math.py</code><span>KV cache calculator</span></li><li><code>scripts/spark_agent_bench.py</code><span>Our open agent test</span></li><li><code>templates/</code><span>Launch checklist and run log</span></li><li><code>README, LICENSE, SHA256SUMS</code><span>MIT license and checksums</span></li></ul></details>
+      </div>
+    </article>
+
+    <article class="kit" id="glass-ops">
+      <div class="kit-top">
+        <img src="assets/glass-kit-cover.jpg" alt="Cover of the Spark Glass UI and Homelab Ops Starter Kit, showing the dashboard with sample data" width="1280" height="720" />
+        <div class="kit-buy">
+          <div class="kit-status" data-status-for="gumroad-product-2">Available now</div>
+          <h2>Spark Glass UI &amp; Homelab Ops Starter Kit</h2>
+          <p>One page on your phone that tells you whether anything in your home lab needs you. Working Python code and a 23-page PDF guide.</p>
+          <div class="price">$15</div>
+          <a class="buy" data-checkout-slot="gumroad-product-2" data-price="$15" href="https://payhip.com/b/ZPKbI" target="_blank" rel="noopener">Buy now for $15</a>
+          <a class="demo" href="../glass-ui/">Try Live Demo</a>
+        </div>
+      </div>
+      <div class="kit-body">
+        <div>
+          <h3>It stays fast when something breaks</h3>
+          <div class="tw"><table><thead><tr><th>What we measured, with one check stuck on a dead machine</th><th>Result</th></tr></thead><tbody><tr><td>Page data, 1 visitor</td><td>95 of 100 requests within 0.5 ms</td></tr><tr><td>Page data, 8 visitors at once</td><td>95 of 100 requests within 3.8 ms</td></tr><tr><td>The stuck background refresh</td><td>2,025 ms, and the page never waited for it</td></tr></tbody></table></div>
+          <p class="note">M1 MacBook Air, local connection. Separately, 8 programs wrote to one log at once and all 20,000 records arrived intact.</p>
+        </div>
+        <div class="cols">
+          <div><h3>What you get</h3><ul>
+            <li><strong>A working dashboard</strong> for phone and desktop. Python 3.9 or newer, nothing else to install</li>
+            <li><strong>Six read-only health checks:</strong> web, port, disk, file age, SQLite and Docker</li>
+            <li><strong>The clear glass design file,</strong> MIT licensed</li>
+            <li><strong>37 tests</strong> you can run yourself. All 37 pass on our Mac</li>
+          </ul></div>
+          <div class="limits"><h3>Know before you buy</h3><ul>
+            <li>Tested on an Apple silicon Mac in Chromium. Not yet on a real Linux machine, live Docker or Frigate, Safari, Firefox or a physical phone.</li>
+            <li>It has no password screen, so keep it on a private network. The guide shows how.</li>
+            <li>It does not send alerts, and it does not run on Windows.</li>
+          </ul></div>
+        </div>
+        <div><h3>Look inside</h3><div class="shots"><a href="assets/glass-kit-page-04.png" target="_blank" rel="noopener"><img src="assets/glass-kit-page-04.png" alt="Glass kit guide page 4: how the pieces fit" width="935" height="1210" loading="lazy" /></a><a href="assets/glass-kit-page-08.png" target="_blank" rel="noopener"><img src="assets/glass-kit-page-08.png" alt="Glass kit guide page 8: the dashboard at phone width with sample data" width="935" height="1210" loading="lazy" /></a><a href="assets/glass-kit-page-12.png" target="_blank" rel="noopener"><img src="assets/glass-kit-page-12.png" alt="Glass kit guide page 12: a page that never waits" width="935" height="1210" loading="lazy" /></a></div></div>
+        <details><summary>See every file: 1 PDF and 20 files in the ZIP</summary><ul class="files"><li><code>Spark_Glass_Ops_Starter_Guide_v1.pdf</code><span>23 pages, US Letter</span></li><li><code>server.py</code><span>Serves the dashboard; slow checks run in the background</span></li><li><code>healthcheck.py</code><span>Read-only checks: web, port, disk, file age, SQLite, Docker</span></li><li><code>telemetry.py</code><span>A log many programs can write to safely</span></li><li><code>idle_guard.py</code><span>Runs a job only when nobody is using the machine</span></li><li><code>static/ (8 files)</code><span>Page, scripts, icons and the clear glass design file</span></li><li><code>examples/ (3 files)</code><span>Frigate config, macOS and Linux startup files</span></li><li><code>tests/test_kit.py</code><span>37 tests you can run</span></li><li><code>config, README, LICENSE, SHA256SUMS</code><span>Example config, MIT license and checksums</span></li></ul></details>
+      </div>
+    </article>
+
+    <article class="kit" id="agent-eval">
+      <div class="kit-top">
+        <img src="assets/agent-eval-cover.jpg" alt="Cover of the Local AI Agent Eval and Multi-GPU Ops Kit, showing a passing self-test and a sample A/B report" width="1280" height="720" />
+        <div class="kit-buy">
+          <div class="kit-status" data-status-for="gumroad-product-3">Available now</div>
+          <h2>Local AI Agent Benchmark &amp; Multi-GPU Ops Kit</h2>
+          <p>Find out whether a local model finishes the job, not just how fast it types. Working Python code and a 28-page manual, for any OpenAI-compatible server.</p>
+          <div class="price">$25</div>
+          <a class="buy" data-checkout-slot="gumroad-product-3" data-price="$25" href="https://payhip.com/b/SRLB6" target="_blank" rel="noopener">Buy now for $25</a>
+          <a class="demo" href="../tools/vram-calculator/">Try the free memory calculator</a>
+        </div>
+      </div>
+      <div class="kit-body">
+        <div>
+          <h3>Why we built it: speed did not predict quality</h3>
+          <div class="tw"><table><thead><tr><th>Setup on one Spark</th><th>Speed, one user</th><th>Agent score</th></tr></thead><tbody><tr><td>Qwen4-35B on ALDRISE</td><td>180.3 tok/s</td><td>7.77 / 10</td></tr><tr><td>Cyber-Frost-35B on flux-engine</td><td>111.4 tok/s</td><td>5.61 / 10</td></tr><tr><td>The same Cyber-Frost weights on TensorFold</td><td>53.0 tok/s</td><td>8.22 / 10</td></tr><tr><td>Muse-Glimmer-1.5 on TensorFold</td><td>46.0 tok/s on code</td><td>9.66 / 10</td></tr></tbody></table></div>
+          <p class="note">December 2026, from our public leaderboard. Our private 16-task agent suite, one run each. The kit measures this gap on your own models, with your own tasks.</p>
+        </div>
+        <div>
+          <h3>Verified on a real vLLM server</h3>
+          <div class="tw"><table><thead><tr><th>Setting</th><th>Tasks passed</th><th>Typical task time</th></tr></thead><tbody><tr><td>Default token budgets*</td><td>10 of 12</td><td>2.57 s</td></tr><tr><td>4,096-token budget</td><td>12 of 12 (24 of 24 attempts)</td><td>2.75 s</td></tr><tr><td>Thinking off</td><td>12 of 12 (24 of 24 attempts)</td><td>1.00 s</td></tr></tbody></table></div>
+          <p class="note">Release 1.1 against vLLM with Qwen4-35B-A3B on Linux (aarch64), December 29, 2026. Thinking off was 3.12x faster than the 4,096-token run (95% interval 2.20x to 4.53x) with the same score. Twelve tasks are too few to prove the two are equal in quality.</p>
+          <p class="note">* From the first live run, on release 1.0 and vLLM v0.36.0: at the default budgets the kit caught the model spending every token on thinking on 2 of the 12 tasks. That run also found two bugs of our own, a checker that rejected a correct command and a wrong speed reading. Release 1.1 fixes both.</p>
+        </div>
+        <div class="cols">
+          <div><h3>What you get</h3><ul>
+            <li><strong>A benchmark runner:</strong> pass@1, task time, first token, tok/s, thinking tokens and JSON mode, at temperature 0 with a fixed seed</li>
+            <li><strong>An A/B comparator:</strong> 95% intervals on quality and speed, and every task that got worse, by name</li>
+            <li><strong>A policy router:</strong> fast and deep lanes, failover, concurrency caps and a memory guard</li>
+            <li><strong>12 self-grading starter tasks and 121 tests.</strong> All 121 pass on macOS and on Linux (aarch64), with no GPU, in under a minute</li>
+          </ul></div>
+          <div class="limits"><h3>Know before you buy</h3><ul>
+            <li>One engine and one model so far. Not yet run on SGLang, llama.cpp or ExLlama.</li>
+            <li>Tested on macOS and Linux (aarch64). Not tested on Windows.</li>
+            <li>The 12 starter tasks are public, so they are a smoke test. The manual shows how to write your own private suite.</li>
+            <li>Grading the coding tasks runs code a model wrote. The kit limits that code but does not sandbox it.</li>
+          </ul></div>
+        </div>
+        <div><h3>Look inside</h3><div class="shots two"><a href="assets/agent-eval-page-03.png" target="_blank" rel="noopener"><img src="assets/agent-eval-page-03.png" alt="Manual page 3: fast is not finished, with a chart of speed against agent score" width="935" height="1210" loading="lazy" /></a><a href="assets/agent-eval-page-21.png" target="_blank" rel="noopener"><img src="assets/agent-eval-page-21.png" alt="Manual page 21: one request through the policy router" width="935" height="1210" loading="lazy" /></a></div></div>
+        <details><summary>See every file: 34 files in the ZIP, manual included</summary><ul class="files"><li><code>docs/Local_AI_Agent_Eval_and_MultiGPU_Ops_Manual.pdf</code><span>28 pages, US Letter, 10 diagrams and charts</span></li><li><code>spark_eval_kit/harness.py</code><span>Runs a task suite and records pass@1, timing, thinking tokens and JSON mode</span></li><li><code>spark_eval_kit/ab_compare.py</code><span>Paired bootstrap intervals, exact McNemar test, per-task regression table</span></li><li><code>spark_eval_kit/policy_router.py</code><span>Fast and deep lanes, failover, concurrency caps, memory guard</span></li><li><code>spark_eval_kit/mock_server.py</code><span>A fake server with switchable faults, so everything runs with no GPU</span></li><li><code>spark_eval_kit/ (8 more files)</code><span>Client, graders, schema checker, command line, 12 starter tasks, example router config</span></li><li><code>tests/ (8 files)</code><span>121 tests you can run</span></li><li><code>examples/ (7 files)</code><span>Task template, single-box router config, memory reporter, sample runs and reports</span></li><li><code>README, LICENSE, CHANGELOG, SHA256SUMS</code><span>MIT license and checksums</span></li></ul></details>
+      </div>
+    </article>
+
+    <article class="kit" id="mcp-kit">
+      <div class="kit-top">
+        <img src="assets/mcp-kit-cover.jpg" alt="Cover of the Local MCP Server and Agent Automation Kit, showing a passing self-test and a refused command injection" width="1280" height="720" />
+        <div class="kit-buy">
+          <div class="kit-status" data-status-for="gumroad-product-4">Available now</div>
+          <h2>Local MCP Server &amp; Agent Automation Kit</h2>
+          <p>Give a local model a memory and a pair of hands, without handing it the keys. A working MCP server in plain Python and a 21-page guide, for any MCP client.</p>
+          <div class="price">$29</div>
+          <a class="buy" data-checkout-slot="gumroad-product-4" data-price="$29" href="https://payhip.com/b/UHRAz" target="_blank" rel="noopener">Buy now for $29</a>
+          <a class="demo" href="../tools/vram-calculator/">Try the free memory calculator</a>
+        </div>
+      </div>
+      <div class="kit-body">
+        <div>
+          <h3>The model picks a name. It never writes the command</h3>
+          <div class="tw"><table><thead><tr><th>What the model can do</th><th>What it cannot do</th></tr></thead><tbody><tr><td>Save and search notes in one SQLite file</td><td>Leave the file locked. Every connection is closed, even after a crash</td></tr><tr><td>Run a command you approved, by name</td><td>Write a command line. There is no shell to inject into</td></tr><tr><td>Fill in a blank you defined</td><td>Pass a value outside your pattern, or one that starts with a dash</td></tr><tr><td>Send JSON to an address you approved</td><td>Choose the address, reach a private one, or follow a redirect</td></tr></tbody></table></div>
+          <p class="note">The kit ships with 179 tests that try these on purpose: injection strings, private and metadata addresses, wrong tokens, and a database write crashed half way through.</p>
+        </div>
+        <div>
+          <h3>Checked on two systems and with a real client</h3>
+          <div class="tw"><table><thead><tr><th>Check</th><th>Result</th></tr></thead><tbody><tr><td>Unit tests on macOS, Python 3.9, 3.13 and 3.14</td><td>179 of 179</td></tr><tr><td>Unit tests on Linux (aarch64), Python 3.12</td><td>179 of 179</td></tr><tr><td>Self-test, both systems</td><td>15 of 15 checks</td></tr><tr><td>Official MCP Python SDK client 1.27.0</td><td>Full session over stdio and Streamable HTTP</td></tr></tbody></table></div>
+          <p class="note">December 29, 2026, protocol revision 2025-11-25. The SDK client initialized, listed and called tools, and read both kinds of error. We did not click through any particular desktop or editor app.</p>
+        </div>
+        <div class="cols">
+          <div><h3>What you get</h3><ul>
+            <li><strong>An MCP server with both transports:</strong> stdio and Streamable HTTP, with a bearer token and Host and Origin checks</li>
+            <li><strong>Memory, commands and webhooks</strong> as 8 ready tools, plus a file showing how to add your own</li>
+            <li><strong>A JSON Schema checker</strong> that refuses to start on a rule it would not enforce</li>
+            <li><strong>systemd and launchd templates, a self-test and 179 tests.</strong> Python 3.9 or newer, nothing else to install</li>
+          </ul></div>
+          <div class="limits"><h3>Know before you buy</h3><ul>
+            <li>It is a tool server. Resources, prompts, an event stream and OAuth are not included.</li>
+            <li>It does not encrypt, and it does not sandbox commands. An approved command runs with your user's rights.</li>
+            <li>Search is by words, not by meaning.</li>
+            <li>One bearer token, one owner. It is sized for a personal server, not a team.</li>
+            <li>Not tested on Windows. The longest it has run so far is its own test suite.</li>
+          </ul></div>
+        </div>
+        <div><h3>Look inside</h3><div class="shots two"><a href="assets/mcp-kit-page-04.png" target="_blank" rel="noopener"><img src="assets/mcp-kit-page-04.png" alt="Guide page 4: what MCP is, with a diagram of where your server sits" width="935" height="1210" loading="lazy" /></a><a href="assets/mcp-kit-page-13.png" target="_blank" rel="noopener"><img src="assets/mcp-kit-page-13.png" alt="Guide page 13: commands without a shell, the six rules" width="935" height="1210" loading="lazy" /></a></div></div>
+        <details><summary>See every file: 36 files in the ZIP, guide included</summary><ul class="files"><li><code>docs/Local_MCP_Server_and_Automation_Guide.pdf</code><span>21 pages, US Letter, 3 diagrams</span></li><li><code>spark_mcp_kit/server.py</code><span>The protocol core: messages in, tool calls out</span></li><li><code>spark_mcp_kit/stdio.py, streamable_http.py</code><span>The two transports</span></li><li><code>spark_mcp_kit/memory.py</code><span>Memory in one SQLite file: save, search, get, list, delete, export</span></li><li><code>spark_mcp_kit/automation.py</code><span>Approved commands, approved webhooks, signing and the audit log</span></li><li><code>spark_mcp_kit/schema.py</code><span>A JSON Schema checker with no dependencies</span></li><li><code>spark_mcp_kit/ (7 more files)</code><span>Config loader, built-in tools, command line, test client and self-test</span></li><li><code>templates/ (5 files)</code><span>systemd unit, launchd file, two client config snippets and an example secrets file</span></li><li><code>examples/ (5 files)</code><span>Two configs, a tool file with two working tools, a webhook receiver and six recipes</span></li><li><code>tests/ (8 files)</code><span>179 tests you can run</span></li><li><code>README, LICENSE, CHANGELOG, SHA256SUMS</code><span>MIT license and checksums</span></li></ul></details>
+      </div>
+    </article>
+
+    <article class="kit" id="kdp-studio">
+      <div class="kit-top">
+        <img src="assets/kdp-studio-cover.jpg" alt="Cover of the KDP Print and Ebook Preflight Studio, showing a book cover with trim, spine and barcode guides and a scorecard with 40 checks passed" width="1280" height="720" />
+        <div class="kit-buy">
+          <div class="kit-status" data-status-for="gumroad-product-5">Available now</div>
+          <h2>KDP Print &amp; Ebook Preflight Studio</h2>
+          <p>Find the mistakes in your book files before KDP does. 40 checks, a wrap cover builder and an EPUB builder on your own computer, with a 20-page manual.</p>
+          <div class="price">$39</div>
+          <a class="buy" data-checkout-slot="gumroad-product-5" data-price="$39" href="https://payhip.com/b/V96dn" target="_blank" rel="noopener">Buy now for $39</a>
+          <a class="demo" href="../tools/kdp-calculator/">Try the free KDP calculator</a>
+          <a class="demo" href="../guides/kdp-trim-size-bleed-spine-preflight-guide.html">Read the free KDP guide</a>
+        </div>
+      </div>
+      <div class="kit-body">
+        <div>
+          <h3>It opens your real files and measures them</h3>
+          <div class="tw"><table><thead><tr><th>What it checks</th><th>What it catches</th></tr></thead><tbody><tr><td>Wrap cover</td><td>A spine built for another page count, missing bleed, words past the safe line or in the barcode area</td></tr><tr><td>Interior PDF</td><td>Wrong page size, a gutter too small for the page count, fonts not embedded, pictures under 300 DPI</td></tr><tr><td>Kindle cover</td><td>Wrong format, color mode or size</td></tr><tr><td>EPUB</td><td>Broken links, missing files, pages that are not valid, no table of contents</td></tr></tbody></table></div>
+          <p class="note">Every result is Pass, Warn, Fail or Skip, with the reason and the fix. A check that could not run is never counted as a pass.</p>
+        </div>
+        <div>
+          <h3>Checked against a known PDF toolkit</h3>
+          <div class="tw"><table><thead><tr><th>Check</th><th>Result</th></tr></thead><tbody><tr><td>Unit tests on macOS, Python 3.11 and 3.14</td><td>215 of 215</td></tr><tr><td>Page counts against Poppler, 231 PDFs</td><td>All the same</td></tr><tr><td>Picture resolutions against Poppler, 315 readings</td><td>All the same</td></tr><tr><td>Sample book, built and checked</td><td>40 of 40 checks</td></tr></tbody></table></div>
+          <p class="note">December 29, 2026. KDP's paperback rules were read from its help pages the same day.</p>
+        </div>
+        <div class="cols">
+          <div><h3>What you get</h3><ul>
+            <li><strong>A studio window</strong> in your browser, with KDP's guides drawn over your cover</li>
+            <li><strong>A cover builder:</strong> wrap cover PDF, Kindle cover and audiobook square</li>
+            <li><strong>An EPUB builder</strong> for chapter books and picture books</li>
+            <li><strong>Sizes for all 16 paperback trims, 5 hardcover trims and 5 papers</strong></li>
+            <li><strong>A sample book, templates, an upload-day checklist and 215 tests</strong></li>
+          </ul></div>
+          <div class="limits"><h3>Know before you buy</h3><ul>
+            <li>Needs Python 3.9 or newer and the free Pillow add-on.</li>
+            <li>Tested on macOS. Not run on Windows or Linux yet.</li>
+            <li>It cannot read words painted into a picture.</li>
+            <li>KDP does not publish its hardcover formula. Confirm hardcovers in KDP's own calculator.</li>
+            <li>Its files have not been through a KDP upload, Kindle Previewer or EPUBCheck.</li>
+            <li>Independent of Amazon. It cannot promise that KDP will accept a book.</li>
+          </ul></div>
+        </div>
+        <div><h3>Look inside</h3><div class="shots two"><a href="assets/kdp-studio-page-05.png" target="_blank" rel="noopener"><img src="assets/kdp-studio-page-05.png" alt="Manual page 5: how a wrap cover is measured, with a scale drawing" width="935" height="1210" loading="lazy" /></a><a href="assets/kdp-studio-page-13.png" target="_blank" rel="noopener"><img src="assets/kdp-studio-page-13.png" alt="Manual page 13: how to read the scorecard" width="935" height="1210" loading="lazy" /></a></div></div>
+        <details><summary>See every file: 43 files in the ZIP, manual included</summary><ul class="files"><li><code>docs/KDP_Preflight_Studio_User_Manual.pdf</code><span>20 pages, US Letter</span></li><li><code>studio_ui.py, start_studio.command, start_studio.bat</code><span>The studio window and its starters</span></li><li><code>kdp_preflight.py</code><span>The 40 checks and the scorecard</span></li><li><code>cover_builder.py, epub_builder.py, kdp_geometry.py</code><span>The two builders and the size calculator</span></li><li><code>pdf_reader.py, pdf_writer.py</code><span>The PDF code the tools share</span></li><li><code>run_demo.py, sample_demo/ (13 files)</code><span>A made-up book, and the script that builds and checks it</span></li><li><code>templates/ (3 files)</code><span>Book settings, picture captions and an upload-day checklist</span></li><li><code>fonts/ (6 files)</code><span>STIX and DejaVu fonts with their licenses</span></li><li><code>tests/ (6 files)</code><span>215 tests you can run</span></li><li><code>README, LICENSE, CHANGELOG, SHA256SUMS</code><span>MIT license and checksums</span></li></ul></details>
+      </div>
+    </article>
+
+    <article class="kit" id="audio-studio-kit">
+      <div class="kit-top">
+        <img src="assets/audio-studio-cover.jpg" alt="Cover of the Audiobook and Audio Drama Broadcast Studio, showing a voice clip with three faults marked and a price written out for a voice" width="1280" height="720" />
+        <div class="kit-buy">
+          <div class="kit-status" data-status-for="gumroad-product-6">Available now</div>
+          <h2>Audiobook &amp; Audio Drama Broadcast Studio</h2>
+          <p>Turn a script and your own voice engine into store-ready audio. Text preparation, fault checks, loudness mastering and store checks on your own computer, with a 20-page manual.</p>
+          <div class="price">$29</div>
+          <a class="buy" data-checkout-slot="gumroad-product-6" data-price="$29" href="https://payhip.com/b/cyi6z" target="_blank" rel="noopener">Buy now for $29</a>
+          <a class="demo" href="../tools/audio-calc/">Try the free audiobook planner</a>
+          <a class="demo" href="../guides/broadcast-audiobook-lufs-acx-mastering-guide.html">Read the free audio guide</a>
+        </div>
+      </div>
+      <div class="kit-body">
+        <div>
+          <h3>What the voice gets</h3>
+          <div class="tw"><table><thead><tr><th>In your script</th><th>What the voice reads</th></tr></thead><tbody><tr><td>WHOA! It cost $4.2 billion.</td><td>Whoa! It cost four point two billion dollars.</td></tr><tr><td>We met at 3 p.m. He left.</td><td>We met at three P M. He left.</td></tr><tr><td>Dr. Hale lives on Elm Dr. in St. Louis.</td><td>Doctor Hale lives on Elm Drive in Saint Louis.</td></tr><tr><td>The US won. TELL US!</td><td>The U S won. Tell us!</td></tr></tbody></table></div>
+          <p class="note">Your script is cut into chunks of 35 words or fewer, then compared with the original word by word. A missing word is reported with its line number.</p>
+        </div>
+        <div>
+          <h3>Faults found in finished narration</h3>
+          <div class="tw"><table><thead><tr><th>60 planted per row, WAV file</th><th>Clicks found</th><th>Splices found</th></tr></thead><tbody><tr><td>0.4 of full scale</td><td>60</td><td>59</td></tr><tr><td>0.2 of full scale</td><td>59</td><td>58</td></tr><tr><td>0.05 of full scale</td><td>56</td><td>52</td></tr></tbody></table></div>
+          <p class="note">December 29, 2026. On 22 minutes of finished narration from three books, two files had no reports and one had three. It also finds clipping, dropouts, dead air and cut-off endings.</p>
+        </div>
+        <div class="cols">
+          <div><h3>What you get</h3><ul>
+            <li><strong>A studio page in your browser and a command line,</strong> both running on your own computer</li>
+            <li><strong>Mastering</strong> to -16 LUFS for podcasts or -19 LUFS for audiobooks, measured again after encoding</li>
+            <li><strong>Finished files:</strong> chapter MP3s, an M4B with chapter marks, tags and covers</li>
+            <li><strong>Store checks</strong> for Apple Podcasts, Spotify, Google Play Books, Kobo, Author's Republic and ACX</li>
+            <li><strong>A sample scene, a 15-second demo and 234 tests.</strong> Python 3.9 or newer, ffmpeg and two free packages</li>
+          </ul></div>
+          <div class="limits"><h3>Know before you buy</h3><ul>
+            <li>It does not include a voice. You connect your own engine or drop in recordings.</li>
+            <li>It does not listen for wrong words, so you still need to listen.</li>
+            <li>It does not mix music or sound effects.</li>
+            <li>Tested on macOS. Not yet run on Windows or Linux.</li>
+            <li>Text rules are for American English. Store rules change, and each one links to its source.</li>
+          </ul></div>
+        </div>
+        <div><h3>Look inside</h3><div class="shots two"><a href="assets/audio-studio-page-06.png" target="_blank" rel="noopener"><img src="assets/audio-studio-page-06.png" alt="Manual page 6: how money, dates, abbreviations and words in capitals are written out for a voice" width="935" height="1210" loading="lazy" /></a><a href="assets/audio-studio-page-16.png" target="_blank" rel="noopener"><img src="assets/audio-studio-page-16.png" alt="Manual page 16: the studio page, with a clip's faults marked on its waveform" width="935" height="1210" loading="lazy" /></a></div></div>
+        <details><summary>See every file: 36 files in the ZIP, manual included</summary><ul class="files"><li><code>docs/Broadcast_Studio_Manual.pdf</code><span>20 pages, US Letter</span></li><li><code>broadcast_studio/script_normalizer.py</code><span>Script to chunks, and the word check</span></li><li><code>broadcast_studio/dsp_qc.py</code><span>The fault checker</span></li><li><code>broadcast_studio/mastering.py</code><span>Joining, room tone, loudness, MP3, M4B and covers</span></li><li><code>broadcast_studio/retail_preflight.py</code><span>Store rules and reports</span></li><li><code>broadcast_studio/studio_ui.py</code><span>The studio page</span></li><li><code>broadcast_studio/tts_bridge.py</code><span>Connects your voice engine</span></li><li><code>broadcast_studio/ (7 more files)</code><span>Command line, demo, audio files, numbers and word lists</span></li><li><code>examples/ (5 files)</code><span>Sample scene, sample JSON, pronunciation list, project details and an ElevenLabs example</span></li><li><code>tests/ (12 files)</code><span>234 tests you can run</span></li><li><code>README, LICENSE, CHANGELOG, requirements, SHA256SUMS</code><span>MIT license and checksums</span></li></ul></details>
+      </div>
+    </article>
+
+    <article class="kit bundle" id="all6-bundle">
+      <div>
+        <div class="kit-status" data-status-for="gumroad-all6-bundle">Available now</div>
+        <h2>All-6 Complete Creator &amp; Builder Suite</h2>
+        <p>Every kit on this page: four to run, watch, test and automate local AI, and two to check your book files and master your audio before a store sees them. 151 pages of guides and 188 files. The six cost $156 bought one at a time.</p>
+        <ul>
+          <li>The Dual-DGX Spark Local AI Field Guide <span>$19</span></li>
+          <li>Spark Glass UI &amp; Homelab Ops Starter Kit <span>$15</span></li>
+          <li>Local AI Agent Benchmark &amp; Multi-GPU Ops Kit <span>$25</span></li>
+          <li>Local MCP Server &amp; Agent Automation Kit <span>$29</span></li>
+          <li>KDP Print &amp; Ebook Preflight Studio <span>$39</span></li>
+          <li>Audiobook &amp; Audio Drama Broadcast Studio <span>$29</span></li>
+        </ul>
+      </div>
+      <div class="side">
+        <div class="price">$99<small>Save $57</small></div>
+        <a class="buy" data-checkout-slot="gumroad-all6-bundle" data-price="$99" href="https://payhip.com/b/QCy4X" target="_blank" rel="noopener">Buy now for $99</a>
+      </div>
+    </article>
+
+    <article class="kit bundle pair" id="all4-bundle">
+      <div>
+        <div class="kit-status" data-status-for="gumroad-all4-bundle">Available now</div>
+        <h2>Complete All-4 Builder Bundle</h2>
+        <p>The four local AI kits: run local AI on your Sparks, see at a glance whether it is healthy, prove that it works, and put it to work. 111 pages of guides and 109 files.</p>
+        <ul>
+          <li>The Dual-DGX Spark Local AI Field Guide <span>$19</span></li>
+          <li>Spark Glass UI &amp; Homelab Ops Starter Kit <span>$15</span></li>
+          <li>Local AI Agent Benchmark &amp; Multi-GPU Ops Kit <span>$25</span></li>
+          <li>Local MCP Server &amp; Agent Automation Kit <span>$29</span></li>
+        </ul>
+      </div>
+      <div class="side">
+        <div class="price">$69<small>Save $19</small></div>
+        <a class="buy" data-checkout-slot="gumroad-all4-bundle" data-price="$69" href="https://payhip.com/b/IT48p" target="_blank" rel="noopener">Buy now for $69</a>
+      </div>
+    </article>
+
+    <article class="kit bundle pair" id="master-bundle">
+      <div>
+        <div class="kit-status" data-status-for="gumroad-master-bundle">Available now</div>
+        <h2>Complete All-3 Builder Bundle</h2>
+        <p>The first three kits: run local AI on your Sparks, see at a glance whether it is healthy, and prove that it works. 90 pages of guides and 73 files.</p>
+        <ul>
+          <li>The Dual-DGX Spark Local AI Field Guide <span>$19</span></li>
+          <li>Spark Glass UI &amp; Homelab Ops Starter Kit <span>$15</span></li>
+          <li>Local AI Agent Benchmark &amp; Multi-GPU Ops Kit <span>$25</span></li>
+        </ul>
+      </div>
+      <div class="side">
+        <div class="price">$49<small>Save $10</small></div>
+        <a class="buy" data-checkout-slot="gumroad-master-bundle" data-price="$49" href="https://payhip.com/b/TmOPQ" target="_blank" rel="noopener">Buy now for $49</a>
+      </div>
+    </article>
+
+    <article class="kit bundle pair" id="bundle">
+      <div>
+        <div class="kit-status" data-status-for="gumroad-bundle">Available now</div>
+        <h2>Field Guide + Glass UI Bundle</h2>
+        <p>The first two kits: run local AI on your Sparks, and see at a glance whether it is healthy. 62 pages of guides and 39 files.</p>
+      </div>
+      <div class="side">
+        <div class="price">$29<small>Save $5</small></div>
+        <a class="buy" data-checkout-slot="gumroad-bundle" data-price="$29" href="https://payhip.com/b/c3Xxa" target="_blank" rel="noopener">Buy now for $29</a>
+      </div>
+    </article>
+
+    <p class="free">Not sure yet? Start with the free <a href="https://github.com/sparkoslab/spark-recipes" target="_blank" rel="noopener">launch recipes</a> and the free <a href="https://github.com/sparkoslab/spark-agent-bench" target="_blank" rel="noopener">agent test</a>. They stay free. Spark OS Lab is independent and is not made, sponsored or endorsed by NVIDIA. NVIDIA and DGX Spark are trademarks of NVIDIA Corporation.</p>
+
+    <footer>
+      <span><strong>Spark OS</strong> Lab</span>
+      <a href="https://x.com/sparkoslab">@sparkoslab on X</a>
+    </footer>
+  </main>
+  <script src="kits-config.js"></script>
+  <script>
+    (function () {
+      var cfg = window.SPARK_KITS || {};
+      document.querySelectorAll("[data-checkout-slot]").forEach(function (a) {
+        var key = a.getAttribute("data-checkout-slot"), url = String(cfg[key] || "").trim();
+        if (!/^https:\/\/\S+$/.test(url)) return;          // empty or malformed: keep the link typed into the page
+        a.href = url; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = "Buy now for " + a.getAttribute("data-price");
+        var s = document.querySelector('[data-status-for="' + key + '"]'); if (s) s.textContent = "Available now";
+      });
+    })();
+  </script>
+</body>
+</html>

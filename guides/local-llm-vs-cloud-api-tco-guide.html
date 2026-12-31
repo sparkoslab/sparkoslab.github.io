@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Local LLM vs Cloud API Cost: DGX Spark Break-Even | Spark OS Lab</title>
+  <meta name="description" content="When a DGX Spark, RTX 5090 or Mac Studio beats cloud API prices and when it never does: the break-even formula, monthly power cost and examples." />
+<!-- seo -->
+<link rel="canonical" href="https://sparkoslab.github.io/guides/local-llm-vs-cloud-api-tco-guide.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Spark OS Lab" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://sparkoslab.github.io/guides/local-llm-vs-cloud-api-tco-guide.html" />
+<meta property="og:title" content="Local LLM vs Cloud API Cost: DGX Spark Break-Even | Spark OS Lab" />
+<meta property="og:description" content="When a DGX Spark, RTX 5090 or Mac Studio beats cloud API prices and when it never does: the break-even formula, monthly power cost and examples." />
+<meta property="og:image" content="https://sparkoslab.github.io/tools/assets/local-vs-api-breakeven.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="720" />
+<meta property="og:image:alt" content="The break-even calculator this guide explains, with its chart of local against cloud cost" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@sparkoslab" />
+<meta name="twitter:title" content="Local LLM vs Cloud API Cost: DGX Spark Break-Even | Spark OS Lab" />
+<meta name="twitter:description" content="When a DGX Spark, RTX 5090 or Mac Studio beats cloud API prices and when it never does: the break-even formula, monthly power cost and examples." />
+<meta name="twitter:image" content="https://sparkoslab.github.io/tools/assets/local-vs-api-breakeven.jpg" />
+<meta name="twitter:image:alt" content="The break-even calculator this guide explains, with its chart of local against cloud cost" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://sparkoslab.github.io/#org",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/",
+   "logo": "https://sparkoslab.github.io/assets/orb.png",
+   "sameAs": [
+    "https://github.com/sparkoslab",
+    "https://x.com/sparkoslab",
+    "https://www.youtube.com/@SparkOSLab",
+    "https://www.instagram.com/sparkoslab/",
+    "https://www.tiktok.com/@sparkoslab",
+    "https://www.facebook.com/SparkOSLab"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://sparkoslab.github.io/#site",
+   "url": "https://sparkoslab.github.io/",
+   "name": "Spark OS Lab",
+   "inLanguage": "en-US",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://sparkoslab.github.io/guides/local-llm-vs-cloud-api-tco-guide.html#page",
+   "url": "https://sparkoslab.github.io/guides/local-llm-vs-cloud-api-tco-guide.html",
+   "name": "Local LLM vs Cloud API Cost: DGX Spark Break-Even | Spark OS Lab",
+   "description": "When a DGX Spark, RTX 5090 or Mac Studio beats cloud API prices and when it never does: the break-even formula, monthly power cost and examples.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://sparkoslab.github.io/#site"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "primaryImageOfPage": "https://sparkoslab.github.io/tools/assets/local-vs-api-breakeven.jpg",
+   "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Spark OS Lab",
+      "item": "https://sparkoslab.github.io/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://sparkoslab.github.io/guides/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Local LLM vs cloud API: what your own hardware really costs"
+     }
+    ]
+   }
+  },
+  {
+   "@type": "TechArticle",
+   "@id": "https://sparkoslab.github.io/guides/local-llm-vs-cloud-api-tco-guide.html#article",
+   "url": "https://sparkoslab.github.io/guides/local-llm-vs-cloud-api-tco-guide.html",
+   "mainEntityOfPage": {
+    "@id": "https://sparkoslab.github.io/guides/local-llm-vs-cloud-api-tco-guide.html#page"
+   },
+   "headline": "Local LLM vs cloud API: what your own hardware really costs",
+   "name": "Local LLM vs Cloud API Cost: DGX Spark Break-Even | Spark OS Lab",
+   "description": "When a DGX Spark, RTX 5090 or Mac Studio beats cloud API prices and when it never does: the break-even formula, monthly power cost and examples.",
+   "image": "https://sparkoslab.github.io/tools/assets/local-vs-api-breakeven.jpg",
+   "inLanguage": "en-US",
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Total cost of ownership"
+    },
+    {
+     "@type": "Thing",
+     "name": "Local large language model inference"
+    },
+    {
+     "@type": "Thing",
+     "name": "Cloud API pricing"
+    },
+    {
+     "@type": "Thing",
+     "name": "Electricity cost"
+    },
+    {
+     "@type": "Thing",
+     "name": "NVIDIA DGX Spark"
+    }
+   ],
+   "proficiencyLevel": "Expert",
+   "isAccessibleForFree": true,
+   "author": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "mentions": [
+    {
+     "@id": "https://sparkoslab.github.io/tools/local-vs-api-breakeven.html#app"
+    },
+    {
+     "@id": "https://sparkoslab.github.io/kits/#field-guide"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://sparkoslab.github.io/guides/local-llm-vs-cloud-api-tco-guide.html#faq",
+   "url": "https://sparkoslab.github.io/guides/local-llm-vs-cloud-api-tco-guide.html",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://sparkoslab.github.io/guides/local-llm-vs-cloud-api-tco-guide.html#page"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is it cheaper to run an LLM locally or use an API?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For light or occasional use the API is cheaper, often by a lot. Local wins when the machine replaces a big, steady bill. A $6,950 DGX Spark has to replace about $196 a month to pay for itself in three years."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How long does a DGX Spark take to pay for itself?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "In our examples at Claude Sonnet 5.6 or GPT-6.2 Sol prices, about 6.1 months for agents running all day and 47.8 months for one daily coding agent. For light chat it does not make sense on price."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much electricity does a DGX Spark use?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Reviewers measured about 25 W idle after a software update and about 160 W at the wall under GPU load. At $0.18 per kWh that is $3.28 a month idle and $21.02 a month running flat out."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is a local machine cheaper than a $200 a month AI subscription?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Barely, over three years. One Spark that fully replaces a $200 plan breaks even in 35.4 months and is $120 ahead after 36. If you keep the plan as well, it does not pay for itself."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does prompt caching change the answer?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, a lot. On the cloud models we list, cached input costs 10% or less of the normal price. Agents reuse most of their input, so a comparison without caching makes the cloud look several times more expensive than it is."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are two DGX Sparks a better deal than one?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not on price. A pair costs twice as much, and it buys memory for bigger models, not double the speed. Buy the second one when the model you need does not fit on the first."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- /seo -->
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="/assets/orb.png" type="image/png" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --p3-r: 20px;
+      --p3-r2: 14px;
+      --p3-spring: cubic-bezier(.22, 1, .36, 1);
+      --p3-ice: #50d7ff;
+      --p3-opal: #edf6ff;
+      --p3-txt: #f3f6fb;
+      --p3-dim: rgba(214, 224, 240, .68);
+      --p3-faint: rgba(214, 224, 240, .48);
+      --so-ok: #7dffc0;
+      --so-bad: #ff6a5a;
+      --so-line: rgba(206, 220, 244, .1);
+      --so-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Figtree", system-ui, sans-serif;
+      --so-mono: "SF Mono", ui-monospace, Menlo, monospace;
+
+      /* Spark OS Clear Liquid Glass v5 (pure black canvas + whisper-clear frosted glass, zero purple) */
+      --p3-panel: linear-gradient(180deg, rgba(228, 246, 255, .062), transparent min(20%, 24px)), rgba(205, 238, 255, .028);
+      --p3-sub: linear-gradient(180deg, rgba(228, 246, 255, .11), transparent min(20%, 10px)), rgba(205, 238, 255, .045);
+      --p3-on: linear-gradient(180deg, rgba(228, 246, 255, .17), transparent min(20%, 14px)), rgba(40, 155, 255, .20);
+      --p3-edge: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14), 0 12px 28px rgba(0, 0, 0, .55);
+      --p3-edge-sub: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14);
+      --p3-lit: inset 0 0 0 1px rgba(150, 226, 255, .44), inset 0 1px .5px rgba(255, 255, 255, .68), inset 0 -1px .5px rgba(100, 215, 255, .40), 0 0 22px -6px rgba(80, 205, 255, .45);
+      --p3-pearl: radial-gradient(circle at 34% 26%, #fff, #f2f5fb 42%, #cdd5e4 78%, #b4bed2);
+      --p3-bar: linear-gradient(90deg, rgba(20, 120, 205, .62), #62c8ff 58%, #edf6ff);
+      --p3-track: rgba(206, 220, 244, .11);
+      --p3-tip: 0 0 6px rgba(237, 246, 255, .82), 0 0 16px rgba(98, 200, 255, .56);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #000000 !important;
+      color: var(--p3-txt);
+      font-family: var(--so-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    ::selection { background: rgba(80, 215, 255, .28); color: #fff; }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 20px 68px;
+    }
+
+    /* Top Status Capsule */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge);
+      margin-bottom: 22px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--p3-dim);
+      font-variant-numeric: tabular-nums;
+    }
+    .topbar-left strong { color: var(--p3-txt); font-weight: 600; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex: none;
+    }
+    .dot.ok { background: var(--so-ok); box-shadow: 0 0 9px var(--so-ok); }
+    .dot.ice { background: var(--p3-ice); box-shadow: 0 0 9px var(--p3-ice); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--p3-opal);
+      background: var(--p3-sub);
+      box-shadow: var(--p3-edge-sub);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      transition: box-shadow .22s ease, transform .28s var(--p3-spring), background .22s ease;
+    }
+    .pill.ok { color: var(--so-ok); }
+    .pill.ice { color: var(--p3-ice); }
+    a.pill:hover { box-shadow: var(--p3-lit); transform: translateY(-1px); }
+
+    footer {
+      margin-top: 16px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge-sub);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--p3-faint);
+    }
+    footer a { color: var(--p3-opal); }
+
+    
+    .topbar-left a { display: inline-flex; align-items: center; gap: 10px; }
+    .topbar-left img { width: 26px; height: 26px; border-radius: 50%; }
+    .pill[aria-current] { background: var(--p3-on); box-shadow: var(--p3-lit); color: #fff; }
+    .lead { padding: 22px 4px 20px; max-width: 780px; }
+    .lead h1 { font-size: clamp(28px, 4.6vw, 42px); line-height: 1.1; letter-spacing: -.03em; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .lead p { font-size: 16px; line-height: 1.55; color: var(--p3-dim); }
+    .card { border-radius: var(--p3-r); background: var(--p3-panel); box-shadow: var(--p3-edge); padding: 22px 24px; margin-bottom: 18px; min-width: 0; }
+    .card h2 { font-size: 18px; letter-spacing: -.01em; color: #fff; margin-bottom: 12px; }
+    .card p, .card li { font-size: 14.5px; line-height: 1.6; color: var(--p3-dim); }
+    .card p + p { margin-top: 10px; }
+    .card strong { color: var(--p3-txt); font-weight: 600; }
+    .card p a, .card li a, .card td a { color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px; }
+    .tool { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 18px; align-items: start; }
+    .form { display: grid; gap: 14px; }
+    .form label { display: grid; gap: 6px; font-size: 13px; font-weight: 500; color: var(--p3-dim); }
+    .form small { font-size: 12px; line-height: 1.4; color: var(--p3-dim); font-weight: 400; }
+    .form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
+    input, select { width: 100%; min-height: 46px; padding: 0 14px; border: 0; border-radius: var(--p3-r2); font: inherit; font-size: 16px; color: #fff; background: var(--p3-sub); box-shadow: var(--p3-edge-sub); font-variant-numeric: tabular-nums; }
+    select { appearance: none; -webkit-appearance: none; padding-right: 34px; background: var(--p3-sub), #0b1116; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2350d7ff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; text-overflow: ellipsis; }
+    option { background: #0b1116; color: #fff; }
+    input[type=range] { padding: 0; background: none; box-shadow: none; accent-color: #50d7ff; min-height: 34px; }
+    input:focus-visible, select:focus-visible, a:focus-visible, .tw:focus-visible { outline: 2px solid var(--p3-ice); outline-offset: 2px; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stats.size { grid-template-columns: 1fr 1.35fr 1.1fr; }
+    .stat { border-radius: var(--p3-r2); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); padding: 12px 14px; min-width: 0; }
+    .stat span { display: block; font-size: 12px; color: var(--p3-dim); }
+    .stat b { display: block; font-size: 21px; line-height: 1.25; font-weight: 650; letter-spacing: -.02em; color: #fff; font-variant-numeric: tabular-nums; margin: 3px 0 2px; overflow-wrap: anywhere; }
+    .msg { border-radius: var(--p3-r2); padding: 13px 16px; font-size: 14.5px; line-height: 1.5; color: var(--p3-txt); background: var(--p3-on); box-shadow: var(--p3-edge-sub); margin-bottom: 14px; }
+    .msg.good { box-shadow: inset 3px 0 0 var(--so-ok), var(--p3-edge-sub); }
+    .msg.warn { box-shadow: inset 3px 0 0 #ffd27a, var(--p3-edge-sub); }
+    .msg.bad { box-shadow: inset 3px 0 0 var(--so-bad), var(--p3-edge-sub); }
+    .tw { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+    th { text-align: left; font-weight: 500; color: var(--p3-dim); padding: 7px 14px 7px 0; vertical-align: bottom; }
+    td { padding: 9px 14px 9px 0; border-top: 1px solid var(--so-line); color: var(--p3-opal); vertical-align: top; }
+    tr.on td { color: #fff; font-weight: 600; background: rgba(80, 215, 255, .09); }
+    .yes { color: var(--so-ok); } .no { color: #ff8d80; } .tight { color: #ffd27a; }
+    .note { font-size: 12.5px !important; line-height: 1.5; color: var(--p3-dim); margin-top: 10px; }
+    .draw svg { display: block; width: 100%; height: auto; max-height: 460px; }
+    .bar { display: flex; height: 30px; border-radius: 999px; overflow: hidden; background: var(--p3-track); margin: 4px 0 10px; }
+    .bar i { display: block; height: 100%; min-width: 0; }
+    .bar .w { background: #62c8ff; } .bar .k { background: #edf6ff; } .bar .o { background: var(--so-bad); }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--p3-dim); margin-bottom: 14px; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; }
+    .cta { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: center; background: var(--p3-on); box-shadow: var(--p3-lit); }
+    .cta .go { display: grid; gap: 10px; }
+    .buy, .demo { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 46px; padding: 6px 18px; border-radius: 999px; font-size: 14.5px; font-weight: 600; }
+    .buy { color: #04121c; background: var(--p3-pearl); }
+    .demo { color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); }
+    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .pick { display: flex; flex-direction: column; padding: 0; overflow: hidden; margin: 0; transition: box-shadow .22s ease; }
+    .pick:hover { box-shadow: var(--p3-lit); }
+    .pick img { display: block; width: 100%; height: auto; }
+    .pick div { padding: 18px 20px 20px; }
+    .pick h2 { margin-bottom: 6px; }
+    .pick span { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--p3-ice); }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 860px) { .tool, .cta, .grid3 { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 760px) {
+      .card { padding: 18px 16px; }
+      .pick { padding: 0; }
+      .stats, .stats.size { grid-template-columns: 1fr 1fr; }
+      .stats.size .stat:nth-child(2) { grid-column: 1 / -1; order: -1; }
+      .topbar { border-radius: var(--p3-r); }
+      .topbar .pill, .topbar-left a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
+      footer { border-radius: var(--p3-r2); }
+      .matrix table { min-width: 860px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    /* Guide pages: long-form reading on top of the same Clear Liquid Glass tokens. */
+    .card h3 { font-size: 15.5px; color: #fff; letter-spacing: -.01em; margin: 16px 0 8px; }
+    .card h3:first-child { margin-top: 0; }
+    .card ul, .card ol { margin: 8px 0 0 20px; display: grid; gap: 6px; }
+    .card li::marker { color: var(--p3-ice); }
+    .card p + h3, .card table + h3, .card .tw + h3, .card ul + h3, .card ol + h3 { margin-top: 18px; }
+    .formula { display: block; font-family: var(--so-mono); font-size: 13.5px; line-height: 1.6; color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); border-radius: var(--p3-r2); padding: 13px 16px; margin: 10px 0; overflow-x: auto; white-space: pre; }
+    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .toc a { font-size: 13px; }
+    .faq dt { font-size: 14.5px; font-weight: 600; color: #fff; margin-top: 14px; }
+    .faq dt:first-child { margin-top: 0; }
+    .faq dd { font-size: 14.5px; line-height: 1.6; color: var(--p3-dim); margin: 6px 0 0; }
+    .byline { font-size: 13px; color: var(--p3-faint); margin-top: 10px; }
+    .next { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    @media (max-width: 860px) { .next { grid-template-columns: minmax(0, 1fr); } }
+    .card .tw + .tw, .card .note + .tw { margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="topbar" aria-label="Main">
+      <div class="topbar-left"><a href="/"><img src="/assets/orb.png" alt="" width="26" height="26" /><strong>Spark OS Lab</strong></a></div>
+      <div class="topbar-right">
+        <a class="pill" href="/">Leaderboard</a>
+        <a class="pill" href="/tools/">Tools</a>
+        <a class="pill" href="/guides/">Guides</a>
+        <a class="pill" href="/kits/">Kits</a>
+      </div>
+    </nav>
+
+    <header class="lead">
+      <h1>Local LLM vs cloud API: what your own hardware really costs</h1>
+      <p>We run two DGX Sparks and sell guides for them, so you might expect us to say buy one. For a lot of people the cloud is cheaper, and this page shows exactly when. The formulas, the watts and the prices are all here to check.</p>
+      <p class="byline">Spark OS Lab &middot; prices read December 29, 2026 &middot; speeds from our own 2&times; DGX Spark testbed where marked</p>
+    </header>
+
+    <nav class="toc" aria-label="On this page">
+      <a class="pill" href="#short">Short answer</a>
+      <a class="pill" href="#formula">The formula</a>
+      <a class="pill" href="#example">Worked example</a>
+      <a class="pill" href="#table">Break-even table</a>
+      <a class="pill" href="#power">Power bill</a>
+      <a class="pill" href="#subs">Subscriptions</a>
+      <a class="pill" href="#local">When local wins</a>
+      <a class="pill" href="#cloud">When cloud wins</a>
+      <a class="pill" href="#faq">FAQ</a>
+      <a class="pill" href="#sources">Sources</a>
+    </nav>
+
+    <section class="card" id="short">
+      <h2>The short answer</h2>
+      <ul>
+        <li><strong>A $6,950 DGX Spark needs to replace about $196 a month</strong> of cloud spending to pay for itself in three years. A linked pair needs about $396.</li>
+        <li><strong>Heavy, steady work pays off fast.</strong> Agents running all day against a mid-priced API break even in about 6.1 months.</li>
+        <li><strong>Light use does not.</strong> A few minutes of chat a day on a small cloud model costs less than the electricity to leave a machine on. Even against the expensive models, break-even takes decades.</li>
+        <li><strong>The cloud model you compare against matters more than the hardware.</strong> The same all-day agents take about 10 years to break even against the cheapest small models.</li>
+      </ul>
+      <p>Put your own numbers in the <a href="/tools/local-vs-api-breakeven.html">free break-even calculator</a>. Every table below comes from the same code.</p>
+    </section>
+
+    <section class="card" id="formula">
+      <h2>The formula</h2>
+      <span class="formula">break-even months = (hardware + extras) / (monthly cloud bill - monthly power bill)
+
+cloud bill  = (new input x input price + cached input x cached price
+               + output x output price) x 365 / 12 + subscriptions you cancel
+busy hours  = output tokens / output speed / 3,600 + new input / prompt speed / 3,600
+power bill  = (load watts x busy hours + idle watts x (24 - busy hours))
+               / 1,000 x 365 / 12 x price per kWh</span>
+      <p>If the power bill is higher than the cloud bill, the bottom of the first line is zero or less, and there is no break-even at any date.</p>
+      <p>If busy hours come to more than 24, the machine can't do the work at all. People skip this check, and it is the one that turns a good-looking spreadsheet into a second purchase.</p>
+      <h3>The starting numbers</h3>
+      <div class="tw"><table><thead><tr><th>Hardware</th><th>Price</th><th>Idle</th><th>Load</th><th>Output speed</th><th>Prompt reading</th></tr></thead><tbody><tr><td>1x DGX Spark, 128 GB</td><td>$6,950</td><td>25 W</td><td>160 W</td><td>146.4 tok/s &bull;</td><td>3,628 tok/s &bull;</td></tr><tr><td>2x DGX Spark, 256 GB (RoCEv2)</td><td>$13,900</td><td>74 W</td><td>320 W</td><td>120.3 tok/s &bull;</td><td>2,889 tok/s &bull;</td></tr><tr><td>RTX 5090 workstation, 32 GB</td><td>$9,000</td><td>80 W</td><td>700 W</td><td>100 tok/s</td><td>2,500 tok/s</td></tr><tr><td>Mac Studio M5 Ultra, 96 GB</td><td>$5,499</td><td>9 W</td><td>385 W</td><td>100 tok/s</td><td>2,500 tok/s</td></tr><tr><td>Custom hardware</td><td>$3,000</td><td>50 W</td><td>300 W</td><td>50 tok/s</td><td>1,000 tok/s</td></tr></tbody></table></div>
+      <p class="note">Speeds marked with a dot are ours, with four requests at once: NemoChonk-Nano-95B on one Spark and DeepSeek-V4.1-Flash on two. The other speeds are placeholders, because we only publish speeds we have measured. The RTX 5090 row is a card at about $7,000 plus our guess of $2,000 and 125 W for the rest of the PC. Mac watts are Apple's figures for the 512 GB model.</p>
+      <div class="tw"><table><thead><tr><th>Cloud model</th><th>Input per 1M</th><th>Cached input per 1M</th><th>Output per 1M</th></tr></thead><tbody><tr><td>Claude Opus 5.6</td><td>$4.00</td><td>$0.20</td><td>$20.00</td></tr><tr><td>Claude Sonnet 5.6 or GPT-6.2 Sol</td><td>$2.00</td><td>$0.10</td><td>$10.00</td></tr><tr><td>Claude Haiku 5.5 or GPT-6 Luna</td><td>$0.10</td><td>$0.01</td><td>$0.50</td></tr><tr><td>DeepSeek V4.1 Flash, off-peak</td><td>$0.15</td><td>$0.003</td><td>$0.60</td></tr></tbody></table></div>
+    </section>
+
+    <section class="card" id="example">
+      <h2>Worked example: one coding agent on one Spark</h2>
+      <p>A coding agent sends its whole history on every turn, so input is huge and most of it is cached. Say 10M input tokens a day, 90% from cache, and 200,000 output tokens, at $2 in, $0.10 cached and $10 out.</p>
+      <span class="formula">cloud, per day   = 1M x $2.00 + 9M x $0.10 + 0.2M x $10.00 = $4.90
+cloud, per month = $4.90 x 365 / 12 = $149.04
+
+busy hours       = 200,000 / 146.4 / 3,600 + 1,000,000 / 3,628 / 3,600 = 0.46 a day
+power, per month = (160 W x 0.46 h + 25 W x 23.54 h) / 1,000 x 365 / 12 x $0.18 = $3.62
+
+break-even       = $6,950 / ($149.04 - $3.62) = 47.8 months</span>
+      <p>So one agent takes about 47.8 months. After three years you would still be $1,715 behind. Local power is almost free here at $3.62 a month. The hardware price is what you are paying off.</p>
+      <p>Notice the cache. Without it, the same input would cost twenty times as much per cached token, and local would look far better than it is. Any comparison that leaves out cached pricing is comparing against a bill you would never get.</p>
+    </section>
+
+    <section class="card" id="table">
+      <h2>Break-even on one DGX Spark, by work and by cloud price</h2>
+      <div class="tw"><table><thead><tr><th>Work, per day</th><th>Input</th><th>From cache</th><th>Output</th><th>Time busy on one Spark</th></tr></thead><tbody><tr><td>Light chat</td><td>200k</td><td>50%</td><td>20k</td><td>3 minutes</td></tr><tr><td>One coding agent, daily</td><td>10M</td><td>90%</td><td>200k</td><td>27 minutes</td></tr><tr><td>Agents running all day</td><td>60M</td><td>90%</td><td>2M</td><td>4.3 hours</td></tr><tr><td>Big daily batch job</td><td>40M</td><td>0%</td><td>8M</td><td>18.2 hours</td></tr></tbody></table></div>
+      <div class="tw"><table><thead><tr><th>Work</th><th>vs Claude Opus 5.6</th><th>vs Claude Sonnet 5.6 or GPT-6.2 Sol</th><th>vs Claude Haiku 5.5 or GPT-6 Luna</th><th>vs DeepSeek V4.1 Flash</th></tr></thead><tbody><tr><td>Light chat</td><td><span class="tight">27 years</span></td><td><span class="tight">63 years</span></td><td><span class="no">Never</span></td><td><span class="no">Never</span></td></tr><tr><td>One coding agent, daily</td><td><span class="yes">23.6 months</span></td><td><span class="tight">47.8 months</span></td><td><span class="tight">100+ years</span></td><td><span class="tight">100+ years</span></td></tr><tr><td>Agents running all day</td><td><span class="yes">3.1 months</span></td><td><span class="yes">6.1 months</span></td><td><span class="tight">10 years</span></td><td><span class="tight">9 years</span></td></tr><tr><td>Big daily batch job</td><td><span class="yes">Under 1 month</span></td><td><span class="yes">1.4 months</span></td><td><span class="yes">30.7 months</span></td><td><span class="yes">22.3 months</span></td></tr></tbody></table></div>
+      <p class="note">Green pays off inside three years. Yellow pays off later than that. Red never does. $0.18 per kWh.</p>
+      <p><strong>Read the columns with care.</strong> A 95B model on one Spark is not Claude Opus 5.6. The fair column is the cheapest cloud model that does your job as well as the local model would. If a small cloud model is good enough, use the third column, even though it makes local look worse.</p>
+      <h3>The strictest test: the same model, both ways</h3>
+      <p>Our best two-Spark setup runs DeepSeek-V4.1-Flash. DeepSeek sells the same model by the token. For the big batch job the pair is busy 22.3 hours a day, the API bill would be $329 a month off-peak, and our power would be $39.78. Break-even: <strong>48.1 months</strong>. Ours is also squeezed to 2.92 bits per weight, so it is not an exact copy. On price alone, the cloud wins that one for the first four years.</p>
+      <h3>The same all-day agents on each machine</h3>
+      <div class="tw"><table><thead><tr><th>Hardware</th><th>Power, a month</th><th>Break-even</th><th>Net after 12 months</th><th>Net after 36 months</th><th>Local cost per 1M tokens</th></tr></thead><tbody><tr><td>1x DGX Spark, 128 GB</td><td>$6.43</td><td><span class="yes">6.1 months</span></td><td>$6,624</td><td>$33,772</td><td>$0.106</td></tr><tr><td>2x DGX Spark, 256 GB (RoCEv2)</td><td>$16.72</td><td><span class="yes">12.4 months</span></td><td>&minus;$450</td><td>$26,451</td><td>$0.214</td></tr><tr><td>RTX 5090 workstation, 32 GB</td><td>$31.63</td><td><span class="yes">8.1 months</span></td><td>$4,271</td><td>$30,814</td><td>$0.149</td></tr><tr><td>Mac Studio M5 Ultra, 96 GB</td><td>$13.99</td><td><span class="yes">4.9 months</span></td><td>$7,984</td><td>$34,950</td><td>$0.088</td></tr></tbody></table></div>
+      <p class="note">Against Claude Sonnet 5.6 or GPT-6.2 Sol prices. These rows run different models at different speeds, two of them placeholders, so treat them as a price check and not a race. A 32 GB card also can't load the models a Spark can: see the <a href="/tools/vram-calculator/">memory calculator</a>.</p>
+    </section>
+
+    <section class="card" id="power">
+      <h2>What it costs to leave on</h2>
+      <div class="tw"><table><thead><tr><th>Hardware, per month</th><th>Idle all day</th><th>8 busy hours a day</th><th>Busy 24 hours a day</th></tr></thead><tbody><tr><td>1x DGX Spark, 128 GB</td><td>$3.28</td><td>$9.20</td><td>$21.02</td></tr><tr><td>2x DGX Spark, 256 GB (RoCEv2)</td><td>$9.72</td><td>$20.50</td><td>$42.05</td></tr><tr><td>RTX 5090 workstation, 32 GB</td><td>$10.51</td><td>$37.67</td><td>$91.98</td></tr><tr><td>Mac Studio M5 Ultra, 96 GB</td><td>$1.18</td><td>$17.65</td><td>$50.59</td></tr></tbody></table></div>
+      <p class="note">At $0.18 per kWh, close to the US home average of 18.17 cents in September 2026.</p>
+      <ul>
+        <li><strong>Power rarely decides it.</strong> One Spark costs $3.28 a month idle and $21.02 flat out. The hardware, spread over three years, is $193 a month.</li>
+        <li><strong>It does decide light use.</strong> If the cloud would charge you a dollar or two a month, an idle machine already costs more.</li>
+        <li><strong>Read watts at the wall.</strong> On a Spark, nvidia-smi reports the GPU only, not the whole box. A plug-in power meter settles it. The <a href="/guides/home-ai-server-power-cost-guide/">power cost guide</a> covers idle, heat and cooling for nine machines.</li>
+        <li><strong>Update before you measure idle.</strong> A software update cut one reviewer's Founders Edition from about 37 W to 25 W, but a Dell unit with the same chip stayed at 35 to 37 W. We count 37 W each for a linked pair, since the saving comes from switching off the network port they use.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="subs">
+      <h2>Against a monthly subscription</h2>
+      <p>Claude and ChatGPT plans run from $20 to $200 a month for most people. Here is one Spark against subscriptions you would truly cancel.</p>
+      <div class="tw"><table><thead><tr><th>Subscriptions canceled</th><th>Break-even</th><th>Net after 36 months</th></tr></thead><tbody><tr><td>$20 a month</td><td><span class="tight">35 years</span></td><td>&minus;$6,360</td></tr><tr><td>$100 a month</td><td><span class="tight">72.1 months</span></td><td>&minus;$3,480</td></tr><tr><td>$200 a month</td><td><span class="yes">35.4 months</span></td><td>$120</td></tr><tr><td>$400 a month</td><td><span class="yes">17.5 months</span></td><td>$7,320</td></tr></tbody></table></div>
+      <p>The catch is the word canceled. Most people who buy a local machine keep one subscription for the hardest work. If you keep a $200 plan and only drop a $20 one, use the $20 row.</p>
+    </section>
+
+    <section class="card" id="local">
+      <h2>When local wins</h2>
+      <ul>
+        <li><strong>High volume, every day.</strong> Sorting, tagging, summarizing or translating millions of tokens a day. The batch job above breaks even in 1.4 months against a mid-priced API.</li>
+        <li><strong>Agents that never stop.</strong> Retries, long loops and failed runs cost only power, so you can let them work.</li>
+        <li><strong>Private data.</strong> Files that are not allowed to leave the building. Here the price is not the question.</li>
+        <li><strong>No provider limits.</strong> No rate limit, no weekly cap, and no model retired under you. Your limit is the 24 hours in a day.</li>
+        <li><strong>Learning and tuning.</strong> You want to swap engines, test quantized models or train small adapters yourself.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="cloud">
+      <h2>When the cloud is cheaper</h2>
+      <ul>
+        <li><strong>Bursty or light use.</strong> A few chats a day, or one busy week a month. You pay for hardware all the time and use it for minutes.</li>
+        <li><strong>A small cloud model is good enough.</strong> At $0.10 in and $0.50 out, all-day agents cost $65 a month.</li>
+        <li><strong>You need the best model there is.</strong> The top models are not downloads. A local machine adds to that bill instead of replacing it.</li>
+        <li><strong>You need many answers at once.</strong> One machine has one speed. The cloud handles a hundred requests together.</li>
+        <li><strong>You are not sure yet.</strong> Run your real work on the API for a month and read the bill. That number is worth more than any calculator, ours included.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="left">
+      <h2>What this math leaves out</h2>
+      <ul>
+        <li><strong>Your time.</strong> Setting up and updating a local server takes hours. Price them if you would bill them.</li>
+        <li><strong>Resale value.</strong> We count it as zero, which makes local look a little worse than it is.</li>
+        <li><strong>Price changes.</strong> The Spark launched at $3,999 and is $6,950 now. Cloud prices usually fall, and that pushes break-even later.</li>
+        <li><strong>Cache-write fees and long-prompt rates.</strong> Some providers charge 25% extra or more to store a cached prompt, and more per token for very long prompts. That makes the cloud a little worse than shown.</li>
+        <li><strong>Sales tax, air conditioning and repairs.</strong> Add them under extras if they matter to you.</li>
+      </ul>
+      <h3>Before you buy</h3>
+      <ol>
+        <li>Pull last month's real token counts from your provider: new input, cached input and output.</li>
+        <li>Check that the model you want fits, with the <a href="/tools/vram-calculator/">memory calculator</a>.</li>
+        <li>Test that model on your own tasks through a cheap API first. If it fails there, it will fail at home.</li>
+        <li>Put today's hardware price and your power rate in the <a href="/tools/local-vs-api-breakeven.html">break-even calculator</a>.</li>
+        <li>Check busy hours. Over about 18 a day, plan for a second machine.</li>
+      </ol>
+    </section>
+
+    <section class="card faq" id="faq">
+      <h2>Frequently asked</h2>
+      <dl>
+        <dt>Is it cheaper to run an LLM locally or use an API?</dt>
+        <dd>For light or occasional use the API is cheaper, often by a lot. Local wins when the machine replaces a big, steady bill. A $6,950 DGX Spark has to replace about $196 a month to pay for itself in three years.</dd>
+        <dt>How long does a DGX Spark take to pay for itself?</dt>
+        <dd>In our examples at Claude Sonnet 5.6 or GPT-6.2 Sol prices, about 6.1 months for agents running all day and 47.8 months for one daily coding agent. For light chat it does not make sense on price.</dd>
+        <dt>How much electricity does a DGX Spark use?</dt>
+        <dd>Reviewers measured about 25 W idle after a software update and about 160 W at the wall under GPU load. At $0.18 per kWh that is $3.28 a month idle and $21.02 a month running flat out.</dd>
+        <dt>Is a local machine cheaper than a $200 a month AI subscription?</dt>
+        <dd>Barely, over three years. One Spark that fully replaces a $200 plan breaks even in 35.4 months and is $120 ahead after 36. If you keep the plan as well, it does not pay for itself.</dd>
+        <dt>Does prompt caching change the answer?</dt>
+        <dd>Yes, a lot. On the cloud models we list, cached input costs 10% or less of the normal price. Agents reuse most of their input, so a comparison without caching makes the cloud look several times more expensive than it is.</dd>
+        <dt>Are two DGX Sparks a better deal than one?</dt>
+        <dd>Not on price. A pair costs twice as much, and it buys memory for bigger models, not double the speed. Buy the second one when the model you need does not fit on the first.</dd>
+      </dl>
+    </section>
+
+    <section class="card cta">
+      <div><h2>Did the math say buy?</h2><p>The Field Guide is what we wish we had on day one: what to run on one or two Sparks, how to link them, and 8 launch scripts. The Benchmark Kit checks whether a local model finishes your work before you cancel anything.</p></div>
+      <div class="go"><a class="buy" data-checkout-slot="gumroad-product-1" data-price="$19" href="/kits/#field-guide">See the DGX Spark Field Guide, $19</a><a class="demo" data-checkout-slot="gumroad-product-3" data-price="$25" href="/kits/#agent-eval">See the Agent Benchmark Kit, $25</a><a class="demo" data-checkout-slot="gumroad-all6-bundle" data-price="$99" href="/kits/#all6-bundle">All 6 kits, $99</a></div>
+    </section>
+
+    <section class="card" id="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><strong>DGX Spark price:</strong> <a href="https://magica.com/news/nvidia-dgx-spark-64gb-price-128gb-founders-edition-increase" rel="noopener">report on the October 2026 increase to $6,950</a>. Some partner versions cost less.</li>
+        <li><strong>DGX Spark watts:</strong> Tom's Hardware, <a href="https://www.tomshardware.com/pc-components/gpus/nvidia-dgx-spark-review/4" rel="noopener">wall power under load</a> and <a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-dgx-spark-update-cuts-idle-power-by-32-percent-or-more-hot-plug-detection-on-connectx-nic-makes-for-a-more-efficient-ai-workstation" rel="noopener">idle after the update</a>.</li>
+        <li><strong>RTX 5090:</strong> <a href="https://capitalandcompute.net/gpu-prices/nvidia/" rel="noopener">December 2026 street price</a> and <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/" rel="noopener">NVIDIA's 575 W rating</a>.</li>
+        <li><strong>Mac Studio:</strong> <a href="https://www.apple.com/shop/buy-mac/mac-studio" rel="noopener">Apple's price</a> and <a href="https://support.apple.com/en-us/102027" rel="noopener">Apple's power figures</a>.</li>
+        <li><strong>Electricity:</strong> US Energy Information Administration, Electric Power Monthly, Table 5.6.A, <a href="https://energyfactbook.com/electric-power-monthly/" rel="noopener">summarized here by state</a>.</li>
+        <li><strong>Cloud prices:</strong> <a href="https://platform.claude.com/docs/en/about-claude/pricing" rel="noopener">Anthropic</a>, <a href="https://platform.openai.com/docs/pricing" rel="noopener">OpenAI</a>, <a href="https://api-docs.deepseek.com/quick_start/pricing" rel="noopener">DeepSeek</a>. Plans: <a href="https://claude.com/pricing" rel="noopener">Claude</a>, <a href="https://chatgpt.com/pricing" rel="noopener">ChatGPT</a>.</li>
+        <li><strong>Our speeds:</strong> <a href="https://github.com/sparkoslab/spark-recipes" rel="noopener">spark-recipes on GitHub</a>, with every launch flag.</li>
+      </ul>
+      <p class="note">Independent of NVIDIA, Apple, Anthropic, OpenAI and DeepSeek. No affiliate links.</p>
+    </section>
+
+    <div class="next">
+      <a class="card pick" href="/tools/local-vs-api-breakeven.html"><div><h2>Run your own numbers</h2><p>The free calculator behind every table on this page. Change any price, wattage or speed.</p><span>Open the break-even calculator</span></div></a>
+      <a class="card pick" href="/guides/3d-printing-cost-profit-guide.html"><div><h2>Also: what a 3D print really costs</h2><p>Purge waste, failed prints, your time and store fees, worked out the same way.</p><span>Read the 3D print guide</span></div></a>
+      <a class="card pick" href="/guides/dgx-spark-local-llm-vram-kv-cache.html"><div><h2>Next guide: what fits on a Spark</h2><p>Weights, KV cache and NVFP4 sizing for one and two DGX Sparks.</p><span>Read the sizing guide</span></div></a>
+    </div>
+
+    <footer>
+      <span><strong>Spark OS</strong> Lab</span>
+      <a href="https://x.com/sparkoslab">@sparkoslab on X</a>
+    </footer>
+  </main>
+  <script src="/kits/kits-config.js"></script>
+  <script>
+    /* When a kit's checkout link is filled in kits-config.js, its button here goes straight to checkout. Until then it opens the kit's card. */
+    (function () {
+      var cfg = window.SPARK_KITS || {};
+      document.querySelectorAll("[data-checkout-slot]").forEach(function (a) {
+        var url = String(cfg[a.getAttribute("data-checkout-slot")] || "").trim();
+        if (!/^https:\/\/\S+$/.test(url)) return;          // empty or malformed: keep the link to the kit's card
+        a.href = url; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = a.textContent.replace(/^See the /, "Buy the ");
+      });
+    })();
+  </script>
+</body>
+</html>

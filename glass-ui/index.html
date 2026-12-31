@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Spark Liquid Glass UI: live demo | Spark OS Lab</title>
+<meta name="description" content="Tune blur, tint and edge refraction on a simulated home lab dashboard, then copy the CSS. Runs entirely in your browser.">
+<!-- seo -->
+<link rel="canonical" href="https://sparkoslab.github.io/glass-ui/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Spark OS Lab" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://sparkoslab.github.io/glass-ui/" />
+<meta property="og:title" content="Spark Liquid Glass UI: live demo" />
+<meta property="og:description" content="Tune blur, tint and edge refraction on a simulated home lab dashboard, then copy the CSS." />
+<meta property="og:image" content="https://sparkoslab.github.io/kits/assets/glass-kit-cover.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="720" />
+<meta property="og:image:alt" content="Cover of the Spark Glass UI and Homelab Ops Starter Kit" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@sparkoslab" />
+<meta name="twitter:title" content="Spark Liquid Glass UI: live demo" />
+<meta name="twitter:description" content="Tune blur, tint and edge refraction on a simulated home lab dashboard, then copy the CSS." />
+<meta name="twitter:image" content="https://sparkoslab.github.io/kits/assets/glass-kit-cover.jpg" />
+<meta name="twitter:image:alt" content="Cover of the Spark Glass UI and Homelab Ops Starter Kit" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://sparkoslab.github.io/#org",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/",
+   "logo": "https://sparkoslab.github.io/assets/orb.png",
+   "sameAs": [
+    "https://github.com/sparkoslab",
+    "https://x.com/sparkoslab",
+    "https://www.youtube.com/@SparkOSLab",
+    "https://www.instagram.com/sparkoslab/",
+    "https://www.tiktok.com/@sparkoslab",
+    "https://www.facebook.com/SparkOSLab"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://sparkoslab.github.io/#site",
+   "url": "https://sparkoslab.github.io/",
+   "name": "Spark OS Lab",
+   "inLanguage": "en-US",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "@id": "https://sparkoslab.github.io/glass-ui/#app",
+   "url": "https://sparkoslab.github.io/glass-ui/",
+   "name": "Spark Liquid Glass UI live demo",
+   "description": "Tune blur, tint and edge refraction on a simulated home lab dashboard, then copy the CSS. Runs entirely in your browser.",
+   "applicationCategory": "DesignApplication",
+   "operatingSystem": "Any",
+   "inLanguage": "en-US",
+   "image": "https://sparkoslab.github.io/kits/assets/glass-kit-cover.jpg",
+   "browserRequirements": "Requires JavaScript. Edge refraction needs a Chromium browser.",
+   "isAccessibleForFree": true,
+   "license": "https://opensource.org/licenses/MIT",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "isRelatedTo": {
+    "@id": "https://sparkoslab.github.io/kits/#glass-ops"
+   }
+  }
+ ]
+}
+</script>
+<!-- /seo -->
+<link rel="icon" href="../assets/orb.png">
+<link rel="stylesheet" href="spark-glass.css">
+<style id="live"></style>
+<style>
+  /* Page layout only. The glass itself is the generated CSS in the <style id="live"> block above. */
+  a { color: inherit; }
+  .sg-shell { max-width: 1400px; padding-bottom: 40px; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .bar .home { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; text-decoration: none; }
+  .bar img { width: 26px; height: 26px; border-radius: 50%; }
+  .promo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 18px; margin: 12px 0 0; padding: 4px 16px; border-radius: 14px; border: 1px solid rgba(214,232,255,.14); background: rgba(214,232,255,.05); }
+  .promo a { display: inline-flex; align-items: center; min-height: 44px; }
+  .lead { max-width: 720px; padding: 30px 2px 24px; }
+  .lead h1 { margin: 0 0 10px; font-size: clamp(30px, 4.6vw, 44px); line-height: 1.08; font-weight: 700; letter-spacing: -.03em; }
+  .lead p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--sg-dim); }
+  .work { display: grid; grid-template-columns: 316px minmax(0, 1fr); gap: 18px; align-items: start; }
+  .panel { display: grid; gap: 18px; }
+  .group { display: grid; gap: 9px; align-content: start; }
+  .group + .group { padding-top: 18px; border-top: 1px solid var(--sg-line); }
+  .group .sg-segment { display: flex; }
+  .group .sg-segment button { flex: 1 1 0; min-width: 0; padding: 0 6px; }
+  .token { display: grid; gap: 6px; }
+  .token label { font-size: 14px; font-weight: 550; }
+  .token output { font: 500 13px var(--sg-mono); color: var(--sg-opal); }
+  .token .sg-row { flex-wrap: nowrap; min-height: 32px; }
+  input[type=range] { width: 100%; height: 28px; margin: 0; accent-color: var(--sg-ice); cursor: pointer; }
+  input[type=range]:disabled { opacity: .35; cursor: not-allowed; }
+  .swatches { display: flex; gap: 8px; }
+  .swatches button { width: 36px; height: 36px; border: 0; border-radius: 50%; cursor: pointer; background: rgb(var(--c)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35); }
+  .swatches button[aria-pressed="true"] { outline: 2px solid var(--sg-ice); outline-offset: 3px; }
+
+  .main { display: grid; gap: 14px; min-width: 0; }
+  .tools { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips .sg-btn { min-height: 36px; padding: 0 14px; font-size: 13px; color: var(--sg-dim); }
+  .chips .sg-btn[aria-pressed="true"] { background: var(--sg-on); box-shadow: var(--sg-rim-lit); color: #fff; }
+
+  .stage { position: relative; overflow: hidden; }
+  .frame { position: relative; margin: 0 auto; transform-origin: 0 0; container-type: inline-size; overflow: hidden; border-radius: 26px; background: #000; box-shadow: 0 0 0 1px rgba(210, 240, 255, .2); }
+  .frame[data-frame="phone"] { border-radius: 44px; box-shadow: inset 0 0 0 1px rgba(210, 240, 255, .28); }
+  .scene { position: absolute; inset: 0; }
+  .scene[data-scene="lights"] { background:
+      linear-gradient(rgba(190, 228, 255, .17) 1px, transparent 1px) 0 0 / 30px 30px, linear-gradient(90deg, rgba(190, 228, 255, .17) 1px, transparent 1px) 0 0 / 30px 30px,
+      radial-gradient(420px 340px at 16% 12%, rgba(0, 132, 255, .75), transparent 70%), radial-gradient(440px 380px at 88% 30%, rgba(0, 214, 190, .5), transparent 70%),
+      radial-gradient(520px 420px at 58% 96%, rgba(86, 92, 255, .7), transparent 70%), #02050a; }
+  .scene[data-scene="grid"] { background: linear-gradient(rgba(190, 228, 255, .34) 1px, transparent 1px) 0 0 / 30px 30px, linear-gradient(90deg, rgba(190, 228, 255, .34) 1px, transparent 1px) 0 0 / 30px 30px, #000; }
+  .scene[data-scene="black"] { background: #000; }
+  .dash { position: relative; padding: 26px; }
+  .dash-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+  .dash-top h2 { margin: 0; font-size: 22px; line-height: 1.15; font-weight: 650; letter-spacing: -.02em; }
+  .cards { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+  .cards > .glass { grid-column: span 6; min-width: 0; padding: 20px; }
+  .cards > .glass[hidden] { display: none; }
+  .cards h3 { margin: 0; font-size: 15px; line-height: 1.3; font-weight: 600; }
+  .glass .sg-label, .glass .sg-note, .dash .sg-note { color: rgba(228, 236, 248, .84); }
+  .empty { grid-column: 1 / -1; margin: 60px 0; text-align: center; }
+  .meter { margin-top: 16px; }
+  .meter .sg-row { flex-wrap: nowrap; margin-bottom: 7px; }
+  .meter b { font-size: 14px; font-weight: 600; }
+  .spark { display: block; width: 100%; height: 74px; margin-top: 18px; }
+  .key { display: flex; gap: 16px; margin-top: 8px; }
+  .key span::before { content: ""; display: inline-block; width: 14px; height: 0; margin-right: 7px; vertical-align: middle; border-top: 2px solid #50d7ff; }
+  .key span + span::before { border-top: 2px dashed #edf6ff; }
+  .rows { margin: 12px 0 0; padding: 0; list-style: none; }
+  .rows li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid rgba(214, 232, 255, .16); }
+  .rows li:last-child { padding-bottom: 0; }
+  .rows b { display: block; font-size: 14px; font-weight: 600; }
+  .rows code { font: 12.5px var(--sg-mono); }
+  .dial { display: grid; justify-items: center; margin-top: 6px; }
+  .dial svg { width: 100%; max-width: 236px; height: auto; }
+  .dial text { fill: var(--sg-text); font-family: var(--sg-sans); }
+  .dial .arc { transition: stroke-dashoffset .7s var(--sg-spring); }
+  @container (max-width: 620px) {
+    .dash { padding: 30px 16px 22px; }
+    .cards { gap: 12px; }
+    .cards > .glass { grid-column: 1 / -1; padding: 18px; }
+  }
+
+  .code { padding: 0; overflow: hidden; }
+  .code-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--sg-line); }
+  .code pre { margin: 0; padding: 16px; max-height: 380px; overflow: auto; font: 12.5px/1.6 var(--sg-mono); color: var(--sg-opal); }
+  .cta { margin-top: 26px; padding: 26px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 28px; align-items: center; }
+  .cta h2 { margin: 0 0 8px; font-size: 22px; line-height: 1.2; font-weight: 650; letter-spacing: -.02em; }
+  .cta p { margin: 0; max-width: 640px; color: var(--sg-dim); }
+  footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; margin-top: 22px; }
+  footer a { display: inline-flex; align-items: center; min-height: 44px; }
+
+  @media (min-width: 1081px) { .panel { position: sticky; top: 16px; } }
+  @media (max-width: 1080px) {
+    .work { grid-template-columns: minmax(0, 1fr); }
+    .main { display: contents; }
+    .main > .tools, .main > .chips, .main > .stage { order: -1; }
+    .main > * { min-width: 0; }
+    .panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .group + .group { padding-top: 0; border-top: 0; }
+  }
+  @media (max-width: 760px) {
+    .sg-shell { padding-bottom: 28px; }
+    .panel { grid-template-columns: minmax(0, 1fr); }
+    .group + .group { padding-top: 18px; border-top: 1px solid var(--sg-line); }
+    .sg-segment button, .chips .sg-btn, .sg-btn { min-height: 44px; }
+    .tools .sg-segment { display: flex; width: 100%; }
+    .tools .sg-segment button { flex: 1 1 0; padding: 0 6px; }
+    .swatches button { width: 44px; height: 44px; }
+    input[type=range] { height: 44px; }
+    .token .sg-switch::before { content: ""; position: absolute; inset: -7px 0; }
+    .cta { grid-template-columns: minmax(0, 1fr); padding: 22px 18px; }
+    .cta .sg-row > .sg-btn { flex: 1 1 100%; }
+  }
+</style>
+</head>
+<body class="sg-page">
+<div class="sg-shell">
+  <nav class="bar" aria-label="Main">
+    <a class="home" href="../"><img src="../assets/orb.png" alt="">Spark OS Lab</a>
+    <div class="sg-row"><a class="sg-btn" href="../">Leaderboard</a><a class="sg-btn" href="../kits/">Kits</a></div>
+  </nav>
+  <p class="sg-note promo"><span>This demo is free. The working dashboard behind it is the $15 Glass UI Kit.</span><span class="sg-row"><a href="../kits/#glass-ops">See the $15 kit</a><a href="../kits/#all4-bundle">All 4 kits for $69</a></span></p>
+
+  <header class="lead">
+    <h1>Tune the glass, then copy the CSS.</h1>
+    <p>A home lab dashboard you can restyle while you look at it. The machines and numbers are simulated, and everything runs in this tab.</p>
+  </header>
+
+  <div class="work">
+    <aside class="panel sg-card" aria-label="Glass settings">
+      <div class="group">
+        <p class="sg-label" id="l-preset">Start from</p>
+        <div class="sg-segment" id="preset" role="group" aria-labelledby="l-preset"><button data-v="clear">Clear</button><button data-v="frosted">Frosted</button><button data-v="lens">Lens</button><button data-v="flat">Off</button></div>
+      </div>
+      <div class="group">
+        <div class="token"><div class="sg-row sg-between"><label for="blur">Blur</label><span class="sg-row"><output id="blur-o" for="blur"></output><button class="sg-switch" id="blur-on" role="switch" aria-label="Blur on"></button></span></div><input type="range" id="blur" min="0" max="40" step="1"></div>
+        <div class="token"><div class="sg-row sg-between"><label for="tint">Tint</label><span class="sg-row"><output id="tint-o" for="tint"></output><button class="sg-switch" id="tint-on" role="switch" aria-label="Tint on"></button></span></div><input type="range" id="tint" min="0" max="50" step="1"></div>
+        <div class="token"><div class="sg-row sg-between"><label for="lens">Edge refraction</label><span class="sg-row"><output id="lens-o" for="lens"></output><button class="sg-switch" id="lens-on" role="switch" aria-label="Edge refraction on"></button></span></div><input type="range" id="lens" min="0" max="160" step="2"><p class="sg-note" id="lens-note" hidden>Edge refraction needs Chrome, Edge or Brave. This browser shows the blur, tint and rim.</p></div>
+      </div>
+      <div class="group">
+        <p class="sg-label" id="l-color">Tint color</p>
+        <div class="swatches" id="color" role="group" aria-labelledby="l-color">
+          <button data-v="205 238 255" style="--c:205 238 255" aria-label="Clear ice"></button><button data-v="40 155 255" style="--c:40 155 255" aria-label="Blue"></button><button data-v="0 200 170" style="--c:0 200 170" aria-label="Teal"></button><button data-v="255 170 70" style="--c:255 170 70" aria-label="Amber"></button><button data-v="10 14 20" style="--c:10 14 20" aria-label="Smoke"></button>
+        </div>
+        <div class="token"><div class="sg-row sg-between"><label for="rim">Rim light</label><output id="rim-o" for="rim"></output></div><input type="range" id="rim" min="0" max="100" step="2"></div>
+        <div class="token"><div class="sg-row sg-between"><label for="radius">Corners</label><output id="radius-o" for="radius"></output></div><input type="range" id="radius" min="0" max="36" step="1"></div>
+      </div>
+      <div class="group">
+        <p class="sg-label" id="l-scene">Behind the glass</p>
+        <div class="sg-segment" id="scene" role="group" aria-labelledby="l-scene"><button data-v="lights">Lights</button><button data-v="grid">Grid</button><button data-v="black">Black</button></div>
+        <p class="sg-note" id="scene-note" hidden>On pure black there is nothing to blur or bend. Only the tint and rim show.</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="tools">
+        <div class="sg-segment" id="frame" role="group" aria-label="Screen size"><button data-v="desktop">Desktop</button><button data-v="tablet">Tablet</button><button data-v="phone">Phone</button></div>
+        <div class="sg-segment" id="state" role="group" aria-label="Simulated state"><button data-v="ok">Healthy</button><button data-v="busy">Busy</button><button data-v="down">node-b down</button></div>
+      </div>
+      <div class="chips" id="pick" role="group" aria-label="Cards to show"><button class="sg-btn" data-v="gpu">GPU load</button><button class="sg-btn" data-v="health">Node health</button><button class="sg-btn" data-v="heat">Temperature</button><button class="sg-btn" data-v="router">Model router</button></div>
+
+      <div class="stage" id="stage"><div class="frame" id="view">
+        <div class="scene" id="backdrop"></div>
+        <div class="dash">
+          <div class="dash-top"><div><h2>Home lab</h2><p class="sg-note">Simulated data</p></div><button class="sg-btn" id="pause" aria-pressed="false">Pause</button></div>
+          <div class="cards">
+            <section class="glass" data-card="gpu"><div class="sg-row sg-between"><h3>GPU load</h3><span class="sg-pill" id="gpu-pill"></span></div><div id="gpu"></div>
+              <svg class="spark" id="spark" viewBox="0 0 300 74" preserveAspectRatio="none" role="img" aria-label="Simulated GPU load over the last minute"></svg><div class="key sg-note"><span>node-a</span><span>node-b</span></div></section>
+            <section class="glass" data-card="heat"><div class="sg-row sg-between"><h3>Temperature</h3><div class="sg-segment" id="heat-node" role="group" aria-label="Node"><button data-v="0">node-a</button><button data-v="1">node-b</button></div></div>
+              <div class="dial"><svg viewBox="0 0 220 176" role="img" aria-labelledby="deg-t deg-n"><path d="M35.7 153a86 86 0 1 1 148.6 0" fill="none" stroke="rgba(214,232,255,.2)" stroke-width="12" stroke-linecap="round"/><path class="arc" id="arc" d="M35.7 153a86 86 0 1 1 148.6 0" pathLength="100" fill="none" stroke="#50d7ff" stroke-width="12" stroke-linecap="round" stroke-dasharray="100 200"/><text id="deg-t" x="110" y="118" text-anchor="middle" font-size="44" font-weight="600" letter-spacing="-1.4"></text><text id="deg-n" x="110" y="146" text-anchor="middle" font-size="14"></text></svg></div></section>
+            <section class="glass" data-card="health"><div class="sg-row sg-between"><h3>Node health</h3><span class="sg-pill" id="health-pill"></span></div><ul class="rows" id="health"></ul></section>
+            <section class="glass" data-card="router"><div class="sg-row sg-between"><h3>Model router</h3><span class="sg-label sg-num" id="rps"></span></div><ul class="rows" id="router"></ul></section>
+            <p class="sg-note empty" id="empty" hidden>Pick a card above to show it here.</p>
+          </div>
+        </div>
+      </div></div>
+
+      <section class="sg-card code" aria-label="Generated code">
+        <div class="code-top">
+          <div class="sg-segment" id="tab" role="group" aria-label="Which code"><button data-v="css">CSS</button><button data-v="js">Refraction JS</button></div>
+          <button class="sg-btn is-primary" id="copy">Copy CSS</button>
+        </div>
+        <pre tabindex="0" id="out" aria-label="Code to copy"></pre>
+      </section>
+      <p class="sg-note note-links">The preview uses this exact code. Free under the MIT License. The switches, pills and buttons come from <a href="spark-glass.css">spark-glass.css</a>, also MIT.</p>
+    </main>
+  </div>
+
+  <section class="sg-card is-lit cta">
+    <div><h2>Want it watching your real machines?</h2><p>This page is only the look. The $15 Glass UI &amp; Homelab Ops Kit has the working Python dashboard, six read-only health checks, 37 tests and a 23-page guide. All four of our kits together are $69.</p></div>
+    <div class="sg-row"><a class="sg-btn" href="../kits/#glass-ops">See the $15 kit</a><a class="sg-btn" href="../kits/#all4-bundle">See the $69 All-4 bundle</a></div>
+  </section>
+  <footer class="sg-note"><a href="https://sparkoslab.github.io/">sparkoslab.github.io</a><a href="https://x.com/sparkoslab">@sparkoslab on X</a></footer>
+</div>
+
+<script>
+/* Bends what is behind an element, strongest at its edges. Chromium browsers only (Chrome, Edge, Brave): others keep the plain blur. */
+function sparkLens(el, strength) {
+  var id = el.dataset.lens || (el.dataset.lens = 'lens-' + Math.random().toString(36).slice(2, 9));
+  var old = document.getElementById(id + '-svg');
+  if (old) old.remove();
+  el.style.backdropFilter = '';
+  var w = el.offsetWidth, h = el.offsetHeight, edge = Math.min(w, h, 260) * 0.12;
+  if (!strength || !w || !/Chrom(e|ium)\//.test(navigator.userAgent)) return;
+  var r = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;
+  /* red moves pixels sideways, blue moves them up and down, mid-gray leaves them alone */
+  var map = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '"><defs>' +
+    '<linearGradient id="x" x1="1" x2="0"><stop stop-color="#000"/><stop offset="1" stop-color="#f00"/></linearGradient>' +
+    '<linearGradient id="y" x1="0" x2="0" y1="1" y2="0"><stop stop-color="#000"/><stop offset="1" stop-color="#00f"/></linearGradient></defs>' +
+    '<rect width="100%" height="100%"/><rect width="100%" height="100%" fill="url(#x)"/>' +
+    '<rect width="100%" height="100%" fill="url(#y)" style="mix-blend-mode:screen"/>' +
+    '<rect x="' + edge + '" y="' + edge + '" width="' + (w - 2 * edge) + '" height="' + (h - 2 * edge) + '" rx="' + r + '" fill="#808080" style="filter:blur(' + edge / 2 + 'px)"/></svg>';
+  document.body.insertAdjacentHTML('beforeend', '<svg id="' + id + '-svg" width="0" height="0" style="position:absolute" aria-hidden="true">' +
+    '<filter id="' + id + '" filterUnits="userSpaceOnUse" x="0" y="0" width="' + w + '" height="' + h + '" color-interpolation-filters="sRGB">' +
+    '<feImage href="data:image/svg+xml,' + encodeURIComponent(map) + '" x="0" y="0" width="' + w + '" height="' + h + '" result="map"/>' +
+    '<feDisplacementMap in="SourceGraphic" in2="map" scale="' + strength + '" xChannelSelector="R" yChannelSelector="B"/></filter></svg>');
+  el.style.backdropFilter = 'url(#' + id + ') blur(var(--glass-blur)) saturate(var(--glass-saturate))';
+}
+</script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); }, all = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  function group(id, fn) { var g = $(id); g.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) fn(b.dataset.v); }); return function (v) { g.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === String(v)); }); }; }
+  function html(sel, h) { var e = $(sel); if (e.innerHTML !== h) e.innerHTML = h; }
+
+  /* glass tokens */
+  var presets = {
+    clear: { blur: 3, tint: 8, lens: 70, rim: 44, radius: 22, on: [1, 1, 1] }, frosted: { blur: 24, tint: 14, lens: 0, rim: 34, radius: 20, on: [1, 1, 0] },
+    lens: { blur: 1, tint: 4, lens: 140, rim: 70, radius: 30, on: [1, 1, 1] }, flat: { blur: 0, tint: 0, lens: 0, rim: 20, radius: 12, on: [0, 0, 0] } };
+  var g = { color: '205 238 255' }, names = ['blur', 'tint', 'lens'], tab = 'css', canLens = /Chrom(e|ium)\//.test(navigator.userAgent);
+  var pct = function (n) { return String(Math.round(n) / 100).replace(/^0(?=\.)/, ''); };
+  function css() {
+    var blur = g.on[0] ? g.blur : 0, tint = g.on[1] ? g.tint : 0;
+    return '/* Spark Glass, MIT License. sparkoslab.github.io/glass-ui */\n:root {\n  --glass-blur: ' + blur + 'px;\n  --glass-saturate: ' + (blur ? 160 : 100) + '%;\n  --glass-tint: ' + g.color + ';\n  --glass-tint-alpha: ' + pct(tint) + ';\n  --glass-rim: ' + pct(g.rim) + ';\n  --glass-radius: ' + g.radius + 'px;\n}\n' +
+      '.glass {\n  border-radius: var(--glass-radius);\n  background: rgb(var(--glass-tint) / var(--glass-tint-alpha));\n  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));\n  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));\n  box-shadow:\n    inset 0 0 0 1px rgb(210 240 255 / calc(var(--glass-rim) * .5)),\n    inset 0 1px 1px rgb(255 255 255 / var(--glass-rim)),\n    0 12px 28px rgb(0 0 0 / .4);\n}\n' +
+      '@media (prefers-reduced-transparency: reduce) {\n  .glass { background: #0a0d0f; -webkit-backdrop-filter: none; backdrop-filter: none !important; }\n}\n';
+  }
+  function js() { return '/* Spark Glass edge refraction, MIT License. sparkoslab.github.io/glass-ui\n   Load after the CSS. Call it again if the element changes size. */\n' + sparkLens.toString() + '\ndocument.querySelectorAll(\'.glass\').forEach(function (el) { sparkLens(el, ' + (g.on[2] ? g.lens : 0) + '); });\n'; }
+  var queued = 0;
+  function lenses() { if (queued) return; queued = requestAnimationFrame(function () { queued = 0; all('.cards > .glass').forEach(function (el) { sparkLens(el, g.on[2] ? g.lens : 0); }); }); }
+  function code() { $('#out').textContent = tab === 'css' ? css() : js(); $('#copy').textContent = tab === 'css' ? 'Copy CSS' : 'Copy JS'; }
+  function glass(preset) {
+    $('#live').textContent = css(); code(); lenses();
+    ['blur', 'tint', 'lens', 'rim', 'radius'].forEach(function (k) { $('#' + k).value = g[k]; $('#' + k + '-o').textContent = g[k] + (k === 'tint' || k === 'rim' ? '%' : 'px'); });
+    names.forEach(function (k, i) { $('#' + k + '-on').setAttribute('aria-checked', !!g.on[i]); $('#' + k).disabled = !g.on[i]; if (!g.on[i]) $('#' + k + '-o').textContent = 'off'; });
+    setColor(g.color); setPreset(preset || '');
+  }
+  function use(name) { var p = presets[name]; for (var k in p) g[k] = k === 'on' ? p[k].slice() : p[k]; glass(name); }
+  var setPreset = group('#preset', use), setColor = group('#color', function (v) { g.color = v; glass(); });
+  ['blur', 'tint', 'lens', 'rim', 'radius'].forEach(function (k) { $('#' + k).addEventListener('input', function () { g[k] = +this.value; glass(); }); });
+  names.forEach(function (k, i) { $('#' + k + '-on').onclick = function () { g.on[i] = g.on[i] ? 0 : 1; if (g.on[i] && !g[k]) g[k] = { blur: 12, tint: 10, lens: 70 }[k]; glass(); }; });
+  $('#lens-note').hidden = canLens;
+
+  var setTab = group('#tab', function (v) { tab = v; setTab(v); code(); });
+  function copied(ok) { var b = $('#copy'); b.textContent = ok ? 'Copied' : 'Press Ctrl+C or Cmd+C'; setTimeout(code, 1600); }
+  function select() { var r = document.createRange(), s = getSelection(); r.selectNodeContents($('#out')); s.removeAllRanges(); s.addRange(r); }
+  $('#copy').onclick = function () {
+    var t = $('#out').textContent, old = function () { select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} copied(ok); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { copied(true); }, old); else old();
+  };
+
+  /* scene, frame and cards */
+  var setScene = group('#scene', scene); function scene(v) { $('#backdrop').dataset.scene = v; $('#scene-note').hidden = v !== 'black'; setScene(v); }
+  var widths = { desktop: 1000, tablet: 768, phone: 390 }, setFrame = group('#frame', frame);
+  function frame(v) { $('#view').dataset.frame = v; setFrame(v); fit(); }
+  function fit() {
+    var f = $('#view'), s = $('#stage'), w = widths[f.dataset.frame], k = Math.min(1, s.clientWidth / w);
+    f.style.width = w + 'px'; f.style.transform = 'translateX(' + Math.max(0, (s.clientWidth - w * k) / 2) + 'px) scale(' + k + ')'; f.style.margin = 0; s.style.height = Math.ceil(f.offsetHeight * k) + 'px';
+  }
+  var small = innerWidth < 700, shown = { gpu: 1, health: !small, heat: 1, router: !small };   /* two cards on phones, so the sliders stay close to the preview */
+  function cards() { all('[data-card]').forEach(function (c) { c.hidden = !shown[c.dataset.card]; }); all('#pick button').forEach(function (b) { b.setAttribute('aria-pressed', !!shown[b.dataset.v]); }); $('#empty').hidden = Object.keys(shown).some(function (k) { return shown[k]; }); }
+  $('#pick').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { shown[b.dataset.v] = shown[b.dataset.v] ? 0 : 1; cards(); } });
+
+  /* simulated telemetry: a seeded generator, so nothing here comes from a real machine */
+  var seed = 11; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  var state = 'ok', heatNode = 0, paused = false, ago = 0;
+  var nodes = [{ n: 'node-a', ip: '192.0.2.10', load: 46, temp: 54, mem: 88, log: [] }, { n: 'node-b', ip: '192.0.2.11', load: 41, temp: 51, mem: 84, log: [] }];
+  function down(i) { return state === 'down' && i === 1; }
+  function step() {
+    nodes.forEach(function (n, i) {
+      if (down(i)) { n.log.push(null); } else {
+        var aim = state === 'busy' ? 94 : state === 'down' ? 78 : 44;
+        n.load = Math.max(4, Math.min(99, n.load + (aim - n.load) * .3 + (rnd() - .5) * 13)); n.temp += (36 + n.load * .42 - n.temp) * .22; n.log.push(n.load);
+      }
+      if (n.log.length > 40) n.log.shift();
+    });
+    ago = state === 'down' ? ago + 2 : 0;
+  }
+  function pill(kind, word) { return '<span class="sg-pill ' + kind + '">' + word + '</span>'; }
+  function setPill(id, kind, word) { var p = $(id); p.className = 'sg-pill ' + kind; p.textContent = word; }
+  function row(title, sub, p) { return '<li><div><b>' + title + '</b><span class="sg-label">' + sub + '</span></div>' + p + '</li>'; }
+  function draw() {
+    nodes.forEach(function (n, i) { var v = down(i) ? 0 : Math.round(n.load), m = $('#m' + i); m.style.setProperty('--value', v); m.setAttribute('aria-valuenow', v); $('#m' + i + 't').textContent = down(i) ? 'No reading' : v + '%'; });
+    setPill('#gpu-pill', state === 'down' ? 'is-bad' : state === 'busy' ? 'is-live' : 'is-ok', state === 'down' ? '1 of 2 reporting' : state === 'busy' ? 'Busy' : 'Normal');
+    html('#spark', nodes.map(function (n, i) { var pen = false, d = n.log.map(function (v, x) { if (v === null) { pen = false; return ''; } var c = (pen ? 'L' : 'M') + (x / 39 * 300).toFixed(1) + ' ' + (71 - v * .68).toFixed(1); pen = true; return c; }).join(''); return '<path d="' + d + '" fill="none" stroke="' + (i ? '#edf6ff' : '#50d7ff') + '" stroke-width="2" vector-effect="non-scaling-stroke"' + (i ? ' stroke-dasharray="5 4"' : '') + '/>'; }).join(''));
+    setPill('#health-pill', state === 'down' ? 'is-bad' : 'is-ok', state === 'down' ? 'Needs you' : 'All good');
+    html('#health', nodes.map(function (n, i) { return row(n.n, down(i) ? 'Last seen ' + ago + ' s ago' : '<code>' + n.ip + '</code> &middot; ' + n.mem + ' of 128 GB', down(i) ? pill('is-bad', 'Offline') : pill('is-ok', 'Healthy')); }).join('') + row('Link between nodes', state === 'down' ? 'No reply from node-b' : '200 Gb/s', state === 'down' ? pill('is-bad', 'Down') : pill('is-ok', 'Up')));
+    var off = down(heatNode), t = Math.round(nodes[heatNode].temp), hot = t >= 72;
+    $('#arc').style.strokeDashoffset = 100 - (off ? 0 : Math.max(0, Math.min(100, (t - 20) / 80 * 100))); $('#arc').style.opacity = off ? 0 : 1;
+    $('#deg-t').textContent = off ? '--' : t + '\u00b0C'; $('#deg-n').textContent = off ? 'No reading' : hot ? 'Warm, fans up' : 'Normal';
+    var d = state === 'down', b = state === 'busy';
+    html('#router', row('Fast lane', 'sample-chat-30b on ' + (d ? 'node-a' : 'node-b'), d ? pill('is-live', 'Moved') : b ? pill('is-live', 'Busy') : pill('is-ok', 'Ready')) + row('Deep lane', 'sample-moe-400b on both nodes', d ? pill('is-bad', 'Paused') : b ? pill('is-live', 'Busy') : pill('is-ok', 'Ready')) + row('Vision lane', 'sample-vision-8b on node-a', pill('is-ok', 'Ready')));
+    $('#rps').textContent = (b ? 14 : d ? 3 : 5) + ' requests a minute';
+  }
+  html('#gpu', nodes.map(function (n, i) { return '<div class="meter"><div class="sg-row sg-between"><span class="sg-label">' + n.n + '</span><b class="sg-num" id="m' + i + 't"></b></div><div class="sg-progress" id="m' + i + '" role="progressbar" aria-label="GPU load on ' + n.n + '" aria-valuemin="0" aria-valuemax="100"><i></i></div></div>'; }).join(''));
+  var setState = group('#state', function (v) { state = v; ago = v === 'down' ? 4 : 0; setState(v); if (!paused) step(); draw(); });
+  var setHeat = group('#heat-node', function (v) { heatNode = +v; setHeat(v); draw(); });
+  $('#pause').onclick = function () { paused = !paused; this.setAttribute('aria-pressed', paused); this.textContent = paused ? 'Resume' : 'Pause'; };
+  setInterval(function () { if (!paused && !document.hidden) { step(); draw(); } }, 1500);
+
+  for (var i = 0; i < 40; i++) step();
+  setState('ok'); setHeat(0); setTab('css'); cards(); draw(); scene('lights'); frame(small ? 'phone' : 'desktop'); use('clear');
+  if (window.ResizeObserver) { var ro = new ResizeObserver(function () { fit(); lenses(); }); ro.observe($('#stage')); ro.observe($('#view')); all('.cards > .glass').forEach(function (c) { ro.observe(c); }); } else addEventListener('resize', fit);
+})();
+</script>
+</body>
+</html>

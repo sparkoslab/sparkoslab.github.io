@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Local AI Auto Mechanic: 3D Teardown &amp; OBD-II | Spark OS Lab</title>
+  <meta name="description" content="How to build a local AI auto mechanic from open-source parts: a 3D vehicle teardown, a Bluetooth OBD-II scanner and an offline repair assistant." />
+<!-- seo -->
+<link rel="canonical" href="https://sparkoslab.github.io/guides/local-ai-auto-3d-mechanic/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Spark OS Lab" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://sparkoslab.github.io/guides/local-ai-auto-3d-mechanic/" />
+<meta property="og:title" content="Local AI Auto Mechanic: 3D Teardown &amp; OBD-II | Spark OS Lab" />
+<meta property="og:description" content="How to build a local AI auto mechanic from open-source parts: a 3D vehicle teardown, a Bluetooth OBD-II scanner and an offline repair assistant." />
+<meta property="og:image" content="https://sparkoslab.github.io/guides/assets/local-ai-auto-3d-mechanic.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="720" />
+<meta property="og:image:alt" content="The four linked parts of a local AI auto mechanic: 3D teardown, part database, OBD-II scanner and repair assistant" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@sparkoslab" />
+<meta name="twitter:title" content="Local AI Auto Mechanic: 3D Teardown &amp; OBD-II | Spark OS Lab" />
+<meta name="twitter:description" content="How to build a local AI auto mechanic from open-source parts: a 3D vehicle teardown, a Bluetooth OBD-II scanner and an offline repair assistant." />
+<meta name="twitter:image" content="https://sparkoslab.github.io/guides/assets/local-ai-auto-3d-mechanic.jpg" />
+<meta name="twitter:image:alt" content="The four linked parts of a local AI auto mechanic: 3D teardown, part database, OBD-II scanner and repair assistant" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://sparkoslab.github.io/#org",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/",
+   "logo": "https://sparkoslab.github.io/assets/orb.png",
+   "sameAs": [
+    "https://github.com/sparkoslab",
+    "https://x.com/sparkoslab",
+    "https://www.youtube.com/@SparkOSLab",
+    "https://www.instagram.com/sparkoslab/",
+    "https://www.tiktok.com/@sparkoslab",
+    "https://www.facebook.com/SparkOSLab"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://sparkoslab.github.io/#site",
+   "url": "https://sparkoslab.github.io/",
+   "name": "Spark OS Lab",
+   "inLanguage": "en-US",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://sparkoslab.github.io/guides/local-ai-auto-3d-mechanic/#page",
+   "url": "https://sparkoslab.github.io/guides/local-ai-auto-3d-mechanic/",
+   "name": "Local AI Auto Mechanic: 3D Teardown & OBD-II | Spark OS Lab",
+   "description": "How to build a local AI auto mechanic from open-source parts: a 3D vehicle teardown, a Bluetooth OBD-II scanner and an offline repair assistant.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://sparkoslab.github.io/#site"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "primaryImageOfPage": "https://sparkoslab.github.io/guides/assets/local-ai-auto-3d-mechanic.jpg",
+   "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Spark OS Lab",
+      "item": "https://sparkoslab.github.io/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://sparkoslab.github.io/guides/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "A local AI auto mechanic from open-source parts: 3D vehicle teardown, Bluetooth OBD-II scanner and an offline repair assistant"
+     }
+    ]
+   }
+  },
+  {
+   "@type": "TechArticle",
+   "@id": "https://sparkoslab.github.io/guides/local-ai-auto-3d-mechanic/#article",
+   "url": "https://sparkoslab.github.io/guides/local-ai-auto-3d-mechanic/",
+   "mainEntityOfPage": {
+    "@id": "https://sparkoslab.github.io/guides/local-ai-auto-3d-mechanic/#page"
+   },
+   "headline": "A local AI auto mechanic from open-source parts: 3D vehicle teardown, Bluetooth OBD-II scanner and an offline repair assistant",
+   "name": "Local AI Auto Mechanic: 3D Teardown & OBD-II | Spark OS Lab",
+   "description": "How to build a local AI auto mechanic from open-source parts: a 3D vehicle teardown, a Bluetooth OBD-II scanner and an offline repair assistant.",
+   "image": "https://sparkoslab.github.io/guides/assets/local-ai-auto-3d-mechanic.jpg",
+   "inLanguage": "en-US",
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Automotive diagnostics"
+    },
+    {
+     "@type": "Thing",
+     "name": "On-board diagnostics (OBD-II)"
+    },
+    {
+     "@type": "Thing",
+     "name": "3D visualization"
+    },
+    {
+     "@type": "Thing",
+     "name": "Web Bluetooth"
+    },
+    {
+     "@type": "Thing",
+     "name": "Local large language model inference"
+    }
+   ],
+   "proficiencyLevel": "Expert",
+   "isAccessibleForFree": true,
+   "author": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "mentions": [
+    {
+     "@id": "https://sparkoslab.github.io/kits/#mcp-kit"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://sparkoslab.github.io/guides/local-ai-auto-3d-mechanic/#faq",
+   "url": "https://sparkoslab.github.io/guides/local-ai-auto-3d-mechanic/",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://sparkoslab.github.io/guides/local-ai-auto-3d-mechanic/#page"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is a local AI auto mechanic?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It is an app served by your own computer that shows your vehicle as a 3D model you can take apart, reads trouble codes through an OBD-II adapter, and answers repair questions with a local model that may only quote numbers from your own database."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need a large AI model to build this?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The 3D teardown, the part database and the scanner need no AI model. The assistant is optional, and a built-in text guide answers when no model is loaded."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which OBD-II adapter works with Web Bluetooth?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "An ELM327-style adapter that uses Bluetooth Low Energy. Web Bluetooth does not talk to older classic Bluetooth adapters. We have not yet completed a scan on a real vehicle, so we do not recommend a model."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it work on an iPhone?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Safari on iPhone has no Web Bluetooth, so scanning from the page needs a browser app that adds it, or a native wrapper. We built a wrapper and have not installed it on a phone yet. Everything except scanning works in a normal browser."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can it clear my check-engine light?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ours cannot, on purpose. Clearing codes erases the freeze frame and resets the readiness monitors. The app only reads."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I trust the torque numbers?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Only the ones marked verified, and you should still check them in the factory service manual for your exact vehicle. In our own database most values are still marked unverified."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it work without the internet?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It is designed to. Your own computer serves the page, the 3D library, the model and the database, and our page code loads nothing from outside. We have not yet run it with the internet physically disconnected."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I download your app?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not our own app: it is built around one vehicle and is not released. What you can download is spark-auto, our free starter on GitHub (the button near the top of this page). It has a made-up demo truck, a simulated scanner and a repair chat for any local model. It has not been tried on a real adapter yet."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- /seo -->
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="/assets/orb.png" type="image/png" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --p3-r: 20px;
+      --p3-r2: 14px;
+      --p3-spring: cubic-bezier(.22, 1, .36, 1);
+      --p3-ice: #50d7ff;
+      --p3-opal: #edf6ff;
+      --p3-txt: #f3f6fb;
+      --p3-dim: rgba(214, 224, 240, .68);
+      --p3-faint: rgba(214, 224, 240, .48);
+      --so-ok: #7dffc0;
+      --so-bad: #ff6a5a;
+      --so-line: rgba(206, 220, 244, .1);
+      --so-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Figtree", system-ui, sans-serif;
+      --so-mono: "SF Mono", ui-monospace, Menlo, monospace;
+
+      /* Spark OS Clear Liquid Glass v5 (pure black canvas + whisper-clear frosted glass, zero purple) */
+      --p3-panel: linear-gradient(180deg, rgba(228, 246, 255, .062), transparent min(20%, 24px)), rgba(205, 238, 255, .028);
+      --p3-sub: linear-gradient(180deg, rgba(228, 246, 255, .11), transparent min(20%, 10px)), rgba(205, 238, 255, .045);
+      --p3-on: linear-gradient(180deg, rgba(228, 246, 255, .17), transparent min(20%, 14px)), rgba(40, 155, 255, .20);
+      --p3-edge: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14), 0 12px 28px rgba(0, 0, 0, .55);
+      --p3-edge-sub: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14);
+      --p3-lit: inset 0 0 0 1px rgba(150, 226, 255, .44), inset 0 1px .5px rgba(255, 255, 255, .68), inset 0 -1px .5px rgba(100, 215, 255, .40), 0 0 22px -6px rgba(80, 205, 255, .45);
+      --p3-pearl: radial-gradient(circle at 34% 26%, #fff, #f2f5fb 42%, #cdd5e4 78%, #b4bed2);
+      --p3-bar: linear-gradient(90deg, rgba(20, 120, 205, .62), #62c8ff 58%, #edf6ff);
+      --p3-track: rgba(206, 220, 244, .11);
+      --p3-tip: 0 0 6px rgba(237, 246, 255, .82), 0 0 16px rgba(98, 200, 255, .56);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #000000 !important;
+      color: var(--p3-txt);
+      font-family: var(--so-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    ::selection { background: rgba(80, 215, 255, .28); color: #fff; }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 20px 68px;
+    }
+
+    /* Top Status Capsule */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge);
+      margin-bottom: 22px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--p3-dim);
+      font-variant-numeric: tabular-nums;
+    }
+    .topbar-left strong { color: var(--p3-txt); font-weight: 600; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex: none;
+    }
+    .dot.ok { background: var(--so-ok); box-shadow: 0 0 9px var(--so-ok); }
+    .dot.ice { background: var(--p3-ice); box-shadow: 0 0 9px var(--p3-ice); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--p3-opal);
+      background: var(--p3-sub);
+      box-shadow: var(--p3-edge-sub);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      transition: box-shadow .22s ease, transform .28s var(--p3-spring), background .22s ease;
+    }
+    .pill.ok { color: var(--so-ok); }
+    .pill.ice { color: var(--p3-ice); }
+    a.pill:hover { box-shadow: var(--p3-lit); transform: translateY(-1px); }
+
+    footer {
+      margin-top: 16px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge-sub);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--p3-faint);
+    }
+    footer a { color: var(--p3-opal); }
+
+    
+    .topbar-left a { display: inline-flex; align-items: center; gap: 10px; }
+    .topbar-left img { width: 26px; height: 26px; border-radius: 50%; }
+    .pill[aria-current] { background: var(--p3-on); box-shadow: var(--p3-lit); color: #fff; }
+    .lead { padding: 22px 4px 20px; max-width: 780px; }
+    .lead h1 { font-size: clamp(28px, 4.6vw, 42px); line-height: 1.1; letter-spacing: -.03em; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .lead p { font-size: 16px; line-height: 1.55; color: var(--p3-dim); }
+    .card { border-radius: var(--p3-r); background: var(--p3-panel); box-shadow: var(--p3-edge); padding: 22px 24px; margin-bottom: 18px; min-width: 0; }
+    .card h2 { font-size: 18px; letter-spacing: -.01em; color: #fff; margin-bottom: 12px; }
+    .card p, .card li { font-size: 14.5px; line-height: 1.6; color: var(--p3-dim); }
+    .card p + p { margin-top: 10px; }
+    .card strong { color: var(--p3-txt); font-weight: 600; }
+    .card p a, .card li a, .card td a { color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px; }
+    .tool { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 18px; align-items: start; }
+    .form { display: grid; gap: 14px; }
+    .form label { display: grid; gap: 6px; font-size: 13px; font-weight: 500; color: var(--p3-dim); }
+    .form small { font-size: 12px; line-height: 1.4; color: var(--p3-dim); font-weight: 400; }
+    .form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
+    input, select { width: 100%; min-height: 46px; padding: 0 14px; border: 0; border-radius: var(--p3-r2); font: inherit; font-size: 16px; color: #fff; background: var(--p3-sub); box-shadow: var(--p3-edge-sub); font-variant-numeric: tabular-nums; }
+    select { appearance: none; -webkit-appearance: none; padding-right: 34px; background: var(--p3-sub), #0b1116; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2350d7ff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; text-overflow: ellipsis; }
+    option { background: #0b1116; color: #fff; }
+    input[type=range] { padding: 0; background: none; box-shadow: none; accent-color: #50d7ff; min-height: 34px; }
+    input:focus-visible, select:focus-visible, a:focus-visible, .tw:focus-visible { outline: 2px solid var(--p3-ice); outline-offset: 2px; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stats.size { grid-template-columns: 1fr 1.35fr 1.1fr; }
+    .stat { border-radius: var(--p3-r2); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); padding: 12px 14px; min-width: 0; }
+    .stat span { display: block; font-size: 12px; color: var(--p3-dim); }
+    .stat b { display: block; font-size: 21px; line-height: 1.25; font-weight: 650; letter-spacing: -.02em; color: #fff; font-variant-numeric: tabular-nums; margin: 3px 0 2px; overflow-wrap: anywhere; }
+    .msg { border-radius: var(--p3-r2); padding: 13px 16px; font-size: 14.5px; line-height: 1.5; color: var(--p3-txt); background: var(--p3-on); box-shadow: var(--p3-edge-sub); margin-bottom: 14px; }
+    .msg.good { box-shadow: inset 3px 0 0 var(--so-ok), var(--p3-edge-sub); }
+    .msg.warn { box-shadow: inset 3px 0 0 #ffd27a, var(--p3-edge-sub); }
+    .msg.bad { box-shadow: inset 3px 0 0 var(--so-bad), var(--p3-edge-sub); }
+    .tw { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+    th { text-align: left; font-weight: 500; color: var(--p3-dim); padding: 7px 14px 7px 0; vertical-align: bottom; }
+    td { padding: 9px 14px 9px 0; border-top: 1px solid var(--so-line); color: var(--p3-opal); vertical-align: top; }
+    tr.on td { color: #fff; font-weight: 600; background: rgba(80, 215, 255, .09); }
+    .yes { color: var(--so-ok); } .no { color: #ff8d80; } .tight { color: #ffd27a; }
+    .note { font-size: 12.5px !important; line-height: 1.5; color: var(--p3-dim); margin-top: 10px; }
+    .draw svg { display: block; width: 100%; height: auto; max-height: 460px; }
+    .bar { display: flex; height: 30px; border-radius: 999px; overflow: hidden; background: var(--p3-track); margin: 4px 0 10px; }
+    .bar i { display: block; height: 100%; min-width: 0; }
+    .bar .w { background: #62c8ff; } .bar .k { background: #edf6ff; } .bar .o { background: var(--so-bad); }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--p3-dim); margin-bottom: 14px; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; }
+    .cta { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: center; background: var(--p3-on); box-shadow: var(--p3-lit); }
+    .cta .go { display: grid; gap: 10px; }
+    .buy, .demo { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 46px; padding: 6px 18px; border-radius: 999px; font-size: 14.5px; font-weight: 600; }
+    .buy { color: #04121c; background: var(--p3-pearl); }
+    .demo { color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); }
+    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .pick { display: flex; flex-direction: column; padding: 0; overflow: hidden; margin: 0; transition: box-shadow .22s ease; }
+    .pick:hover { box-shadow: var(--p3-lit); }
+    .pick img { display: block; width: 100%; height: auto; }
+    .pick div { padding: 18px 20px 20px; }
+    .pick h2 { margin-bottom: 6px; }
+    .pick span { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--p3-ice); }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 860px) { .tool, .cta, .grid3 { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 760px) {
+      .card { padding: 18px 16px; }
+      .pick { padding: 0; }
+      .stats, .stats.size { grid-template-columns: 1fr 1fr; }
+      .stats.size .stat:nth-child(2) { grid-column: 1 / -1; order: -1; }
+      .topbar { border-radius: var(--p3-r); }
+      .topbar .pill, .topbar-left a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
+      footer { border-radius: var(--p3-r2); }
+      .matrix table { min-width: 860px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    /* Guide pages: long-form reading on top of the same Clear Liquid Glass tokens. */
+    .card h3 { font-size: 15.5px; color: #fff; letter-spacing: -.01em; margin: 16px 0 8px; }
+    .card h3:first-child { margin-top: 0; }
+    .card ul, .card ol { margin: 8px 0 0 20px; display: grid; gap: 6px; }
+    .card li::marker { color: var(--p3-ice); }
+    .card p + h3, .card table + h3, .card .tw + h3, .card ul + h3, .card ol + h3 { margin-top: 18px; }
+    .formula { display: block; font-family: var(--so-mono); font-size: 13.5px; line-height: 1.6; color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); border-radius: var(--p3-r2); padding: 13px 16px; margin: 10px 0; overflow-x: auto; white-space: pre; }
+    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .toc a { font-size: 13px; }
+    .faq dt { font-size: 14.5px; font-weight: 600; color: #fff; margin-top: 14px; }
+    .faq dt:first-child { margin-top: 0; }
+    .faq dd { font-size: 14.5px; line-height: 1.6; color: var(--p3-dim); margin: 6px 0 0; }
+    .byline { font-size: 13px; color: var(--p3-faint); margin-top: 10px; }
+    .next { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    @media (max-width: 860px) { .next { grid-template-columns: minmax(0, 1fr); } }
+    /* Guide: label pills, commands and file names inside running text and lists. */
+    .card .tw + p:not(.note), .card ul + p, .card ol + p, .card ul + .tw, .card p + .tw { margin-top: 14px; }
+    .tag { display: inline-block; font-size: 12px; font-weight: 600; line-height: 1.3; padding: 3px 8px; border-radius: 8px; box-shadow: inset 0 0 0 1px currentColor; }
+    .tag.measured { color: #7fe3b0; } .tag.published { color: #9ed8ff; } .tag.estimated { color: #ffd38a; } .tag.none { color: #a9b6c6; }
+    .card code { font-family: var(--so-mono); font-size: .92em; color: var(--p3-opal); overflow-wrap: anywhere; }
+    .card ul, .card ol { grid-template-columns: minmax(0, 1fr); }      /* a long command line scrolls inside its own box instead of widening the list */
+    .card li { min-width: 0; }
+    .card li .formula { margin: 8px 0; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="topbar" aria-label="Main">
+      <div class="topbar-left"><a href="/"><img src="/assets/orb.png" alt="" width="26" height="26" /><strong>Spark OS Lab</strong></a></div>
+      <div class="topbar-right">
+        <a class="pill" href="/">Leaderboard</a>
+        <a class="pill" href="/tools/">Tools</a>
+        <a class="pill" href="/guides/">Guides</a>
+        <a class="pill" href="/kits/">Kits</a>
+      </div>
+    </nav>
+
+    <header class="lead">
+      <h1>A Local AI Auto Mechanic from Open-Source Parts: 3D Vehicle Teardown, Bluetooth OBD-II Scanner and an Offline Repair Assistant</h1>
+      <p>The idea is one page on your phone, served by a small computer at home. It shows your vehicle as a 3D model you can take apart, reads trouble codes through a Bluetooth OBD-II adapter, and answers repair questions with a local model that may only quote numbers from your own database. This guide is the pattern behind our own app, which we call Auto. We are building it in public and parts of it are not proven yet. Each of those is marked.</p>
+      <p class="byline">Spark OS Lab &middot; written December 30, 2026 &middot; counts from our own build, 175 automated tests on stand-in hardware, no scan on a real vehicle yet &middot; not repair advice</p>
+    </header>
+
+    <nav class="toc" aria-label="On this page">
+      <a class="pill" href="#repo">Free starter repo</a>
+      <a class="pill" href="#what">The four parts</a>
+      <a class="pill" href="#model">3D teardown</a>
+      <a class="pill" href="#parts">Part database</a>
+      <a class="pill" href="#scanner">OBD-II scanner</a>
+      <a class="pill" href="#assistant">Repair assistant</a>
+      <a class="pill" href="#offline">Offline</a>
+      <a class="pill" href="#start">Where to start</a>
+      <a class="pill" href="#safety">Safety</a>
+      <a class="pill" href="#honest">What is measured</a>
+      <a class="pill" href="#faq">FAQ</a>
+      <a class="pill" href="#sources">Sources</a>
+    </nav>
+
+    <section class="card cta" id="repo">
+      <div><h2>Free starter: spark-auto</h2><p>A small, runnable version of this pattern that you can fit to your own car or truck: a 3D viewer with exploded and X-ray views, a read-only OBD-II code reader and a repair chat for any local model. It ships with a made-up demo truck and a simulated scanner, so it runs in three commands with no hardware. It is a starter written for sharing, not our own app, and it has not been tried on a real adapter yet.</p></div>
+      <div class="go"><a class="buy" href="https://github.com/sparkoslab/spark-auto" rel="noopener">View Free Open-Source Repo (GitHub)</a></div>
+    </section>
+
+    <section class="card" id="what">
+      <h2>The four parts</h2>
+      <p>The app is four small pieces that share one thing: every part of the vehicle has one id, and the 3D model, the database, the scanner and the assistant all use it.</p>
+      <div class="tw"><table><thead><tr><th>Piece</th><th>What it does</th><th>Open-source parts</th><th>Needs an AI model?</th></tr></thead><tbody>
+        <tr><td>3D teardown</td><td>A model you can spin, explode, see through and tap</td><td>Blender to build it, glTF to store it, three.js to draw it</td><td>No</td></tr>
+        <tr><td>Part database</td><td>One record for each part: what it is, how it is held, its numbers and where each number came from</td><td>Plain JSON built from source files</td><td>No</td></tr>
+        <tr><td>Scanner bridge</td><td>Reads trouble codes and live numbers from the vehicle. Read only</td><td>ELM327 commands over Bluetooth Low Energy, through Web Bluetooth or the Python library bleak</td><td>No</td></tr>
+        <tr><td>Repair assistant</td><td>Answers a question from the matching database pages, the last scan and your repair log</td><td>A local model behind llama.cpp, Ollama or vLLM</td><td>Optional. A built-in text guide answers when no model is loaded</td></tr>
+      </tbody></table></div>
+      <p>Three of the four need no AI model at all, and they are the three that do most of the work. Build those first.</p>
+    </section>
+
+    <section class="card" id="model">
+      <h2>A 3D model you can take apart</h2>
+      <p>A teardown view is only useful if every piece on screen is a real, separate, named part. That is a modeling habit more than a rendering trick.</p>
+      <h3>Build it with a script</h3>
+      <ul>
+        <li><strong>Write the model as Blender Python.</strong> Each part is its own object made by code. When a shape is wrong you fix a line and run it again, and nothing else moves.</li>
+        <li><strong>One part, one name, one id.</strong> Give each object custom properties: a label, a side, and the same id the database uses. With the custom properties box ticked on export, Blender writes them into the glTF file as <code>extras</code>, and three.js hands them back as <code>userData</code>.</li>
+        <li><strong>Agree on axes and units once.</strong> Ours is X toward the driver's side, Y up, Z toward the front, in one unit. Write it in the file so the next model matches.</li>
+        <li><strong>Export one GLB file</strong> and serve it from your own machine.</li>
+      </ul>
+      <h3>The four moves</h3>
+      <ul>
+        <li><strong>Exploded view.</strong> Move each part away from the middle of the model along its own direction, by an amount set with a slider:
+          <span class="formula">position = home + (home &minus; center) &times; spread</span></li>
+        <li><strong>X-ray.</strong> Make the body panels nearly clear (low opacity, depth writing off) so the parts behind them show through.</li>
+        <li><strong>Hood and covers.</strong> Put an empty pivot object on the hinge line and turn the panel around it.</li>
+        <li><strong>Tap a part.</strong> Cast a ray from the tap with the three.js Raycaster, take the first mesh it hits, read its id, and open that part's card.</li>
+      </ul>
+      <h3>Keep it light enough for a phone</h3>
+      <p>Each separate mesh piece is roughly one draw call, and a phone has a budget. Merge small pieces that never move on their own. Our model came out of Blender as 451 mesh pieces in a 9.4 MB file. After merging, the file the app serves has 99 pieces and is 5.3 MB.</p>
+      <p>It is also worth keeping a simple model built from basic shapes as a fallback, so a failed download never leaves a blank page.</p>
+      <h3>What our model is not</h3>
+      <p>The body shape is traced from photos. Positions under the hood and under the vehicle are estimates. So the model is a map for finding a part. It is never a source for a clearance or a measurement. We have also not measured its frame rate on a real phone yet.</p>
+    </section>
+
+    <section class="card" id="parts">
+      <h2>The part database: every number says where it came from</h2>
+      <p>The database is the part of this app that can hurt someone if it is wrong, so it gets the strictest rules. One record looks like this. The values here are placeholders, not specifications.</p>
+      <span class="formula">{
+  "id": "belt-tensioner",
+  "name": "Drive belt tensioner",
+  "layer": "engine",
+  "plain": "Spring arm that keeps the drive belt tight.",
+  "held": "2 bolts",
+  "torque": [
+    { "what": "Mounting bolt", "value": "", "unit": "ft-lb",
+      "status": "unverified", "source": "" }
+  ]
+}</span>
+      <ul>
+        <li><strong>Every number carries a status and a source.</strong> A value is <code>verified</code> only after someone read it in the factory service manual for that exact year and engine. Everything else is <code>unverified</code>, and the app shows that word next to it.</li>
+        <li><strong>An empty value is better than a guessed one.</strong> If you do not have the number, leave it empty.</li>
+        <li><strong>A neighboring model year stays labeled as that year.</strong> Some of our values come from the manual one model year earlier. They say so. They are never relabeled.</li>
+        <li><strong>Build the JSON from source files, and check it at startup.</strong> Every id in the 3D model must exist in the database. Ours refuses to start when a name no longer matches.</li>
+        <li><strong>Get manuals the proper way.</strong> Buy access or use a download the publisher offers. Do not scrape a site that says no, and do not republish manual pages.</li>
+      </ul>
+      <p>Where ours stands today: 418 parts on 9 layers. Of the 148 torque values attached to those parts, 50 are verified against factory manual text and 98 are still marked unverified. That is most of them, and the app says so on every one.</p>
+    </section>
+
+    <section class="card" id="scanner">
+      <h2>The Bluetooth OBD-II scanner bridge</h2>
+      <p>Vehicles sold in the US since model year 1996 have an OBD-II port, usually under the dash. A small ELM327-style adapter plugs into it and turns short text commands into the vehicle's own protocol.</p>
+      <h3>Two ways to reach the adapter</h3>
+      <ul>
+        <li><strong>From the page, with Web Bluetooth.</strong> It works in Chromium browsers on Android and on desktop. Safari on iPhone does not have it, so an iPhone needs a browser app that adds Web Bluetooth, or a small native wrapper around the page.</li>
+        <li><strong>From the home computer, with Python and bleak,</strong> when the vehicle is parked within Bluetooth range of it.</li>
+      </ul>
+      <p>Web Bluetooth only talks Bluetooth Low Energy, so check that the adapter is a Low Energy one. Many of them expose a serial-style service numbered <code>fff0</code>, with <code>fff1</code> to listen and <code>fff2</code> to write. Yours may differ, so list its services first.</p>
+      <h3>Setting up the adapter</h3>
+      <span class="formula">ATZ      reset
+ATE0     echo off
+ATL0     line feeds off
+ATS1     spaces on
+ATH1     headers on
+ATSP6    protocol: CAN, 11-bit, 500 kbaud   (ATSP0 lets the adapter find it)</span>
+      <h3>Reading</h3>
+      <span class="formula">03       stored trouble codes       answer starts with 43
+07       pending trouble codes      answer starts with 47
+0A       permanent trouble codes    answer starts with 4A
+0101     monitor status and the check-engine light
+010C     engine speed               ((A &times; 256) + B) / 4 rpm
+0105     coolant temperature        A &minus; 40 &deg;C, then &times; 9/5 + 32 for &deg;F</span>
+      <h3>Turning two bytes into a code</h3>
+      <p>Each trouble code arrives as two bytes. The top two bits pick the letter (P, C, B or U), the next two bits are the first digit, and the last twelve bits are three more digits. The bytes <code>01 71</code> are P0171.</p>
+      <h3>Rules we would not skip</h3>
+      <ul>
+        <li><strong>Read only.</strong> Ours never sends mode 04, the command that clears codes. Clearing also erases the freeze frame and resets the readiness monitors, which is the evidence you need.</li>
+        <li><strong>Headers on.</strong> More than one computer in the vehicle can answer. The header says which one, so two answers never get mixed.</li>
+        <li><strong>A demo vehicle that speaks raw adapter text.</strong> A fake adapter that answers like a real one lets the demo and a real scan run through the same decoder, and lets you test without a vehicle.</li>
+        <li><strong>Mark demo data as demo.</strong> One of our own test tools once saved made-up numbers as the vehicle's last real scan. Demo scans now carry a flag, so they are not saved as real ones.</li>
+        <li><strong>Say adapter errors plainly.</strong> <code>UNABLE TO CONNECT</code>, <code>CAN ERROR</code>, <code>BUFFER FULL</code> and <code>STOPPED</code> each deserve a sentence a person can act on.</li>
+      </ul>
+      <p><strong>Not proven yet:</strong> our decoder passes its tests against adapter-style text. We have not completed a scan on a real vehicle with a real adapter. Until we do, read this section as a design, not a result.</p>
+    </section>
+
+    <section class="card" id="assistant">
+      <h2>The repair assistant: a local model on a short leash</h2>
+      <p>A language model will happily produce a torque figure that sounds right. In a repair app that is the failure to design against, so the model never answers from memory.</p>
+      <ol>
+        <li><strong>Search first.</strong> A plain keyword search finds the parts, jobs and systems that match the question, plus any trouble code typed into it.</li>
+        <li><strong>Hand the model only those pages,</strong> with the last scan and the repair log.</li>
+        <li><strong>Let it explain in plain words.</strong> That is what a model is good at.</li>
+        <li><strong>Check the answer.</strong> Any torque figure, tool size or part number in the answer that is not in the pages it was given is called out under the answer.</li>
+        <li><strong>Fall back without drama.</strong> If no model is loaded, or it is slow, a built-in text guide answers from the same pages and says that it did. Ours waits 25 seconds for a first word and 120 seconds for a whole answer.</li>
+      </ol>
+      <h3>If you give it a camera</h3>
+      <p>A model without working vision will still describe a picture it cannot see. Print a random two-digit number under each picture you send, and only treat the answer as something the model saw if it reads that number back. Otherwise label the answer as a text guide.</p>
+      <h3>Which model</h3>
+      <p>Any local model that speaks the common chat API works: llama.cpp, Ollama and vLLM all serve one. Our <a href="/tools/vram-calculator/">memory calculator</a> and <a href="/tools/llm-quant-speed-estimator/">speed estimator</a> show what fits on your machine. The assistant here is tested with a stand-in model, a stand-in camera and a stand-in microphone. A real vision model looking through a real phone camera is not tested yet.</p>
+    </section>
+
+    <section class="card" id="offline">
+      <h2>What offline means here</h2>
+      <ul>
+        <li><strong>Your own computer serves everything.</strong> The page, the 3D library, the model file and the database all come from it. We keep a local copy of three.js instead of loading it from a public server.</li>
+        <li><strong>What we checked:</strong> the page code in our app loads no file from an outside address.</li>
+        <li><strong>What we did not check:</strong> we have not run the whole app with the internet connection physically disconnected.</li>
+        <li><strong>The phone still has to reach your computer.</strong> That means at home, on your own network. No internet connection is needed for that.</li>
+        <li><strong>Web Bluetooth, the camera and the microphone need https,</strong> so the home computer needs a certificate even for private use.</li>
+        <li><strong>Never open it to the whole internet.</strong> An app that knows your vehicle and your repair log is private.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="start">
+      <h2>Where to start, in order</h2>
+      <ol>
+        <li><strong>The decoder and a demo vehicle.</strong> Pure code and tests. No hardware, and nothing can go wrong.</li>
+        <li><strong>A database for one system you really work on.</strong> Brakes are a good first one. Verify each number before you mark it verified.</li>
+        <li><strong>A 3D model made of boxes</strong> with the right names and ids. Get tapping to open the right card before anything looks good.</li>
+        <li><strong>The real model,</strong> written as a Blender script, one group of parts at a time.</li>
+        <li><strong>The text guide:</strong> search and show the matching pages. This already answers most questions.</li>
+        <li><strong>The local model last.</strong> By then it has good pages to read and a check on what it says.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="safety">
+      <h2>Safety, plainly</h2>
+      <ul>
+        <li><strong>This does not replace the factory service manual.</strong> Check every torque value for your exact vehicle before you put a wrench on it.</li>
+        <li><strong>Never work under a vehicle held up only by a jack.</strong> Use jack stands rated for the weight.</li>
+        <li><strong>Do not use the app while driving.</strong> Watch live numbers parked, or let a passenger hold the phone.</li>
+        <li><strong>Reading is safe. Writing is not a first project.</strong> Commands that change something in a vehicle's computers can cause real trouble.</li>
+        <li><strong>If the app and the manual disagree, the manual is right.</strong></li>
+      </ul>
+      <p>We are not professional mechanics and this is not repair advice.</p>
+    </section>
+
+    <section class="card" id="honest">
+      <h2>What is measured, published and not tested</h2>
+      <div class="tw"><table><thead><tr><th>Claim</th><th>Label</th><th>Where it comes from</th></tr></thead><tbody>
+        <tr><td>Model file: 451 mesh pieces and 9.4 MB before merging, 99 and 5.3 MB after</td><td><span class="tag measured">Counted in our build (2026-12-30)</span></td><td>Read out of the two GLB files</td></tr>
+        <tr><td>418 parts on 9 layers. 50 of 148 torque values verified</td><td><span class="tag measured">Counted in our build (2026-12-30)</span></td><td>Read out of the app's database</td></tr>
+        <tr><td>175 automated tests pass</td><td><span class="tag measured">Run on 2026-12-30</span></td><td>The app's own test suites, with a stand-in adapter, model, camera and microphone</td></tr>
+        <tr><td>The page code loads no file from an outside address</td><td><span class="tag measured">Checked in the code</span></td><td>A search of the page code. Not a test with the internet disconnected</td></tr>
+        <tr><td>The free starter, <a href="https://github.com/sparkoslab/spark-auto" rel="noopener">spark-auto</a>: 107 automated tests pass, three of them in a hidden browser</td><td><span class="tag measured">Run on 2026-12-30</span></td><td>Its own test suite on Python 3.11 and 3.14 on a Mac, with a simulated adapter and a stand-in for the model</td></tr>
+        <tr><td>ELM327 commands, OBD-II modes and the two formulas</td><td><span class="tag published">Published Spec</span></td><td>The public OBD-II and ELM327 references in the sources</td></tr>
+        <tr><td>Body shape, and where parts sit under the hood</td><td><span class="tag estimated">Estimated</span></td><td>Traced from photos and placed by eye</td></tr>
+        <tr><td>A scan on a real vehicle with a real adapter</td><td><span class="tag none">Not tested</span></td><td>Still to do</td></tr>
+        <tr><td>Frame rate on a real phone</td><td><span class="tag none">Not tested</span></td><td>Still to do</td></tr>
+        <tr><td>A real vision model through a real phone camera</td><td><span class="tag none">Not tested</span></td><td>Still to do</td></tr>
+        <tr><td>The iPhone wrapper app</td><td><span class="tag none">Not tested</span></td><td>Built, never installed on a phone</td></tr>
+        <tr><td>The starter with a real adapter, a real model or a real phone</td><td><span class="tag none">Not tested</span></td><td>Still to do</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="card faq" id="faq">
+      <h2>Frequently asked</h2>
+      <dl>
+        <dt>What is a local AI auto mechanic?</dt>
+        <dd>It is an app served by your own computer that shows your vehicle as a 3D model you can take apart, reads trouble codes through an OBD-II adapter, and answers repair questions with a local model that may only quote numbers from your own database.</dd>
+        <dt>Do I need a large AI model to build this?</dt>
+        <dd>No. The 3D teardown, the part database and the scanner need no AI model. The assistant is optional, and a built-in text guide answers when no model is loaded.</dd>
+        <dt>Which OBD-II adapter works with Web Bluetooth?</dt>
+        <dd>An ELM327-style adapter that uses Bluetooth Low Energy. Web Bluetooth does not talk to older classic Bluetooth adapters. We have not yet completed a scan on a real vehicle, so we do not recommend a model.</dd>
+        <dt>Does it work on an iPhone?</dt>
+        <dd>Safari on iPhone has no Web Bluetooth, so scanning from the page needs a browser app that adds it, or a native wrapper. We built a wrapper and have not installed it on a phone yet. Everything except scanning works in a normal browser.</dd>
+        <dt>Can it clear my check-engine light?</dt>
+        <dd>Ours cannot, on purpose. Clearing codes erases the freeze frame and resets the readiness monitors. The app only reads.</dd>
+        <dt>Can I trust the torque numbers?</dt>
+        <dd>Only the ones marked verified, and you should still check them in the factory service manual for your exact vehicle. In our own database most values are still marked unverified.</dd>
+        <dt>Does it work without the internet?</dt>
+        <dd>It is designed to. Your own computer serves the page, the 3D library, the model and the database, and our page code loads nothing from outside. We have not yet run it with the internet physically disconnected.</dd>
+        <dt>Can I download your app?</dt>
+        <dd>Not our own app: it is built around one vehicle and is not released. What you can download is spark-auto, our free starter on GitHub (the button near the top of this page). It has a made-up demo truck, a simulated scanner and a repair chat for any local model. It has not been tried on a real adapter yet.</dd>
+      </dl>
+    </section>
+
+    <section class="card cta">
+      <div><h2>Want a head start on the local side?</h2><p>The MCP Server Kit gives a local model a memory and safe tools in plain Python. The Field Guide has what to run on one or two DGX Sparks. The Homelab Ops Kit puts your machines' health on one page.</p></div>
+      <div class="go"><a class="buy" data-checkout-slot="gumroad-product-4" data-price="$29" href="/kits/#mcp-kit">See the MCP Server Kit, $29</a><a class="demo" data-checkout-slot="gumroad-product-1" data-price="$19" href="/kits/#field-guide">See the DGX Spark Field Guide, $19</a><a class="demo" data-checkout-slot="gumroad-product-2" data-price="$15" href="/kits/#glass-ops">See the Homelab Ops Kit, $15</a><a class="demo" data-checkout-slot="gumroad-all6-bundle" data-price="$99" href="/kits/#all6-bundle">All 6 kits, $99</a></div>
+    </section>
+
+    <section class="card" id="sources">
+      <h2>Sources and the projects named here</h2>
+      <ul>
+        <li><strong>3D:</strong> <a href="https://threejs.org/" rel="noopener">three.js</a> and its <a href="https://github.com/mrdoob/three.js" rel="noopener">source</a>, the <a href="https://docs.blender.org/api/current/" rel="noopener">Blender Python API</a>, and the <a href="https://www.khronos.org/gltf/" rel="noopener">glTF format</a> with its <a href="https://github.com/KhronosGroup/glTF" rel="noopener">specification</a>.</li>
+        <li><strong>Scanner:</strong> the <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Bluetooth_API" rel="noopener">Web Bluetooth API</a> and <a href="https://caniuse.com/web-bluetooth" rel="noopener">which browsers have it</a>, <a href="https://github.com/hbldh/bleak" rel="noopener">bleak</a> for Python, the <a href="https://en.wikipedia.org/wiki/ELM327" rel="noopener">ELM327 command set</a> and the public list of <a href="https://en.wikipedia.org/wiki/OBD-II_PIDs" rel="noopener">OBD-II modes and PIDs</a>.</li>
+        <li><strong>Models:</strong> <a href="https://github.com/ggml-org/llama.cpp" rel="noopener">llama.cpp</a>, <a href="https://ollama.com/" rel="noopener">Ollama</a> and <a href="https://github.com/vllm-project/vllm" rel="noopener">vLLM</a>.</li>
+        <li><strong>Our starter:</strong> <a href="https://github.com/sparkoslab/spark-auto" rel="noopener">spark-auto on GitHub</a>.</li>
+        <li><strong>The rest of the home setup:</strong> our <a href="/guides/local-first-ai-harness-guide/">local harness guide</a>.</li>
+      </ul>
+      <p class="note">Written December 30, 2026. Independent of every company, vehicle maker and project named here. No affiliate links. Thank you to the people who build and maintain these projects.</p>
+    </section>
+
+    <div class="next">
+      <a class="card pick" href="/guides/local-first-ai-harness-guide/"><div><h2>Next guide: the home harness</h2><p>Auto is one tool in a local setup. This is the rest of it: voice, the smart home, private memory and small safe tools.</p><span>Read the local harness guide</span></div></a>
+      <a class="card pick" href="/tools/vram-calculator/"><div><h2>Will a model fit on your machine?</h2><p>Pick a model, a format and a context length, and see the memory it needs before you download anything.</p><span>Open the memory calculator</span></div></a>
+    </div>
+
+    <footer>
+      <span><strong>Spark OS</strong> Lab</span>
+      <a href="https://x.com/sparkoslab">@sparkoslab on X</a>
+    </footer>
+  </main>
+  <script src="/kits/kits-config.js"></script>
+  <script>
+    /* When a kit's checkout link is filled in kits-config.js, its button here goes straight to checkout. Until then it opens the kit's card. */
+    (function () {
+      var cfg = window.SPARK_KITS || {};
+      document.querySelectorAll("[data-checkout-slot]").forEach(function (a) {
+        var url = String(cfg[a.getAttribute("data-checkout-slot")] || "").trim();
+        if (!/^https:\/\/\S+$/.test(url)) return;          // empty or malformed: keep the link to the kit's card
+        a.href = url; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = a.textContent.replace(/^See the /, "Buy the ");
+      });
+    })();
+  </script>
+</body>
+</html>

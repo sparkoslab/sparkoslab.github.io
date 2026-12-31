@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Local-First AI Home &amp; Agent Savings Calculator | Spark OS Lab</title>
+  <meta name="description" content="Free calculator: tick the AI, voice, camera, smart home and storage subscriptions a local setup replaces. See cash kept in 1 and 3 years and payback." />
+<!-- seo -->
+<link rel="canonical" href="https://sparkoslab.github.io/tools/local-first-savings/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Spark OS Lab" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://sparkoslab.github.io/tools/local-first-savings/" />
+<meta property="og:title" content="Local-First AI Home &amp; Agent Savings Calculator | Spark OS Lab" />
+<meta property="og:description" content="Free calculator: tick the AI, voice, camera, smart home and storage subscriptions a local setup replaces. See cash kept in 1 and 3 years and payback." />
+<meta property="og:image" content="https://sparkoslab.github.io/tools/assets/local-first-savings.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="720" />
+<meta property="og:image:alt" content="The savings calculator with subscriptions replaced, cash kept after one and three years, and payback" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@sparkoslab" />
+<meta name="twitter:title" content="Local-First AI Home &amp; Agent Savings Calculator | Spark OS Lab" />
+<meta name="twitter:description" content="Free calculator: tick the AI, voice, camera, smart home and storage subscriptions a local setup replaces. See cash kept in 1 and 3 years and payback." />
+<meta name="twitter:image" content="https://sparkoslab.github.io/tools/assets/local-first-savings.jpg" />
+<meta name="twitter:image:alt" content="The savings calculator with subscriptions replaced, cash kept after one and three years, and payback" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://sparkoslab.github.io/#org",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/",
+   "logo": "https://sparkoslab.github.io/assets/orb.png",
+   "sameAs": [
+    "https://github.com/sparkoslab",
+    "https://x.com/sparkoslab",
+    "https://www.youtube.com/@SparkOSLab",
+    "https://www.instagram.com/sparkoslab/",
+    "https://www.tiktok.com/@sparkoslab",
+    "https://www.facebook.com/SparkOSLab"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://sparkoslab.github.io/#site",
+   "url": "https://sparkoslab.github.io/",
+   "name": "Spark OS Lab",
+   "inLanguage": "en-US",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "@id": "https://sparkoslab.github.io/tools/local-first-savings/#app",
+   "url": "https://sparkoslab.github.io/tools/local-first-savings/",
+   "name": "Local-First AI Home and Agent Savings Calculator",
+   "description": "Free calculator: tick the AI, voice, camera, smart home and storage subscriptions a local setup replaces. See cash kept in 1 and 3 years and payback.",
+   "applicationCategory": "FinanceApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Requires JavaScript.",
+   "inLanguage": "en-US",
+   "image": "https://sparkoslab.github.io/tools/assets/local-first-savings.jpg",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "isRelatedTo": {
+    "@id": "https://sparkoslab.github.io/kits/#field-guide"
+   }
+  }
+ ]
+}
+</script>
+<!-- /seo -->
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="/assets/orb.png" type="image/png" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --p3-r: 20px;
+      --p3-r2: 14px;
+      --p3-spring: cubic-bezier(.22, 1, .36, 1);
+      --p3-ice: #50d7ff;
+      --p3-opal: #edf6ff;
+      --p3-txt: #f3f6fb;
+      --p3-dim: rgba(214, 224, 240, .68);
+      --p3-faint: rgba(214, 224, 240, .48);
+      --so-ok: #7dffc0;
+      --so-bad: #ff6a5a;
+      --so-line: rgba(206, 220, 244, .1);
+      --so-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Figtree", system-ui, sans-serif;
+      --so-mono: "SF Mono", ui-monospace, Menlo, monospace;
+
+      /* Spark OS Clear Liquid Glass v5 (pure black canvas + whisper-clear frosted glass, zero purple) */
+      --p3-panel: linear-gradient(180deg, rgba(228, 246, 255, .062), transparent min(20%, 24px)), rgba(205, 238, 255, .028);
+      --p3-sub: linear-gradient(180deg, rgba(228, 246, 255, .11), transparent min(20%, 10px)), rgba(205, 238, 255, .045);
+      --p3-on: linear-gradient(180deg, rgba(228, 246, 255, .17), transparent min(20%, 14px)), rgba(40, 155, 255, .20);
+      --p3-edge: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14), 0 12px 28px rgba(0, 0, 0, .55);
+      --p3-edge-sub: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14);
+      --p3-lit: inset 0 0 0 1px rgba(150, 226, 255, .44), inset 0 1px .5px rgba(255, 255, 255, .68), inset 0 -1px .5px rgba(100, 215, 255, .40), 0 0 22px -6px rgba(80, 205, 255, .45);
+      --p3-pearl: radial-gradient(circle at 34% 26%, #fff, #f2f5fb 42%, #cdd5e4 78%, #b4bed2);
+      --p3-bar: linear-gradient(90deg, rgba(20, 120, 205, .62), #62c8ff 58%, #edf6ff);
+      --p3-track: rgba(206, 220, 244, .11);
+      --p3-tip: 0 0 6px rgba(237, 246, 255, .82), 0 0 16px rgba(98, 200, 255, .56);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #000000 !important;
+      color: var(--p3-txt);
+      font-family: var(--so-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    ::selection { background: rgba(80, 215, 255, .28); color: #fff; }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 20px 68px;
+    }
+
+    /* Top Status Capsule */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge);
+      margin-bottom: 22px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--p3-dim);
+      font-variant-numeric: tabular-nums;
+    }
+    .topbar-left strong { color: var(--p3-txt); font-weight: 600; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex: none;
+    }
+    .dot.ok { background: var(--so-ok); box-shadow: 0 0 9px var(--so-ok); }
+    .dot.ice { background: var(--p3-ice); box-shadow: 0 0 9px var(--p3-ice); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--p3-opal);
+      background: var(--p3-sub);
+      box-shadow: var(--p3-edge-sub);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      transition: box-shadow .22s ease, transform .28s var(--p3-spring), background .22s ease;
+    }
+    .pill.ok { color: var(--so-ok); }
+    .pill.ice { color: var(--p3-ice); }
+    a.pill:hover { box-shadow: var(--p3-lit); transform: translateY(-1px); }
+
+    footer {
+      margin-top: 16px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge-sub);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--p3-faint);
+    }
+    footer a { color: var(--p3-opal); }
+
+    
+    .topbar-left a { display: inline-flex; align-items: center; gap: 10px; }
+    .topbar-left img { width: 26px; height: 26px; border-radius: 50%; }
+    .pill[aria-current] { background: var(--p3-on); box-shadow: var(--p3-lit); color: #fff; }
+    .lead { padding: 22px 4px 20px; max-width: 780px; }
+    .lead h1 { font-size: clamp(28px, 4.6vw, 42px); line-height: 1.1; letter-spacing: -.03em; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .lead p { font-size: 16px; line-height: 1.55; color: var(--p3-dim); }
+    .card { border-radius: var(--p3-r); background: var(--p3-panel); box-shadow: var(--p3-edge); padding: 22px 24px; margin-bottom: 18px; min-width: 0; }
+    .card h2 { font-size: 18px; letter-spacing: -.01em; color: #fff; margin-bottom: 12px; }
+    .card p, .card li { font-size: 14.5px; line-height: 1.6; color: var(--p3-dim); }
+    .card p + p { margin-top: 10px; }
+    .card strong { color: var(--p3-txt); font-weight: 600; }
+    .card p a, .card li a, .card td a { color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px; }
+    .tool { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 18px; align-items: start; }
+    .form { display: grid; gap: 14px; }
+    .form label { display: grid; gap: 6px; font-size: 13px; font-weight: 500; color: var(--p3-dim); }
+    .form small { font-size: 12px; line-height: 1.4; color: var(--p3-dim); font-weight: 400; }
+    .form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
+    input, select { width: 100%; min-height: 46px; padding: 0 14px; border: 0; border-radius: var(--p3-r2); font: inherit; font-size: 16px; color: #fff; background: var(--p3-sub); box-shadow: var(--p3-edge-sub); font-variant-numeric: tabular-nums; }
+    select { appearance: none; -webkit-appearance: none; padding-right: 34px; background: var(--p3-sub), #0b1116; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2350d7ff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; text-overflow: ellipsis; }
+    option { background: #0b1116; color: #fff; }
+    input[type=range] { padding: 0; background: none; box-shadow: none; accent-color: #50d7ff; min-height: 34px; }
+    input:focus-visible, select:focus-visible, a:focus-visible, .tw:focus-visible { outline: 2px solid var(--p3-ice); outline-offset: 2px; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stats.size { grid-template-columns: 1fr 1.35fr 1.1fr; }
+    .stat { border-radius: var(--p3-r2); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); padding: 12px 14px; min-width: 0; }
+    .stat span { display: block; font-size: 12px; color: var(--p3-dim); }
+    .stat b { display: block; font-size: 21px; line-height: 1.25; font-weight: 650; letter-spacing: -.02em; color: #fff; font-variant-numeric: tabular-nums; margin: 3px 0 2px; overflow-wrap: anywhere; }
+    .msg { border-radius: var(--p3-r2); padding: 13px 16px; font-size: 14.5px; line-height: 1.5; color: var(--p3-txt); background: var(--p3-on); box-shadow: var(--p3-edge-sub); margin-bottom: 14px; }
+    .msg.good { box-shadow: inset 3px 0 0 var(--so-ok), var(--p3-edge-sub); }
+    .msg.warn { box-shadow: inset 3px 0 0 #ffd27a, var(--p3-edge-sub); }
+    .msg.bad { box-shadow: inset 3px 0 0 var(--so-bad), var(--p3-edge-sub); }
+    .tw { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+    th { text-align: left; font-weight: 500; color: var(--p3-dim); padding: 7px 14px 7px 0; vertical-align: bottom; }
+    td { padding: 9px 14px 9px 0; border-top: 1px solid var(--so-line); color: var(--p3-opal); vertical-align: top; }
+    tr.on td { color: #fff; font-weight: 600; background: rgba(80, 215, 255, .09); }
+    .yes { color: var(--so-ok); } .no { color: #ff8d80; } .tight { color: #ffd27a; }
+    .note { font-size: 12.5px !important; line-height: 1.5; color: var(--p3-dim); margin-top: 10px; }
+    .draw svg { display: block; width: 100%; height: auto; max-height: 460px; }
+    .bar { display: flex; height: 30px; border-radius: 999px; overflow: hidden; background: var(--p3-track); margin: 4px 0 10px; }
+    .bar i { display: block; height: 100%; min-width: 0; }
+    .bar .w { background: #62c8ff; } .bar .k { background: #edf6ff; } .bar .o { background: var(--so-bad); }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--p3-dim); margin-bottom: 14px; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; }
+    .cta { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: center; background: var(--p3-on); box-shadow: var(--p3-lit); }
+    .cta .go { display: grid; gap: 10px; }
+    .buy, .demo { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 46px; padding: 6px 18px; border-radius: 999px; font-size: 14.5px; font-weight: 600; }
+    .buy { color: #04121c; background: var(--p3-pearl); }
+    .demo { color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); }
+    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .pick { display: flex; flex-direction: column; padding: 0; overflow: hidden; margin: 0; transition: box-shadow .22s ease; }
+    .pick:hover { box-shadow: var(--p3-lit); }
+    .pick img { display: block; width: 100%; height: auto; }
+    .pick div { padding: 18px 20px 20px; }
+    .pick h2 { margin-bottom: 6px; }
+    .pick span { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--p3-ice); }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 860px) { .tool, .cta, .grid3 { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 760px) {
+      .card { padding: 18px 16px; }
+      .pick { padding: 0; }
+      .stats, .stats.size { grid-template-columns: 1fr 1fr; }
+      .stats.size .stat:nth-child(2) { grid-column: 1 / -1; order: -1; }
+      .topbar { border-radius: var(--p3-r); }
+      .topbar .pill, .topbar-left a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
+      footer { border-radius: var(--p3-r2); }
+      .matrix table { min-width: 860px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    .form fieldset { border: 0; display: grid; gap: 14px; min-width: 0; padding-bottom: 8px; }
+    .form [hidden], [hidden].card { display: none; }
+    .form details { border-top: 1px solid var(--so-line); padding-top: 4px; }
+    .form summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--p3-ice); list-style: none; }
+    .form summary::-webkit-details-marker { display: none; }
+    .form summary::after { content: "+"; margin-left: auto; font-size: 18px; } .form details[open] summary::after { content: "\2212"; }
+    .form summary:focus-visible, button:focus-visible { outline: 2px solid var(--p3-ice); outline-offset: 2px; }
+    .form small:empty { display: none; }
+    button.demo { width: 100%; border: 0; font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; }
+    .formula { display: block; font-family: var(--so-mono); font-size: 13.5px; line-height: 1.6; color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); border-radius: var(--p3-r2); padding: 13px 16px; margin: 10px 0; overflow-x: auto; white-space: pre; }
+    #all td { white-space: nowrap; } #all td:nth-child(3) { white-space: normal; min-width: 150px; }
+    .subs { display: grid; gap: 12px; }
+    .subs > p { font-size: 13px; font-weight: 500; color: var(--p3-dim); }
+    .sub { display: grid; grid-template-columns: minmax(0, 1fr) 104px; gap: 6px 10px; align-items: center; }
+    .sub small { grid-column: 1 / -1; }
+    .form .sub .tick { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; color: var(--p3-txt); cursor: pointer; }
+    .sub input[type=checkbox] { width: 22px; height: 22px; min-height: 22px; flex: none; padding: 0; accent-color: #50d7ff; box-shadow: none; background: none; cursor: pointer; }
+    .sub input:disabled { opacity: .45; }
+    .tag { display: inline-block; font-size: 11.5px; font-weight: 600; letter-spacing: .02em; padding: 2px 9px; border-radius: 999px; color: #04121c; background: #ffd27a; white-space: nowrap; }
+    .tag.pub { background: #9be7b4; }
+    .wide table { min-width: 680px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="topbar" aria-label="Main">
+      <div class="topbar-left"><a href="/"><img src="/assets/orb.png" alt="" width="26" height="26" /><strong>Spark OS Lab</strong></a></div>
+      <div class="topbar-right">
+        <a class="pill" href="/">Leaderboard</a>
+        <a class="pill" href="/tools/">Tools</a>
+        <a class="pill" href="/kits/">Kits</a>
+      </div>
+    </nav>
+
+    <header class="lead">
+      <h1>Local-First AI Home &amp; Agent Savings Calculator</h1>
+      <p>How much stays in your pocket when one machine at home does the work of your cloud subscriptions? Tick the plans you would cancel and pick a machine. You get the cash kept after one year and after three, the power bill, and which machine pays for itself first. Free, no sign-up, and it runs in this page.</p>
+    </header>
+    <div class="tool">
+      <form class="card form" id="f" autocomplete="off">
+        <div class="subs" role="group" aria-label="Subscriptions to replace"><p>Subscriptions you would cancel, $ a month</p><div class="subs" id="subs"></div></div>
+        <label>Local machine <select id="box"></select><small id="boxnote"></small></label>
+        <label>Memory to replace your AI plan <select id="aineed"></select><small>Our rule of thumb is a 128 GB machine, the class we ran a 95B model on. Pick less if small models already do your work.</small></label>
+        <div class="two"><label>Busy hours a day <input id="hours" type="number" inputmode="decimal" min="0" max="24" step="any" /></label><label>Electricity, $ per kWh <input id="rate" type="number" inputmode="decimal" min="0" step="any" /></label></div>
+        <label>Other gear you buy, $ <input id="extra" type="number" inputmode="decimal" min="0" step="any" /><small>Drives for your files, cameras that record at home, a smart home radio, a car reader. Counted once, with the machine.</small></label>
+        <details id="more">
+          <summary>Machine price, memory and watts</summary>
+          <fieldset>
+            <div class="two"><label>Machine price, $ <input id="price" type="number" inputmode="decimal" min="0" step="any" /></label><label>Memory, GB <input id="mem" type="number" inputmode="decimal" min="0" step="any" /></label></div>
+            <div class="two"><label>Idle, watts <input id="idle" type="number" inputmode="decimal" min="0" step="any" /></label><label>Under load, watts <input id="load" type="number" inputmode="decimal" min="0" step="any" /></label></div>
+          </fieldset>
+        </details>
+        <button class="demo" type="button" id="copy">Copy link to this setup</button>
+        <label id="linkbox" hidden>Link to this setup <input id="link" type="text" readonly /></label>
+      </form>
+      <div>
+        <section class="card" aria-label="Result">
+          <h2>What you keep</h2>
+          <div id="out" aria-live="polite"></div>
+        </section>
+        <section class="card" aria-label="Every machine">
+          <h2>Every machine against your subscriptions</h2>
+          <div class="tw" id="all" tabindex="0" role="region" aria-label="Comparison of five machines"></div>
+          <p class="note">Same subscriptions, busy hours, electricity rate and other gear for all. Kept means subscriptions replaced, minus power, minus the machine and the gear. A minus sign means it has not paid for itself yet. Payback past 36 months is shown in yellow.</p>
+        </section>
+      </div>
+    </div>
+    <section class="card cta">
+      <div><h2>Want a head start on the local side?</h2><p>The Field Guide has what to run on one or two DGX Sparks, and 8 launch scripts. The Glass UI and Homelab Ops kit puts your machines' health on one page. The MCP Server Kit gives a local agent safe tools to work with.</p></div>
+      <div class="go"><a class="buy" data-checkout-slot="gumroad-product-1" data-price="$19" href="/kits/#field-guide">See the DGX Spark Field Guide, $19</a><a class="demo" data-checkout-slot="gumroad-product-2" data-price="$15" href="/kits/#glass-ops">See the Homelab Ops Kit, $15</a><a class="demo" data-checkout-slot="gumroad-product-4" data-price="$29" href="/kits/#mcp-kit">See the MCP Server Kit, $29</a><a class="demo" data-checkout-slot="gumroad-all6-bundle" data-price="$99" href="/kits/#all6-bundle">All 6 kits, $99</a></div>
+    </section>
+    <section class="card">
+      <h2>How the numbers work</h2>
+      <span class="formula">replaced a month = the ticked subscriptions this machine can stand in for
+power a month    = (load watts x busy hours + idle watts x other hours) / 1,000
+                   x 365 / 12 x price per kWh
+kept a month     = replaced - power
+kept, year 1     = kept a month x 12 - machine price - other gear
+kept, 3 years    = kept a month x 36 - machine price - other gear
+payback          = (machine price + other gear) / kept a month</span>
+      <p><strong>What this is.</strong> Spark OS is the local setup we are building in public: one always-on machine that runs open models, the cameras, the smart home and the car tools, with one clean app on top. This page does the money side for any setup like it. The <a href="/guides/local-first-ai-harness-guide/">local-first AI at home guide</a> walks through each job and what replaces it, and the <a href="https://github.com/sparkoslab/spark-recipes/tree/main/build-your-own-spark-os" rel="noopener">Build Your Own Spark OS</a> recipe has the steps.</p>
+      <p><strong>The honest part.</strong> A local model is not the same model as the plan you cancel. Small machines run small models, so the calculator leaves the AI plan in your bill unless the machine has the memory you pick. Cameras, the smart home, the car reader and your files need no large model, so any always-on computer is counted for those. Try the local version next to the paid one before you cancel anything.</p>
+      <p><strong>Left out:</strong> your setup time, resale value, sales tax, repairs, and backups kept outside your home. Annual plans cost less per month than the prices here.</p>
+      <p>Blank, negative or unreadable boxes go back to their starting value, so you always get an answer.</p>
+    </section>
+    <section class="card">
+      <h2>Starting prices for each subscription</h2>
+      <div class="tw wide"><table><thead><tr><th>Subscription</th><th>Starts at</th><th>Ticked to start</th><th>Machine it needs</th><th>Where the price comes from</th></tr></thead><tbody><tr><td>Top AI chat plan</td><td>$200.00</td><td>Yes</td><td>128 GB, our rule of thumb</td><td>Claude Ultra is $200 a month. ChatGPT Pro starts at $100.</td></tr><tr><td>Cloud voice and text to speech</td><td>$22.00</td><td>Yes</td><td>Any always-on computer</td><td>ElevenLabs Creator is $22 a month. Pro is $99.</td></tr><tr><td>Security camera cloud plan</td><td>$9.99</td><td>Yes</td><td>Any always-on computer</td><td>Ring Multi is $9.99 a month and Ring Pro is $19.99. Google Home Premium is $10 or $20.</td></tr><tr><td>Smart home cloud plan</td><td>$6.50</td><td>Yes</td><td>Any always-on computer</td><td>Home Assistant Cloud is $6.50 a month.</td></tr><tr><td>Car diagnostics app</td><td>$10.00</td><td>No</td><td>Any always-on computer</td><td><span class="tag">Placeholder</span> We found no single price to quote, so type what your app charges.</td></tr><tr><td>Cloud storage, 2 TB</td><td>$9.99</td><td>Yes</td><td>Any always-on computer</td><td>iCloud+ and Google both charge $9.99 a month for 2 TB.</td></tr><tr><td>Anything else you would cancel</td><td>$0.00</td><td>No</td><td>Any always-on computer</td><td><span class="tag">Placeholder</span> Type a monthly amount.</td></tr></tbody></table></div>
+      <p class="note">List prices for monthly billing, read on December 30, 2026. Type what is on your own bill.</p>
+    </section>
+    <section class="card">
+      <h2>Starting numbers for each machine</h2>
+      <div class="tw wide"><table><thead><tr><th>Machine</th><th>Price</th><th>Memory</th><th>Idle</th><th>Load</th><th>Power, a month</th><th>Replaces to start</th><th>Kept, 3 years</th></tr></thead><tbody><tr><td>A computer you already own, 16 GB</td><td>$0</td><td>16 GB</td><td>4 W</td><td>65 W</td><td>$1.06</td><td>$48.48 a month</td><td>$1,707</td></tr><tr><td>Mac mini M4, 16 GB</td><td>$599</td><td>16 GB</td><td>4 W</td><td>65 W</td><td>$1.06</td><td>$48.48 a month</td><td>$1,108</td></tr><tr><td>Mac mini M4 Pro, 24 GB</td><td>$1,399</td><td>24 GB</td><td>5 W</td><td>140 W</td><td>$1.90</td><td>$48.48 a month</td><td>$278</td></tr><tr><td>1x DGX Spark, 128 GB</td><td>$6,950</td><td>128 GB</td><td>25 W</td><td>160 W</td><td>$4.23</td><td>$248.48 a month</td><td>$1,843</td></tr><tr><td>2x DGX Spark, 256 GB</td><td>$13,900</td><td>256 GB</td><td>74 W</td><td>320 W</td><td>$11.04</td><td>$248.48 a month</td><td>-$5,352</td></tr></tbody></table></div>
+      <p class="note">Power is at 2 busy hours a day and $0.16 per kWh. Watts and prices are the ones in our <a href="/tools/ai-server-power-cost-calculator/">power cost calculator</a>, with sources in <a href="/guides/home-ai-server-power-cost-guide/#sources">its guide</a>. Mac prices are 2024 launch prices and newer Macs have replaced them.</p>
+    </section>
+    <section class="card" id="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><strong>AI plans:</strong> <a href="https://claude.com/pricing" rel="noopener">Claude</a> and <a href="https://chatgpt.com/pricing" rel="noopener">ChatGPT</a>.</li>
+        <li><strong>Voice:</strong> <a href="https://elevenlabs.io/pricing" rel="noopener">ElevenLabs plans</a>.</li>
+        <li><strong>Cameras:</strong> <a href="https://ring.com/plans" rel="noopener">Ring plans</a> and <a href="https://store.google.com/us/product/google_home_premium" rel="noopener">Google Home Premium</a>.</li>
+        <li><strong>Smart home:</strong> <a href="https://www.nabucasa.com/pricing/" rel="noopener">Home Assistant Cloud</a>.</li>
+        <li><strong>Storage:</strong> <a href="https://support.apple.com/en-us/108047" rel="noopener">iCloud+</a> and <a href="https://one.google.com/about/plans" rel="noopener">Google storage plans</a>.</li>
+      </ul>
+      <p class="note">Read on December 30, 2026. Independent of Apple, NVIDIA and every service named here. No affiliate links.</p>
+    </section>
+    <section class="card">
+      <h2>Guides that go with this calculator</h2>
+      <p>The <a href="/guides/local-first-ai-harness-guide/">local-first AI at home guide</a> covers local voice, the smart home, private memory and your own small tools, with the honest catches. For a live voice that also sees, the <a href="/guides/minicpm-o-5-5-dgx-spark-full-duplex-voice-vision-guide/">measured MiniCPM-o 5.5 guide</a> has our real memory and step times on a DGX Spark.</p>
+    </section>
+    <section class="card">
+      <h2>More calculators</h2>
+      <p>To see whether a live voice and camera model fits your machine, use the <a href="/tools/omni-voice-vision-calculator/">voice and vision calculator</a>. To price the cloud side by the token, use the <a href="/tools/local-vs-api-breakeven.html">break-even calculator</a>. For the cost of leaving a machine on all day, use the <a href="/tools/ai-server-power-cost-calculator/">power cost calculator</a>.</p>
+    </section>
+
+    <footer>
+      <span><strong>Spark OS</strong> Lab</span>
+      <a href="https://x.com/sparkoslab">@sparkoslab on X</a>
+    </footer>
+    <noscript><p class="msg warn">This calculator needs JavaScript. The tables on this page work without it.</p></noscript>
+  <script>
+/* What you keep when a local setup replaces cloud subscriptions: cash after 1 and 3 years, and which machine pays for itself first.
+   Pure functions, no page access: the tests run this same code in Node.
+   Subscription prices are list prices read on Dec 30, 2026. Watts and hardware prices are the ones in our power cost calculator. Every number can be changed on the page. */
+var SAVE = (function () {
+  var DAYS = 365 / 12;
+  /* price = dollars a month. on = ticked to start. need = GB of memory the local replacement needs: 16 means any always-on computer. placeholder = no list price found */
+  var SUBS = [
+    { id: "ai", short: "AI plan", name: "Top AI chat plan", price: 200, on: true, need: 128, note: "Claude Ultra is $200 a month. ChatGPT Pro starts at $100." },
+    { id: "voice", short: "cloud voice", name: "Cloud voice and text to speech", price: 22, on: true, need: 16, note: "ElevenLabs Creator is $22 a month. Pro is $99." },
+    { id: "cams", short: "camera plan", name: "Security camera cloud plan", price: 9.99, on: true, need: 16, note: "Ring Multi is $9.99 a month and Ring Pro is $19.99. Google Home Premium is $10 or $20." },
+    { id: "hub", short: "smart home plan", name: "Smart home cloud plan", price: 6.5, on: true, need: 16, note: "Home Assistant Cloud is $6.50 a month." },
+    { id: "car", short: "car app", name: "Car diagnostics app", price: 10, on: false, need: 16, placeholder: true, note: "Placeholder. We found no single price to quote, so type what your app charges." },
+    { id: "storage", short: "cloud storage", name: "Cloud storage, 2 TB", price: 9.99, on: true, need: 16, note: "iCloud+ and Google both charge $9.99 a month for 2 TB." },
+    { id: "other", short: "the rest", name: "Anything else you would cancel", price: 0, on: false, need: 16, placeholder: true, note: "Type a monthly amount." }
+  ];
+  /* mem = GB of memory. idle and load = watts for the whole machine */
+  var BOXES = [
+    { id: "own", name: "A computer you already own, 16 GB", price: 0, mem: 16, idle: 4, load: 65, note: "Nothing to buy. We use a Mac mini M4's watts as a stand-in, so type your own." },
+    { id: "mac16", name: "Mac mini M4, 16 GB", price: 599, mem: 16, idle: 4, load: 65, note: "Apple's watts and its 2024 launch price." },
+    { id: "mac24", name: "Mac mini M4 Pro, 24 GB", price: 1399, mem: 24, idle: 5, load: 140, note: "Apple's watts and its 2024 launch price." },
+    { id: "dgx1", name: "1x DGX Spark, 128 GB", price: 6950, mem: 128, idle: 25, load: 160, note: "A reviewer's watts at the wall." },
+    { id: "dgx2", name: "2x DGX Spark, 256 GB", price: 13900, mem: 256, idle: 74, load: 320, note: "A reviewer's watts at the wall, doubled." },
+    { id: "custom", name: "Custom hardware", price: 3000, mem: 64, idle: 30, load: 200, note: "Placeholders. Type your own price, memory and watts." }
+  ];
+  var NEEDS = [128, 64, 24, 16];             /* choices for the memory that replaces the AI plan */
+  var DEFAULTS = { box: "mac16", hours: 2, rate: 0.16, extra: 0, aineed: 128 };
+  var HWBOX = ["price", "mem", "idle", "load"], BOX = ["hours", "rate", "extra"];
+  var BIG = 1e12, TINY = 1e-6;               /* only keep the arithmetic inside what a JavaScript number can hold */
+
+  function find(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
+  /* a blank, negative or unreadable box falls back to its starting value, so there is always an answer */
+  function num(v, back, zeroOk) {
+    if (v === null || v === undefined || String(v).trim() === "") return back;
+    v = Number(v);
+    return v !== v || v < 0 || (v === 0 && !zeroOk) ? back : v === 0 ? 0 : Math.max(TINY, Math.min(v, BIG));
+  }
+  /* o.on = { id: true or false }, o.sub = { id: dollars a month } */
+  function id(v) { return v && v.id ? v.id : v; }             /* a pick may arrive as its id or as the preset itself */
+  function inputs(o) {
+    var b = find(BOXES, id(o.box)) || find(BOXES, DEFAULTS.box), x = { box: b, on: {}, sub: {} }, on = o.on || {}, sub = o.sub || {};
+    HWBOX.forEach(function (k) { x[k] = num(o[k], b[k], k !== "mem"); });
+    BOX.forEach(function (k) { x[k] = num(o[k], DEFAULTS[k], true); });
+    x.hours = Math.min(24, x.hours);         /* a day has 24 hours */
+    x.aineed = NEEDS.indexOf(Number(o.aineed)) >= 0 ? Number(o.aineed) : DEFAULTS.aineed;
+    SUBS.forEach(function (s) { x.on[s.id] = on[s.id] === undefined ? s.on : on[s.id] === true || on[s.id] === "1" || on[s.id] === "true"; x.sub[s.id] = num(sub[s.id], s.price, true); });
+    return x;
+  }
+  function need(x, s) { return s.id === "ai" ? x.aineed : s.need; }
+  /* one machine against the ticked subscriptions */
+  function one(x, price, mem, idle, load) {
+    var covered = 0, skipped = [], count = 0;
+    SUBS.forEach(function (s) {
+      if (!x.on[s.id] || x.sub[s.id] === 0) return;
+      if (need(x, s) <= mem) { covered += x.sub[s.id]; count++; } else skipped.push(s);
+    });
+    var kwh = (load * x.hours + idle * (24 - x.hours)) / 1000 * DAYS, power = kwh * x.rate, kept = covered - power, cost = price + x.extra;
+    var months = kept > 0 ? cost / kept : null;
+    return { covered: covered, count: count, skipped: skipped, kwh: kwh, power: power, kept: kept, cost: cost, months: months,
+             year1: kept * 12 - cost, year3: kept * 36 - cost, state: months === null ? "never" : months > 36 ? "late" : "yes" };
+  }
+  function total(x) { var t = 0; SUBS.forEach(function (s) { if (x.on[s.id]) t += x.sub[s.id]; }); return t; }
+  function plan(o) {
+    var x = inputs(o), p = one(x, x.price, x.mem, x.idle, x.load);
+    p.x = x; p.total = total(x);
+    return p;
+  }
+  /* every preset with its own price, memory and watts, against the same subscriptions */
+  function table(o) {
+    var x = inputs(o);
+    return BOXES.filter(function (b) { return b.id !== "custom"; }).map(function (b) { var p = one(x, b.price, b.mem, b.idle, b.load); p.box = b; return p; });
+  }
+  /* fastest = the machine you would buy that pays for itself first. most = the machine with the most cash kept after 3 years */
+  function winners(o) {
+    var rows = table(o), fastest = null, most = null;
+    rows.forEach(function (r) {
+      if (r.box.price > 0 && r.months !== null && (!fastest || r.months < fastest.months)) fastest = r;
+      if (!most || r.year3 > most.year3) most = r;
+    });
+    return { rows: rows, fastest: fastest, most: most && most.year3 > 0 ? most : null };
+  }
+  function edited(x) { return x.box.id === "custom" || HWBOX.some(function (k) { return x[k] !== x.box[k]; }); }
+  /* shareable link: the machine, plus anything changed from its starting value. A subscription is written as its price, or "off" */
+  function encode(o) {
+    var x = inputs(o), out = ["box=" + x.box.id];
+    SUBS.forEach(function (s) {
+      if (!x.on[s.id]) { if (s.on) out.push(s.id + "=off"); }
+      else if (!s.on || x.sub[s.id] !== s.price) out.push(s.id + "=" + x.sub[s.id]);
+    });
+    HWBOX.forEach(function (k) { if (x[k] !== x.box[k]) out.push(k + "=" + x[k]); });
+    BOX.forEach(function (k) { if (x[k] !== DEFAULTS[k]) out.push(k + "=" + x[k]); });
+    if (x.aineed !== DEFAULTS.aineed) out.push("aineed=" + x.aineed);
+    return out.join("&");
+  }
+  function decode(s) {
+    var o = { on: {}, sub: {} };
+    String(s || "").replace(/^[#?]/, "").split("&").forEach(function (p) {
+      var i = p.indexOf("="), k = p.slice(0, i), v = p.slice(i + 1);
+      if (i <= 0) return;
+      if (find(SUBS, k)) { if (v === "off") o.on[k] = false; else { o.on[k] = true; o.sub[k] = v; } }
+      else if (k === "box" || k === "aineed" || HWBOX.indexOf(k) >= 0 || BOX.indexOf(k) >= 0) o[k] = v;
+    });
+    return inputs(o);
+  }
+  return { DAYS: DAYS, SUBS: SUBS, BOXES: BOXES, NEEDS: NEEDS, DEFAULTS: DEFAULTS, HWBOX: HWBOX, BOX: BOX, find: find, inputs: inputs, need: need, one: one, total: total,
+           plan: plan, table: table, winners: winners, edited: edited, encode: encode, decode: decode };
+})();
+if (typeof module !== "undefined") module.exports = SAVE;
+  </script>
+  <script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function big(v, d) { return v >= 1e9 ? v.toExponential(1) : v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  function usd(v, d) { return (v < 0 ? "-$" : "$") + big(Math.abs(v), d === undefined ? (Math.abs(v) < 1000 ? 2 : 0) : d); }
+  function time(m) { return m === null ? "Never" : m === 0 ? "Right away" : m < 1 ? "Under 1 month" : m < 100 ? m.toFixed(1) + " months" : m < 1200 ? (m / 12).toFixed(0) + " years" : "100+ years"; }
+  function stat(label, value, small) { return '<div class="stat"><span>' + label + "</span><b>" + value + "</b><span>" + small + "</span></div>"; }
+  function names(list) { return list.map(function (s) { return s.short; }).join(", "); }
+  var TINT = { yes: "yes", late: "tight", never: "no" };
+  SAVE.BOXES.forEach(function (b) { $("box").add(new Option(b.name, b.id)); });
+  SAVE.NEEDS.forEach(function (n) { $("aineed").add(new Option(n === 16 ? "Any machine, 16 GB and up" : n + " GB and up", n)); });
+  $("subs").innerHTML = SAVE.SUBS.map(function (s) {
+    return '<div class="sub"><label class="tick"><input type="checkbox" id="on_' + s.id + '" /><span>' + s.name + '</span></label><input id="p_' + s.id + '" type="number" inputmode="decimal" min="0" step="any" aria-label="' + s.name + ', dollars a month" /><small>' + s.note + "</small></div>";
+  }).join("");
+
+  function put(x) {      /* a full setup onto the form, from the start values or a shared link */
+    $("box").value = x.box.id; $("aineed").value = x.aineed;
+    SAVE.HWBOX.concat(SAVE.BOX).forEach(function (k) { $(k).value = x[k]; });
+    SAVE.SUBS.forEach(function (s) { $("on_" + s.id).checked = x.on[s.id]; $("p_" + s.id).value = x.sub[s.id]; });
+  }
+  function read() {
+    var o = { box: $("box").value, aineed: $("aineed").value, on: {}, sub: {} };
+    SAVE.HWBOX.concat(SAVE.BOX).forEach(function (k) { o[k] = $(k).value; });
+    SAVE.SUBS.forEach(function (s) { o.on[s.id] = $("on_" + s.id).checked; o.sub[s.id] = $("p_" + s.id).value; });
+    return o;
+  }
+  function verdict(p) {
+    var x = p.x, skip = p.skipped.length ? " " + (p.skipped.length === 1 && p.skipped[0].id === "ai" ? "The AI plan stays in your bill: we plan on " + x.aineed + " GB to replace it and this machine has " + big(x.mem, 0) + " GB." : "Still left in your bill: " + names(p.skipped) + ".") : "";
+    if (p.total === 0) return ["warn", "<strong>Tick at least one subscription.</strong> Then type what you really pay for it."];
+    if (p.covered === 0) return ["bad", "<strong>This machine replaces none of them.</strong>" + skip];
+    if (p.kept <= 0) return ["bad", "<strong>Nothing to keep.</strong> Power costs " + usd(p.power) + " a month and the subscriptions it replaces cost " + usd(p.covered) + "."];
+    if (p.state === "late") return ["warn", "<strong>It takes " + time(p.months).toLowerCase() + " to pay for itself,</strong> which is longer than three years. You keep " + usd(p.kept) + " a month after power." + skip];
+    return [p.skipped.length ? "warn" : "good", "<strong>You keep " + usd(p.year3, 0) + " over three years,</strong> after " + usd(p.cost, 0) + " of hardware and the power bill. " + (p.year1 < 0 ? "The first year ends " + usd(-p.year1, 0) + " short, because the hardware is paid for up front." : "The first year alone keeps " + usd(p.year1, 0) + ".") + skip];
+  }
+  function best(w) {
+    var s = "";
+    if (w.fastest) s += "<strong>Fastest payback:</strong> " + w.fastest.box.name + ", in " + time(w.fastest.months).toLowerCase() + ". ";
+    if (w.most) s += "<strong>Most cash kept after 3 years:</strong> " + w.most.box.name + ", " + usd(w.most.year3, 0) + ".";
+    return s || "No machine in the list pays for itself at these settings.";
+  }
+  function row(r, name, on) {
+    return "<tr" + (on ? ' class="on"' : "") + "><td>" + name + "</td><td>" + usd(r.covered) + "</td><td>" + (r.skipped.length ? names(r.skipped).replace(/^./, function (c) { return c.toUpperCase(); }) : "Nothing") + "</td><td>" + usd(r.power) + "</td><td>" + usd(r.year1, 0) + "</td><td>" + usd(r.year3, 0) +
+      '</td><td class="' + TINT[r.state] + '">' + time(r.months) + "</td></tr>";
+  }
+  function run() {
+    var o = read(), p = SAVE.plan(o), x = p.x, v = verdict(p), w = SAVE.winners(o), own = SAVE.edited(x);
+    $("boxnote").textContent = x.box.note;
+    SAVE.SUBS.forEach(function (s) { $("p_" + s.id).disabled = !x.on[s.id]; });
+    $("out").innerHTML = '<div class="msg ' + v[0] + '">' + v[1] + '</div><div class="stats">' +
+      stat("Subscriptions ticked", usd(p.total), "a month, " + usd(p.total * 12, 0) + " a year") +
+      stat("This machine replaces", usd(p.covered), "a month, " + p.count + (p.count === 1 ? " plan" : " plans")) +
+      stat("Electricity", usd(p.power), "a month, on all day") +
+      stat("Cash kept, year 1", usd(p.year1, 0), "after " + usd(p.cost, 0) + " of hardware") +
+      stat("Cash kept, 3 years", usd(p.year3, 0), usd(p.kept) + " a month after power") +
+      stat("Payback", time(p.months), p.months === null ? "at these settings" : "on " + usd(p.cost, 0)) + "</div><p>" + best(w) + "</p>";
+    $("all").innerHTML = "<table><thead><tr><th>Machine</th><th>Replaces, a month</th><th>Left in your bill</th><th>Power, a month</th><th>Kept, year 1</th><th>Kept, 3 years</th><th>Payback</th></tr></thead><tbody>" +
+      (own ? row(p, "Your numbers", true) : "") + w.rows.map(function (r) { return row(r, r.box.name, !own && r.box.id === x.box.id); }).join("") + "</tbody></table>";
+  }
+  function link() { return location.href.split("#")[0] + "#" + SAVE.encode(read()); }
+  $("box").addEventListener("input", function () { var b = SAVE.find(SAVE.BOXES, $("box").value); SAVE.HWBOX.forEach(function (k) { $(k).value = b[k]; }); if (b.id === "custom") $("more").open = true; });
+  $("f").addEventListener("input", function () { run(); $("linkbox").hidden = true; $("copy").textContent = "Copy link to this setup"; try { history.replaceState(null, "", "#" + SAVE.encode(read())); } catch (e) { /* opened as a local file */ } });
+  $("f").addEventListener("submit", function (e) { e.preventDefault(); });
+  $("copy").addEventListener("click", function () {
+    function show() { $("linkbox").hidden = false; $("link").value = link(); $("link").focus(); $("link").select(); }
+    if (!navigator.clipboard) return show();
+    navigator.clipboard.writeText(link()).then(function () { $("copy").textContent = "Link copied"; }, show);
+  });
+  function load() { put(SAVE.decode(location.hash)); run(); }
+  window.addEventListener("hashchange", load);
+  load();
+})();
+  </script>
+  </main>
+  <script src="/kits/kits-config.js"></script>
+  <script>
+    /* When a kit's checkout link is filled in kits-config.js, its button here goes straight to checkout. Until then it opens the kit's card. */
+    (function () {
+      var cfg = window.SPARK_KITS || {};
+      document.querySelectorAll("[data-checkout-slot]").forEach(function (a) {
+        var url = String(cfg[a.getAttribute("data-checkout-slot")] || "").trim();
+        if (!/^https:\/\/\S+$/.test(url)) return;          // empty or malformed: keep the link to the kit's card
+        a.href = url; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = a.textContent.replace(/^See the /, "Buy the ");
+      });
+    })();
+  </script>
+</body>
+</html>

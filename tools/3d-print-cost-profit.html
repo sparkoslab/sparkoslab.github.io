@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>3D Print Cost, Failure Rate &amp; Profit Calculator | Spark OS Lab</title>
+  <meta name="description" content="Free 3D printing cost calculator: filament, AMS purge waste, failed prints, power, wear, your time and Etsy or eBay fees. Get landed cost, price and profit." />
+<!-- seo -->
+<link rel="canonical" href="https://sparkoslab.github.io/tools/3d-print-cost-profit.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Spark OS Lab" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://sparkoslab.github.io/tools/3d-print-cost-profit.html" />
+<meta property="og:title" content="3D Print Cost, Failure Rate &amp; Profit Calculator | Spark OS Lab" />
+<meta property="og:description" content="Free 3D printing cost calculator: filament, AMS purge waste, failed prints, power, wear, your time and Etsy or eBay fees. Get landed cost, price and profit." />
+<meta property="og:image" content="https://sparkoslab.github.io/tools/assets/3d-print-cost-profit.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="720" />
+<meta property="og:image:alt" content="The 3D print calculator with net profit, landed cost and suggested prices" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@sparkoslab" />
+<meta name="twitter:title" content="3D Print Cost, Failure Rate &amp; Profit Calculator | Spark OS Lab" />
+<meta name="twitter:description" content="Free 3D printing cost calculator: filament, AMS purge waste, failed prints, power, wear, your time and Etsy or eBay fees. Get landed cost, price and profit." />
+<meta name="twitter:image" content="https://sparkoslab.github.io/tools/assets/3d-print-cost-profit.jpg" />
+<meta name="twitter:image:alt" content="The 3D print calculator with net profit, landed cost and suggested prices" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://sparkoslab.github.io/#org",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/",
+   "logo": "https://sparkoslab.github.io/assets/orb.png",
+   "sameAs": [
+    "https://github.com/sparkoslab",
+    "https://x.com/sparkoslab",
+    "https://www.youtube.com/@SparkOSLab",
+    "https://www.instagram.com/sparkoslab/",
+    "https://www.tiktok.com/@sparkoslab",
+    "https://www.facebook.com/SparkOSLab"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://sparkoslab.github.io/#site",
+   "url": "https://sparkoslab.github.io/",
+   "name": "Spark OS Lab",
+   "inLanguage": "en-US",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "@id": "https://sparkoslab.github.io/tools/3d-print-cost-profit.html#app",
+   "url": "https://sparkoslab.github.io/tools/3d-print-cost-profit.html",
+   "name": "3D Print Cost, Failure Rate and Profit Calculator",
+   "description": "Free 3D printing cost calculator: filament, AMS purge waste, failed prints, power, wear, your time and Etsy or eBay fees. Get landed cost, price and profit.",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Requires JavaScript.",
+   "inLanguage": "en-US",
+   "image": "https://sparkoslab.github.io/tools/assets/3d-print-cost-profit.jpg",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "isRelatedTo": {
+    "@id": "https://sparkoslab.github.io/kits/#all6-bundle"
+   }
+  }
+ ]
+}
+</script>
+<!-- /seo -->
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="/assets/orb.png" type="image/png" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --p3-r: 20px;
+      --p3-r2: 14px;
+      --p3-spring: cubic-bezier(.22, 1, .36, 1);
+      --p3-ice: #50d7ff;
+      --p3-opal: #edf6ff;
+      --p3-txt: #f3f6fb;
+      --p3-dim: rgba(214, 224, 240, .68);
+      --p3-faint: rgba(214, 224, 240, .48);
+      --so-ok: #7dffc0;
+      --so-bad: #ff6a5a;
+      --so-line: rgba(206, 220, 244, .1);
+      --so-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Figtree", system-ui, sans-serif;
+      --so-mono: "SF Mono", ui-monospace, Menlo, monospace;
+
+      /* Spark OS Clear Liquid Glass v5 (pure black canvas + whisper-clear frosted glass, zero purple) */
+      --p3-panel: linear-gradient(180deg, rgba(228, 246, 255, .062), transparent min(20%, 24px)), rgba(205, 238, 255, .028);
+      --p3-sub: linear-gradient(180deg, rgba(228, 246, 255, .11), transparent min(20%, 10px)), rgba(205, 238, 255, .045);
+      --p3-on: linear-gradient(180deg, rgba(228, 246, 255, .17), transparent min(20%, 14px)), rgba(40, 155, 255, .20);
+      --p3-edge: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14), 0 12px 28px rgba(0, 0, 0, .55);
+      --p3-edge-sub: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14);
+      --p3-lit: inset 0 0 0 1px rgba(150, 226, 255, .44), inset 0 1px .5px rgba(255, 255, 255, .68), inset 0 -1px .5px rgba(100, 215, 255, .40), 0 0 22px -6px rgba(80, 205, 255, .45);
+      --p3-pearl: radial-gradient(circle at 34% 26%, #fff, #f2f5fb 42%, #cdd5e4 78%, #b4bed2);
+      --p3-bar: linear-gradient(90deg, rgba(20, 120, 205, .62), #62c8ff 58%, #edf6ff);
+      --p3-track: rgba(206, 220, 244, .11);
+      --p3-tip: 0 0 6px rgba(237, 246, 255, .82), 0 0 16px rgba(98, 200, 255, .56);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #000000 !important;
+      color: var(--p3-txt);
+      font-family: var(--so-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    ::selection { background: rgba(80, 215, 255, .28); color: #fff; }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 20px 68px;
+    }
+
+    /* Top Status Capsule */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge);
+      margin-bottom: 22px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--p3-dim);
+      font-variant-numeric: tabular-nums;
+    }
+    .topbar-left strong { color: var(--p3-txt); font-weight: 600; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex: none;
+    }
+    .dot.ok { background: var(--so-ok); box-shadow: 0 0 9px var(--so-ok); }
+    .dot.ice { background: var(--p3-ice); box-shadow: 0 0 9px var(--p3-ice); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--p3-opal);
+      background: var(--p3-sub);
+      box-shadow: var(--p3-edge-sub);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      transition: box-shadow .22s ease, transform .28s var(--p3-spring), background .22s ease;
+    }
+    .pill.ok { color: var(--so-ok); }
+    .pill.ice { color: var(--p3-ice); }
+    a.pill:hover { box-shadow: var(--p3-lit); transform: translateY(-1px); }
+
+    footer {
+      margin-top: 16px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge-sub);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--p3-faint);
+    }
+    footer a { color: var(--p3-opal); }
+
+    
+    .topbar-left a { display: inline-flex; align-items: center; gap: 10px; }
+    .topbar-left img { width: 26px; height: 26px; border-radius: 50%; }
+    .pill[aria-current] { background: var(--p3-on); box-shadow: var(--p3-lit); color: #fff; }
+    .lead { padding: 22px 4px 20px; max-width: 780px; }
+    .lead h1 { font-size: clamp(28px, 4.6vw, 42px); line-height: 1.1; letter-spacing: -.03em; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .lead p { font-size: 16px; line-height: 1.55; color: var(--p3-dim); }
+    .card { border-radius: var(--p3-r); background: var(--p3-panel); box-shadow: var(--p3-edge); padding: 22px 24px; margin-bottom: 18px; min-width: 0; }
+    .card h2 { font-size: 18px; letter-spacing: -.01em; color: #fff; margin-bottom: 12px; }
+    .card p, .card li { font-size: 14.5px; line-height: 1.6; color: var(--p3-dim); }
+    .card p + p { margin-top: 10px; }
+    .card strong { color: var(--p3-txt); font-weight: 600; }
+    .card p a, .card li a, .card td a { color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px; }
+    .tool { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 18px; align-items: start; }
+    .form { display: grid; gap: 14px; }
+    .form label { display: grid; gap: 6px; font-size: 13px; font-weight: 500; color: var(--p3-dim); }
+    .form small { font-size: 12px; line-height: 1.4; color: var(--p3-dim); font-weight: 400; }
+    .form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
+    input, select { width: 100%; min-height: 46px; padding: 0 14px; border: 0; border-radius: var(--p3-r2); font: inherit; font-size: 16px; color: #fff; background: var(--p3-sub); box-shadow: var(--p3-edge-sub); font-variant-numeric: tabular-nums; }
+    select { appearance: none; -webkit-appearance: none; padding-right: 34px; background: var(--p3-sub), #0b1116; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2350d7ff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; text-overflow: ellipsis; }
+    option { background: #0b1116; color: #fff; }
+    input[type=range] { padding: 0; background: none; box-shadow: none; accent-color: #50d7ff; min-height: 34px; }
+    input:focus-visible, select:focus-visible, a:focus-visible, .tw:focus-visible { outline: 2px solid var(--p3-ice); outline-offset: 2px; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stats.size { grid-template-columns: 1fr 1.35fr 1.1fr; }
+    .stat { border-radius: var(--p3-r2); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); padding: 12px 14px; min-width: 0; }
+    .stat span { display: block; font-size: 12px; color: var(--p3-dim); }
+    .stat b { display: block; font-size: 21px; line-height: 1.25; font-weight: 650; letter-spacing: -.02em; color: #fff; font-variant-numeric: tabular-nums; margin: 3px 0 2px; overflow-wrap: anywhere; }
+    .msg { border-radius: var(--p3-r2); padding: 13px 16px; font-size: 14.5px; line-height: 1.5; color: var(--p3-txt); background: var(--p3-on); box-shadow: var(--p3-edge-sub); margin-bottom: 14px; }
+    .msg.good { box-shadow: inset 3px 0 0 var(--so-ok), var(--p3-edge-sub); }
+    .msg.warn { box-shadow: inset 3px 0 0 #ffd27a, var(--p3-edge-sub); }
+    .msg.bad { box-shadow: inset 3px 0 0 var(--so-bad), var(--p3-edge-sub); }
+    .tw { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+    th { text-align: left; font-weight: 500; color: var(--p3-dim); padding: 7px 14px 7px 0; vertical-align: bottom; }
+    td { padding: 9px 14px 9px 0; border-top: 1px solid var(--so-line); color: var(--p3-opal); vertical-align: top; }
+    tr.on td { color: #fff; font-weight: 600; background: rgba(80, 215, 255, .09); }
+    .yes { color: var(--so-ok); } .no { color: #ff8d80; } .tight { color: #ffd27a; }
+    .note { font-size: 12.5px !important; line-height: 1.5; color: var(--p3-dim); margin-top: 10px; }
+    .draw svg { display: block; width: 100%; height: auto; max-height: 460px; }
+    .bar { display: flex; height: 30px; border-radius: 999px; overflow: hidden; background: var(--p3-track); margin: 4px 0 10px; }
+    .bar i { display: block; height: 100%; min-width: 0; }
+    .bar .w { background: #62c8ff; } .bar .k { background: #edf6ff; } .bar .o { background: var(--so-bad); }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--p3-dim); margin-bottom: 14px; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; }
+    .cta { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: center; background: var(--p3-on); box-shadow: var(--p3-lit); }
+    .cta .go { display: grid; gap: 10px; }
+    .buy, .demo { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 46px; padding: 6px 18px; border-radius: 999px; font-size: 14.5px; font-weight: 600; }
+    .buy { color: #04121c; background: var(--p3-pearl); }
+    .demo { color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); }
+    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .pick { display: flex; flex-direction: column; padding: 0; overflow: hidden; margin: 0; transition: box-shadow .22s ease; }
+    .pick:hover { box-shadow: var(--p3-lit); }
+    .pick img { display: block; width: 100%; height: auto; }
+    .pick div { padding: 18px 20px 20px; }
+    .pick h2 { margin-bottom: 6px; }
+    .pick span { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--p3-ice); }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 860px) { .tool, .cta, .grid3 { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 760px) {
+      .card { padding: 18px 16px; }
+      .pick { padding: 0; }
+      .stats, .stats.size { grid-template-columns: 1fr 1fr; }
+      .stats.size .stat:nth-child(2) { grid-column: 1 / -1; order: -1; }
+      .topbar { border-radius: var(--p3-r); }
+      .topbar .pill, .topbar-left a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
+      footer { border-radius: var(--p3-r2); }
+      .matrix table { min-width: 860px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    .form fieldset { border: 0; display: grid; gap: 14px; min-width: 0; }
+    .form [hidden], .card[hidden] { display: none; }
+    .form .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: end; }
+    .form .three input { padding: 0 10px; }
+    .form details { border-top: 1px solid var(--so-line); padding-top: 4px; }
+    .form summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--p3-ice); list-style: none; }
+    .form summary::-webkit-details-marker { display: none; }
+    .form summary::after { content: "+"; margin-left: auto; font-size: 18px; } .form details[open] summary::after { content: "\2212"; }
+    .form summary:focus-visible { outline: 2px solid var(--p3-ice); outline-offset: 2px; }
+    #chart svg { display: block; }
+    #chart text { font-size: 13px; fill: rgba(214, 224, 240, .82); font-variant-numeric: tabular-nums; }
+    #chart text.v { fill: #fff; font-weight: 600; }
+    #chart .base { stroke: rgba(206, 220, 244, .25); }
+    #chart g.row:hover path { fill: #62c8ff; }
+    .stats { margin-bottom: 0; }
+    #tiers td { white-space: nowrap; }
+    @media (max-width: 760px) { #tiercard th, #tiers td { padding-right: 8px; font-size: 12.5px; } #tiers td:first-child { white-space: normal; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="topbar" aria-label="Main">
+      <div class="topbar-left"><a href="/"><img src="/assets/orb.png" alt="" width="26" height="26" /><strong>Spark OS Lab</strong></a></div>
+      <div class="topbar-right">
+        <a class="pill" href="/">Leaderboard</a>
+        <a class="pill" href="/tools/">Tools</a>
+        <a class="pill" href="/kits/">Kits</a>
+      </div>
+    </nav>
+
+    <header class="lead">
+      <h1>3D Print Cost, Failure Rate &amp; Profit Calculator</h1>
+      <p>What does a print really cost once you count purge waste, failed prints, your time and the store's cut? Enter one job. You get the true cost, a price to charge, and what you earn an hour, including when the honest answer is that you lose money.</p>
+    </header>
+    <div class="tool">
+      <form class="card form" id="f" autocomplete="off">
+        <label>Start from an example <select id="job"></select></label>
+        <div class="two"><label>Filament <select id="mat"></select></label><label>Price, $ per kg <input id="kg" type="number" inputmode="decimal" min="0" step="any" /></label></div>
+        <div class="three"><label>Part weight, g <input id="grams" type="number" inputmode="decimal" min="0" step="any" /></label><label>Purge waste, % <input id="waste" type="number" inputmode="decimal" min="0" step="any" /></label><label>Failed prints, % <input id="fail" type="number" inputmode="decimal" min="0" max="100" step="any" /></label></div>
+        <small>Purge waste = flushed filament plus prime tower, as a percent of the part. Your slicer shows all three in grams after slicing. It can be over 100%.</small>
+        <div class="three"><label>Print time, hours <input id="hours" type="number" inputmode="decimal" min="0" step="any" /></label><label>Items per print <input id="qty" type="number" inputmode="numeric" min="1" step="1" /></label><label>Your minutes per item <input id="min" type="number" inputmode="decimal" min="0" step="any" /></label></div>
+        <small>Weight and time are for the whole plate. Your minutes: removal, cleanup, packing and messages.</small>
+        <label>Where you sell it <select id="shop"></select><small id="shopnote"></small></label>
+        <div class="two"><label>Your price, $ <input id="price" type="number" inputmode="decimal" min="0" step="any" /></label><label>Shipping you charge, $ <input id="shipIn" type="number" inputmode="decimal" min="0" step="any" /></label></div>
+        <div class="two"><label>Postage you pay, $ <input id="post" type="number" inputmode="decimal" min="0" step="any" /></label><label>Packaging, $ <input id="pack" type="number" inputmode="decimal" min="0" step="any" /></label></div>
+        <details>
+          <summary>Power, wear, pay and fees</summary>
+          <fieldset>
+            <label>Printer <select id="printer"></select></label>
+            <div class="two"><label>Average watts <input id="watts" type="number" inputmode="decimal" min="0" step="any" /></label><label>Electricity, $ per kWh <input id="rate" type="number" inputmode="decimal" min="0" step="any" /></label></div>
+            <div class="two"><label>Machine wear, $ per hour <input id="wear" type="number" inputmode="decimal" min="0" step="any" /></label><label>Your pay, $ per hour <input id="wage" type="number" inputmode="decimal" min="0" step="any" /></label></div>
+            <div class="two"><label>Store fee, % <input id="pct" type="number" inputmode="decimal" min="0" step="any" /></label><label>Store fee, $ per order <input id="fix" type="number" inputmode="decimal" min="0" step="any" /></label></div>
+          </fieldset>
+        </details>
+      </form>
+      <div>
+        <section class="card" aria-label="Result">
+          <h2>What you keep on each sale</h2>
+          <div id="out" aria-live="polite"></div>
+        </section>
+        <section class="card" id="tiercard" aria-label="Suggested prices">
+          <h2>Suggested prices</h2>
+          <div class="tw"><table><thead><tr><th>Price point</th><th>Price</th><th>Store fees</th><th>Net profit</th><th>You earn</th></tr></thead><tbody id="tiers"></tbody></table></div>
+          <p class="note">The multiple is on what the item costs to make: filament, waste, failures, power, wear, your pay and packaging. Postage is passed on at cost.</p>
+        </section>
+        <section class="card" id="chartcard" aria-label="Cost breakdown">
+          <h2>Where the money goes, per item</h2>
+          <div id="chart"></div>
+        </section>
+      </div>
+    </div>
+    <section class="card">
+      <h2>How the numbers work</h2>
+      <p><strong>One print</strong> = part filament + purge waste + electricity + wear. <strong>Failures</strong> multiply that by 1 / (1 - failure rate), because at 10% failed you start 1.11 prints for every good one. Each failure counts as a whole lost print.</p>
+      <p><strong>Cost to make</strong> = prints started / items on the plate + your pay + packaging. <strong>Landed cost</strong> adds the postage you pay.</p>
+      <p><strong>Net profit</strong> = price + shipping charged - store fees - landed cost. Your pay is already taken out, so zero means you earned exactly your hourly rate.</p>
+      <p><strong>You earn, per hour</strong> = (net profit + your pay) / your hands-on hours. Printing hours are not counted, since you can walk away.</p>
+      <p><strong>Left out:</strong> your own income tax, ad budgets, returns, design time, rent, and store fees on sales tax. Etsy takes its 3% card fee on the tax too, and eBay takes its whole percentage on it.</p>
+    </section>
+    <section class="card">
+      <h2>Store fees used here</h2>
+      <div class="tw"><table><thead><tr><th>Where</th><th>Percent of the order</th><th>Per order</th><th>Fees on a $20 sale</th></tr></thead><tbody><tr><td>Direct, card payment</td><td>2.9%</td><td>$0.30</td><td>$0.88</td></tr><tr><td>Etsy</td><td>9.5%</td><td>$0.45</td><td>$2.35</td></tr><tr><td>Etsy, sold by an Offsite Ad</td><td>24.5%</td><td>$0.45</td><td>$5.35</td></tr><tr><td>eBay, no store</td><td>13.6%</td><td>$0.40</td><td>$3.12</td></tr></tbody></table></div>
+      <p class="note">US seller rates, read on each company's own page on December 29, 2026. They change, so check them before you set prices. Sources are in <a href="/guides/3d-printing-cost-profit-guide.html#sources">the guide</a>.</p>
+    </section>
+    <section class="card">
+      <h2>Average printer watts</h2>
+      <div class="tw"><table><thead><tr><th>Printer</th><th>PLA</th><th>ABS</th><th>Power for a 10-hour PLA print</th></tr></thead><tbody><tr><td>Bambu Lab A1 mini</td><td>80 W</td><td>not listed</td><td>$0.14</td></tr><tr><td>Bambu Lab A1</td><td>95 W</td><td>200 W</td><td>$0.17</td></tr><tr><td>Bambu Lab P1S</td><td>105 W</td><td>140 W</td><td>$0.19</td></tr><tr><td>Bambu Lab X1 Carbon</td><td>105 W</td><td>150 W</td><td>$0.19</td></tr><tr><td>Bambu Lab P2S</td><td>200 W</td><td>not listed</td><td>$0.36</td></tr><tr><td>Bambu Lab H2D</td><td>197 W</td><td>not listed</td><td>$0.35</td></tr></tbody></table></div>
+      <p class="note">Bambu Lab's published averages, at $0.18 per kWh. We use the ABS figure for ASA where there is one, and the PLA figure for everything else. Wear at $0.15 an hour is our estimate: a $500 printer spread over 5,000 hours is $0.10, plus $0.05 for nozzles, plates and belts.</p>
+    </section>
+    <section class="card cta">
+      <div><h2>Selling more than prints?</h2><p>Our six kits are not about 3D printing. They cover the rest of a one-person shop: local AI, a dashboard for your machines, automation, print-book checks and audio mastering.</p></div>
+      <div class="go"><a class="buy" data-checkout-slot="gumroad-all6-bundle" data-price="$99" href="/kits/#all6-bundle">See the All-6 Bundle, $99</a><a class="demo" href="/kits/">See each kit, $15 to $39</a></div>
+    </section>
+    <section class="card">
+      <h2>Read the guide: what a 3D print really costs</h2>
+      <p>The same math worked through by hand: why a four-color print can cost several times its filament, what a 20% failure rate does, and how each store's fees compare. <a href="/guides/3d-printing-cost-profit-guide.html">Read the guide &rarr;</a></p>
+      <p>Want something to price? Our <a href="/prints/">six desk and homelab models</a> list their print time and filament weight.</p>
+    </section>
+
+    <footer>
+      <span><strong>Spark OS</strong> Lab</span>
+      <a href="https://x.com/sparkoslab">@sparkoslab on X</a>
+    </footer>
+    <noscript><p class="msg warn">This calculator needs JavaScript. The tables on this page work without it.</p></noscript>
+  <script>
+/* 3D print unit economics. Pure functions, no page access: the tests run this same code in Node.
+   Prices, fees and watts are starting points read on Dec 29, 2026. Every one can be changed on the page. */
+var P3D = (function () {
+  /* kg = USD per 1 kg spool, round numbers. hot = needs a heated bed and chamber like ABS, so it uses the ABS watts */
+  var MATERIALS = [
+    { id: "pla", name: "PLA Basic", kg: 20, hot: false },
+    { id: "petg", name: "PETG", kg: 22, hot: false },
+    { id: "asa", name: "ASA", kg: 30, hot: true },
+    { id: "cf", name: "Carbon-fiber blend", kg: 45, hot: false }
+  ];
+  /* average watts while printing, from Bambu Lab's own table. abs = null where the table has no ABS figure */
+  var PRINTERS = [
+    { id: "a1mini", name: "Bambu Lab A1 mini", pla: 80, abs: null },
+    { id: "a1", name: "Bambu Lab A1", pla: 95, abs: 200 },
+    { id: "p1s", name: "Bambu Lab P1S", pla: 105, abs: 140 },
+    { id: "x1c", name: "Bambu Lab X1 Carbon", pla: 105, abs: 150 },
+    { id: "p2s", name: "Bambu Lab P2S", pla: 200, abs: null },
+    { id: "h2d", name: "Bambu Lab H2D", pla: 197, abs: null }
+  ];
+  /* pct of the order total (item plus shipping charged), then a fixed amount per order */
+  var PLATFORMS = [
+    { id: "direct", name: "Direct, card payment", pct: 2.9, fix: 0.30, note: "Stripe's US card rate: 2.9% + $0.30." },
+    { id: "etsy", name: "Etsy", pct: 9.5, fix: 0.45, note: "6.5% sale fee + 3% card fee, then $0.25 card fee + $0.20 listing." },
+    { id: "etsyad", name: "Etsy, sold by an Offsite Ad", pct: 24.5, fix: 0.45, note: "The Etsy fees plus 15%. Shops that have reached $10,000 in a year pay 12%." },
+    { id: "ebay", name: "eBay, no store", pct: 13.6, fix: 0.40, note: "Most categories. The fixed part is $0.30 on orders of $10 or less." }
+  ];
+  /* made-up but typical jobs. waste = purge and prime tower as a percent of the part's weight. min = your minutes per item */
+  var JOBS = [
+    { id: "single", name: "Phone stand, one color", mat: "pla", grams: 65, waste: 0, fail: 5, hours: 2.5, qty: 1, min: 8, pack: 0.75, post: 5.5, price: 17.99 },
+    { id: "multi", name: "Desk sign, four colors", mat: "pla", grams: 80, waste: 150, fail: 8, hours: 9, qty: 1, min: 12, pack: 0.75, post: 5.5, price: 19.99 },
+    { id: "asa", name: "Outdoor bracket, ASA", mat: "asa", grams: 120, waste: 0, fail: 10, hours: 5, qty: 1, min: 12, pack: 0.75, post: 5.5, price: 24.99 },
+    { id: "cf", name: "Tool mount, carbon fiber", mat: "cf", grams: 150, waste: 0, fail: 8, hours: 6, qty: 1, min: 12, pack: 1, post: 7, price: 39.99 }
+  ];
+  var DEFAULTS = { rate: 0.18, wear: 0.15, wage: 20, shipIn: 0 };
+  var TIERS = [2.5, 3, 4];
+
+  function find(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
+  function pos(v) { v = Number(v); return isFinite(v) && v > 0 ? v : 0; }
+  function watts(printer, material) { return material && material.hot && printer.abs ? printer.abs : printer.pla; }
+
+  function plan(o) {
+    var qty = Math.max(1, Math.floor(pos(o.qty))), fail = Math.min(100, pos(o.fail)) / 100, hours = pos(o.hours), min = pos(o.min);
+    var part = pos(o.grams) / 1000 * pos(o.kg), purge = part * pos(o.waste) / 100;
+    var power = pos(o.watts) / 1000 * hours * pos(o.rate), wear = pos(o.wear) * hours, run = part + purge + power + wear;
+    if (fail >= 1) return { state: "never", qty: qty, tries: null };
+    var tries = 1 / (1 - fail), labor = min / 60 * pos(o.wage), pack = pos(o.pack), post = pos(o.post);
+    var make = run * tries / qty + labor + pack, landed = make + post;
+    var pct = pos(o.pct) / 100, fix = pos(o.fix), shipIn = pos(o.shipIn), total = pos(o.price) + shipIn;
+    var fees = total > 0 ? total * pct + fix : 0, net = total - fees - landed, cash = net + labor, margin = total > 0 ? net / total : null;
+    return { qty: qty, tries: tries, grams: pos(o.grams) * (1 + pos(o.waste) / 100) * tries / qty,
+             part: part / qty, purge: purge / qty, failed: run * (tries - 1) / qty, power: power / qty, wear: wear / qty, labor: labor, pack: pack, post: post, fees: fees,
+             material: (part + purge) * tries / qty, machine: (power + wear) * tries / qty, make: make, landed: landed, total: total,
+             net: net, margin: margin, cash: cash, hourly: min > 0 ? cash / (min / 60) : null, perPrinterHour: hours > 0 ? net * qty / (hours * tries) : null,
+             breakEven: pct < 1 ? Math.max(0, (landed + fix) / (1 - pct) - shipIn) : null,
+             state: cash < 0 ? "loss" : net < 0 ? "under" : margin < 0.15 ? "thin" : "good" };
+  }
+  /* a price at mult times what the item costs to make. Postage is passed on at cost, never marked up */
+  function tier(o, mult) {
+    var a = plan(o), q = {}, k; if (a.state === "never") return null;
+    for (k in o) q[k] = o[k];
+    q.price = Math.max(0, mult * a.make + a.post - pos(o.shipIn)); var p = plan(q); p.price = q.price; p.mult = mult; return p;
+  }
+  return { MATERIALS: MATERIALS, PRINTERS: PRINTERS, PLATFORMS: PLATFORMS, JOBS: JOBS, DEFAULTS: DEFAULTS, TIERS: TIERS, find: find, watts: watts, plan: plan, tier: tier };
+})();
+if (typeof module !== "undefined") module.exports = P3D;
+  </script>
+  <script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  var F = ["kg", "grams", "waste", "fail", "hours", "qty", "min", "price", "shipIn", "post", "pack", "watts", "rate", "wear", "wage", "pct", "fix"];
+  var JOB = ["grams", "waste", "fail", "hours", "qty", "min", "pack", "post", "price"], BAR = "#2aa5e0", last = null;
+  function commas(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function usd(v) { var s = Math.abs(v).toFixed(2).split("."); return (v < 0 && Number(s.join(".")) > 0 ? "-$" : "$") + commas(s[0]) + "." + s[1]; }
+  function pct(v) { return (v * 100).toFixed(0).replace(/^-0$/, "0") + "%"; }
+  function stat(label, big, sub, cls) { return '<div class="stat"><span>' + label + '</span><b class="' + (cls || "") + '">' + big + "</b><span>" + sub + "</span></div>"; }
+  function read() { var o = {}; F.forEach(function (k) { o[k] = $(k).value === "" ? 0 : Number($(k).value); }); return o; }
+  function fillMat() { var m = P3D.find(P3D.MATERIALS, $("mat").value); if (m) $("kg").value = m.kg; fillWatts(); }
+  function fillWatts() { var p = P3D.find(P3D.PRINTERS, $("printer").value); if (p) $("watts").value = P3D.watts(p, P3D.find(P3D.MATERIALS, $("mat").value)); }
+  function fillShop() { var s = P3D.find(P3D.PLATFORMS, $("shop").value); if (s) { $("pct").value = s.pct; $("fix").value = s.fix; } }
+  function fillJob() { var j = P3D.find(P3D.JOBS, $("job").value); if (!j) return; JOB.forEach(function (k) { $(k).value = j[k]; }); $("mat").value = j.mat; fillMat(); }
+
+  function verdict(p) {
+    var need = p.breakEven === null ? "The store takes the whole price, so no price works." : "You need at least " + usd(p.breakEven) + " to cover everything.";
+    if (p.state === "loss") return ["bad", "<strong>You lose " + usd(-p.cash) + " in cash on every sale</strong>, before paying yourself anything. " + need];
+    if (p.state === "under") return ["warn", "<strong>You are working for less than your rate.</strong> " + (p.hourly === null ? "" : "This pays you " + usd(p.hourly) + " an hour. ") + need];
+    if (p.state === "thin") return ["warn", "<strong>It pays, but only just.</strong> You keep " + pct(p.margin) + " after paying yourself. One refund wipes out several sales."];
+    return ["good", "<strong>This one makes money.</strong> You keep " + usd(p.net) + " a sale on top of your pay." + (p.hourly === null ? "" : " Together that is " + usd(p.hourly) + " for each hour of your time.")];
+  }
+
+  function chart(p) {
+    var box = $("chart"), W = Math.max(240, Math.round(box.clientWidth)), L = W < 480 ? 122 : 150, R = 62, H = 32, T = 4, s;
+    var rows = [["Part filament", p.part], ["Purge waste", p.purge], ["Failed prints", p.failed], ["Electricity", p.power], ["Machine wear", p.wear], ["Your pay", p.labor], ["Packaging", p.pack], ["Postage", p.post], ["Store fees", p.fees]];
+    var max = Math.max.apply(null, rows.map(function (r) { return r[1]; })) || 1, all = p.landed + p.fees, h = T * 2 + H * rows.length;
+    s = '<svg width="' + W + '" height="' + h + '" viewBox="0 0 ' + W + " " + h + '" role="img" aria-label="Cost per item. ' + rows.map(function (r) { return r[0] + " " + usd(r[1]); }).join(", ") + '.">';
+    rows.forEach(function (r, i) {
+      var y = T + H * i, w = (W - L - R) * r[1] / max, c = Math.min(4, w);
+      s += '<g class="row"><title>' + r[0] + ": " + usd(r[1]) + ", " + pct(all > 0 ? r[1] / all : 0) + ' of all costs</title><rect x="0" y="' + y + '" width="' + W + '" height="' + H + '" fill="transparent" />' +
+        '<text x="' + (L - 10) + '" y="' + (y + 21) + '" text-anchor="end">' + r[0] + "</text>" +
+        (w > 0 ? '<path fill="' + BAR + '" d="M' + L + " " + (y + 8) + "h" + (w - c).toFixed(1) + "a" + c.toFixed(1) + " " + c.toFixed(1) + " 0 0 1 " + c.toFixed(1) + " " + c.toFixed(1) + "v" + (16 - 2 * c).toFixed(1) + "a" + c.toFixed(1) + " " + c.toFixed(1) + " 0 0 1 -" + c.toFixed(1) + " " + c.toFixed(1) + "h-" + (w - c).toFixed(1) + 'z" />' : "") +
+        '<text class="v" x="' + (L + w + 8).toFixed(1) + '" y="' + (y + 21) + '">' + usd(r[1]) + "</text></g>";
+    });
+    box.innerHTML = s + '<line class="base" x1="' + L + '" x2="' + L + '" y1="' + T + '" y2="' + (h - T) + '" /></svg>';
+  }
+
+  function run() {
+    var o = read(), p = P3D.plan(o), v, s = P3D.find(P3D.PLATFORMS, $("shop").value); last = p;
+    $("shopnote").textContent = s ? s.note : "Your own fee numbers, from the last section below.";
+    $("tiercard").hidden = $("chartcard").hidden = p.state === "never";
+    if (p.state === "never") { $("out").innerHTML = '<div class="msg bad"><strong>Every print fails at 100%,</strong> so there is never one to sell. Enter a failure rate below 100.</div>'; return; }
+    v = verdict(p);
+    $("out").innerHTML = '<div class="msg ' + v[0] + '">' + v[1] + '</div><div class="stats">' +
+      stat("Net profit per item", usd(p.net), p.margin === null ? "no price entered" : pct(p.margin) + " of what the buyer pays", p.net < 0 ? "no" : "") +
+      stat("True landed cost", usd(p.landed), usd(p.make) + " to make, " + usd(p.post) + " to ship") +
+      stat("You earn", p.hourly === null ? "n/a" : usd(p.hourly), p.hourly === null ? "no hands-on time entered" : "per hour of your time", p.hourly < 0 ? "no" : "") +
+      stat("Material and waste", usd(p.material), p.grams.toFixed(0) + " g (" + (p.grams / 28.349523125).toFixed(1) + " oz), failures included") +
+      stat("Electricity and wear", usd(p.machine), "failures included") +
+      stat("Break-even price", p.breakEven === null ? "None" : usd(p.breakEven), "zero profit, your pay covered") + "</div>" +
+      '<p class="note">You start ' + p.tries.toFixed(2) + " prints for every good one. " + (p.perPrinterHour === null ? "" : "Net profit per hour the printer runs: " + usd(p.perPrinterHour) + ".") + "</p>";
+    var row = function (name, q, price) { return "<tr><td>" + name + "</td><td>" + usd(price) + "</td><td>" + usd(q.fees) + '</td><td class="' + (q.net < 0 ? "no" : "yes") + '">' + usd(q.net) + "</td><td>" + (q.hourly === null ? "n/a" : usd(q.hourly) + "/hr") + "</td></tr>"; };
+    $("tiers").innerHTML = P3D.TIERS.map(function (m) { var q = P3D.tier(o, m); return row(m + "&times; cost to make", q, q.price); }).join("") + row("Your price", p, o.price > 0 ? o.price : 0).replace("<tr>", '<tr class="on">');
+    chart(p);
+  }
+
+  function add(id, list, extra) { list.forEach(function (x) { $(id).add(new Option(x.name, x.id)); }); $(id).add(new Option(extra, "custom")); }
+  add("job", P3D.JOBS, "My own print"); add("mat", P3D.MATERIALS, "My own price"); add("printer", P3D.PRINTERS, "My own watts"); add("shop", P3D.PLATFORMS, "My own fees");
+  $("printer").value = "p1s"; $("shop").value = "etsy";
+  Object.keys(P3D.DEFAULTS).forEach(function (k) { $(k).value = P3D.DEFAULTS[k]; });
+  fillShop(); fillJob();
+  $("f").addEventListener("input", function (e) {
+    var id = e.target.id;
+    if (id === "job") fillJob(); else if (id === "mat") { fillMat(); $("job").value = "custom"; } else if (id === "printer") fillWatts(); else if (id === "shop") fillShop();
+    else if (id === "kg") $("mat").value = "custom"; else if (id === "watts") $("printer").value = "custom"; else if (id === "pct" || id === "fix") $("shop").value = "custom";
+    else if (JOB.indexOf(id) >= 0) $("job").value = "custom";
+    run();
+  });
+  $("f").addEventListener("submit", function (e) { e.preventDefault(); });
+  window.addEventListener("resize", function () { if (last && last.state !== "never") chart(last); });
+  run();
+})();
+  </script>
+  </main>
+  <script src="/kits/kits-config.js"></script>
+  <script>
+    /* When a kit's checkout link is filled in kits-config.js, its button here goes straight to checkout. Until then it opens the kit's card. */
+    (function () {
+      var cfg = window.SPARK_KITS || {};
+      document.querySelectorAll("[data-checkout-slot]").forEach(function (a) {
+        var url = String(cfg[a.getAttribute("data-checkout-slot")] || "").trim();
+        if (!/^https:\/\/\S+$/.test(url)) return;          // empty or malformed: keep the link to the kit's card
+        a.href = url; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = a.textContent.replace(/^See the /, "Buy the ");
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Home AI Server Power Cost: Idle Watts, Heat, kWh | Spark OS Lab</title>
+  <meta name="description" content="What a home AI server costs to run 24/7: idle and load watts for DGX Spark, Mac and RTX PCs, room heat in BTU/hr, cooling, and the monthly bill." />
+<!-- seo -->
+<link rel="canonical" href="https://sparkoslab.github.io/guides/home-ai-server-power-cost-guide/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Spark OS Lab" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://sparkoslab.github.io/guides/home-ai-server-power-cost-guide/" />
+<meta property="og:title" content="Home AI Server Power Cost: Idle Watts, Heat, kWh | Spark OS Lab" />
+<meta property="og:description" content="What a home AI server costs to run 24/7: idle and load watts for DGX Spark, Mac and RTX PCs, room heat in BTU/hr, cooling, and the monthly bill." />
+<meta property="og:image" content="https://sparkoslab.github.io/tools/assets/ai-server-power-cost-calculator.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="720" />
+<meta property="og:image:alt" content="The power cost calculator this guide explains, with the electric bill, room heat and break-even" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@sparkoslab" />
+<meta name="twitter:title" content="Home AI Server Power Cost: Idle Watts, Heat, kWh | Spark OS Lab" />
+<meta name="twitter:description" content="What a home AI server costs to run 24/7: idle and load watts for DGX Spark, Mac and RTX PCs, room heat in BTU/hr, cooling, and the monthly bill." />
+<meta name="twitter:image" content="https://sparkoslab.github.io/tools/assets/ai-server-power-cost-calculator.jpg" />
+<meta name="twitter:image:alt" content="The power cost calculator this guide explains, with the electric bill, room heat and break-even" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://sparkoslab.github.io/#org",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/",
+   "logo": "https://sparkoslab.github.io/assets/orb.png",
+   "sameAs": [
+    "https://github.com/sparkoslab",
+    "https://x.com/sparkoslab",
+    "https://www.youtube.com/@SparkOSLab",
+    "https://www.instagram.com/sparkoslab/",
+    "https://www.tiktok.com/@sparkoslab",
+    "https://www.facebook.com/SparkOSLab"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://sparkoslab.github.io/#site",
+   "url": "https://sparkoslab.github.io/",
+   "name": "Spark OS Lab",
+   "inLanguage": "en-US",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://sparkoslab.github.io/guides/home-ai-server-power-cost-guide/#page",
+   "url": "https://sparkoslab.github.io/guides/home-ai-server-power-cost-guide/",
+   "name": "Home AI Server Power Cost: Idle Watts, Heat, kWh | Spark OS Lab",
+   "description": "What a home AI server costs to run 24/7: idle and load watts for DGX Spark, Mac and RTX PCs, room heat in BTU/hr, cooling, and the monthly bill.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://sparkoslab.github.io/#site"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "primaryImageOfPage": "https://sparkoslab.github.io/tools/assets/ai-server-power-cost-calculator.jpg",
+   "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Spark OS Lab",
+      "item": "https://sparkoslab.github.io/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://sparkoslab.github.io/guides/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "What a home AI server costs to run: idle watts, heat and the power bill"
+     }
+    ]
+   }
+  },
+  {
+   "@type": "TechArticle",
+   "@id": "https://sparkoslab.github.io/guides/home-ai-server-power-cost-guide/#article",
+   "url": "https://sparkoslab.github.io/guides/home-ai-server-power-cost-guide/",
+   "mainEntityOfPage": {
+    "@id": "https://sparkoslab.github.io/guides/home-ai-server-power-cost-guide/#page"
+   },
+   "headline": "What a home AI server costs to run: idle watts, heat and the power bill",
+   "name": "Home AI Server Power Cost: Idle Watts, Heat, kWh | Spark OS Lab",
+   "description": "What a home AI server costs to run 24/7: idle and load watts for DGX Spark, Mac and RTX PCs, room heat in BTU/hr, cooling, and the monthly bill.",
+   "image": "https://sparkoslab.github.io/tools/assets/ai-server-power-cost-calculator.jpg",
+   "inLanguage": "en-US",
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Electricity cost"
+    },
+    {
+     "@type": "Thing",
+     "name": "Idle power"
+    },
+    {
+     "@type": "Thing",
+     "name": "Home server"
+    },
+    {
+     "@type": "Thing",
+     "name": "Heat output in BTU per hour"
+    },
+    {
+     "@type": "Thing",
+     "name": "Local large language model inference"
+    }
+   ],
+   "proficiencyLevel": "Expert",
+   "isAccessibleForFree": true,
+   "author": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "mentions": [
+    {
+     "@id": "https://sparkoslab.github.io/tools/ai-server-power-cost-calculator/#app"
+    },
+    {
+     "@id": "https://sparkoslab.github.io/kits/#field-guide"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://sparkoslab.github.io/guides/home-ai-server-power-cost-guide/#faq",
+   "url": "https://sparkoslab.github.io/guides/home-ai-server-power-cost-guide/",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://sparkoslab.github.io/guides/home-ai-server-power-cost-guide/#page"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How much does it cost to run an AI server at home 24/7?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "At $0.16 per kWh, one DGX Spark costs $2.92 a month idle and $18.69 flat out. A PC with an RTX 5090 costs about $9.34 a month just idling at 80 W. A Mac mini M4 idles for $0.47."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How many watts does a DGX Spark use?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A reviewer measured about 25 W idle after a software update and about 160 W at the wall under a mostly-GPU load. The 240 W figure is the power supply's rating, which is the ceiling."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does a local LLM use much power when nobody is using it?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It uses the machine's idle power, all day. With 100 short answers a day on one Spark, idle hours are 92% of the electricity. Below about 3.2 busy hours a day, idle costs more than the work."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Will an AI server heat up my room?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Multiply watts by 3.412 to get BTU per hour. One Spark under load is 546 BTU/hr, which is mild. One RTX 5090 PC is 2,388, and two cards are 4,521, close to a 1,500 W space heater."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does air conditioning add to the cost?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "About 25 to 31% for a window unit that meets the US minimum, because it uses roughly a quarter to a third of a watt to remove each watt of heat. Use a multiplier of 1.25 to 1.31, only for the months you cool."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is electricity the main cost of running AI locally?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually not. For one Spark at 8 busy hours a day, hardware spread over three years is $193.06 a month and power is $8.18. The purchase price decides the answer, unless the machine is cheap or already paid for."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- /seo -->
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="/assets/orb.png" type="image/png" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --p3-r: 20px;
+      --p3-r2: 14px;
+      --p3-spring: cubic-bezier(.22, 1, .36, 1);
+      --p3-ice: #50d7ff;
+      --p3-opal: #edf6ff;
+      --p3-txt: #f3f6fb;
+      --p3-dim: rgba(214, 224, 240, .68);
+      --p3-faint: rgba(214, 224, 240, .48);
+      --so-ok: #7dffc0;
+      --so-bad: #ff6a5a;
+      --so-line: rgba(206, 220, 244, .1);
+      --so-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Figtree", system-ui, sans-serif;
+      --so-mono: "SF Mono", ui-monospace, Menlo, monospace;
+
+      /* Spark OS Clear Liquid Glass v5 (pure black canvas + whisper-clear frosted glass, zero purple) */
+      --p3-panel: linear-gradient(180deg, rgba(228, 246, 255, .062), transparent min(20%, 24px)), rgba(205, 238, 255, .028);
+      --p3-sub: linear-gradient(180deg, rgba(228, 246, 255, .11), transparent min(20%, 10px)), rgba(205, 238, 255, .045);
+      --p3-on: linear-gradient(180deg, rgba(228, 246, 255, .17), transparent min(20%, 14px)), rgba(40, 155, 255, .20);
+      --p3-edge: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14), 0 12px 28px rgba(0, 0, 0, .55);
+      --p3-edge-sub: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14);
+      --p3-lit: inset 0 0 0 1px rgba(150, 226, 255, .44), inset 0 1px .5px rgba(255, 255, 255, .68), inset 0 -1px .5px rgba(100, 215, 255, .40), 0 0 22px -6px rgba(80, 205, 255, .45);
+      --p3-pearl: radial-gradient(circle at 34% 26%, #fff, #f2f5fb 42%, #cdd5e4 78%, #b4bed2);
+      --p3-bar: linear-gradient(90deg, rgba(20, 120, 205, .62), #62c8ff 58%, #edf6ff);
+      --p3-track: rgba(206, 220, 244, .11);
+      --p3-tip: 0 0 6px rgba(237, 246, 255, .82), 0 0 16px rgba(98, 200, 255, .56);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #000000 !important;
+      color: var(--p3-txt);
+      font-family: var(--so-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    ::selection { background: rgba(80, 215, 255, .28); color: #fff; }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 20px 68px;
+    }
+
+    /* Top Status Capsule */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge);
+      margin-bottom: 22px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--p3-dim);
+      font-variant-numeric: tabular-nums;
+    }
+    .topbar-left strong { color: var(--p3-txt); font-weight: 600; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex: none;
+    }
+    .dot.ok { background: var(--so-ok); box-shadow: 0 0 9px var(--so-ok); }
+    .dot.ice { background: var(--p3-ice); box-shadow: 0 0 9px var(--p3-ice); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--p3-opal);
+      background: var(--p3-sub);
+      box-shadow: var(--p3-edge-sub);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      transition: box-shadow .22s ease, transform .28s var(--p3-spring), background .22s ease;
+    }
+    .pill.ok { color: var(--so-ok); }
+    .pill.ice { color: var(--p3-ice); }
+    a.pill:hover { box-shadow: var(--p3-lit); transform: translateY(-1px); }
+
+    footer {
+      margin-top: 16px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge-sub);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--p3-faint);
+    }
+    footer a { color: var(--p3-opal); }
+
+    
+    .topbar-left a { display: inline-flex; align-items: center; gap: 10px; }
+    .topbar-left img { width: 26px; height: 26px; border-radius: 50%; }
+    .pill[aria-current] { background: var(--p3-on); box-shadow: var(--p3-lit); color: #fff; }
+    .lead { padding: 22px 4px 20px; max-width: 780px; }
+    .lead h1 { font-size: clamp(28px, 4.6vw, 42px); line-height: 1.1; letter-spacing: -.03em; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .lead p { font-size: 16px; line-height: 1.55; color: var(--p3-dim); }
+    .card { border-radius: var(--p3-r); background: var(--p3-panel); box-shadow: var(--p3-edge); padding: 22px 24px; margin-bottom: 18px; min-width: 0; }
+    .card h2 { font-size: 18px; letter-spacing: -.01em; color: #fff; margin-bottom: 12px; }
+    .card p, .card li { font-size: 14.5px; line-height: 1.6; color: var(--p3-dim); }
+    .card p + p { margin-top: 10px; }
+    .card strong { color: var(--p3-txt); font-weight: 600; }
+    .card p a, .card li a, .card td a { color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px; }
+    .tool { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 18px; align-items: start; }
+    .form { display: grid; gap: 14px; }
+    .form label { display: grid; gap: 6px; font-size: 13px; font-weight: 500; color: var(--p3-dim); }
+    .form small { font-size: 12px; line-height: 1.4; color: var(--p3-dim); font-weight: 400; }
+    .form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
+    input, select { width: 100%; min-height: 46px; padding: 0 14px; border: 0; border-radius: var(--p3-r2); font: inherit; font-size: 16px; color: #fff; background: var(--p3-sub); box-shadow: var(--p3-edge-sub); font-variant-numeric: tabular-nums; }
+    select { appearance: none; -webkit-appearance: none; padding-right: 34px; background: var(--p3-sub), #0b1116; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2350d7ff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; text-overflow: ellipsis; }
+    option { background: #0b1116; color: #fff; }
+    input[type=range] { padding: 0; background: none; box-shadow: none; accent-color: #50d7ff; min-height: 34px; }
+    input:focus-visible, select:focus-visible, a:focus-visible, .tw:focus-visible { outline: 2px solid var(--p3-ice); outline-offset: 2px; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stats.size { grid-template-columns: 1fr 1.35fr 1.1fr; }
+    .stat { border-radius: var(--p3-r2); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); padding: 12px 14px; min-width: 0; }
+    .stat span { display: block; font-size: 12px; color: var(--p3-dim); }
+    .stat b { display: block; font-size: 21px; line-height: 1.25; font-weight: 650; letter-spacing: -.02em; color: #fff; font-variant-numeric: tabular-nums; margin: 3px 0 2px; overflow-wrap: anywhere; }
+    .msg { border-radius: var(--p3-r2); padding: 13px 16px; font-size: 14.5px; line-height: 1.5; color: var(--p3-txt); background: var(--p3-on); box-shadow: var(--p3-edge-sub); margin-bottom: 14px; }
+    .msg.good { box-shadow: inset 3px 0 0 var(--so-ok), var(--p3-edge-sub); }
+    .msg.warn { box-shadow: inset 3px 0 0 #ffd27a, var(--p3-edge-sub); }
+    .msg.bad { box-shadow: inset 3px 0 0 var(--so-bad), var(--p3-edge-sub); }
+    .tw { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+    th { text-align: left; font-weight: 500; color: var(--p3-dim); padding: 7px 14px 7px 0; vertical-align: bottom; }
+    td { padding: 9px 14px 9px 0; border-top: 1px solid var(--so-line); color: var(--p3-opal); vertical-align: top; }
+    tr.on td { color: #fff; font-weight: 600; background: rgba(80, 215, 255, .09); }
+    .yes { color: var(--so-ok); } .no { color: #ff8d80; } .tight { color: #ffd27a; }
+    .note { font-size: 12.5px !important; line-height: 1.5; color: var(--p3-dim); margin-top: 10px; }
+    .draw svg { display: block; width: 100%; height: auto; max-height: 460px; }
+    .bar { display: flex; height: 30px; border-radius: 999px; overflow: hidden; background: var(--p3-track); margin: 4px 0 10px; }
+    .bar i { display: block; height: 100%; min-width: 0; }
+    .bar .w { background: #62c8ff; } .bar .k { background: #edf6ff; } .bar .o { background: var(--so-bad); }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--p3-dim); margin-bottom: 14px; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; }
+    .cta { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: center; background: var(--p3-on); box-shadow: var(--p3-lit); }
+    .cta .go { display: grid; gap: 10px; }
+    .buy, .demo { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 46px; padding: 6px 18px; border-radius: 999px; font-size: 14.5px; font-weight: 600; }
+    .buy { color: #04121c; background: var(--p3-pearl); }
+    .demo { color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); }
+    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .pick { display: flex; flex-direction: column; padding: 0; overflow: hidden; margin: 0; transition: box-shadow .22s ease; }
+    .pick:hover { box-shadow: var(--p3-lit); }
+    .pick img { display: block; width: 100%; height: auto; }
+    .pick div { padding: 18px 20px 20px; }
+    .pick h2 { margin-bottom: 6px; }
+    .pick span { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--p3-ice); }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 860px) { .tool, .cta, .grid3 { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 760px) {
+      .card { padding: 18px 16px; }
+      .pick { padding: 0; }
+      .stats, .stats.size { grid-template-columns: 1fr 1fr; }
+      .stats.size .stat:nth-child(2) { grid-column: 1 / -1; order: -1; }
+      .topbar { border-radius: var(--p3-r); }
+      .topbar .pill, .topbar-left a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
+      footer { border-radius: var(--p3-r2); }
+      .matrix table { min-width: 860px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    /* Guide pages: long-form reading on top of the same Clear Liquid Glass tokens. */
+    .card h3 { font-size: 15.5px; color: #fff; letter-spacing: -.01em; margin: 16px 0 8px; }
+    .card h3:first-child { margin-top: 0; }
+    .card ul, .card ol { margin: 8px 0 0 20px; display: grid; gap: 6px; }
+    .card li::marker { color: var(--p3-ice); }
+    .card p + h3, .card table + h3, .card .tw + h3, .card ul + h3, .card ol + h3 { margin-top: 18px; }
+    .formula { display: block; font-family: var(--so-mono); font-size: 13.5px; line-height: 1.6; color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); border-radius: var(--p3-r2); padding: 13px 16px; margin: 10px 0; overflow-x: auto; white-space: pre; }
+    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .toc a { font-size: 13px; }
+    .faq dt { font-size: 14.5px; font-weight: 600; color: #fff; margin-top: 14px; }
+    .faq dt:first-child { margin-top: 0; }
+    .faq dd { font-size: 14.5px; line-height: 1.6; color: var(--p3-dim); margin: 6px 0 0; }
+    .byline { font-size: 13px; color: var(--p3-faint); margin-top: 10px; }
+    .next { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    @media (max-width: 860px) { .next { grid-template-columns: minmax(0, 1fr); } }
+    .card .tw + p:not(.note), .card ul + p, .card ol + p, .card ul + .tw, .card p + .tw { margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="topbar" aria-label="Main">
+      <div class="topbar-left"><a href="/"><img src="/assets/orb.png" alt="" width="26" height="26" /><strong>Spark OS Lab</strong></a></div>
+      <div class="topbar-right">
+        <a class="pill" href="/">Leaderboard</a>
+        <a class="pill" href="/tools/">Tools</a>
+        <a class="pill" href="/guides/">Guides</a>
+        <a class="pill" href="/kits/">Kits</a>
+      </div>
+    </nav>
+
+    <header class="lead">
+      <h1>What a home AI server costs to run: idle watts, heat and the power bill</h1>
+      <p>A local AI machine draws power all day, not just while it answers you. Here is the arithmetic for the electric bill, when idle hours cost more than busy ones, how warm the room gets, and how much of the total is really power.</p>
+      <p class="byline">Spark OS Lab &middot; published figures are cited, guesses are labeled as guesses &middot; December 2026</p>
+    </header>
+
+    <nav class="toc" aria-label="On this page">
+      <a class="pill" href="#formula">The formula</a>
+      <a class="pill" href="#watts">Real watts</a>
+      <a class="pill" href="#idle">Idle vs busy</a>
+      <a class="pill" href="#heat">Room heat</a>
+      <a class="pill" href="#total">Total cost</a>
+      <a class="pill" href="#lower">Lower the bill</a>
+      <a class="pill" href="#faq">FAQ</a>
+      <a class="pill" href="#sources">Sources</a>
+    </nav>
+
+    <section class="card" id="formula">
+      <h2>The power bill in one formula</h2>
+      <span class="formula">kWh a month = (load watts x busy hours + idle watts x idle hours) / 1,000 x 365 / 12
+bill        = kWh x price per kWh</span>
+      <p>One DGX Spark that writes tokens for 8 hours a day and idles for the other 16, at $0.16 per kWh:</p>
+      <span class="formula">busy  = 160 W x 8 h  = 1,280 Wh a day
+idle  =  25 W x 16 h =   400 Wh a day
+total = 1,680 Wh x 365 / 12 / 1,000 = 51.1 kWh a month
+bill  = 51.1 x $0.16 = $8.18 a month, $98.11 a year</span>
+      <p><strong>A shortcut:</strong> at $0.16, every watt that never switches off costs about $1.40 a year. So 100 W around the clock is $11.68 a month.</p>
+      <p>The <a href="/tools/ai-server-power-cost-calculator/">free power cost calculator</a> does this for nine machines, or for watts you read off a meter. For the bill on voice, image or video batches, see the <a href="/guides/local-voice-audio-video-ai-hardware-guide/">media hardware guide</a>.</p>
+      <h3>Which price per kWh to use</h3>
+      <p>We use $0.16 as a round starting point. It sits between the US averages for October 2026: 18.64 cents for homes and 14.06 cents for businesses. Your own bill is the right number. Our <a href="/tools/local-vs-api-breakeven.html">break-even calculator</a> starts at $0.18, close to the home average.</p>
+      <div class="tw"><table><thead><tr><th>Power a month, 8 busy hours a day</th><th>$0.10</th><th>$0.1406</th><th>$0.16</th><th>$0.1864</th><th>$0.30</th></tr></thead><tbody><tr><td>1x DGX Spark, 128 GB</td><td>$5.11</td><td>$7.18</td><td>$8.18</td><td>$9.53</td><td>$15.33</td></tr><tr><td>Mac mini M4 Pro, 24 GB</td><td>$3.65</td><td>$5.13</td><td>$5.84</td><td>$6.80</td><td>$10.95</td></tr><tr><td>Mac Studio M3 Ultra, 96 GB</td><td>$7.01</td><td>$9.85</td><td>$11.21</td><td>$13.06</td><td>$21.02</td></tr><tr><td>PC with one RTX 5090</td><td>$20.93</td><td>$29.42</td><td>$33.48</td><td>$39.01</td><td>$62.78</td></tr><tr><td>PC with two RTX 5090s</td><td>$37.11</td><td>$52.17</td><td>$59.37</td><td>$69.17</td><td>$111.33</td></tr></tbody></table></div>
+    </section>
+
+    <section class="card" id="watts">
+      <h2>Real idle and load watts</h2>
+      <div class="tw"><table><thead><tr><th>Machine</th><th>Price</th><th>Idle</th><th>Load</th><th>Where the watts come from</th><th>Speed, estimate</th></tr></thead><tbody><tr><td>1x DGX Spark, 128 GB</td><td>$6,950</td><td>25 W</td><td>160 W</td><td>Reviewer, at the wall</td><td>42.6 tok/s</td></tr><tr><td>2x DGX Spark, 256 GB</td><td>$13,900</td><td>74 W</td><td>320 W</td><td>Reviewer, at the wall, doubled</td><td>85.2 tok/s</td></tr><tr><td>Mac mini M4, 16 GB</td><td>$599</td><td>4 W</td><td>65 W</td><td>Apple, at the wall</td><td>18.7 tok/s</td></tr><tr><td>Mac mini M4 Pro, 24 GB</td><td>$1,399</td><td>5 W</td><td>140 W</td><td>Apple, at the wall</td><td>42.6 tok/s</td></tr><tr><td>Mac Studio M3 Ultra, 96 GB</td><td>$3,999</td><td>9 W</td><td>270 W</td><td>Apple, at the wall</td><td>127.8 tok/s</td></tr><tr><td>PC with one RTX 4090</td><td>$5,200</td><td>80 W</td><td>575 W</td><td>Card rating + our guess</td><td>157.3 tok/s</td></tr><tr><td>PC with one RTX 5090</td><td>$9,000</td><td>80 W</td><td>700 W</td><td>Card rating + our guess</td><td>279.7 tok/s</td></tr><tr><td>PC with two RTX 4090s</td><td>$9,400</td><td>100 W</td><td>1,075 W</td><td>Card rating + our guess</td><td>314.7 tok/s</td></tr><tr><td>PC with two RTX 5090s</td><td>$17,000</td><td>100 W</td><td>1,325 W</td><td>Card rating + our guess</td><td>559.4 tok/s</td></tr></tbody></table></div>
+      <p class="note">Speed is our estimate for an 8B model at Q4_K_M, one chat per device. Mac prices are launch prices. The RTX 4090 price is a used card. The rest of each PC is our guess.</p>
+      <ul>
+        <li><strong>A power supply rating is not what a machine uses.</strong> The DGX Spark ships with a 240 W supply. NVIDIA budgets 140 W of it for the main chip and 100 W for everything else. A reviewer read about 160 W at the wall under a mostly-GPU load. With the processor and network busy too, expect more, up to 240 W.</li>
+        <li><strong>A card rating is not a PC.</strong> The RTX 4090 is rated 450 W and the RTX 5090 575 W, for the card alone. NVIDIA lists 19 W idle for the 4090 and no idle figure for the 5090. The rest of the PC often idles higher than the card.</li>
+        <li><strong>Apple publishes both numbers, at the wall.</strong> Its max comes from a processor test, so a model that leans on the graphics cores may draw a different amount.</li>
+        <li><strong>Software changes idle.</strong> One update took a DGX Spark Founders Edition from about 37 W to 25 W with a display on. A partner machine with the same chip stayed at 35 to 37 W.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="idle">
+      <h2>When idle power costs more than the work</h2>
+      <p>Most home servers answer in bursts. Say you ask 100 questions a day and get 500 tokens back each time. At 42.6 tokens per second, one Spark is busy for about 20 minutes and waits for the rest of the day.</p>
+      <p>On that day, <strong>idle hours use 92% of the electricity</strong>, and the month costs $3.13. A PC with an RTX 5090 doing the same 20 minutes idles at 80 W: 89% goes to waiting, and the month costs $10.33.</p>
+      <p>There is a crossover. Below it, idle costs more. Above it, the work does:</p>
+      <span class="formula">crossover hours a day = 24 x idle watts / (idle watts + load watts)</span>
+      <div class="tw"><table><thead><tr><th>Machine</th><th>Idle</th><th>Load</th><th>Idle costs more below</th><th>Idle share at 1 busy hour</th></tr></thead><tbody><tr><td>1x DGX Spark, 128 GB</td><td>25 W</td><td>160 W</td><td>3.2 hours</td><td>78%</td></tr><tr><td>2x DGX Spark, 256 GB</td><td>74 W</td><td>320 W</td><td>4.5 hours</td><td>84%</td></tr><tr><td>Mac mini M4, 16 GB</td><td>4 W</td><td>65 W</td><td>1.4 hours</td><td>59%</td></tr><tr><td>Mac mini M4 Pro, 24 GB</td><td>5 W</td><td>140 W</td><td>0.8 hours</td><td>45%</td></tr><tr><td>Mac Studio M3 Ultra, 96 GB</td><td>9 W</td><td>270 W</td><td>0.8 hours</td><td>43%</td></tr><tr><td>PC with one RTX 4090</td><td>80 W</td><td>575 W</td><td>2.9 hours</td><td>76%</td></tr><tr><td>PC with one RTX 5090</td><td>80 W</td><td>700 W</td><td>2.5 hours</td><td>72%</td></tr><tr><td>PC with two RTX 4090s</td><td>100 W</td><td>1,075 W</td><td>2.0 hours</td><td>68%</td></tr><tr><td>PC with two RTX 5090s</td><td>100 W</td><td>1,325 W</td><td>1.7 hours</td><td>63%</td></tr></tbody></table></div>
+      <p><strong>So look at idle watts first if your machine mostly waits.</strong> If it runs agents or batches all day, idle hardly matters, and load watts and speed decide the bill.</p>
+      <h3>The same machines at four levels of use</h3>
+      <div class="tw"><table><thead><tr><th>Power a month at $0.16</th><th>Idle all day</th><th>1 busy hour</th><th>8 busy hours</th><th>Busy 24 hours</th></tr></thead><tbody><tr><td>1x DGX Spark, 128 GB</td><td>$2.92</td><td>$3.58</td><td>$8.18</td><td>$18.69</td></tr><tr><td>2x DGX Spark, 256 GB</td><td>$8.64</td><td>$9.84</td><td>$18.22</td><td>$37.38</td></tr><tr><td>Mac mini M4, 16 GB</td><td>$0.47</td><td>$0.76</td><td>$2.84</td><td>$7.59</td></tr><tr><td>Mac mini M4 Pro, 24 GB</td><td>$0.58</td><td>$1.24</td><td>$5.84</td><td>$16.35</td></tr><tr><td>Mac Studio M3 Ultra, 96 GB</td><td>$1.05</td><td>$2.32</td><td>$11.21</td><td>$31.54</td></tr><tr><td>PC with one RTX 4090</td><td>$9.34</td><td>$11.75</td><td>$28.62</td><td>$67.16</td></tr><tr><td>PC with one RTX 5090</td><td>$9.34</td><td>$12.36</td><td>$33.48</td><td>$81.76</td></tr><tr><td>PC with two RTX 4090s</td><td>$11.68</td><td>$16.43</td><td>$49.64</td><td>$125.56</td></tr><tr><td>PC with two RTX 5090s</td><td>$11.68</td><td>$17.64</td><td>$59.37</td><td>$154.76</td></tr></tbody></table></div>
+    </section>
+
+    <section class="card" id="heat">
+      <h2>Room heat: every watt ends up in the air</h2>
+      <p>A computer turns nearly all of its electricity into heat. One watt is 3.412 BTU per hour, the unit on air conditioner labels.</p>
+      <div class="tw"><table><thead><tr><th>Machine</th><th>BTU/hr at idle</th><th>BTU/hr under load</th><th>Share of a 1,500 W space heater</th></tr></thead><tbody><tr><td>1x DGX Spark, 128 GB</td><td>85</td><td>546</td><td>11%</td></tr><tr><td>2x DGX Spark, 256 GB</td><td>252</td><td>1,092</td><td>21%</td></tr><tr><td>Mac mini M4, 16 GB</td><td>14</td><td>222</td><td>4%</td></tr><tr><td>Mac mini M4 Pro, 24 GB</td><td>17</td><td>478</td><td>9%</td></tr><tr><td>Mac Studio M3 Ultra, 96 GB</td><td>31</td><td>921</td><td>18%</td></tr><tr><td>PC with one RTX 4090</td><td>273</td><td>1,962</td><td>38%</td></tr><tr><td>PC with one RTX 5090</td><td>273</td><td>2,388</td><td>47%</td></tr><tr><td>PC with two RTX 4090s</td><td>341</td><td>3,668</td><td>72%</td></tr><tr><td>PC with two RTX 5090s</td><td>341</td><td>4,521</td><td>88%</td></tr></tbody></table></div>
+      <p>ENERGY STAR suggests 5,000 BTU/hr of cooling for a room of 100 to 150 square feet. One Spark adds 546 BTU/hr on top. A PC with two RTX 5090s adds 4,521, so it nearly doubles the cooling that room needs. It is a space heater at 88% power that also writes code.</p>
+      <h3>What air conditioning adds</h3>
+      <p>An air conditioner does not use a watt to remove a watt. Its efficiency label (CEER) is BTU removed per watt-hour used, so the extra is 3.412 / CEER.</p>
+      <div class="tw"><table><thead><tr><th>US minimum for window units</th><th>CEER</th><th>Added to the bill</th><th>Multiplier</th></tr></thead><tbody><tr><td>Sold before May 26, 2026, under 8,000 BTU/hr</td><td>11.0</td><td>+31%</td><td>1.31</td></tr><tr><td>New rule, under 6,000 BTU/hr</td><td>13.1</td><td>+26%</td><td>1.26</td></tr><tr><td>New rule, 6,000 to 7,900 BTU/hr</td><td>13.7</td><td>+25%</td><td>1.25</td></tr></tbody></table></div>
+      <p class="note">CEER also counts standby power, so this is close, not exact. A small space at the end of a long duct can do worse.</p>
+      <p>Use the multiplier only for the months you cool. In heating season the same heat offsets part of your heating bill.</p>
+      <h3>Check the outlet too</h3>
+      <p>A US 15 amp, 120 volt circuit carries 1,800 W, and the usual rule for loads that run for hours is 80% of that: 1,440 W. Our dual RTX 5090 figure is 1,325 W, which leaves almost nothing for a monitor or a lamp on the same circuit.</p>
+    </section>
+
+    <section class="card" id="total">
+      <h2>Power is the small half of the cost</h2>
+      <p>Spread the price over three years and the hardware is far bigger than the bill. One Spark is $193.06 a month in hardware and $8.18 in power.</p>
+      <div class="tw"><table><thead><tr><th>Per month, 8 busy hours a day</th><th>Hardware</th><th>Power</th><th>Together</th><th>Per 1M tokens</th><th>Power per 1M</th></tr></thead><tbody><tr><td>1x DGX Spark, 128 GB</td><td>$193.06</td><td>$8.18</td><td>$201.23</td><td>$5.39</td><td>$0.219</td></tr><tr><td>2x DGX Spark, 256 GB</td><td>$386.11</td><td>$18.22</td><td>$404.33</td><td>$5.42</td><td>$0.244</td></tr><tr><td>Mac mini M4, 16 GB</td><td>$16.64</td><td>$2.84</td><td>$19.48</td><td>$1.19</td><td>$0.173</td></tr><tr><td>Mac mini M4 Pro, 24 GB</td><td>$38.86</td><td>$5.84</td><td>$44.70</td><td>$1.20</td><td>$0.156</td></tr><tr><td>Mac Studio M3 Ultra, 96 GB</td><td>$111.08</td><td>$11.21</td><td>$122.30</td><td>$1.09</td><td>$0.100</td></tr><tr><td>PC with one RTX 4090</td><td>$144.44</td><td>$28.62</td><td>$173.06</td><td>$1.26</td><td>$0.208</td></tr><tr><td>PC with one RTX 5090</td><td>$250.00</td><td>$33.48</td><td>$283.48</td><td>$1.16</td><td>$0.137</td></tr><tr><td>PC with two RTX 4090s</td><td>$261.11</td><td>$49.64</td><td>$310.75</td><td>$1.13</td><td>$0.180</td></tr><tr><td>PC with two RTX 5090s</td><td>$472.22</td><td>$59.37</td><td>$531.60</td><td>$1.08</td><td>$0.121</td></tr></tbody></table></div>
+      <p class="note">Three years, $0.16 per kWh, no cooling, no resale value. The same 8B model on every machine, at our estimated speeds. Real cost per token depends on your model and how many chats run at once.</p>
+      <p><strong>Read the token column with care.</strong> It rewards memory speed on a small model. A Spark is slower per dollar here, but it holds models that no single card on this list can load. Check that with the <a href="/tools/vram-calculator/">memory calculator</a>, and speed with the <a href="/tools/llm-quant-speed-estimator/">quantization speed estimator</a>.</p>
+      <h3>Break-even against the cloud</h3>
+      <span class="formula">break-even months = hardware price / (monthly cloud bill - monthly power bill)</span>
+      <p>One Spark that replaces $200 a month of API spending and subscriptions pays for itself in 36.2 months at 8 busy hours a day. If it replaces only $8 a month, power eats the whole saving and it never does. To work it out from tokens and cached prices, use the <a href="/tools/local-vs-api-breakeven.html">break-even calculator</a> and its <a href="/guides/local-llm-vs-cloud-api-tco-guide.html">cost guide</a>.</p>
+    </section>
+
+    <section class="card" id="lower">
+      <h2>How to lower the bill</h2>
+      <ol>
+        <li><strong>Measure first.</strong> A plug-in power meter reads the whole machine. Tools like nvidia-smi show only the graphics chip.</li>
+        <li><strong>Let it sleep.</strong> A PC that idles at 80 W for 16 hours a day spends $6.23 a month on waiting. Sleep or a schedule gets most of that back.</li>
+        <li><strong>Update, then measure idle again.</strong> The Spark update above cut idle by about a third.</li>
+        <li><strong>Batch the work.</strong> Several requests at once finish the same tokens in fewer busy hours.</li>
+        <li><strong>Try a lower power limit on graphics cards.</strong> Writing tokens mostly waits on memory, so a cap often costs little speed. Test it on your own model.</li>
+        <li><strong>Move the small jobs.</strong> A Mac mini that idles at 4 W can run the always-on services, so the big machine can sleep.</li>
+      </ol>
+    </section>
+
+    <section class="card faq" id="faq">
+      <h2>Frequently asked</h2>
+      <dl>
+        <dt>How much does it cost to run an AI server at home 24/7?</dt>
+        <dd>At $0.16 per kWh, one DGX Spark costs $2.92 a month idle and $18.69 flat out. A PC with an RTX 5090 costs about $9.34 a month just idling at 80 W. A Mac mini M4 idles for $0.47.</dd>
+        <dt>How many watts does a DGX Spark use?</dt>
+        <dd>A reviewer measured about 25 W idle after a software update and about 160 W at the wall under a mostly-GPU load. The 240 W figure is the power supply's rating, which is the ceiling.</dd>
+        <dt>Does a local LLM use much power when nobody is using it?</dt>
+        <dd>It uses the machine's idle power, all day. With 100 short answers a day on one Spark, idle hours are 92% of the electricity. Below about 3.2 busy hours a day, idle costs more than the work.</dd>
+        <dt>Will an AI server heat up my room?</dt>
+        <dd>Multiply watts by 3.412 to get BTU per hour. One Spark under load is 546 BTU/hr, which is mild. One RTX 5090 PC is 2,388, and two cards are 4,521, close to a 1,500 W space heater.</dd>
+        <dt>How much does air conditioning add to the cost?</dt>
+        <dd>About 25 to 31% for a window unit that meets the US minimum, because it uses roughly a quarter to a third of a watt to remove each watt of heat. Use a multiplier of 1.25 to 1.31, only for the months you cool.</dd>
+        <dt>Is electricity the main cost of running AI locally?</dt>
+        <dd>Usually not. For one Spark at 8 busy hours a day, hardware spread over three years is $193.06 a month and power is $8.18. The purchase price decides the answer, unless the machine is cheap or already paid for.</dd>
+      </dl>
+    </section>
+
+    <section class="card cta">
+      <div><h2>Make the machine earn its power</h2><p>The Field Guide has our setups and launch scripts for one and two DGX Sparks. The Homelab Ops kit shows which machines are up on one page. The Benchmark Kit checks whether a local model finishes your work.</p></div>
+      <div class="go"><a class="buy" data-checkout-slot="gumroad-product-1" data-price="$19" href="/kits/#field-guide">See the DGX Spark Field Guide, $19</a><a class="demo" data-checkout-slot="gumroad-product-2" data-price="$15" href="/kits/#glass-ops">See the Homelab Ops Kit, $15</a><a class="demo" data-checkout-slot="gumroad-product-3" data-price="$25" href="/kits/#agent-eval">See the Agent Benchmark Kit, $25</a><a class="demo" data-checkout-slot="gumroad-all6-bundle" data-price="$99" href="/kits/#all6-bundle">All 6 kits, $99</a></div>
+    </section>
+
+    <section class="card" id="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><strong>DGX Spark watts:</strong> Tom's Hardware, <a href="https://www.tomshardware.com/pc-components/gpus/nvidia-dgx-spark-review/4" rel="noopener">wall power under load</a> and <a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-dgx-spark-update-cuts-idle-power-by-32-percent-or-more-hot-plug-detection-on-connectx-nic-makes-for-a-more-efficient-ai-workstation" rel="noopener">idle after the update</a>. NVIDIA's <a href="https://docs.nvidia.com/dgx/dgx-spark/hardware.html" rel="noopener">hardware page</a> for the 240 W supply and 140 W chip.</li>
+        <li><strong>DGX Spark price:</strong> <a href="https://magica.com/news/nvidia-dgx-spark-64gb-price-128gb-founders-edition-increase" rel="noopener">report on the October 2026 increase to $6,950</a>.</li>
+        <li><strong>Mac watts:</strong> Apple's pages for the <a href="https://support.apple.com/en-us/103253" rel="noopener">Mac mini</a> and <a href="https://support.apple.com/en-us/102027" rel="noopener">Mac Studio</a>.</li>
+        <li><strong>Mac launch prices:</strong> <a href="https://nr.apple.com/dV5x1k7rf1" rel="noopener">Apple, Mac mini</a> and <a href="https://gizmodo.com/apple-mac-studio-review-a-hefty-little-powerhouse-2000574271" rel="noopener">Gizmodo, Mac Studio M3 Ultra</a>.</li>
+        <li><strong>Card ratings:</strong> NVIDIA, <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/" rel="noopener">RTX 4090</a> and <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/" rel="noopener">RTX 5090</a>.</li>
+        <li><strong>Card prices, December 2026:</strong> <a href="https://gpusold.com/gpu/rtx-4090-24" rel="noopener">used RTX 4090 sales</a> and <a href="https://capitalandcompute.net/gpu-prices/nvidia/" rel="noopener">RTX 5090 street price</a>.</li>
+        <li><strong>Electricity prices:</strong> US Energy Information Administration, <a href="https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a" rel="noopener">Table 5.6.A</a>, October 2026.</li>
+        <li><strong>CO2 and BTU:</strong> EIA, <a href="https://www.eia.gov/tools/faqs/faq.php?id=74&amp;t=11" rel="noopener">0.81 lb of CO2 per kWh in 2023</a> and <a href="https://www.eia.gov/energyexplained/units-and-calculators/" rel="noopener">3,412 BTU per kWh</a>.</li>
+        <li><strong>Cooling:</strong> <a href="https://www.energystar.gov/products/room_air_conditioners" rel="noopener">ENERGY STAR room sizes</a> and the <a href="https://www.govinfo.gov/content/pkg/FR-2023-05-26/html/2023-10287.htm" rel="noopener">US efficiency rule for room air conditioners</a>.</li>
+      </ul>
+      <p class="note">Read on December 30, 2026. Independent of NVIDIA and Apple. No affiliate links.</p>
+    </section>
+
+    <div class="next">
+      <a class="card pick" href="/tools/ai-server-power-cost-calculator/"><div><h2>Run your own numbers</h2><p>Power, heat, cost per million tokens and break-even for nine machines, with a link you can share.</p><span>Open the power calculator</span></div></a>
+      <a class="card pick" href="/guides/local-llm-vs-cloud-api-tco-guide.html"><div><h2>Next guide: local vs cloud API</h2><p>The same question priced by the token, with cached input and a worked example.</p><span>Read the cost guide</span></div></a>
+    </div>
+
+    <footer>
+      <span><strong>Spark OS</strong> Lab</span>
+      <a href="https://x.com/sparkoslab">@sparkoslab on X</a>
+    </footer>
+  </main>
+  <script src="/kits/kits-config.js"></script>
+  <script>
+    /* When a kit's checkout link is filled in kits-config.js, its button here goes straight to checkout. Until then it opens the kit's card. */
+    (function () {
+      var cfg = window.SPARK_KITS || {};
+      document.querySelectorAll("[data-checkout-slot]").forEach(function (a) {
+        var url = String(cfg[a.getAttribute("data-checkout-slot")] || "").trim();
+        if (!/^https:\/\/\S+$/.test(url)) return;          // empty or malformed: keep the link to the kit's card
+        a.href = url; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = a.textContent.replace(/^See the /, "Buy the ");
+      });
+    })();
+  </script>
+</body>
+</html>

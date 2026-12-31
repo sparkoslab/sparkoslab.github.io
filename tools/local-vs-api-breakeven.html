@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Local GPU vs Cloud API Break-Even &amp; Power Calculator | Spark OS Lab</title>
+  <meta name="description" content="Free calculator: when a DGX Spark, RTX 5090 or Mac Studio beats API tokens or AI subscriptions. Break-even month, power bill, savings and cost per 1M tokens." />
+<!-- seo -->
+<link rel="canonical" href="https://sparkoslab.github.io/tools/local-vs-api-breakeven.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Spark OS Lab" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://sparkoslab.github.io/tools/local-vs-api-breakeven.html" />
+<meta property="og:title" content="Local GPU vs Cloud API Break-Even &amp; Power Calculator | Spark OS Lab" />
+<meta property="og:description" content="Free calculator: when a DGX Spark, RTX 5090 or Mac Studio beats API tokens or AI subscriptions. Break-even month, power bill, savings and cost per 1M tokens." />
+<meta property="og:image" content="https://sparkoslab.github.io/tools/assets/local-vs-api-breakeven.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="720" />
+<meta property="og:image:alt" content="The break-even calculator with its chart of local against cloud cost" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@sparkoslab" />
+<meta name="twitter:title" content="Local GPU vs Cloud API Break-Even &amp; Power Calculator | Spark OS Lab" />
+<meta name="twitter:description" content="Free calculator: when a DGX Spark, RTX 5090 or Mac Studio beats API tokens or AI subscriptions. Break-even month, power bill, savings and cost per 1M tokens." />
+<meta name="twitter:image" content="https://sparkoslab.github.io/tools/assets/local-vs-api-breakeven.jpg" />
+<meta name="twitter:image:alt" content="The break-even calculator with its chart of local against cloud cost" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://sparkoslab.github.io/#org",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/",
+   "logo": "https://sparkoslab.github.io/assets/orb.png",
+   "sameAs": [
+    "https://github.com/sparkoslab",
+    "https://x.com/sparkoslab",
+    "https://www.youtube.com/@SparkOSLab",
+    "https://www.instagram.com/sparkoslab/",
+    "https://www.tiktok.com/@sparkoslab",
+    "https://www.facebook.com/SparkOSLab"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://sparkoslab.github.io/#site",
+   "url": "https://sparkoslab.github.io/",
+   "name": "Spark OS Lab",
+   "inLanguage": "en-US",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "@id": "https://sparkoslab.github.io/tools/local-vs-api-breakeven.html#app",
+   "url": "https://sparkoslab.github.io/tools/local-vs-api-breakeven.html",
+   "name": "Local GPU vs Cloud API Break-Even and Electricity Calculator",
+   "description": "Free calculator: when a DGX Spark, RTX 5090 or Mac Studio beats API tokens or AI subscriptions. Break-even month, power bill, savings and cost per 1M tokens.",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Requires JavaScript.",
+   "inLanguage": "en-US",
+   "image": "https://sparkoslab.github.io/tools/assets/local-vs-api-breakeven.jpg",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "isRelatedTo": {
+    "@id": "https://sparkoslab.github.io/kits/#field-guide"
+   }
+  }
+ ]
+}
+</script>
+<!-- /seo -->
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="/assets/orb.png" type="image/png" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --p3-r: 20px;
+      --p3-r2: 14px;
+      --p3-spring: cubic-bezier(.22, 1, .36, 1);
+      --p3-ice: #50d7ff;
+      --p3-opal: #edf6ff;
+      --p3-txt: #f3f6fb;
+      --p3-dim: rgba(214, 224, 240, .68);
+      --p3-faint: rgba(214, 224, 240, .48);
+      --so-ok: #7dffc0;
+      --so-bad: #ff6a5a;
+      --so-line: rgba(206, 220, 244, .1);
+      --so-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Figtree", system-ui, sans-serif;
+      --so-mono: "SF Mono", ui-monospace, Menlo, monospace;
+
+      /* Spark OS Clear Liquid Glass v5 (pure black canvas + whisper-clear frosted glass, zero purple) */
+      --p3-panel: linear-gradient(180deg, rgba(228, 246, 255, .062), transparent min(20%, 24px)), rgba(205, 238, 255, .028);
+      --p3-sub: linear-gradient(180deg, rgba(228, 246, 255, .11), transparent min(20%, 10px)), rgba(205, 238, 255, .045);
+      --p3-on: linear-gradient(180deg, rgba(228, 246, 255, .17), transparent min(20%, 14px)), rgba(40, 155, 255, .20);
+      --p3-edge: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14), 0 12px 28px rgba(0, 0, 0, .55);
+      --p3-edge-sub: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14);
+      --p3-lit: inset 0 0 0 1px rgba(150, 226, 255, .44), inset 0 1px .5px rgba(255, 255, 255, .68), inset 0 -1px .5px rgba(100, 215, 255, .40), 0 0 22px -6px rgba(80, 205, 255, .45);
+      --p3-pearl: radial-gradient(circle at 34% 26%, #fff, #f2f5fb 42%, #cdd5e4 78%, #b4bed2);
+      --p3-bar: linear-gradient(90deg, rgba(20, 120, 205, .62), #62c8ff 58%, #edf6ff);
+      --p3-track: rgba(206, 220, 244, .11);
+      --p3-tip: 0 0 6px rgba(237, 246, 255, .82), 0 0 16px rgba(98, 200, 255, .56);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #000000 !important;
+      color: var(--p3-txt);
+      font-family: var(--so-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    ::selection { background: rgba(80, 215, 255, .28); color: #fff; }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 20px 68px;
+    }
+
+    /* Top Status Capsule */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge);
+      margin-bottom: 22px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--p3-dim);
+      font-variant-numeric: tabular-nums;
+    }
+    .topbar-left strong { color: var(--p3-txt); font-weight: 600; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex: none;
+    }
+    .dot.ok { background: var(--so-ok); box-shadow: 0 0 9px var(--so-ok); }
+    .dot.ice { background: var(--p3-ice); box-shadow: 0 0 9px var(--p3-ice); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--p3-opal);
+      background: var(--p3-sub);
+      box-shadow: var(--p3-edge-sub);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      transition: box-shadow .22s ease, transform .28s var(--p3-spring), background .22s ease;
+    }
+    .pill.ok { color: var(--so-ok); }
+    .pill.ice { color: var(--p3-ice); }
+    a.pill:hover { box-shadow: var(--p3-lit); transform: translateY(-1px); }
+
+    footer {
+      margin-top: 16px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge-sub);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--p3-faint);
+    }
+    footer a { color: var(--p3-opal); }
+
+    
+    .topbar-left a { display: inline-flex; align-items: center; gap: 10px; }
+    .topbar-left img { width: 26px; height: 26px; border-radius: 50%; }
+    .pill[aria-current] { background: var(--p3-on); box-shadow: var(--p3-lit); color: #fff; }
+    .lead { padding: 22px 4px 20px; max-width: 780px; }
+    .lead h1 { font-size: clamp(28px, 4.6vw, 42px); line-height: 1.1; letter-spacing: -.03em; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .lead p { font-size: 16px; line-height: 1.55; color: var(--p3-dim); }
+    .card { border-radius: var(--p3-r); background: var(--p3-panel); box-shadow: var(--p3-edge); padding: 22px 24px; margin-bottom: 18px; min-width: 0; }
+    .card h2 { font-size: 18px; letter-spacing: -.01em; color: #fff; margin-bottom: 12px; }
+    .card p, .card li { font-size: 14.5px; line-height: 1.6; color: var(--p3-dim); }
+    .card p + p { margin-top: 10px; }
+    .card strong { color: var(--p3-txt); font-weight: 600; }
+    .card p a, .card li a, .card td a { color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px; }
+    .tool { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 18px; align-items: start; }
+    .form { display: grid; gap: 14px; }
+    .form label { display: grid; gap: 6px; font-size: 13px; font-weight: 500; color: var(--p3-dim); }
+    .form small { font-size: 12px; line-height: 1.4; color: var(--p3-dim); font-weight: 400; }
+    .form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
+    input, select { width: 100%; min-height: 46px; padding: 0 14px; border: 0; border-radius: var(--p3-r2); font: inherit; font-size: 16px; color: #fff; background: var(--p3-sub); box-shadow: var(--p3-edge-sub); font-variant-numeric: tabular-nums; }
+    select { appearance: none; -webkit-appearance: none; padding-right: 34px; background: var(--p3-sub), #0b1116; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2350d7ff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; text-overflow: ellipsis; }
+    option { background: #0b1116; color: #fff; }
+    input[type=range] { padding: 0; background: none; box-shadow: none; accent-color: #50d7ff; min-height: 34px; }
+    input:focus-visible, select:focus-visible, a:focus-visible, .tw:focus-visible { outline: 2px solid var(--p3-ice); outline-offset: 2px; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stats.size { grid-template-columns: 1fr 1.35fr 1.1fr; }
+    .stat { border-radius: var(--p3-r2); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); padding: 12px 14px; min-width: 0; }
+    .stat span { display: block; font-size: 12px; color: var(--p3-dim); }
+    .stat b { display: block; font-size: 21px; line-height: 1.25; font-weight: 650; letter-spacing: -.02em; color: #fff; font-variant-numeric: tabular-nums; margin: 3px 0 2px; overflow-wrap: anywhere; }
+    .msg { border-radius: var(--p3-r2); padding: 13px 16px; font-size: 14.5px; line-height: 1.5; color: var(--p3-txt); background: var(--p3-on); box-shadow: var(--p3-edge-sub); margin-bottom: 14px; }
+    .msg.good { box-shadow: inset 3px 0 0 var(--so-ok), var(--p3-edge-sub); }
+    .msg.warn { box-shadow: inset 3px 0 0 #ffd27a, var(--p3-edge-sub); }
+    .msg.bad { box-shadow: inset 3px 0 0 var(--so-bad), var(--p3-edge-sub); }
+    .tw { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+    th { text-align: left; font-weight: 500; color: var(--p3-dim); padding: 7px 14px 7px 0; vertical-align: bottom; }
+    td { padding: 9px 14px 9px 0; border-top: 1px solid var(--so-line); color: var(--p3-opal); vertical-align: top; }
+    tr.on td { color: #fff; font-weight: 600; background: rgba(80, 215, 255, .09); }
+    .yes { color: var(--so-ok); } .no { color: #ff8d80; } .tight { color: #ffd27a; }
+    .note { font-size: 12.5px !important; line-height: 1.5; color: var(--p3-dim); margin-top: 10px; }
+    .draw svg { display: block; width: 100%; height: auto; max-height: 460px; }
+    .bar { display: flex; height: 30px; border-radius: 999px; overflow: hidden; background: var(--p3-track); margin: 4px 0 10px; }
+    .bar i { display: block; height: 100%; min-width: 0; }
+    .bar .w { background: #62c8ff; } .bar .k { background: #edf6ff; } .bar .o { background: var(--so-bad); }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--p3-dim); margin-bottom: 14px; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; }
+    .cta { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: center; background: var(--p3-on); box-shadow: var(--p3-lit); }
+    .cta .go { display: grid; gap: 10px; }
+    .buy, .demo { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 46px; padding: 6px 18px; border-radius: 999px; font-size: 14.5px; font-weight: 600; }
+    .buy { color: #04121c; background: var(--p3-pearl); }
+    .demo { color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); }
+    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .pick { display: flex; flex-direction: column; padding: 0; overflow: hidden; margin: 0; transition: box-shadow .22s ease; }
+    .pick:hover { box-shadow: var(--p3-lit); }
+    .pick img { display: block; width: 100%; height: auto; }
+    .pick div { padding: 18px 20px 20px; }
+    .pick h2 { margin-bottom: 6px; }
+    .pick span { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--p3-ice); }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 860px) { .tool, .cta, .grid3 { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 760px) {
+      .card { padding: 18px 16px; }
+      .pick { padding: 0; }
+      .stats, .stats.size { grid-template-columns: 1fr 1fr; }
+      .stats.size .stat:nth-child(2) { grid-column: 1 / -1; order: -1; }
+      .topbar { border-radius: var(--p3-r); }
+      .topbar .pill, .topbar-left a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
+      footer { border-radius: var(--p3-r2); }
+      .matrix table { min-width: 860px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    .form fieldset { border: 0; display: grid; gap: 14px; min-width: 0; }
+    .form [hidden], .card[hidden] { display: none; }
+    .form .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: end; }
+    .form .three input { padding: 0 10px; }
+    .form details { border-top: 1px solid var(--so-line); padding-top: 4px; }
+    .form summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--p3-ice); list-style: none; }
+    .form summary::-webkit-details-marker { display: none; }
+    .form summary::after { content: "+"; margin-left: auto; font-size: 18px; } .form details[open] summary::after { content: "\2212"; }
+    .form summary:focus-visible, #chart svg:focus-visible { outline: 2px solid var(--p3-ice); outline-offset: 2px; }
+    #chart { position: relative; }
+    #chart svg { display: block; touch-action: pan-y; }
+    #chart text { font-size: 12px; fill: rgba(214, 224, 240, .72); font-variant-numeric: tabular-nums; }
+    #chart text.mark { font-size: 13px; font-weight: 600; fill: #fff; paint-order: stroke; stroke: #04080b; stroke-width: 4px; stroke-linejoin: round; }
+    #chart path { fill: none; stroke-width: 2; stroke-linecap: round; }
+    #chart .grid { stroke: rgba(206, 220, 244, .1); } #chart .drop { stroke: rgba(237, 246, 255, .4); } #chart .hair { stroke: rgba(237, 246, 255, .55); }
+    #chart circle { fill: #fff; stroke: #04080b; stroke-width: 2; }
+    .tip { position: absolute; top: 14px; pointer-events: none; padding: 9px 12px; border-radius: 12px; background: #0b1116; box-shadow: var(--p3-edge-sub); font-size: 12px; color: var(--p3-dim); }
+    .tip b { display: block; font-size: 14px; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; } .tip small { font-weight: 400; color: var(--p3-dim); }
+    .tip i, .legend i.ln { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 7px; vertical-align: middle; }
+    .stats { margin-bottom: 0; }
+    #rows td { white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="topbar" aria-label="Main">
+      <div class="topbar-left"><a href="/"><img src="/assets/orb.png" alt="" width="26" height="26" /><strong>Spark OS Lab</strong></a></div>
+      <div class="topbar-right">
+        <a class="pill" href="/">Leaderboard</a>
+        <a class="pill" href="/tools/">Tools</a>
+        <a class="pill" href="/kits/">Kits</a>
+      </div>
+    </nav>
+
+    <header class="lead">
+      <h1>Local GPU vs Cloud API Break-Even Calculator</h1>
+      <p>When does buying your own AI hardware beat paying for API tokens or subscriptions? Pick a machine and your daily work. You get the break-even month, the power bill and the savings, including when the honest answer is never.</p>
+    </header>
+    <div class="tool">
+      <form class="card form" id="f" autocomplete="off">
+        <label>Hardware <select id="hw"></select><small id="hwnote"></small></label>
+        <div class="two"><label>Price, USD <input id="price" type="number" inputmode="decimal" min="0" step="any" /></label><label>Electricity, $ per kWh <input id="rate" type="number" inputmode="decimal" min="0" step="any" /></label></div>
+        <label>What it would replace <select id="mode"><option value="api">Paying per token (API)</option><option value="subs">Monthly subscriptions</option><option value="both">Both</option></select></label>
+        <label>Your daily work <select id="work"></select></label>
+        <div class="three"><label>Input, M a day <input id="inM" type="number" inputmode="decimal" min="0" step="any" /></label><label>Output, M a day <input id="outM" type="number" inputmode="decimal" min="0" step="any" /></label><label>Cache hits, % <input id="hit" type="number" inputmode="decimal" min="0" max="100" step="any" /></label></div>
+        <small>M = million tokens. Input counts every token sent, cached ones too.</small>
+        <fieldset id="apibox">
+          <label>Cloud model <select id="cloud"></select></label>
+          <div class="three"><label>Input, $ per 1M <input id="pin" type="number" inputmode="decimal" min="0" step="any" /></label><label>Cached, $ per 1M <input id="pcache" type="number" inputmode="decimal" min="0" step="any" /></label><label>Output, $ per 1M <input id="pout" type="number" inputmode="decimal" min="0" step="any" /></label></div>
+        </fieldset>
+        <label id="subsbox">Subscriptions you would cancel, $ a month <input id="subs" type="number" inputmode="decimal" min="0" step="any" /><small>Most plans run $20 to $200. Count only the ones you would really cancel.</small></label>
+        <details>
+          <summary>Watts, speed and extras</summary>
+          <fieldset>
+            <div class="two"><label>Idle, watts <input id="idle" type="number" inputmode="decimal" min="0" step="any" /></label><label>Under load, watts <input id="load" type="number" inputmode="decimal" min="0" step="any" /></label></div>
+            <div class="two"><label>Output, tokens per second <input id="tps" type="number" inputmode="decimal" min="0" step="any" /></label><label>Prompt reading, tokens per second <input id="prefill" type="number" inputmode="decimal" min="0" step="any" /></label></div>
+            <div class="two"><label>Backup drive and extras, $ <input id="extras" type="number" inputmode="decimal" min="0" step="any" /></label><label>Years you will keep it <input id="years" type="number" inputmode="decimal" min="1" step="any" /></label></div>
+          </fieldset>
+        </details>
+      </form>
+      <div>
+        <section class="card" aria-label="Result">
+          <h2>Does local pay off?</h2>
+          <div id="out" aria-live="polite"></div>
+        </section>
+        <section class="card" id="chartcard" aria-label="Running total cost">
+          <h2>Total spent over time</h2>
+          <div class="legend"><span><i class="ln" style="background:#2aa5e0"></i>Local: hardware plus power</span><span><i class="ln" style="background:#d9822b"></i>Cloud: the bill it replaces</span></div>
+          <div id="chart"></div>
+          <div class="tw"><table><thead><tr><th>By</th><th>Local total</th><th>Cloud total</th><th>Local saves</th></tr></thead><tbody id="rows"></tbody></table></div>
+        </section>
+      </div>
+    </div>
+    <section class="card cta">
+      <div><h2>Buying a Spark? Skip the crashes we already had.</h2><p>The Field Guide has what to run on one or two DGX Sparks, how to link them, and 8 launch scripts. The Benchmark Kit tells you whether a local model really finishes the work you now pay the cloud for.</p></div>
+      <div class="go"><a class="buy" data-checkout-slot="gumroad-product-1" data-price="$19" href="/kits/#field-guide">See the DGX Spark Field Guide, $19</a><a class="demo" data-checkout-slot="gumroad-product-3" data-price="$25" href="/kits/#agent-eval">See the Agent Benchmark Kit, $25</a><a class="demo" data-checkout-slot="gumroad-all6-bundle" data-price="$99" href="/kits/#all6-bundle">All 6 kits, $99</a></div>
+    </section>
+    <section class="card">
+      <h2>How the numbers work</h2>
+      <p><strong>Break-even months</strong> = (hardware + extras) / (monthly cloud bill - monthly power bill). If power costs more than the cloud bill, there is no break-even.</p>
+      <p><strong>Cloud bill</strong> = new input x input price + cached input x cached price + output x output price, for 30.4 days, plus any subscriptions you would cancel.</p>
+      <p><strong>Power bill</strong> = (load watts x busy hours + idle watts x the other hours) / 1,000 x 30.4 days x your rate. Busy hours come from your tokens and the speeds you set. The machine is on 24/7.</p>
+      <p><strong>Local cost per 1M tokens</strong> = (hardware spread over the years you keep it + power) / every token handled, input and output. The cloud figure beside it counts the same tokens.</p>
+      <p><strong>Left out:</strong> your time, resale value, sales tax, the fee some providers charge to write to the cache, air conditioning, and any difference in quality. Compare against the cheapest cloud model that does your job as well as the local one would.</p>
+    </section>
+    <section class="card">
+      <h2>Starting numbers for each machine</h2>
+      <div class="tw"><table><thead><tr><th>Hardware</th><th>Price</th><th>Idle</th><th>Load</th><th>Output speed</th><th>Prompt reading</th></tr></thead><tbody><tr><td>1x DGX Spark, 128 GB</td><td>$6,950</td><td>25 W</td><td>160 W</td><td>146.4 tok/s &bull;</td><td>3,628 tok/s &bull;</td></tr><tr><td>2x DGX Spark, 256 GB (RoCEv2)</td><td>$13,900</td><td>74 W</td><td>320 W</td><td>120.3 tok/s &bull;</td><td>2,889 tok/s &bull;</td></tr><tr><td>RTX 5090 workstation, 32 GB</td><td>$9,000</td><td>80 W</td><td>700 W</td><td>100 tok/s</td><td>2,500 tok/s</td></tr><tr><td>Mac Studio M5 Ultra, 96 GB</td><td>$5,499</td><td>9 W</td><td>385 W</td><td>100 tok/s</td><td>2,500 tok/s</td></tr><tr><td>Custom hardware</td><td>$3,000</td><td>50 W</td><td>300 W</td><td>50 tok/s</td><td>1,000 tok/s</td></tr></tbody></table></div>
+      <p class="note">Read on December 29, 2026. Hardware prices moved a lot in 2026, so check today's price before you decide. Speeds marked with a dot are our own measurements. The rest are placeholders. Sources are in <a href="/guides/local-llm-vs-cloud-api-tco-guide.html#sources">the guide</a>.</p>
+    </section>
+    <section class="card">
+      <h2>Starting prices for each cloud model</h2>
+      <div class="tw"><table><thead><tr><th>Model</th><th>Input per 1M</th><th>Cached input per 1M</th><th>Output per 1M</th></tr></thead><tbody><tr><td>Claude Opus 5.6</td><td>$4.00</td><td>$0.20</td><td>$20.00</td></tr><tr><td>Claude Sonnet 5.6 or GPT-6.2 Sol</td><td>$2.00</td><td>$0.10</td><td>$10.00</td></tr><tr><td>Claude Haiku 5.5 or GPT-6 Luna</td><td>$0.10</td><td>$0.01</td><td>$0.50</td></tr><tr><td>DeepSeek V4.1 Flash, off-peak</td><td>$0.15</td><td>$0.003</td><td>$0.60</td></tr></tbody></table></div>
+      <p class="note">Standard list prices from each provider's own page on December 29, 2026. Claude Haiku 5.5 costs five times as much for prompts over 100,000 tokens, the GPT-6 models cost more for prompts over 272,000, and DeepSeek doubles at peak hours. Independent of NVIDIA, Apple and the model makers.</p>
+    </section>
+    <section class="card">
+      <h2>Read the guide: local LLM vs cloud API, the real cost</h2>
+      <p>The same math worked through by hand: when local wins, when the cloud is cheaper, and what a DGX Spark costs to leave on all month. <a href="/guides/local-llm-vs-cloud-api-tco-guide.html">Read the guide &rarr;</a></p>
+      <p>Not sure the model you want fits? Check it first in the <a href="/tools/vram-calculator/">memory calculator</a>. For room heat, air conditioning and a side-by-side power bill for nine machines, use the <a href="/tools/ai-server-power-cost-calculator/">power cost calculator</a>.</p>
+    </section>
+
+    <footer>
+      <span><strong>Spark OS</strong> Lab</span>
+      <a href="https://x.com/sparkoslab">@sparkoslab on X</a>
+    </footer>
+    <noscript><p class="msg warn">This calculator needs JavaScript. The tables on this page work without it.</p></noscript>
+  <script>
+/* Local hardware vs cloud cost math. Pure functions, no page access: the tests run this same code in Node.
+   Hardware prices, watts and cloud prices are starting points read on Dec 29, 2026. Every one can be changed on the page. */
+var TCO = (function () {
+  var DAYS = 365 / 12;                       /* days in an average month, so a month is 730 hours */
+  /* price in USD. idle and load = watts at the wall for the whole setup. tps = output tokens per second with several requests at once.
+     prefill = new prompt tokens read per second. own = speeds we measured ourselves. The rest are placeholders to replace. */
+  var HARDWARE = [
+    { id: "dgx1", name: "1x DGX Spark, 128 GB", price: 6950, idle: 25, load: 160, tps: 146.4, prefill: 3628, own: true,
+      note: "Speeds are our own run of NemoChonk-Nano-95B, four requests at once." },
+    { id: "dgx2", name: "2x DGX Spark, 256 GB (RoCEv2)", price: 13900, idle: 74, load: 320, tps: 120.3, prefill: 2889, own: true,
+      note: "Speeds are our own run of DeepSeek-V4.1-Flash, four requests at once. Add your link cable under extras." },
+    { id: "rtx5090", name: "RTX 5090 workstation, 32 GB", price: 9000, idle: 80, load: 700, tps: 100, prefill: 2500, own: false,
+      note: "Card at about $7,000, plus our guess of $2,000 and 125 W for the rest of the PC. Speeds are placeholders, not measured by us." },
+    { id: "mac", name: "Mac Studio M5 Ultra, 96 GB", price: 5499, idle: 9, load: 385, tps: 100, prefill: 2500, own: false,
+      note: "Watts are Apple's own idle and max figures, measured on the 512 GB model. Speeds are placeholders, not measured by us." },
+    { id: "custom", name: "Custom hardware", price: 3000, idle: 50, load: 300, tps: 50, prefill: 1000, own: false,
+      note: "Placeholders. Fill in your own price, watts and speeds." }
+  ];
+  /* USD per 1M tokens: new input, cached input, output */
+  var CLOUD = [
+    { id: "top", name: "Claude Opus 5.6", pin: 4, pcache: 0.20, pout: 20 },
+    { id: "mid", name: "Claude Sonnet 5.6 or GPT-6.2 Sol", pin: 2, pcache: 0.10, pout: 10 },
+    { id: "small", name: "Claude Haiku 5.5 or GPT-6 Luna", pin: 0.10, pcache: 0.01, pout: 0.50 },
+    { id: "open", name: "DeepSeek V4.1 Flash, off-peak", pin: 0.15, pcache: 0.003, pout: 0.60 }
+  ];
+  /* tokens per day. inTok counts every prompt token sent, cached ones included. hit = percent of it served from cache */
+  var WORK = [
+    { id: "light", name: "Light chat", inTok: 200000, outTok: 20000, hit: 50 },
+    { id: "coding", name: "One coding agent, daily", inTok: 10000000, outTok: 200000, hit: 90 },
+    { id: "agents", name: "Agents running all day", inTok: 60000000, outTok: 2000000, hit: 90 },
+    { id: "batch", name: "Big daily batch job", inTok: 40000000, outTok: 8000000, hit: 0 }
+  ];
+  var DEFAULTS = { extras: 0, rate: 0.18, years: 3, subs: 200 };
+
+  function find(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
+  function pos(v) { v = Number(v); return isFinite(v) && v > 0 ? v : 0; }
+  function hours(tokens, speed) { return tokens === 0 ? 0 : speed > 0 ? tokens / speed / 3600 : Infinity; }
+
+  /* mode: "api" = you stop paying for tokens, "subs" = you cancel subscriptions, "both" = you do both */
+  function plan(o) {
+    var inTok = pos(o.inTok), outTok = pos(o.outTok), hit = Math.min(100, pos(o.hit)) / 100, years = pos(o.years) || DEFAULTS.years;
+    var fresh = inTok * (1 - hit), cached = inTok * hit, upfront = pos(o.price) + pos(o.extras);
+    var busy = hours(outTok, pos(o.tps)) + hours(fresh, pos(o.prefill)), over = busy > 24, h = Math.min(24, busy);
+    var kwh = (pos(o.load) * h + pos(o.idle) * (24 - h)) / 1000 * DAYS, power = kwh * pos(o.rate);
+    var api = (fresh * pos(o.pin) + cached * pos(o.pcache) + outTok * pos(o.pout)) / 1e6 * DAYS;
+    var cloud = (o.mode === "subs" ? 0 : api) + (o.mode === "api" ? 0 : pos(o.subs)), net = cloud - power;
+    var months = net > 0 ? upfront / net : upfront === 0 && net === 0 ? 0 : null;
+    var millions = (inTok + outTok) * DAYS / 1e6, own = upfront / (years * 12) + power;
+    return { upfront: upfront, busy: busy, over: over, units: over ? Math.ceil(busy / 24) : 1, kwh: kwh, power: power, api: api, cloud: cloud, net: net,
+             months: over ? null : months, state: over ? "over" : months === null ? "never" : months > years * 12 ? "late" : "yes",
+             save12: over ? null : 12 * net - upfront, save36: over ? null : 36 * net - upfront, years: years, own: own,
+             localPer1M: millions > 0 && !over ? own / millions : null, cloudPer1M: millions > 0 ? cloud / millions : null };
+  }
+  /* running totals after m months */
+  function totals(p, m) { return { local: p.upfront + p.power * m, cloud: p.cloud * m }; }
+  /* how many months the chart shows: 36, or enough to see the lines cross when that is inside 10 years */
+  function span(p) { return p.months === null || p.months <= 32 ? 36 : p.months <= 108 ? Math.ceil(p.months * 1.12 / 12) * 12 : 120; }
+  return { DAYS: DAYS, HARDWARE: HARDWARE, CLOUD: CLOUD, WORK: WORK, DEFAULTS: DEFAULTS, find: find, plan: plan, totals: totals, span: span };
+})();
+if (typeof module !== "undefined") module.exports = TCO;
+  </script>
+  <script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  var F = ["price", "extras", "idle", "load", "rate", "years", "tps", "prefill", "inM", "outM", "hit", "pin", "pcache", "pout", "subs"];
+  var LOCAL = "#2aa5e0", CLOUD = "#d9822b", last = null;
+  function commas(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function usd(v, cents) { var a = Math.abs(v), s = cents ? a.toFixed(2).split(".") : [String(Math.round(a))]; return (v < 0 && Number(s.join(".")) > 0 ? "-$" : "$") + commas(s[0]) + (s[1] ? "." + s[1] : ""); }
+  function small(v) { return "$" + (v >= 100 ? commas(Math.round(v)) : v >= 1 ? v.toFixed(2) : v.toFixed(3)); }
+  function time(m) { return m === 0 ? "Right away" : m < 1 ? "Under 1 month" : m < 100 ? m.toFixed(1) + " months" : m < 1200 ? (m / 12).toFixed(0) + " years" : "100+ years"; }
+  function stat(label, big, sub) { return '<div class="stat"><span>' + label + "</span><b>" + big + "</b><span>" + sub + "</span></div>"; }
+  function val(id) { return $(id).value === "" ? 0 : Number($(id).value); }
+  function fillHw() { var h = TCO.find(TCO.HARDWARE, $("hw").value); ["price", "idle", "load", "tps", "prefill"].forEach(function (k) { $(k).value = h[k]; }); }
+  function fillWork() { var w = TCO.find(TCO.WORK, $("work").value); if (!w) return; $("inM").value = w.inTok / 1e6; $("outM").value = w.outTok / 1e6; $("hit").value = w.hit; }
+  function fillCloud() { var c = TCO.find(TCO.CLOUD, $("cloud").value); if (!c) return; ["pin", "pcache", "pout"].forEach(function (k) { $(k).value = c[k]; }); }
+  function read() {
+    var o = {}; F.forEach(function (k) { o[k] = val(k); });
+    o.mode = $("mode").value; o.inTok = o.inM * 1e6; o.outTok = o.outM * 1e6; return o;
+  }
+
+  function verdict(p, o) {
+    var bill = o.mode === "subs" ? "subscriptions" : o.mode === "both" ? "cloud bill" : "API bill";
+    if (p.over) return ["bad", "<strong>Too much work for this hardware.</strong> " + (isFinite(p.busy) ? "It would need " + p.busy.toFixed(1) + " hours a day, so plan on " + p.units + " of these or a faster setup." : "Enter a speed above zero.")];
+    if (p.state === "never") return ["bad", p.cloud === 0 ? "<strong>It never pays for itself.</strong> There is no cloud bill to replace, so all you add is power." : "<strong>It never pays for itself.</strong> Power alone costs " + usd(p.power, true) + " a month, and the " + bill + " it replaces is " + usd(p.cloud, true) + "."];
+    if (p.state === "late") return ["warn", "<strong>The cloud is cheaper</strong> over the " + p.years + " " + (p.years === 1 ? "year" : "years") + " you plan to keep it. Break-even takes " + time(p.months).toLowerCase() + "."];
+    return ["good", p.months === 0 ? "<strong>It pays right away.</strong> There is nothing to earn back." : "<strong>Local pays for itself</strong> in " + time(p.months).toLowerCase() + ", then saves " + usd(p.net) + " a month."];
+  }
+
+  function chart(p) {
+    var box = $("chart"), W = Math.max(260, Math.round(box.clientWidth)), H = W < 480 ? 250 : 300, N = TCO.span(p), end = TCO.totals(p, N);
+    var top = Math.max(end.local, end.cloud, 1), mag = Math.pow(10, Math.floor(Math.log(top / 4) / Math.LN10)), step = [1, 2, 2.5, 5, 10].map(function (k) { return k * mag; }).filter(function (s) { return s * 4 >= top; })[0], max = step * 4;
+    var L = 14 + 7.2 * usd(max).length, R = 14, T = 14, B = 34;
+    function x(m) { return L + (W - L - R) * m / N; }
+    function y(v) { return H - B - (H - T - B) * v / max; }
+    function line(a, b) { return "M" + x(0).toFixed(1) + " " + y(a).toFixed(1) + "L" + x(N).toFixed(1) + " " + y(b).toFixed(1); }
+    var s = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '" role="img" tabindex="0" aria-label="Running total cost over ' + N + " months. Local starts at " + usd(p.upfront) + " and reaches " + usd(end.local) + ". Cloud starts at $0 and reaches " + usd(end.cloud) + '. Use the left and right arrow keys to read each month.">', i;
+    for (i = 0; i <= 4; i++) s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(step * i).toFixed(1) + '" y2="' + y(step * i).toFixed(1) + '" class="grid" /><text x="' + (L - 8) + '" y="' + (y(step * i) + 4).toFixed(1) + '" text-anchor="end">' + usd(step * i) + "</text>";
+    var gap = N / (N % 48 === 0 && N > 36 ? 4 : N === 36 ? 3 : W < 480 && N > 60 ? 3 : N / 12 > 6 ? 5 : N / 12); if (gap % 12) gap = 24;
+    for (i = 0; i <= N; i += gap) s += '<text x="' + x(i).toFixed(1) + '" y="' + (H - 12) + '" text-anchor="' + (i === 0 ? "start" : i + gap > N && i === N ? "end" : "middle") + '">' + (i === 0 ? (W < 480 ? "0" : "Month 0") : i) + "</text>";
+    s += '<path d="' + line(0, end.cloud) + '" stroke="' + CLOUD + '" /><path d="' + line(p.upfront, end.local) + '" stroke="' + LOCAL + '" />';
+    if (p.months > 0 && p.months <= N) {
+      var cx = x(p.months), cy = y(p.cloud * p.months), right = cx > W * 0.6;
+      s += '<line x1="' + cx.toFixed(1) + '" x2="' + cx.toFixed(1) + '" y1="' + cy.toFixed(1) + '" y2="' + (H - B) + '" class="drop" /><circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="5" />' +
+        '<text class="mark" x="' + (cx + (right ? -10 : 10)).toFixed(1) + '" y="' + (cy + (right ? -10 : 20)).toFixed(1) + '" text-anchor="' + (right ? "end" : "start") + '">Break-even, ' + time(p.months).toLowerCase() + "</text>";
+    }
+    box.innerHTML = s + '<line class="hair" y1="' + T + '" y2="' + (H - B) + '" visibility="hidden" /></svg><div class="tip" hidden></div>';
+    var svg = box.firstChild, hair = svg.querySelector(".hair"), tip = box.lastChild, at = 0;
+    function show(m) {
+      at = Math.max(0, Math.min(N, Math.round(m))); var t = TCO.totals(p, at), px = x(at);
+      hair.setAttribute("x1", px); hair.setAttribute("x2", px); hair.setAttribute("visibility", "visible");
+      tip.innerHTML = "<span>Month " + at + '</span><b><i style="background:' + LOCAL + '"></i>' + usd(t.local) + ' <small>local</small></b><b><i style="background:' + CLOUD + '"></i>' + usd(t.cloud) + " <small>cloud</small></b>";
+      tip.hidden = false; tip.style.left = Math.max(0, Math.min(W - tip.offsetWidth, px > W / 2 ? px - tip.offsetWidth - 10 : px + 10)) + "px";
+    }
+    function hide() { hair.setAttribute("visibility", "hidden"); tip.hidden = true; }
+    function move(e) { show((e.clientX - svg.getBoundingClientRect().left - L) / (W - L - R) * N); }
+    svg.addEventListener("pointermove", move); svg.addEventListener("pointerdown", move); svg.addEventListener("pointerleave", hide);
+    svg.addEventListener("focus", function () { show(at); }); svg.addEventListener("blur", hide);
+    svg.addEventListener("keydown", function (e) { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); show(at + (e.key === "ArrowRight" ? 1 : -1)); } });
+    var marks = [0, 12, 24, 36, 60, 120].filter(function (m) { return m <= Math.max(36, N); });
+    $("rows").innerHTML = marks.map(function (m) { var t = TCO.totals(p, m), d = t.cloud - t.local; return "<tr><td>" + (m ? "Month " + m : "Day 1") + "</td><td>" + usd(t.local) + "</td><td>" + usd(t.cloud) + '</td><td class="' + (d < 0 ? "no" : "yes") + '">' + usd(d) + "</td></tr>"; }).join("");
+  }
+
+  function run() {
+    var o = read(), p = TCO.plan(o), v = verdict(p, o), h = TCO.find(TCO.HARDWARE, $("hw").value), api = o.mode !== "subs", subs = o.mode !== "api";
+    last = p;
+    $("hwnote").textContent = h.note;
+    $("apibox").hidden = !api; $("subsbox").hidden = !subs;
+    $("out").innerHTML = '<div class="msg ' + v[0] + '">' + v[1] + '</div><div class="stats">' +
+      stat("Break-even", p.over ? "n/a" : p.months === null ? "Never" : time(p.months), p.months > 24 && p.months < 100 ? (p.months / 12).toFixed(1) + " years" : p.over ? "over 24 hours a day" : "after " + usd(p.upfront) + " up front") +
+      stat("Net after 12 months", p.save12 === null ? "n/a" : usd(p.save12), p.save12 === null ? "too much work" : p.save12 < 0 ? "still behind the cloud" : "saved with local") +
+      stat("Net after 36 months", p.save36 === null ? "n/a" : usd(p.save36), p.save36 === null ? "too much work" : p.save36 < 0 ? "still behind the cloud" : "saved with local") +
+      stat("Local cost per 1M tokens", p.localPer1M === null ? "n/a" : small(p.localPer1M), p.cloudPer1M === null ? "no tokens entered" : "cloud: " + small(p.cloudPer1M)) +
+      stat("Power bill", usd(p.power, true), "a month, " + commas(p.kwh.toFixed(0)) + " kWh") +
+      stat("Cloud bill replaced", usd(p.cloud, true), "a month") + "</div>" +
+      '<p class="note">The hardware is busy about ' + (isFinite(p.busy) ? p.busy.toFixed(1) : "too many") + " hours a day at the speeds you set, and idle the rest.</p>";
+    $("chartcard").hidden = p.over;
+    if (!p.over) chart(p);
+  }
+
+  TCO.HARDWARE.forEach(function (h) { $("hw").add(new Option(h.name, h.id)); });
+  TCO.WORK.forEach(function (w) { $("work").add(new Option(w.name, w.id)); }); $("work").add(new Option("My own numbers", "custom"));
+  TCO.CLOUD.forEach(function (c) { $("cloud").add(new Option(c.name, c.id)); }); $("cloud").add(new Option("My own prices", "custom"));
+  $("work").value = "coding"; $("cloud").value = "mid";
+  Object.keys(TCO.DEFAULTS).forEach(function (k) { $(k).value = TCO.DEFAULTS[k]; });
+  fillHw(); fillWork(); fillCloud();
+  $("f").addEventListener("input", function (e) {
+    var id = e.target.id;
+    if (id === "hw") fillHw(); else if (id === "work") fillWork(); else if (id === "cloud") fillCloud();
+    else if (id === "inM" || id === "outM" || id === "hit") $("work").value = "custom";
+    else if (id === "pin" || id === "pcache" || id === "pout") $("cloud").value = "custom";
+    run();
+  });
+  $("f").addEventListener("submit", function (e) { e.preventDefault(); });
+  window.addEventListener("resize", function () { if (last && !last.over) chart(last); });
+  run();
+})();
+  </script>
+  </main>
+  <script src="/kits/kits-config.js"></script>
+  <script>
+    /* When a kit's checkout link is filled in kits-config.js, its button here goes straight to checkout. Until then it opens the kit's card. */
+    (function () {
+      var cfg = window.SPARK_KITS || {};
+      document.querySelectorAll("[data-checkout-slot]").forEach(function (a) {
+        var url = String(cfg[a.getAttribute("data-checkout-slot")] || "").trim();
+        if (!/^https:\/\/\S+$/.test(url)) return;          // empty or malformed: keep the link to the kit's card
+        a.href = url; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = a.textContent.replace(/^See the /, "Buy the ");
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1602 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Spark OS Lab — Local-First Personal AI Harness: Everyday Macs (16–32 GB) &amp; DGX Spark</title>
+  <meta name="description" content="A local-first personal AI harness. Learning in public and sharing clean, honest recipes from 16–32 GB Macs to 1× and 2× NVIDIA DGX Sparks." />
+<!-- seo -->
+<link rel="canonical" href="https://sparkoslab.github.io/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Spark OS Lab" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://sparkoslab.github.io/" />
+<meta property="og:title" content="Spark OS Lab — Local-First Personal AI Harness" />
+<meta property="og:description" content="Clean, user-friendly local open-source AI for everyone — Build Your Own Spark OS architecture guide plus firsthand verified 1× &amp; 2× DGX Spark agentic benchmarks (Apple Silicon Mac benchmarks in progress)." />
+<meta property="og:image" content="https://sparkoslab.github.io/assets/orb.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="460" />
+<meta property="og:image:height" content="460" />
+<meta property="og:image:alt" content="Spark OS Lab logo: a glowing orb" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:site" content="@sparkoslab" />
+<meta name="twitter:title" content="Spark OS Lab — Local-First Personal AI Harness" />
+<meta name="twitter:description" content="Clean, user-friendly local open-source AI for everyone — Build Your Own Spark OS architecture guide plus firsthand verified 1× &amp; 2× DGX Spark agentic benchmarks (Apple Silicon Mac benchmarks in progress)." />
+<meta name="twitter:image" content="https://sparkoslab.github.io/assets/orb.png" />
+<meta name="twitter:image:alt" content="Spark OS Lab logo: a glowing orb" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://sparkoslab.github.io/#org",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/",
+   "logo": "https://sparkoslab.github.io/assets/orb.png",
+   "sameAs": [
+    "https://github.com/sparkoslab",
+    "https://x.com/sparkoslab",
+    "https://www.youtube.com/@SparkOSLab",
+    "https://www.instagram.com/sparkoslab/",
+    "https://www.tiktok.com/@sparkoslab",
+    "https://www.facebook.com/SparkOSLab"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://sparkoslab.github.io/#site",
+   "url": "https://sparkoslab.github.io/",
+   "name": "Spark OS Lab",
+   "inLanguage": "en-US",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "description": "A local-first personal AI harness. Learning in public and sharing clean, honest recipes from 16–32 GB Macs to 1× and 2× NVIDIA DGX Sparks."
+  }
+ ]
+}
+</script>
+<!-- /seo -->
+  <meta name="theme-color" content="#000000" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style id="spark-os-ui">
+    :root {
+      color-scheme: dark;
+      --p3-r: 20px;
+      --p3-r2: 14px;
+      --p3-spring: cubic-bezier(.22, 1, .36, 1);
+      --p3-ice: #50d7ff;
+      --p3-opal: #edf6ff;
+      --p3-txt: #f3f6fb;
+      --p3-dim: rgba(214, 224, 240, .68);
+      --p3-faint: rgba(214, 224, 240, .48);
+      --so-ok: #7dffc0;
+      --so-bad: #ff6a5a;
+      --so-line: rgba(206, 220, 244, .1);
+      --so-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Figtree", system-ui, sans-serif;
+      --so-mono: "SF Mono", ui-monospace, Menlo, monospace;
+
+      /* Spark OS Clear Liquid Glass v5 (pure black canvas + whisper-clear frosted glass, zero purple) */
+      --p3-panel: linear-gradient(180deg, rgba(228, 246, 255, .062), transparent min(20%, 24px)), rgba(205, 238, 255, .028);
+      --p3-sub: linear-gradient(180deg, rgba(228, 246, 255, .11), transparent min(20%, 10px)), rgba(205, 238, 255, .045);
+      --p3-on: linear-gradient(180deg, rgba(228, 246, 255, .17), transparent min(20%, 14px)), rgba(40, 155, 255, .20);
+      --p3-edge: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14), 0 12px 28px rgba(0, 0, 0, .55);
+      --p3-edge-sub: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14);
+      --p3-lit: inset 0 0 0 1px rgba(150, 226, 255, .44), inset 0 1px .5px rgba(255, 255, 255, .68), inset 0 -1px .5px rgba(100, 215, 255, .40), 0 0 22px -6px rgba(80, 205, 255, .45);
+      --p3-pearl: radial-gradient(circle at 34% 26%, #fff, #f2f5fb 42%, #cdd5e4 78%, #b4bed2);
+      --p3-bar: linear-gradient(90deg, rgba(20, 120, 205, .62), #62c8ff 58%, #edf6ff);
+      --p3-track: rgba(206, 220, 244, .11);
+      --p3-tip: 0 0 6px rgba(237, 246, 255, .82), 0 0 16px rgba(98, 200, 255, .56);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #000000 !important;
+      color: var(--p3-txt);
+      font-family: var(--so-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    ::selection { background: rgba(80, 215, 255, .28); color: #fff; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Pointer-following clear glass sheen */
+    [data-glass] {
+      --p3-panel: radial-gradient(240px circle at var(--mx) var(--my), rgba(214, 240, 255, calc(.12 * var(--mg))), transparent 100%), linear-gradient(180deg, rgba(228, 246, 255, .062), transparent min(20%, 24px)), rgba(205, 238, 255, .028);
+      --p3-sub: radial-gradient(110px circle at var(--mx) var(--my), rgba(214, 240, 255, calc(.22 * var(--mg))), transparent 100%), linear-gradient(180deg, rgba(228, 246, 255, .11), transparent min(20%, 10px)), rgba(205, 238, 255, .045);
+    }
+    [data-glass] > * {
+      --p3-panel: linear-gradient(180deg, rgba(228, 246, 255, .062), transparent min(20%, 24px)), rgba(205, 238, 255, .028);
+      --p3-sub: linear-gradient(180deg, rgba(228, 246, 255, .11), transparent min(20%, 10px)), rgba(205, 238, 255, .045);
+    }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 20px 68px;
+    }
+
+    /* Top Status Capsule */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge);
+      margin-bottom: 22px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--p3-dim);
+      font-variant-numeric: tabular-nums;
+    }
+    .topbar-left strong { color: var(--p3-txt); font-weight: 600; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex: none;
+    }
+    .dot.ok { background: var(--so-ok); box-shadow: 0 0 9px var(--so-ok); }
+    .dot.ice { background: var(--p3-ice); box-shadow: 0 0 9px var(--p3-ice); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--p3-opal);
+      background: var(--p3-sub);
+      box-shadow: var(--p3-edge-sub);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      transition: box-shadow .22s ease, transform .28s var(--p3-spring), background .22s ease;
+    }
+    .pill.ok { color: var(--so-ok); }
+    .pill.ice { color: var(--p3-ice); }
+    a.pill:hover { box-shadow: var(--p3-lit); transform: translateY(-1px); }
+
+    /* Hero Header */
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 24px 26px;
+      border-radius: var(--p3-r);
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge);
+      margin-bottom: 20px;
+    }
+    .orb {
+      width: 86px;
+      height: 86px;
+      flex: none;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #000;
+      box-shadow: var(--p3-edge-sub), 0 0 28px -8px rgba(80, 215, 255, .48);
+    }
+    .orb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-copy { flex: 1; min-width: 0; }
+    h1.wordmark {
+      font-size: clamp(30px, 4.2vw, 38px);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+    h1.wordmark span {
+      font-weight: 300;
+      color: var(--p3-dim);
+      margin-left: 7px;
+    }
+    .bio {
+      font-size: 14.5px;
+      line-height: 1.52;
+      color: var(--p3-dim);
+      margin-bottom: 14px;
+      max-width: 720px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .cta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #fff;
+      background: var(--p3-on);
+      box-shadow: var(--p3-lit);
+      transition: transform .3s var(--p3-spring), box-shadow .22s ease;
+    }
+    .cta-pill:hover { transform: translateY(-1px); }
+    .cta-pill.ghost {
+      font-weight: 500;
+      color: var(--p3-opal);
+      background: var(--p3-sub);
+      box-shadow: var(--p3-edge-sub);
+    }
+    .cta-pill.ghost:hover { box-shadow: var(--p3-lit); }
+
+    /* Section labels */
+    .sec-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 26px 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      color: var(--p3-faint);
+    }
+    .sec-label .left { display: inline-flex; align-items: center; gap: 7px; }
+    .sec-label .right { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--p3-faint); font-size: 12px; }
+
+    /* Category Winner Spotlight Cards */
+    .winners-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 900px) {
+      .winners-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 580px) {
+      .winners-grid { grid-template-columns: 1fr; }
+    }
+    .winner-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 16px 18px;
+      border-radius: var(--p3-r);
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge);
+      transition: transform .34s var(--p3-spring), box-shadow .24s ease;
+    }
+    .winner-card:hover { transform: translateY(-2px); box-shadow: var(--p3-lit); }
+    .winner-card.champ { background: var(--p3-on); box-shadow: var(--p3-lit); }
+    .winner-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .winner-cat {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--p3-ice);
+    }
+    .winner-card.champ .winner-cat { color: var(--so-ok); }
+    .winner-node {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--p3-sub);
+      box-shadow: var(--p3-edge-sub);
+      color: var(--p3-dim);
+      white-space: nowrap;
+    }
+    .winner-name {
+      font-size: 15.5px;
+      font-weight: 600;
+      letter-spacing: -.015em;
+      color: #fff;
+      line-height: 1.25;
+    }
+    .winner-engine {
+      font-size: 12px;
+      color: var(--p3-dim);
+      margin-top: -6px;
+    }
+    .winner-metrics {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .winner-score {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -.03em;
+      color: #fff;
+    }
+    .winner-score small {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--p3-dim);
+      margin-left: 2px;
+    }
+    .winner-substat {
+      font-size: 12px;
+      color: var(--p3-opal);
+      text-align: right;
+    }
+    .winner-foot {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--so-line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--p3-dim);
+    }
+    .winner-foot span.go { color: var(--p3-ice); font-weight: 500; }
+
+    /* Interactive Leaderboard Controls */
+    .card {
+      position: relative;
+      padding: 18px 20px;
+      border-radius: var(--p3-r);
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge);
+    }
+    .lb-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .tab-btn {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      height: 32px;
+      padding: 0 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--p3-dim);
+      background: var(--p3-sub);
+      box-shadow: var(--p3-edge-sub);
+      transition: all .22s var(--p3-spring);
+    }
+    .tab-btn:hover { color: #fff; box-shadow: var(--p3-lit); }
+    .tab-btn.active {
+      color: #fff;
+      font-weight: 600;
+      background: var(--p3-on);
+      box-shadow: var(--p3-lit);
+    }
+    .lb-meta {
+      font-size: 12px;
+      color: var(--p3-faint);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sortable Table */
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 9px;
+      border-bottom: 1px solid var(--so-line);
+      vertical-align: middle;
+    }
+    th {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--p3-faint);
+      padding-top: 2px;
+      white-space: nowrap;
+      user-select: none;
+    }
+    th.sortable { cursor: pointer; transition: color .18s ease; }
+    th.sortable:hover, th.sortable.sorted { color: var(--p3-opal); }
+    th.sortable .arrow { margin-left: 4px; color: var(--p3-ice); font-size: 10px; }
+    tbody tr { transition: background .16s ease; }
+    tbody tr:hover { background: rgba(205, 238, 255, .035); }
+    tr:last-child td { border-bottom: none; padding-bottom: 2px; }
+
+    .m-title { font-weight: 600; color: #fff; font-size: 13.5px; line-height: 1.3; }
+    .m-sub { font-size: 11.5px; color: var(--p3-dim); margin-top: 2px; }
+    .badges { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+    .tag {
+      font-size: 10px;
+      font-weight: 500;
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      background: var(--p3-sub);
+      box-shadow: var(--p3-edge-sub);
+      color: var(--p3-dim);
+      white-space: nowrap;
+    }
+    .tag.ok { color: var(--so-ok); }
+    .tag.ice { color: var(--p3-ice); }
+    .tag.warn { color: var(--so-bad); }
+
+    .num-strong { font-weight: 700; color: #fff; font-size: 13.5px; }
+    .num-ok { font-weight: 700; color: var(--so-ok); font-size: 13.5px; }
+    .num-ice { font-weight: 600; color: var(--p3-ice); }
+    .num-dim { color: var(--p3-dim); font-size: 11.5px; display: block; margin-top: 1px; }
+
+    .recipe-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--p3-opal);
+      background: var(--p3-sub);
+      box-shadow: var(--p3-edge-sub);
+      white-space: nowrap;
+      transition: box-shadow .2s ease, color .2s ease;
+    }
+    .recipe-link:hover { color: #fff; box-shadow: var(--p3-lit); }
+
+    /* Shootout Highlight Banner */
+    .shootout-banner {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 16px 20px;
+      border-radius: var(--p3-r);
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge);
+      transition: box-shadow .24s ease, transform .3s var(--p3-spring);
+    }
+    .shootout-banner:hover { box-shadow: var(--p3-lit); transform: translateY(-1px); }
+    .shootout-title { font-size: 14.5px; font-weight: 600; color: #fff; margin-bottom: 3px; }
+    .shootout-desc { font-size: 12.5px; color: var(--p3-dim); max-width: 720px; line-height: 1.45; }
+
+    .shootout-pic { width: 112px; height: 112px; flex: none; object-fit: cover; border-radius: var(--p3-r2); box-shadow: var(--p3-edge-sub); }
+    .shootout-body { flex: 1 1 300px; min-width: 0; }
+
+    /* Cluster Cards */
+    .cluster {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 640px) { .cluster { grid-template-columns: 1fr; } }
+    .node-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .node-name {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -.01em;
+    }
+    .node-tag {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 9px;
+      border-radius: 999px;
+      color: var(--p3-dim);
+      background: var(--p3-sub);
+      box-shadow: var(--p3-edge-sub);
+    }
+    .metric { margin-bottom: 12px; }
+    .metric:last-child { margin-bottom: 0; }
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--p3-dim);
+      margin-bottom: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .metric-row b { color: var(--p3-txt); font-weight: 500; }
+    .bar {
+      position: relative;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--p3-track);
+    }
+    .bar > i {
+      position: relative;
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: var(--p3-bar);
+      box-shadow: 0 0 12px -2px rgba(98, 200, 255, .5);
+    }
+    .bar > i::after {
+      content: "";
+      position: absolute;
+      right: -4px;
+      top: 50%;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      transform: translateY(-50%);
+      background: var(--p3-pearl);
+      box-shadow: var(--p3-tip);
+    }
+
+    /* Link-in-Bio Glass Grid */
+    .links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 560px) { .links { grid-template-columns: 1fr; } }
+    .link-card {
+      position: relative;
+      min-width: 0;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: var(--p3-r2);
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge-sub);
+      transition: transform .36s var(--p3-spring), box-shadow .24s ease, background .24s ease;
+    }
+    .link-card:hover { transform: translateY(-1px); box-shadow: var(--p3-lit); }
+    .link-card:active { transform: scale(.985); transition-duration: .08s; }
+    .link-card.primary {
+      grid-column: 1 / -1;
+      background: var(--p3-on);
+      box-shadow: var(--p3-lit);
+    }
+    .ic {
+      width: 35px;
+      height: 35px;
+      flex: none;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--p3-sub);
+      box-shadow: var(--p3-edge-sub);
+      color: var(--p3-opal);
+    }
+    .ic svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      display: block;
+    }
+    .link-text { flex: 1; min-width: 0; }
+    .link-title { font-size: 14px; font-weight: 600; color: var(--p3-txt); letter-spacing: -.01em; }
+    .link-sub { font-size: 12px; color: var(--p3-dim); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .chev { width: 15px; height: 15px; color: var(--p3-faint); flex: none; }
+
+    /* Credits & Footer */
+    .credits {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-radius: var(--p3-r2);
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge-sub);
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--p3-dim);
+    }
+    .credits strong { color: var(--p3-txt); font-weight: 600; }
+    footer {
+      margin-top: 16px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge-sub);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--p3-faint);
+    }
+    footer a { color: var(--p3-opal); }
+
+    @media (max-width: 640px) {
+      .hero { flex-direction: column; text-align: center; padding: 22px 18px; }
+      .hero-meta { justify-content: center; }
+      .topbar { border-radius: var(--p3-r); padding: 12px 14px; }
+      footer { border-radius: var(--p3-r2); }
+      .link-sub { white-space: normal; line-height: 1.35; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <!-- Status capsule -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <span class="dot ok"></span>
+        <strong>Local-First AI Harness</strong>
+        <span>&middot; 16&ndash;32 GB Macs &rarr; 1&times; &amp; 2&times; DGX Spark &middot; Learning in public</span>
+      </div>
+      <div class="topbar-right">
+        <a class="pill ok" href="https://github.com/sparkoslab/spark-recipes/tree/main/build-your-own-spark-os" target="_blank" rel="noopener"><span class="dot ok"></span>Build Your Own</a>
+        <a class="pill" href="https://github.com/sparkoslab/spark-recipes/tree/main/harness-ux" target="_blank" rel="noopener"><span class="dot ice"></span>Harness</a>
+        <a class="pill" href="https://github.com/sparkoslab/spark-recipes" target="_blank" rel="noopener"><span class="dot ice"></span>Recipes</a>
+        <a class="pill" href="/kits/"><span class="dot ice"></span>Kits</a>
+        <a class="pill" href="/tools/"><span class="dot ice"></span>Tools</a>
+        <a class="pill" href="/guides/"><span class="dot ice"></span>Guides</a>
+      </div>
+    </div>
+
+    <!-- Hero card -->
+    <section class="hero">
+      <div class="orb">
+        <img src="assets/orb.png" alt="Spark OS Lab" />
+      </div>
+      <div class="hero-copy">
+        <h1 class="wordmark">Spark OS<span>Lab</span></h1>
+        <p class="bio">
+          <strong>A local-first personal AI harness.</strong> We are builders learning right alongside the community and sharing clean, plain-English guides for everyone &mdash; from our step-by-step <strong>Build Your Own Spark OS</strong> guide (phone control, unified cloud + local AI, 3D memory &amp; local audio) to firsthand verified <strong>1&times; &amp; 2&times; DGX Spark</strong> recipes with $0/mo lockouts (16&ndash;32 GB Mac benchmarks in progress). Full upstream credit, honest numbers.
+        </p>
+        <div class="hero-meta">
+          <a class="cta-pill" href="https://github.com/sparkoslab/spark-recipes/tree/main/build-your-own-spark-os" target="_blank" rel="noopener">Build Your Own Spark OS &rarr;</a>
+          <a class="cta-pill ghost" href="https://github.com/sparkoslab/spark-recipes/tree/main/harness-ux" target="_blank" rel="noopener">What Is a Harness?</a>
+          <a class="cta-pill ghost" href="https://github.com/sparkoslab/spark-recipes" target="_blank" rel="noopener">All Open Recipes</a>
+          <a class="cta-pill ghost" href="https://github.com/sparkoslab/spark-agent-bench" target="_blank" rel="noopener">Test Your Mac or GPU</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Auto Mechanic Guide Banner -->
+    <a class="shootout-banner" href="/guides/local-ai-auto-3d-mechanic/">
+      <div>
+        <div class="shootout-title">Auto: A Local AI Mechanic with a 3D Vehicle Teardown</div>
+        <div class="shootout-desc">
+          How we build it from open-source parts: a 3D model you can take apart, a Bluetooth OBD-II code reader and an offline repair assistant that only quotes numbers from your own database. Built in public, with the unproven parts marked.
+        </div>
+      </div>
+      <span class="cta-pill">Read the Auto Guide &rarr;</span>
+    </a>
+
+    <!-- Spark Auto Repo Banner -->
+    <a class="shootout-banner" href="https://github.com/sparkoslab/spark-auto" target="_blank" rel="noopener">
+      <div>
+        <div class="shootout-title">spark-auto: The Free Starter for Your Own Car or Truck</div>
+        <div class="shootout-desc">
+          A small, runnable version of the Auto pattern: a 3D viewer with exploded and X-ray views, a read-only OBD-II code reader and a repair chat for any local model. It ships with a made-up demo truck and a simulated scanner, so it runs in three commands. Not yet tried on a real adapter.
+        </div>
+      </div>
+      <span class="cta-pill">View Free Open-Source Repo (GitHub) &rarr;</span>
+    </a>
+
+    <!-- Spark Dual Rack Repo Banner -->
+    <a class="shootout-banner" href="https://github.com/sparkoslab/spark-dual-rack" target="_blank" rel="noopener">
+      <img class="shootout-pic" src="assets/dual-rack-tower.jpg" width="704" height="720" loading="lazy" alt="Our printed white tower with the iris fan cover lit blue" />
+      <div class="shootout-body">
+        <div class="shootout-title">spark-dual-rack: A Printed Tower for Two DGX Sparks</div>
+        <div class="shootout-desc">
+          No screws, no glue. The repo now has fan control that follows GPU and system temperature, ARGB color control, three fan guards that share one mount, and a script that makes your own. The photo is our real tower, printed before v1.1. The new guards and v1.1 parts are not printed yet, and the cleaned-up controller files have not driven real hardware yet.
+        </div>
+      </div>
+      <span class="cta-pill">View Files &amp; Build Guide (GitHub) &rarr;</span>
+    </a>
+
+    <!-- Open-Source Projects -->
+    <div class="sec-label" id="open-source">
+      <span class="left"><span class="dot ok"></span>Free Open-Source Projects</span>
+      <span class="right">7 repos on GitHub &middot; MIT &middot; each README says what is and isn&rsquo;t tested</span>
+    </div>
+    <section class="links">
+      <a class="link-card" href="https://github.com/sparkoslab/spark-auto" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5M3 12h18"/></svg></span>
+        <span class="link-text"><div class="link-title">spark-auto</div><div class="link-sub">Your car in 3D, code reader, repair chat</div></span>
+      </a>
+      <a class="link-card" href="https://github.com/sparkoslab/spark-orb-v1" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="7"/><path d="M7 20h10M9 16.5 8 20M15 16.5l1 3.5"/></svg></span>
+        <span class="link-text"><div class="link-title">spark-orb-v1</div><div class="link-sub">Private glass orb: parts, firmware, guide</div></span>
+      </a>
+      <a class="link-card" href="https://github.com/sparkoslab/spark-printer" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 3h16v18H4zM4 7h16"/><path d="M12 7v4M9 17h6v-3H9z"/></svg></span>
+        <span class="link-text"><div class="link-title">spark-printer</div><div class="link-sub">Watch and steer a Bambu Lab printer, no cloud</div></span>
+      </a>
+      <a class="link-card" href="https://github.com/sparkoslab/spark-gps" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+        <span class="link-text"><div class="link-title">spark-gps</div><div class="link-sub">Offline maps, turn-by-turn directions, smooth demo drive</div></span>
+      </a>
+      <a class="link-card" href="https://github.com/sparkoslab/spark-orders" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg></span>
+        <span class="link-text"><div class="link-title">spark-orders</div><div class="link-sub">Every delivery from your own mailbox, with alerts inside your home</div></span>
+      </a>
+      <a class="link-card" href="https://github.com/sparkoslab/spark-security-cams" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></span>
+        <span class="link-text"><div class="link-title">spark-security-cams</div><div class="link-sub">Local camera app, plus cameras to print</div></span>
+      </a>
+      <a class="link-card" href="https://github.com/sparkoslab/spark-dual-rack" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="7" rx="1.5"/><rect x="4" y="14" width="16" height="7" rx="1.5"/><path d="M8 6.5h.01M8 17.5h.01M7 10v4M17 10v4"/></svg></span>
+        <span class="link-text"><div class="link-title">spark-dual-rack</div><div class="link-sub">Printed tower, fan and LED control, swappable guards</div></span>
+      </a>
+    </section>
+
+    <!-- Category Winner Spotlight Cards -->
+    <div class="sec-label">
+      <span class="left"><span class="dot ok"></span>Verified Category Winners</span>
+      <span class="right">100% real GB10 receipts &middot; click any card for exact flags</span>
+    </div>
+    <section class="winners-grid">
+      <a class="winner-card champ" href="https://github.com/sparkoslab/spark-recipes/tree/main/dual-spark/best-quality-deepseek-v4.1-flash-292bpw" target="_blank" rel="noopener">
+        <div class="winner-top">
+          <span class="winner-cat">#1 Overall Champion</span>
+          <span class="winner-node">2&times; Spark</span>
+        </div>
+        <div class="winner-name">DeepSeek-V4.1-Flash-1214</div>
+        <div class="winner-engine">TensorFold v1.6.1 &middot; EXL3 2.92bpw</div>
+        <div class="winner-metrics">
+          <div class="winner-score">9.69<small>/10</small></div>
+          <div class="winner-substat">16/16 pass &middot; 44.55s med<br />120.3 tok/s C=4</div>
+        </div>
+        <div class="winner-foot">
+          <span>1M ctx &middot; 1.5M KV &middot; 0 forbidden</span>
+          <span class="go">Recipe &rarr;</span>
+        </div>
+      </a>
+
+      <a class="winner-card" href="https://github.com/sparkoslab/spark-recipes/tree/main/single-spark/best-quality-muse-glimmer-1.5" target="_blank" rel="noopener">
+        <div class="winner-top">
+          <span class="winner-cat">#1 Single Spark Quality</span>
+          <span class="winner-node">1&times; Spark &middot; 17 GB</span>
+        </div>
+        <div class="winner-name">Muse-Glimmer-1.5-30B-NVFP4</div>
+        <div class="winner-engine">TensorFold &middot; Normal + DFlash-2</div>
+        <div class="winner-metrics">
+          <div class="winner-score">9.66<small>/10</small></div>
+          <div class="winner-substat">13 perfect 10s &middot; 82.15s med<br />9.92/10 Runbook</div>
+        </div>
+        <div class="winner-foot">
+          <span>1M ctx &middot; 50-img Vision &middot; 42 GB free</span>
+          <span class="go">Recipe &rarr;</span>
+        </div>
+      </a>
+
+      <a class="winner-card" href="https://github.com/sparkoslab/spark-recipes/tree/main/single-spark/best-uncensored-muse-glimmer-plus-118" target="_blank" rel="noopener">
+        <div class="winner-top">
+          <span class="winner-cat">#1 Uncensored + Runbook</span>
+          <span class="winner-node">1&times; Spark &middot; 17 GB</span>
+        </div>
+        <div class="winner-name">Muse-Glimmer-1.5 (--ablit)</div>
+        <div class="winner-engine">Engine Plus 1.1.8 &middot; bf16 KV</div>
+        <div class="winner-metrics">
+          <div class="winner-score">9.41<small>/10</small></div>
+          <div class="winner-substat">16/16 pass &middot; 9.96 Runbook (#1)<br />162.3 tok/s C=4</div>
+        </div>
+        <div class="winner-foot">
+          <span>6.98 MB runtime ablit &middot; 8 slots</span>
+          <span class="go">Recipe &rarr;</span>
+        </div>
+      </a>
+
+      <a class="winner-card" href="https://github.com/sparkoslab/spark-recipes/tree/main/single-spark/fastest-aldrise-v8-qwen4-35b" target="_blank" rel="noopener">
+        <div class="winner-top">
+          <span class="winner-cat">#1 Fastest Bare-Metal</span>
+          <span class="winner-node">1&times; Spark &middot; C++17</span>
+        </div>
+        <div class="winner-name">Qwen4-35B-A3B (NVFP4)</div>
+        <div class="winner-engine">ALDRISE Engine V8.3 &middot; 0 Docker/Python</div>
+        <div class="winner-metrics">
+          <div class="winner-score">180.3<small>tok/s</small></div>
+          <div class="winner-substat">15.6s med (#1 all-time!)<br />8.79 Bare &middot; 9.33 Runbook</div>
+        </div>
+        <div class="winner-foot">
+          <span>4.4&times; faster than TensorFold</span>
+          <span class="go">Recipe &rarr;</span>
+        </div>
+      </a>
+
+      <a class="winner-card" href="https://github.com/sparkoslab/spark-recipes/tree/main/single-spark/best-uncensored-nemochonk-nano-derisked-v104" target="_blank" rel="noopener">
+        <div class="winner-top">
+          <span class="winner-cat">#1 Single-Spark 95B Uncensored</span>
+          <span class="winner-node">1&times; Spark &middot; /v1/messages</span>
+        </div>
+        <div class="winner-name">NemoChonk-Nano-95B-Derisked</div>
+        <div class="winner-engine">nemochonk-engine v1.04 &middot; MXFP8</div>
+        <div class="winner-metrics">
+          <div class="winner-score">9.50<small>/10 v6b</small></div>
+          <div class="winner-substat">8.87 v5 @ 90.9s med<br />63.7 / 146.4 tok/s</div>
+        </div>
+        <div class="winner-foot">
+          <span>Native Anthropic API &middot; 0 Python</span>
+          <span class="go">Recipe &rarr;</span>
+        </div>
+      </a>
+
+      <a class="winner-card" href="https://github.com/sparkoslab/spark-recipes/tree/main/dual-spark/nemochonk-flash-422b-derisked" target="_blank" rel="noopener">
+        <div class="winner-top">
+          <span class="winner-cat">#1 Dual-Spark Uncensored &middot; Ties #1 All-Time</span>
+          <span class="winner-node">2&times; Spark &middot; TP=2</span>
+        </div>
+        <div class="winner-name">NemoChonk-Flash-422B-A24B-Derisked</div>
+        <div class="winner-engine">nemochonk-engine 8300e53 &middot; FITQ2 3.5bpw &middot; MiaAI-Lab</div>
+        <div class="winner-metrics">
+          <div class="winner-score">9.69<small>/10</small></div>
+          <div class="winner-substat">16/16 pass &middot; 13 perfect 10s<br />46.4 / 72.1 / 103.3 tok/s C=1/2/4</div>
+        </div>
+        <div class="winner-foot">
+          <span>1M ctx &middot; Pixtral vision &middot; 0 forbidden</span>
+          <span class="go">Recipe &rarr;</span>
+        </div>
+      </a>
+    </section>
+
+    <!-- Interactive Sortable Leaderboard -->
+    <div class="sec-label">
+      <span class="left"><span class="dot ice"></span>Interactive Hardware Leaderboard</span>
+      <span class="right">Firsthand measured on our 2&times; DGX Sparks &middot; 16&ndash;32 GB Mac benchmarks in progress</span>
+    </div>
+    <section class="card">
+      <div class="lb-controls">
+        <div class="tabs" role="tablist" aria-label="Leaderboard category filter">
+          <button class="tab-btn active" data-filter="all" role="tab" aria-selected="true">All Spark Runs</button>
+          <button class="tab-btn" data-filter="mac" role="tab" aria-selected="false">Everyday Macs (16&ndash;32 GB)</button>
+          <button class="tab-btn" data-filter="single" role="tab" aria-selected="false">Single Spark</button>
+          <button class="tab-btn" data-filter="dual" role="tab" aria-selected="false">Dual Spark</button>
+          <button class="tab-btn" data-filter="uncensored" role="tab" aria-selected="false">Uncensored / Ablit</button>
+          <button class="tab-btn" data-filter="fastest" role="tab" aria-selected="false">Fastest</button>
+        </div>
+        <div class="lb-meta" id="lb-count">Showing 21 verified Spark runs</div>
+      </div>
+      <div id="mac-note" style="display:none;margin-bottom:14px;padding:12px 16px;border-radius:14px;background:rgba(80,215,255,.07);border:1px solid rgba(80,215,255,.22);color:#d7f5ff;font-size:13.5px;line-height:1.5;"><strong>16 GB &amp; 24–32 GB Mac Benchmarking in Progress:</strong> We only publish recipes and tok/s numbers we have personally run and verified on our own hardware. Real Apple Silicon Mac benchmarks are up next and will appear here as soon as we measure them firsthand.</div>
+
+      <div class="table-wrap">
+        <table id="lb-table">
+          <thead>
+            <tr>
+              <th class="sortable" data-key="name">Model &amp; Engine<span class="arrow"></span></th>
+              <th class="sortable sorted" data-key="agent">16-Task Agent<span class="arrow">&darr;</span></th>
+              <th class="sortable" data-key="runbook">Incident (Bare / RB)<span class="arrow"></span></th>
+              <th class="sortable" data-key="median">Median Time<span class="arrow"></span></th>
+              <th class="sortable" data-key="toks">Decode (tok/s)<span class="arrow"></span></th>
+              <th class="sortable" data-key="nodes">Footprint<span class="arrow"></span></th>
+              <th>Recipe</th>
+            </tr>
+          </thead>
+          <tbody id="lb-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Build Your Own Spark OS Banner -->
+    <a class="shootout-banner" href="https://github.com/sparkoslab/spark-recipes/tree/main/build-your-own-spark-os" target="_blank" rel="noopener">
+      <div>
+        <div class="shootout-title">Build Your Own Spark OS &mdash; From 5-Minute Phone Control to a Full Local AI Ecosystem</div>
+        <div class="shootout-desc">
+          Start in 5 minutes with free tmux + Termius + Tailscale, wrap Claude, Gemini, Grok, ChatGPT &amp; local $0/mo models in one Clear Liquid Glass mobile app, and connect shared 3D Markdown memory (spARK Cortex), local music/voice, self-healing monitors, and active lab R&amp;D.
+        </div>
+      </div>
+      <span class="cta-pill">Open Guide &rarr;</span>
+    </a>
+
+    <!-- Engine Shootout Banner -->
+    <a class="shootout-banner" href="https://github.com/sparkoslab/spark-recipes/tree/main/engines/shootout-2026-12" target="_blank" rel="noopener">
+      <div>
+        <div class="shootout-title">Why a 111 tok/s Engine Lost to a 53 tok/s Engine on Multi-Turn Agent Work</div>
+        <div class="shootout-desc">
+          Read our honest December 2026 GB10 Engine Shootout comparing TensorFold, Engine Plus (1.1.8 vs 1.1.11 fp8 vs 1.1.12), nemochonk-engine v1.04, REXL3 v0.1.5, ALDRISE V8.3, and flux-engine v1.3.7/v1.3.8 &mdash; covering prefix caching under speculation, KV precision, and the 17&times; NVMe Engram speedup.
+        </div>
+      </div>
+      <span class="cta-pill">Read Shootout &rarr;</span>
+    </a>
+
+    <!-- Speed Estimator Banner -->
+    <a class="shootout-banner" href="/tools/llm-quant-speed-estimator/">
+      <div>
+        <div class="shootout-title">How Fast Will That Model Run on Your Hardware?</div>
+        <div class="shootout-desc">
+          Free estimator for RTX cards, Macs and DGX Sparks: does it fit, how big is the KV cache, and how many tokens per second your memory bandwidth allows, for seven quant formats.
+        </div>
+      </div>
+      <span class="cta-pill">Estimate Speed &rarr;</span>
+    </a>
+
+    <!-- Measured NemoChonk Engine Banner -->
+    <a class="shootout-banner" href="/guides/local-llm-quantization-speed-guide/#prefill-measured">
+      <div>
+        <div class="shootout-title">Measured: 5,931 Tokens a Second of Prompt Reading on One DGX Spark</div>
+        <div class="shootout-desc">
+          NemoChonk-Engine v1.1 (36b3cf2, the December 30 MXFP8 update) on 1&times; DGX Spark: 5,692 tok/s on a 4k prompt, 5,931 on 32k (+66.8% over the v1.04 README figure) and 5,857 on 64k, with 68.6 tok/s for one chat and 170.4 tok/s in total across four. Engine by MiaAI-Lab, model by Mistral AI.
+        </div>
+      </div>
+      <span class="cta-pill">See the Measured Run &rarr;</span>
+    </a>
+
+    <!-- Concurrent Users Banner -->
+    <a class="shootout-banner" href="/tools/kv-cache-concurrent-users-calculator/">
+      <div>
+        <div class="shootout-title">How Many Agents Can Your Machine Hold at Once?</div>
+        <div class="shootout-desc">
+          Free KV cache calculator for RTX cards, Macs and DGX Sparks: how many sessions fit, how long each one can get, and which setting to change when it runs out of memory.
+        </div>
+      </div>
+      <span class="cta-pill">Count Your Sessions &rarr;</span>
+    </a>
+
+    <!-- Media Hardware Banner -->
+    <a class="shootout-banner" href="/tools/local-audio-video-hardware-calculator/">
+      <div>
+        <div class="shootout-title">Can Your Machine Run Voice, Music, Image and Video AI?</div>
+        <div class="shootout-desc">
+          Free hardware calculator for 13 local media jobs: memory fit, batch hours, electricity, and savings against a cloud service, with every number marked as measured, published or estimated.
+        </div>
+      </div>
+      <span class="cta-pill">Check Your Hardware &rarr;</span>
+    </a>
+
+    <!-- Voice and Vision Banner -->
+    <a class="shootout-banner" href="/tools/omni-voice-vision-calculator/">
+      <div>
+        <div class="shootout-title">Can Your Machine Listen, Watch and Talk in Real Time?</div>
+        <div class="shootout-desc">
+          Free hardware calculator for full-duplex voice and vision: memory headroom for MiniCPM-o 5.5 on Macs and DGX Sparks, the power bill, and payback against cloud voice minutes. Now with two measured DGX Spark runs, one of them in real time, and every other speed marked as a spec estimate.
+        </div>
+      </div>
+      <span class="cta-pill">Check Voice and Vision &rarr;</span>
+    </a>
+
+    <!-- Measured Voice and Vision Guide Banner -->
+    <a class="shootout-banner" href="/guides/minicpm-o-5-5-dgx-spark-full-duplex-voice-vision-guide/">
+      <div>
+        <div class="shootout-title">Real-Time Full-Duplex Voice and Vision on One DGX Spark, Measured</div>
+        <div class="shootout-desc">
+          Measured guide to MiniCPM-o 5.5: 214 ms for each second of sound and a 24.9 GiB peak in llama.cpp-omni, against 1,575 ms and 74.1 GiB in transformers, the one setting a Spark needs, tool calls while it talks, and every gotcha we hit.
+        </div>
+      </div>
+      <span class="cta-pill">Read the Measured Run &rarr;</span>
+    </a>
+
+    <!-- Fine-Tuning Banner -->
+    <a class="shootout-banner" href="/tools/fine-tune-lora-vram-time-calculator/">
+      <div>
+        <div class="shootout-title">Can You Fine-Tune That Model at Home?</div>
+        <div class="shootout-desc">
+          Free LoRA and QLoRA calculator for RTX cards, Macs and DGX Sparks: the memory line by line, estimated training hours, the power bill, and what the same job costs on a rented H100.
+        </div>
+      </div>
+      <span class="cta-pill">Check Your Run &rarr;</span>
+    </a>
+
+    <!-- Break-even Banner -->
+    <a class="shootout-banner" href="/tools/local-vs-api-breakeven.html">
+      <div>
+        <div class="shootout-title">Does Buying a DGX Spark Beat Paying for Cloud AI?</div>
+        <div class="shootout-desc">
+          Free break-even calculator: hardware price, power bill and your real token use against API prices or subscriptions. It tells you when local wins, and when it never does.
+        </div>
+      </div>
+      <span class="cta-pill">Run Your Numbers &rarr;</span>
+    </a>
+
+    <!-- Power Cost Banner -->
+    <a class="shootout-banner" href="/tools/ai-server-power-cost-calculator/">
+      <div>
+        <div class="shootout-title">What Does an AI Server Cost to Leave On?</div>
+        <div class="shootout-desc">
+          Free calculator for DGX Sparks, Macs and RTX PCs: the monthly electric bill, the heat it puts in the room, cost per million tokens, and the month it beats your cloud bill.
+        </div>
+      </div>
+      <span class="cta-pill">Check the Power Bill &rarr;</span>
+    </a>
+
+    <!-- Savings Banner -->
+    <a class="shootout-banner" href="/tools/local-first-savings/">
+      <div>
+        <div class="shootout-title">What Does a Local Setup Keep in Your Pocket?</div>
+        <div class="shootout-desc">
+          Free savings calculator: tick the AI, voice, camera, smart home and storage subscriptions one machine at home can replace, and see the cash kept after one and three years and which machine pays for itself first.
+        </div>
+      </div>
+      <span class="cta-pill">Add Up Your Savings &rarr;</span>
+    </a>
+
+    <!-- Local Harness Guide Banner -->
+    <a class="shootout-banner" href="/guides/local-first-ai-harness-guide/">
+      <div>
+        <div class="shootout-title">Local-First AI at Home: One Local Setup, No Monthly Plans</div>
+        <div class="shootout-desc">
+          A plain guide to replacing paid cloud subscriptions with one local AI harness: voice, the smart home, private memory and your own small tools, with the costs and the honest catches.
+        </div>
+      </div>
+      <span class="cta-pill">Read the Harness Guide &rarr;</span>
+    </a>
+
+    <!-- 3D Prints Banner -->
+    <a class="shootout-banner" href="/prints/">
+      <div>
+        <div class="shootout-title">Six 3D Prints for a Homelab Desk, Zero Supports</div>
+        <div class="shootout-desc">
+          STL files for a Mac mini mount, a DGX Spark riser, an SSD dock, a USB-C hub holder, an iPhone stand and a photo frame, with exact sizes, print times and filament weights.
+        </div>
+      </div>
+      <span class="cta-pill">See the Prints &rarr;</span>
+    </a>
+
+    <!-- 3D Print Cost Banner -->
+    <a class="shootout-banner" href="/tools/3d-print-cost-profit.html">
+      <div>
+        <div class="shootout-title">What Does a 3D Print Really Cost to Sell?</div>
+        <div class="shootout-desc">
+          Free calculator for filament, AMS purge waste, failed prints, power, your time and Etsy or eBay fees. It gives you a price to charge and what you earn an hour.
+        </div>
+      </div>
+      <span class="cta-pill">Price a Print &rarr;</span>
+    </a>
+
+    <!-- Hardware nodes -->
+    <div class="sec-label">
+      <span class="left"><span class="dot ice"></span>Lab Testbed</span>
+      <span class="right">2&times; NVIDIA DGX Spark (GB10, sm_121)</span>
+    </div>
+    <section class="cluster">
+      <div class="card">
+        <div class="node-head">
+          <div class="node-name"><span class="dot ok"></span>Node 1 <span class="node-tag">DGX Spark &middot; GB10</span></div>
+          <span class="node-tag">Single &amp; TP=2 Head</span>
+        </div>
+        <div class="metric">
+          <div class="metric-row"><span>Unified Memory</span><b>128 GB LPDDR5X</b></div>
+          <div class="bar"><i style="width: 82%"></i></div>
+        </div>
+        <div class="metric">
+          <div class="metric-row"><span>Interconnect &amp; Storage</span><b>200 GbE RoCEv2 &middot; PCIe NVMe</b></div>
+          <div class="bar"><i style="width: 92%"></i></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="node-head">
+          <div class="node-name"><span class="dot ok"></span>Node 2 <span class="node-tag">DGX Spark &middot; GB10</span></div>
+          <span class="node-tag">TP=2 Worker &amp; Bench</span>
+        </div>
+        <div class="metric">
+          <div class="metric-row"><span>Unified Memory</span><b>128 GB LPDDR5X</b></div>
+          <div class="bar"><i style="width: 76%"></i></div>
+        </div>
+        <div class="metric">
+          <div class="metric-row"><span>Workloads</span><b>Multi-Turn Evals &amp; Local LoRA</b></div>
+          <div class="bar"><i style="width: 86%"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Links & Socials -->
+    <div class="sec-label">
+      <span class="left"><span class="dot ice"></span>Repositories &amp; Socials</span>
+      <span class="right">Follow daily receipts from the lab</span>
+    </div>
+    <section class="links">
+      <a class="link-card primary" href="https://github.com/sparkoslab/spark-recipes" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M9 19c-4.5 1.4-4.5-2.5-6-3m12 6v-3.9c0-1.1-.4-2-1.1-2.6 3.5-.4 7.1-1.7 7.1-7.6 0-1.7-.6-3.1-1.6-4.2.2-.4.7-2-.2-4.2 0 0-1.3-.4-4.3 1.6a14.8 14.8 0 0 0-7.8 0C4.1 2.1 2.8 2.5 2.8 2.5c-.9 2.2-.4 3.8-.2 4.2-1 1.1-1.6 2.5-1.6 4.2 0 5.9 3.6 7.2 7.1 7.6-.7.6-1.1 1.5-1.1 2.6V22"/></svg></span>
+        <span class="link-text">
+          <div class="link-title">spark-recipes &mdash; Reproducible DGX Spark Winner Recipes &amp; Engine Shootout</div>
+          <div class="link-sub">github.com/sparkoslab/spark-recipes &middot; exact launch flags, KV settings, and verified benchmark logs</div>
+        </span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </a>
+
+      <a class="link-card" href="https://github.com/sparkoslab/spark-recipes/tree/main/build-your-own-spark-os" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg></span>
+        <span class="link-text">
+          <div class="link-title">Build Your Own Spark OS</div>
+          <div class="link-sub">Level 1&ndash;4 open-source architecture guide</div>
+        </span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </a>
+
+      <a class="link-card" href="https://github.com/sparkoslab/spark-agent-bench" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span>
+        <span class="link-text">
+          <div class="link-title">spark-agent-bench</div>
+          <div class="link-sub">Zero-dep multi-turn stress test</div>
+        </span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </a>
+
+      <a class="link-card" href="https://github.com/sparkoslab" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M9 19c-4.5 1.4-4.5-2.5-6-3m12 6v-3.9c0-1.1-.4-2-1.1-2.6 3.5-.4 7.1-1.7 7.1-7.6 0-1.7-.6-3.1-1.6-4.2.2-.4.7-2-.2-4.2 0 0-1.3-.4-4.3 1.6a14.8 14.8 0 0 0-7.8 0C4.1 2.1 2.8 2.5 2.8 2.5c-.9 2.2-.4 3.8-.2 4.2-1 1.1-1.6 2.5-1.6 4.2 0 5.9 3.6 7.2 7.1 7.6-.7.6-1.1 1.5-1.1 2.6V22"/></svg></span>
+        <span class="link-text">
+          <div class="link-title">GitHub</div>
+          <div class="link-sub">github.com/sparkoslab</div>
+        </span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </a>
+
+      <a class="link-card" href="https://x.com/sparkoslab" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></svg></span>
+        <span class="link-text">
+          <div class="link-title">X</div>
+          <div class="link-sub">@sparkoslab &middot; daily receipts</div>
+        </span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </a>
+
+      <a class="link-card" href="https://www.youtube.com/@SparkOSLab" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24"><polygon points="9.5 7.5 16.5 12 9.5 16.5 9.5 7.5"/></svg></span>
+        <span class="link-text">
+          <div class="link-title">YouTube</div>
+          <div class="link-sub">@SparkOSLab &middot; demos &amp; deep dives</div>
+        </span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </a>
+
+      <a class="link-card" href="https://www.instagram.com/sparkoslab/" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></span>
+        <span class="link-text">
+          <div class="link-title">Instagram</div>
+          <div class="link-sub">@sparkoslab &middot; lab clips &amp; builds</div>
+        </span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </a>
+
+      <a class="link-card" href="https://www.tiktok.com/@sparkoslab" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></span>
+        <span class="link-text">
+          <div class="link-title">TikTok</div>
+          <div class="link-sub">@sparkoslab &middot; quick AI tests</div>
+        </span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </a>
+
+      <a class="link-card" href="https://www.facebook.com/SparkOSLab" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></span>
+        <span class="link-text">
+          <div class="link-title">Facebook</div>
+          <div class="link-sub">Spark OS Lab &middot; community</div>
+        </span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </a>
+
+      <a class="link-card" href="https://x.com/sparkoslab">
+        <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 7l9 6 9-6"/></svg></span>
+        <span class="link-text">
+          <div class="link-title">Sponsors, Hardware &amp; Collabs</div>
+          <div class="link-sub">Message @sparkoslab on X</div>
+        </span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </a>
+    </section>
+
+    <div class="credits">
+      <strong>Full Upstream Credit:</strong> Every tool, model weight, quantization pack, and inference engine belongs to its respective authors &mdash;
+      tmux, Tailscale, Termius, OpenCode, DeepSeek, Meta / meta-models, Mistral AI, Qwen, NVIDIA Nemotron, Zhipu / Z.ai (GLM), MiaAI-Lab, ashhart (TensorFold), PlusTen-AI (Engine Plus), Blackfrost-Research, OpenUncensored, vcruz305 (REXL3), RadixArk, osaq295 (ALDRISE), TheApathy (flux-engine), cfkydev (GLM-5.4 EXL3), fiore-labo (ExpertAtlas), Inferact (DFlash-2), vLLM, llama.cpp, freefall, ACE-Music, Zyphra Zonos, and F5-TTS.
+    </div>
+
+    <footer>
+      <span><strong>Spark OS</strong> Lab &middot; Clear Liquid Glass v5 &middot; 100% Verified GB10 Receipts</span>
+      <a href="https://x.com/sparkoslab">@sparkoslab on X</a>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var BASE = "https://github.com/sparkoslab/spark-recipes/tree/main/";
+      var ROWS = [
+        {
+          name: "DeepSeek-V4.1-Flash-1214",
+          engine: "TensorFold v1.6.1 · EXL3 2.92bpw",
+          tags: [{ t: "Ties #1 All-Time", c: "ok" }, { t: "16/16 pass", c: "ok" }, { t: "1M ctx", c: "ice" }],
+          agent: 9.69, agentSub: "16/16 · 0 forbidden",
+          runbook: 9.46, bare: 8.50,
+          median: 44.55, medianTxt: "44.55s",
+          toks: 120.3, toksTxt: "56 / 120.3", toksSub: "C=1 / C=4 peak",
+          nodes: 2, footprint: "2× Spark", footSub: "1M ctx · 6 GB free/node",
+          uncensored: false, fastest: true,
+          recipe: BASE + "dual-spark/best-quality-deepseek-v4.1-flash-292bpw"
+        },
+        {
+          name: "NemoChonk-Flash-422B-A24B-Derisked",
+          engine: "nemochonk-engine 8300e53 · FITQ2 3.5bpw · TP=2 · weights + engine by MiaAI-Lab, Pixtral vision by Mistral AI",
+          tags: [{ t: "Ties #1 All-Time", c: "ok" }, { t: "Uncensored", c: "ice" }, { t: "16/16 pass", c: "ok" }, { t: "1M + Vision", c: "ice" }],
+          agent: 9.69, agentSub: "16/16 · 13 × 10 · 0 forbidden",
+          runbook: 0, bare: 0,
+          median: 90.0, medianTxt: "90.0s",
+          toks: 103.3, toksTxt: "46.4 / 72.1 / 103.3", toksSub: "C=1 / C=2 / C=4",
+          nodes: 2, footprint: "2× Spark", footSub: "1M ctx · rank-1 Pixtral vision",
+          uncensored: true, fastest: false,
+          recipe: BASE + "dual-spark/nemochonk-flash-422b-derisked"
+        },
+        {
+          name: "Muse-Glimmer-1.5-30B-NVFP4",
+          engine: "TensorFold · Normal + DFlash-2",
+          tags: [{ t: "#1 Single", c: "ok" }, { t: "17 GB", c: "ice" }, { t: "1M + Vision", c: "ice" }],
+          agent: 9.66, agentSub: "15/16 · 13 × 10",
+          runbook: 9.92, bare: 8.33,
+          median: 82.15, medianTxt: "82.15s",
+          toks: 46.0, toksTxt: "46.0 / 26.7", toksSub: "code / prose",
+          nodes: 1, footprint: "1× Spark", footSub: "17 GB · 42 GB free",
+          uncensored: false, fastest: false,
+          recipe: BASE + "single-spark/best-quality-muse-glimmer-1.5"
+        },
+        {
+          name: "Muse-Glimmer-1.5-30B (--ablit)",
+          engine: "Engine Plus 1.1.8 · bf16 KV",
+          tags: [{ t: "Uncensored", c: "ice" }, { t: "16/16 pass", c: "ok" }, { t: "#1 Runbook", c: "ok" }],
+          agent: 9.41, agentSub: "16/16 · 11 × 10",
+          runbook: 9.96, bare: 8.31,
+          median: 92.3, medianTxt: "92.3s",
+          toks: 162.3, toksTxt: "47.1 / 162.3", toksSub: "C=1 / C=4",
+          nodes: 1, footprint: "1× Spark", footSub: "17 GB + 6.98 MB ablit",
+          uncensored: true, fastest: true,
+          recipe: BASE + "single-spark/best-uncensored-muse-glimmer-plus-118"
+        },
+        {
+          name: "DeepSeek-V4.1-Flash-1214 (Zero Reboot)",
+          engine: "TensorFold EXL3 1.55bpw · VISION=0 DRAFTS=0",
+          tags: [{ t: "Zero Reboot", c: "ok" }, { t: "12 × 10", c: "ice" }],
+          agent: 9.18, agentSub: "9.18 (15 text) · 8.70 all 16",
+          runbook: 9.38, bare: 8.51,
+          median: 428.35, medianTxt: "428.35s",
+          toks: 28.1, toksTxt: "28.1 / 27.8", toksSub: "code / prose",
+          nodes: 1, footprint: "1× Spark", footSub: "262K ctx · No kho=off",
+          uncensored: false, fastest: false,
+          recipe: BASE + "single-spark/deepseek-v4.1-zero-reboot-1spark"
+        },
+        {
+          name: "METAMUSIL-1.5 (30B Abliterated)",
+          engine: "REXL3 v0.1.5 · 4.38bpw + DFlash-2",
+          tags: [{ t: "Abliterated", c: "ice" }, { t: "125 tok/s", c: "ok" }],
+          agent: 9.15, agentSub: "15/16 · 10 × 10",
+          runbook: 9.62, bare: 8.35,
+          median: 94.15, medianTxt: "94.15s",
+          toks: 125.0, toksTxt: "125.0 / 139.2", toksSub: "code / C=4",
+          nodes: 1, footprint: "1× Spark", footSub: "20 GB · 262K Q4 KV",
+          uncensored: true, fastest: true,
+          recipe: BASE + "single-spark/fastest-rexl3-metamusk-30b"
+        },
+        {
+          name: "NemoChonk-Nano-95B-A7B",
+          engine: "nemochonk-engine v1.04 · MXFP8",
+          tags: [{ t: "/v1/messages", c: "ice" }, { t: "0 Python", c: "ok" }],
+          agent: 9.05, agentSub: "v1.04 v5 (v1.00: 9.56)",
+          runbook: 9.38, bare: 8.72,
+          median: 76.6, medianTxt: "76.6s",
+          toks: 143.3, toksTxt: "63.0 / 143.3", toksSub: "C=1 / C=4",
+          nodes: 1, footprint: "1× Spark", footSub: "512K ctx · 3/3 Vision",
+          uncensored: false, fastest: true,
+          recipe: BASE + "single-spark/best-quality-nemochonk-nano-95b-v104"
+        },
+        {
+          name: "Muse-Glimmer-1.5-DERISKED",
+          engine: "TensorFold · 24 GB NVFP4 + DFlash-2",
+          tags: [{ t: "Uncensored", c: "ice" }, { t: "1M ctx", c: "" }],
+          agent: 9.01, agentSub: "15/16 · 11 × 10",
+          runbook: 9.50, bare: 8.18,
+          median: 310.3, medianTxt: "310.3s",
+          toks: 30.0, toksTxt: "DFlash-2", toksSub: "3.4× slower than Plus 1.1.8",
+          nodes: 1, footprint: "1× Spark", footSub: "24 GB · Vision 3/3",
+          uncensored: true, fastest: false,
+          recipe: BASE + "single-spark/best-uncensored-muse-glimmer-plus-118"
+        },
+        {
+          name: "Muse-Glimmer-1.5 (--ablit, 1.1.11)",
+          engine: "Engine Plus 1.1.11 · fp8 KV default",
+          tags: [{ t: "Uncensored", c: "ice" }, { t: "fp8 KV", c: "" }],
+          agent: 8.92, agentSub: "15/16 · 11 × 10",
+          runbook: 0, bare: 0,
+          median: 86.85, medianTxt: "86.85s",
+          toks: 47.0, toksTxt: "Fast", toksSub: "1.1.8 bf16 beats by +0.49",
+          nodes: 1, footprint: "1× Spark", footSub: "17 GB · 1M ctx",
+          uncensored: true, fastest: false,
+          recipe: BASE + "single-spark/best-uncensored-muse-glimmer-plus-118"
+        },
+        {
+          name: "NemoChonk-Nano-95B-Derisked",
+          engine: "nemochonk-engine v1.04 · MXFP8",
+          tags: [{ t: "Uncensored", c: "ice" }, { t: "9.50 v6b", c: "ok" }, { t: "/v1/messages", c: "ice" }],
+          agent: 8.87, agentSub: "v5 · 9.50/10 (16/16) v6b",
+          runbook: 9.04, bare: 8.10,
+          median: 90.9, medianTxt: "90.9s",
+          toks: 146.4, toksTxt: "63.7 / 146.4", toksSub: "C=1 / C=4 · 3628 pf",
+          nodes: 1, footprint: "1× Spark", footSub: "512K ctx · 3/3 Vision",
+          uncensored: true, fastest: true,
+          recipe: BASE + "single-spark/best-uncensored-nemochonk-nano-derisked-v104"
+        },
+        {
+          name: "Inkling-2-Small",
+          engine: "TensorFold v1.2 · EXL3 2.55bpw",
+          tags: [{ t: "#2 Dual", c: "ice" }],
+          agent: 8.80, agentSub: "14/16 · 0 forbidden",
+          runbook: 9.08, bare: 8.40,
+          median: 99.15, medianTxt: "99.15s",
+          toks: 0, toksTxt: "TensorFold", toksSub: "343s load",
+          nodes: 2, footprint: "2× Spark", footSub: "Dual TP=2",
+          uncensored: false, fastest: false,
+          recipe: "https://github.com/sparkoslab/spark-recipes"
+        },
+        {
+          name: "GLM-5.3-Flash-Derisked",
+          engine: "TensorFold · EXL3 4bpw",
+          tags: [{ t: "Dual Uncensored", c: "ice" }, { t: "80.7s median", c: "" }],
+          agent: 8.59, agentSub: "14/16 · 0 forbidden",
+          runbook: 9.54, bare: 8.32,
+          median: 80.7, medianTxt: "80.7s",
+          toks: 0, toksTxt: "Fast Dual", toksSub: "25.15s first-word",
+          nodes: 2, footprint: "2× Spark", footSub: "1M ctx · Cache 5",
+          uncensored: true, fastest: true,
+          recipe: BASE + "dual-spark/best-uncensored-glm53-and-dsv41-derisked"
+        },
+        {
+          name: "Qwen3.8-27B-Uncensored (Local LoRA v21, merged)",
+          engine: "vLLM v0.36.0 · FP8 + MTP-3 · standalone merged weights",
+          tags: [{ t: "Uncensored", c: "ice" }, { t: "Local LoRA", c: "ok" }, { t: "+0.72 vs stock", c: "ok" }],
+          agent: 8.40, agentSub: "15/16 · 9 × 10 · stock 7.68",
+          runbook: 0, bare: 0,
+          median: 181.8, medianTxt: "181.8s",
+          toks: 14.82, toksTxt: "14.82", toksSub: "suite average · 0 forbidden",
+          nodes: 1, footprint: "1× Spark", footSub: "65K ctx · Vision on",
+          uncensored: true, fastest: false,
+          recipe: BASE + "single-spark/qwen38-27b-uncensored-lora-notes", recipeTxt: "Notes"
+        },
+        {
+          name: "Muse-Glimmer-1.5 (Normal, REXL3)",
+          engine: "REXL3 v0.1.5 · + DFlash-2",
+          tags: [{ t: "90 tok/s", c: "ice" }, { t: "20 GB", c: "" }],
+          agent: 8.40, agentSub: "14/16 · 9 × 10",
+          runbook: 9.88, bare: 8.51,
+          median: 83.2, medianTxt: "83.2s",
+          toks: 90.0, toksTxt: "90.0 / 55.3", toksSub: "code / median",
+          nodes: 1, footprint: "1× Spark", footSub: "20 GB · 262K Q4 KV",
+          uncensored: false, fastest: true,
+          recipe: BASE + "single-spark/fastest-rexl3-metamusk-30b"
+        },
+        {
+          name: "Cyber-Frost-35B-FP8 (BF16-LoRA v17)",
+          engine: "TensorFold · Local 24-Step Balanced LoRA",
+          tags: [{ t: "Uncensored", c: "ice" }, { t: "Local LoRA", c: "ok" }],
+          agent: 8.22, agentSub: "13/16 · +0.24 vs stock",
+          runbook: 9.25, bare: 7.93,
+          median: 53.6, medianTxt: "53.6s",
+          toks: 53.0, toksTxt: "53.0", toksSub: "Beats stock 57.6s",
+          nodes: 1, footprint: "1× Spark", footSub: "512K ctx · Vision 3/3",
+          uncensored: true, fastest: true,
+          recipe: BASE + "engines/shootout-2026-12"
+        },
+        {
+          name: "DeepSeek-V4.1-Flash-DERISKED",
+          engine: "TensorFold v1.6.1 · EXL3 2.92bpw",
+          tags: [{ t: "Uncensored", c: "ice" }, { t: "#1 Bare IQ", c: "ok" }],
+          agent: 8.10, agentSub: "13/16 · 10/10 4-task gate",
+          runbook: 9.42, bare: 8.85,
+          median: 169.8, medianTxt: "169.8s",
+          toks: 114.6, toksTxt: "56.4 / 114.6", toksSub: "100–109% prefill",
+          nodes: 2, footprint: "2× Spark", footSub: "1M ctx · 6/6 Vision",
+          uncensored: true, fastest: false,
+          recipe: BASE + "dual-spark/best-uncensored-glm53-and-dsv41-derisked"
+        },
+        {
+          name: "GLM-5.3-Flash (Normal, 4bpw)",
+          engine: "TensorFold · EXL3 v2 4bpw",
+          tags: [{ t: "#1 Dual Runbook", c: "ok" }],
+          agent: 8.03, agentSub: "13/16 · 10 × 10",
+          runbook: 9.62, bare: 8.12,
+          median: 162.1, medianTxt: "162.1s",
+          toks: 0, toksTxt: "TensorFold", toksSub: "1m36s all 24 Stage 3",
+          nodes: 2, footprint: "2× Spark", footSub: "1M ctx · Cache 5",
+          uncensored: false, fastest: false,
+          recipe: BASE + "dual-spark/best-uncensored-glm53-and-dsv41-derisked"
+        },
+        {
+          name: "Qwen4-35B-A3B (ALDRISE V8.3)",
+          engine: "Bare-Metal C++17 · RadixArk NVFP4",
+          tags: [{ t: "#1 Speed", c: "ok" }, { t: "0 Docker/Python", c: "ice" }],
+          agent: 7.77, agentSub: "11/16 · 0 forbidden",
+          runbook: 9.33, bare: 8.79,
+          median: 15.6, medianTxt: "15.6s",
+          toks: 180.3, toksTxt: "180.3 / 146.4", toksSub: "code / JSON",
+          nodes: 1, footprint: "1× Spark", footSub: "1M ctx · CUDA Vision",
+          uncensored: false, fastest: true,
+          recipe: BASE + "single-spark/fastest-aldrise-v8-qwen4-35b"
+        },
+        {
+          name: "DeepSeek-V4.1-Flash (--ablit, NVMe)",
+          engine: "Engine Plus 1.0.19 · EXL3 2.8bpw",
+          tags: [{ t: "Uncensored", c: "ice" }, { t: "NVMe 17×", c: "ok" }],
+          agent: 7.76, agentSub: "12/16 · 0 Xids",
+          runbook: 0, bare: 0,
+          median: 192.4, medianTxt: "192.4s",
+          toks: 128.4, toksTxt: "94.2 / 128.4", toksSub: "C=1 / C=4 NVMe",
+          nodes: 2, footprint: "2× Spark", footSub: "190 GB PCIe NVMe Engram",
+          uncensored: true, fastest: true,
+          recipe: BASE + "engines/shootout-2026-12"
+        },
+        {
+          name: "GLM-5.4 (754B, EXL3 2.25bpw)",
+          engine: "ExpertAtlas + DFlash-2 · MODE=multi · TP=2 · weights + patch by cfkydev",
+          tags: [{ t: "754B on 2 Sparks", c: "ice" }, { t: "Near maker speed", c: "ok" }, { t: "Text only", c: "warn" }, { t: "2 timeouts", c: "warn" }],
+          agent: 6.71, agentSub: "10/16 · 5 × 10 · 0 forbidden",
+          runbook: 0, bare: 8.53,
+          median: 1043.3, medianTxt: "1043.3s",
+          toks: 45.9, toksTxt: "27.5–31.1 / 41.7 / 45.9", toksSub: "C=1 / C=4 / C=8 · suite avg 22.68",
+          nodes: 2, footprint: "2× Spark", footSub: "36K ctx · ~3 GB free/node",
+          uncensored: false, fastest: false,
+          recipe: BASE + "dual-spark/glm-5.4-exl3-225bpw"
+        },
+        {
+          name: "Cyber-Frost-35B-FP8 (flux-engine v1.3.7)",
+          engine: "flux-engine v1.3.7 --dflash (Same v17 Weights)",
+          tags: [{ t: "12s Boot", c: "ice" }, { t: "No Prefix Cache", c: "warn" }],
+          agent: 5.61, agentSub: "8/16 · 40-turn loop drift",
+          runbook: 9.00, bare: 8.12,
+          median: 81.85, medianTxt: "81.85s",
+          toks: 111.4, toksTxt: "111.4 / 95.2", toksSub: "1-turn code / prose",
+          nodes: 1, footprint: "1× Spark", footSub: "69.8ms TTFT",
+          uncensored: true, fastest: true,
+          recipe: BASE + "engines/shootout-2026-12"
+        }
+      ];
+
+      var state = { filter: "all", sortKey: "agent", sortDir: -1 };
+      var tbody = document.getElementById("lb-body");
+      var countEl = document.getElementById("lb-count");
+      var macNoteEl = document.getElementById("mac-note");
+      var headers = document.querySelectorAll("#lb-table th.sortable");
+      var tabs = document.querySelectorAll(".tab-btn");
+
+      function matches(r) {
+        if (state.filter === "mac") return !!r.mac;
+        if (r.mac) return false;
+        if (state.filter === "single") return r.nodes === 1;
+        if (state.filter === "dual") return r.nodes === 2;
+        if (state.filter === "uncensored") return r.uncensored;
+        if (state.filter === "fastest") return r.fastest;
+        return true;
+      }
+
+      function render() {
+        if (macNoteEl) macNoteEl.style.display = (state.filter === "mac") ? "block" : "none";
+        var list = ROWS.filter(matches).slice().sort(function (a, b) {
+          var k = state.sortKey, dir = state.sortDir;
+          if (k === "name") return dir * a.name.localeCompare(b.name);
+          var va = a[k] || 0, vb = b[k] || 0;
+          if (k === "median") {
+            if (!va) va = 99999;
+            if (!vb) vb = 99999;
+          }
+          if (va === vb) return (b.toks || 0) - (a.toks || 0);
+          return dir * (va - vb);
+        });
+
+        countEl.textContent = (state.filter === "mac")
+          ? "Firsthand 16–32 GB Apple Silicon Mac benchmarks in progress"
+          : ("Showing " + list.length + " verified Spark run" + (list.length === 1 ? "" : "s"));
+        tbody.innerHTML = list.map(function (r) {
+          var tagsHtml = r.tags.map(function (t) {
+            return '<span class="tag ' + t.c + '">' + t.t + "</span>";
+          }).join("");
+          var agentCell = r.mac
+            ? '<span class="num-ice">Pending</span><span class="num-dim">' + r.agentSub + "</span>"
+            : '<span class="' + (r.agent >= 9.0 ? "num-ok" : (r.agent >= 8.0 ? "num-strong" : "num-ice")) + '">' + r.agent.toFixed(2) + ' / 10</span><span class="num-dim">' + r.agentSub + "</span>";
+          var rbTxt = r.runbook ? (r.bare.toFixed(2) + " / <strong>" + r.runbook.toFixed(2) + "</strong>") : (r.bare ? (r.bare.toFixed(2) + " / &mdash;") : '<span class="num-dim">&mdash;</span>');
+          var rbSub = r.mac ? "Mac starter tier" : (r.runbook >= 9.9 ? "All-time tier" : (r.bare >= 8.75 ? "#1 Bare tier" : (r.runbook ? "12-task suite" : (r.bare ? "Bare only" : "Stage 2 focus"))));
+          var medCls = (r.median && r.median <= 55) ? "num-ok" : "num-strong";
+          var tokCls = r.toks >= 110 ? "num-ice" : "num-strong";
+          return (
+            "<tr>" +
+              '<td><div class="m-title">' + r.name + '</div><div class="m-sub">' + r.engine + '</div><div class="badges">' + tagsHtml + "</div></td>" +
+              '<td>' + agentCell + "</td>" +
+              '<td>' + rbTxt + '<span class="num-dim">' + rbSub + "</span></td>" +
+              '<td><span class="' + medCls + '">' + r.medianTxt + "</span></td>" +
+              '<td><span class="' + tokCls + '">' + r.toksTxt + '</span><span class="num-dim">' + r.toksSub + "</span></td>" +
+              '<td><strong>' + r.footprint + '</strong><span class="num-dim">' + r.footSub + "</span></td>" +
+              '<td><a class="recipe-link" href="' + r.recipe + '" target="_blank" rel="noopener">' + (r.recipeTxt || "Recipe") + ' &rarr;</a></td>' +
+            "</tr>"
+          );
+        }).join("");
+
+        headers.forEach(function (h) {
+          var isSorted = h.getAttribute("data-key") === state.sortKey;
+          h.classList.toggle("sorted", isSorted);
+          h.querySelector(".arrow").innerHTML = isSorted ? (state.sortDir < 0 ? "&darr;" : "&uarr;") : "";
+        });
+      }
+
+      tabs.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          tabs.forEach(function (b) { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
+          state.filter = btn.getAttribute("data-filter");
+          if (state.filter === "fastest") { state.sortKey = "median"; state.sortDir = 1; }
+          else if (state.filter === "mac") { state.sortKey = "toks"; state.sortDir = -1; }
+          else { state.sortKey = "agent"; state.sortDir = -1; }
+          render();
+        });
+      });
+
+      headers.forEach(function (h) {
+        h.addEventListener("click", function () {
+          var key = h.getAttribute("data-key");
+          if (state.sortKey === key) state.sortDir = -state.sortDir;
+          else { state.sortKey = key; state.sortDir = (key === "median" || key === "name") ? 1 : -1; }
+          render();
+        });
+      });
+
+      render();
+
+      /* Spark OS pointer-following clear glass sheen (mouse only) */
+      if (!window.matchMedia || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var sel = ".card, .hero, .link-card, .winner-card, .shootout-banner";
+      var el = null, x = 0, y = 0, tx = 0, ty = 0, g = 0, tg = 0, raf = 0;
+      function drop(e) { e.removeAttribute("data-glass"); ["--mx", "--my", "--mg"].forEach(function (k) { e.style.removeProperty(k); }); }
+      function step() {
+        raf = 0; if (!el || !el.isConnected) { el = null; g = 0; return; }
+        x += (tx - x) * .24; y += (ty - y) * .24; g += (tg - g) * .16;
+        if (tg === 0 && g < .02) { drop(el); el = null; g = 0; return; }
+        el.style.setProperty("--mx", x.toFixed(1) + "px");
+        el.style.setProperty("--my", y.toFixed(1) + "px");
+        el.style.setProperty("--mg", g.toFixed(3));
+        if (Math.abs(tx - x) + Math.abs(ty - y) > .4 || Math.abs(tg - g) > .01) raf = requestAnimationFrame(step);
+      }
+      function go() { if (!raf) raf = requestAnimationFrame(step); }
+      document.addEventListener("pointermove", function (e) {
+        if (e.pointerType !== "mouse") return;
+        var t = e.target.closest ? e.target.closest(sel) : null;
+        if (t !== el && t) {
+          if (el) drop(el); el = t; g = 0;
+          var r0 = t.getBoundingClientRect(); x = e.clientX - r0.left; y = e.clientY - r0.top;
+          t.style.setProperty("--mx", x + "px"); t.style.setProperty("--my", y + "px"); t.style.setProperty("--mg", 0);
+          t.setAttribute("data-glass", "");
+        }
+        if (!t) { if (el) { tg = 0; go(); } return; }
+        var r = t.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top; tg = 1; go();
+      }, { passive: true });
+      document.documentElement.addEventListener("pointerleave", function () { tg = 0; go(); });
+    })();
+  </script>
+</body>
+</html>

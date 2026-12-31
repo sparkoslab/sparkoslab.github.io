@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>LLM Quantization &amp; Decode Speed: MoE, KV Cache | Spark OS Lab</title>
+  <meta name="description" content="How to estimate local LLM tokens per second: why MoE active parameters and memory bandwidth set decode speed, and what quantizing the KV cache buys." />
+<!-- seo -->
+<link rel="canonical" href="https://sparkoslab.github.io/guides/local-llm-quantization-speed-guide/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Spark OS Lab" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://sparkoslab.github.io/guides/local-llm-quantization-speed-guide/" />
+<meta property="og:title" content="LLM Quantization &amp; Decode Speed: MoE, KV Cache | Spark OS Lab" />
+<meta property="og:description" content="How to estimate local LLM tokens per second: why MoE active parameters and memory bandwidth set decode speed, and what quantizing the KV cache buys." />
+<meta property="og:image" content="https://sparkoslab.github.io/tools/assets/llm-quant-speed-estimator.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="720" />
+<meta property="og:image:alt" content="The speed estimator this guide explains, with fit, KV cache and tokens per second" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@sparkoslab" />
+<meta name="twitter:title" content="LLM Quantization &amp; Decode Speed: MoE, KV Cache | Spark OS Lab" />
+<meta name="twitter:description" content="How to estimate local LLM tokens per second: why MoE active parameters and memory bandwidth set decode speed, and what quantizing the KV cache buys." />
+<meta name="twitter:image" content="https://sparkoslab.github.io/tools/assets/llm-quant-speed-estimator.jpg" />
+<meta name="twitter:image:alt" content="The speed estimator this guide explains, with fit, KV cache and tokens per second" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://sparkoslab.github.io/#org",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/",
+   "logo": "https://sparkoslab.github.io/assets/orb.png",
+   "sameAs": [
+    "https://github.com/sparkoslab",
+    "https://x.com/sparkoslab",
+    "https://www.youtube.com/@SparkOSLab",
+    "https://www.instagram.com/sparkoslab/",
+    "https://www.tiktok.com/@sparkoslab",
+    "https://www.facebook.com/SparkOSLab"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://sparkoslab.github.io/#site",
+   "url": "https://sparkoslab.github.io/",
+   "name": "Spark OS Lab",
+   "inLanguage": "en-US",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://sparkoslab.github.io/guides/local-llm-quantization-speed-guide/#page",
+   "url": "https://sparkoslab.github.io/guides/local-llm-quantization-speed-guide/",
+   "name": "LLM Quantization & Decode Speed: MoE, KV Cache | Spark OS Lab",
+   "description": "How to estimate local LLM tokens per second: why MoE active parameters and memory bandwidth set decode speed, and what quantizing the KV cache buys.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://sparkoslab.github.io/#site"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "primaryImageOfPage": "https://sparkoslab.github.io/tools/assets/llm-quant-speed-estimator.jpg",
+   "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Spark OS Lab",
+      "item": "https://sparkoslab.github.io/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://sparkoslab.github.io/guides/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "LLM quantization and decode speed: what sets your tokens per second"
+     }
+    ]
+   }
+  },
+  {
+   "@type": "TechArticle",
+   "@id": "https://sparkoslab.github.io/guides/local-llm-quantization-speed-guide/#article",
+   "url": "https://sparkoslab.github.io/guides/local-llm-quantization-speed-guide/",
+   "mainEntityOfPage": {
+    "@id": "https://sparkoslab.github.io/guides/local-llm-quantization-speed-guide/#page"
+   },
+   "headline": "LLM quantization and decode speed: what sets your tokens per second",
+   "name": "LLM Quantization & Decode Speed: MoE, KV Cache | Spark OS Lab",
+   "description": "How to estimate local LLM tokens per second: why MoE active parameters and memory bandwidth set decode speed, and what quantizing the KV cache buys.",
+   "image": "https://sparkoslab.github.io/tools/assets/llm-quant-speed-estimator.jpg",
+   "inLanguage": "en-US",
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Quantization"
+    },
+    {
+     "@type": "Thing",
+     "name": "Mixture of experts"
+    },
+    {
+     "@type": "Thing",
+     "name": "Memory bandwidth"
+    },
+    {
+     "@type": "Thing",
+     "name": "KV cache"
+    },
+    {
+     "@type": "Thing",
+     "name": "Local large language model inference"
+    }
+   ],
+   "proficiencyLevel": "Expert",
+   "isAccessibleForFree": true,
+   "author": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "mentions": [
+    {
+     "@id": "https://sparkoslab.github.io/tools/llm-quant-speed-estimator/#app"
+    },
+    {
+     "@id": "https://sparkoslab.github.io/kits/#field-guide"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://sparkoslab.github.io/guides/local-llm-quantization-speed-guide/#faq",
+   "url": "https://sparkoslab.github.io/guides/local-llm-quantization-speed-guide/",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://sparkoslab.github.io/guides/local-llm-quantization-speed-guide/#page"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Does quantization make a local LLM faster?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually, because fewer bytes are read per token. In llama.cpp's own table, Llama 3.1 8B goes from 29.2 tok/s at F16 to 71.9 at Q4_K_M. Below 4 bits the gain can stop: Q3_K_M ran at 71.7."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I estimate tokens per second for a local LLM?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Divide memory bandwidth in GB/s by the gigabytes of active weights read per token. That is the ceiling for one chat without a draft model. Plan on 70 to 85% of it, and less once the context is long."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why is a 95B MoE faster than a 70B dense model?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It reads only its active experts for each token. With 6.7B active parameters at Q4_K_M that is 4.1 GB, against 42.8 GB for a dense 70B. It still needs memory for all 95B."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can an RTX 4090 run a 70B model?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not entirely on the card at Q4_K_M. The weights alone are 42.8 GB and the card has 24 GB. The rest can run from system RAM, but that part is slow: we estimate 2.5 to 3.0 tok/s."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is Q8_0 the same size as FP8?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nearly. Q8_0 stores a scale for each block of 32 weights, so it averages 8.5 bits. FP8 is 8 bits plus small per-tensor or per-channel scales. Which one you can use depends on the engine."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do two DGX Sparks double the speed?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "They double the memory. In tensor parallel the ceiling doubles too, but the link between them adds a delay to every layer, so real single-chat speed gains less. Split by layers, the two take turns and the ceiling does not move."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- /seo -->
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="/assets/orb.png" type="image/png" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --p3-r: 20px;
+      --p3-r2: 14px;
+      --p3-spring: cubic-bezier(.22, 1, .36, 1);
+      --p3-ice: #50d7ff;
+      --p3-opal: #edf6ff;
+      --p3-txt: #f3f6fb;
+      --p3-dim: rgba(214, 224, 240, .68);
+      --p3-faint: rgba(214, 224, 240, .48);
+      --so-ok: #7dffc0;
+      --so-bad: #ff6a5a;
+      --so-line: rgba(206, 220, 244, .1);
+      --so-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Figtree", system-ui, sans-serif;
+      --so-mono: "SF Mono", ui-monospace, Menlo, monospace;
+
+      /* Spark OS Clear Liquid Glass v5 (pure black canvas + whisper-clear frosted glass, zero purple) */
+      --p3-panel: linear-gradient(180deg, rgba(228, 246, 255, .062), transparent min(20%, 24px)), rgba(205, 238, 255, .028);
+      --p3-sub: linear-gradient(180deg, rgba(228, 246, 255, .11), transparent min(20%, 10px)), rgba(205, 238, 255, .045);
+      --p3-on: linear-gradient(180deg, rgba(228, 246, 255, .17), transparent min(20%, 14px)), rgba(40, 155, 255, .20);
+      --p3-edge: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14), 0 12px 28px rgba(0, 0, 0, .55);
+      --p3-edge-sub: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14);
+      --p3-lit: inset 0 0 0 1px rgba(150, 226, 255, .44), inset 0 1px .5px rgba(255, 255, 255, .68), inset 0 -1px .5px rgba(100, 215, 255, .40), 0 0 22px -6px rgba(80, 205, 255, .45);
+      --p3-pearl: radial-gradient(circle at 34% 26%, #fff, #f2f5fb 42%, #cdd5e4 78%, #b4bed2);
+      --p3-bar: linear-gradient(90deg, rgba(20, 120, 205, .62), #62c8ff 58%, #edf6ff);
+      --p3-track: rgba(206, 220, 244, .11);
+      --p3-tip: 0 0 6px rgba(237, 246, 255, .82), 0 0 16px rgba(98, 200, 255, .56);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #000000 !important;
+      color: var(--p3-txt);
+      font-family: var(--so-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    ::selection { background: rgba(80, 215, 255, .28); color: #fff; }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 20px 68px;
+    }
+
+    /* Top Status Capsule */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge);
+      margin-bottom: 22px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--p3-dim);
+      font-variant-numeric: tabular-nums;
+    }
+    .topbar-left strong { color: var(--p3-txt); font-weight: 600; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex: none;
+    }
+    .dot.ok { background: var(--so-ok); box-shadow: 0 0 9px var(--so-ok); }
+    .dot.ice { background: var(--p3-ice); box-shadow: 0 0 9px var(--p3-ice); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--p3-opal);
+      background: var(--p3-sub);
+      box-shadow: var(--p3-edge-sub);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      transition: box-shadow .22s ease, transform .28s var(--p3-spring), background .22s ease;
+    }
+    .pill.ok { color: var(--so-ok); }
+    .pill.ice { color: var(--p3-ice); }
+    a.pill:hover { box-shadow: var(--p3-lit); transform: translateY(-1px); }
+
+    footer {
+      margin-top: 16px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge-sub);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--p3-faint);
+    }
+    footer a { color: var(--p3-opal); }
+
+    
+    .topbar-left a { display: inline-flex; align-items: center; gap: 10px; }
+    .topbar-left img { width: 26px; height: 26px; border-radius: 50%; }
+    .pill[aria-current] { background: var(--p3-on); box-shadow: var(--p3-lit); color: #fff; }
+    .lead { padding: 22px 4px 20px; max-width: 780px; }
+    .lead h1 { font-size: clamp(28px, 4.6vw, 42px); line-height: 1.1; letter-spacing: -.03em; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .lead p { font-size: 16px; line-height: 1.55; color: var(--p3-dim); }
+    .card { border-radius: var(--p3-r); background: var(--p3-panel); box-shadow: var(--p3-edge); padding: 22px 24px; margin-bottom: 18px; min-width: 0; }
+    .card h2 { font-size: 18px; letter-spacing: -.01em; color: #fff; margin-bottom: 12px; }
+    .card p, .card li { font-size: 14.5px; line-height: 1.6; color: var(--p3-dim); }
+    .card p + p { margin-top: 10px; }
+    .card strong { color: var(--p3-txt); font-weight: 600; }
+    .card p a, .card li a, .card td a { color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px; }
+    .tool { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 18px; align-items: start; }
+    .form { display: grid; gap: 14px; }
+    .form label { display: grid; gap: 6px; font-size: 13px; font-weight: 500; color: var(--p3-dim); }
+    .form small { font-size: 12px; line-height: 1.4; color: var(--p3-dim); font-weight: 400; }
+    .form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
+    input, select { width: 100%; min-height: 46px; padding: 0 14px; border: 0; border-radius: var(--p3-r2); font: inherit; font-size: 16px; color: #fff; background: var(--p3-sub); box-shadow: var(--p3-edge-sub); font-variant-numeric: tabular-nums; }
+    select { appearance: none; -webkit-appearance: none; padding-right: 34px; background: var(--p3-sub), #0b1116; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2350d7ff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; text-overflow: ellipsis; }
+    option { background: #0b1116; color: #fff; }
+    input[type=range] { padding: 0; background: none; box-shadow: none; accent-color: #50d7ff; min-height: 34px; }
+    input:focus-visible, select:focus-visible, a:focus-visible, .tw:focus-visible { outline: 2px solid var(--p3-ice); outline-offset: 2px; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stats.size { grid-template-columns: 1fr 1.35fr 1.1fr; }
+    .stat { border-radius: var(--p3-r2); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); padding: 12px 14px; min-width: 0; }
+    .stat span { display: block; font-size: 12px; color: var(--p3-dim); }
+    .stat b { display: block; font-size: 21px; line-height: 1.25; font-weight: 650; letter-spacing: -.02em; color: #fff; font-variant-numeric: tabular-nums; margin: 3px 0 2px; overflow-wrap: anywhere; }
+    .msg { border-radius: var(--p3-r2); padding: 13px 16px; font-size: 14.5px; line-height: 1.5; color: var(--p3-txt); background: var(--p3-on); box-shadow: var(--p3-edge-sub); margin-bottom: 14px; }
+    .msg.good { box-shadow: inset 3px 0 0 var(--so-ok), var(--p3-edge-sub); }
+    .msg.warn { box-shadow: inset 3px 0 0 #ffd27a, var(--p3-edge-sub); }
+    .msg.bad { box-shadow: inset 3px 0 0 var(--so-bad), var(--p3-edge-sub); }
+    .tw { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+    th { text-align: left; font-weight: 500; color: var(--p3-dim); padding: 7px 14px 7px 0; vertical-align: bottom; }
+    td { padding: 9px 14px 9px 0; border-top: 1px solid var(--so-line); color: var(--p3-opal); vertical-align: top; }
+    tr.on td { color: #fff; font-weight: 600; background: rgba(80, 215, 255, .09); }
+    .yes { color: var(--so-ok); } .no { color: #ff8d80; } .tight { color: #ffd27a; }
+    .note { font-size: 12.5px !important; line-height: 1.5; color: var(--p3-dim); margin-top: 10px; }
+    .draw svg { display: block; width: 100%; height: auto; max-height: 460px; }
+    .bar { display: flex; height: 30px; border-radius: 999px; overflow: hidden; background: var(--p3-track); margin: 4px 0 10px; }
+    .bar i { display: block; height: 100%; min-width: 0; }
+    .bar .w { background: #62c8ff; } .bar .k { background: #edf6ff; } .bar .o { background: var(--so-bad); }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--p3-dim); margin-bottom: 14px; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; }
+    .cta { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: center; background: var(--p3-on); box-shadow: var(--p3-lit); }
+    .cta .go { display: grid; gap: 10px; }
+    .buy, .demo { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 46px; padding: 6px 18px; border-radius: 999px; font-size: 14.5px; font-weight: 600; }
+    .buy { color: #04121c; background: var(--p3-pearl); }
+    .demo { color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); }
+    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .pick { display: flex; flex-direction: column; padding: 0; overflow: hidden; margin: 0; transition: box-shadow .22s ease; }
+    .pick:hover { box-shadow: var(--p3-lit); }
+    .pick img { display: block; width: 100%; height: auto; }
+    .pick div { padding: 18px 20px 20px; }
+    .pick h2 { margin-bottom: 6px; }
+    .pick span { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--p3-ice); }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 860px) { .tool, .cta, .grid3 { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 760px) {
+      .card { padding: 18px 16px; }
+      .pick { padding: 0; }
+      .stats, .stats.size { grid-template-columns: 1fr 1fr; }
+      .stats.size .stat:nth-child(2) { grid-column: 1 / -1; order: -1; }
+      .topbar { border-radius: var(--p3-r); }
+      .topbar .pill, .topbar-left a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
+      footer { border-radius: var(--p3-r2); }
+      .matrix table { min-width: 860px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    /* Guide pages: long-form reading on top of the same Clear Liquid Glass tokens. */
+    .card h3 { font-size: 15.5px; color: #fff; letter-spacing: -.01em; margin: 16px 0 8px; }
+    .card h3:first-child { margin-top: 0; }
+    .card ul, .card ol { margin: 8px 0 0 20px; display: grid; gap: 6px; }
+    .card li::marker { color: var(--p3-ice); }
+    .card p + h3, .card table + h3, .card .tw + h3, .card ul + h3, .card ol + h3 { margin-top: 18px; }
+    .formula { display: block; font-family: var(--so-mono); font-size: 13.5px; line-height: 1.6; color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); border-radius: var(--p3-r2); padding: 13px 16px; margin: 10px 0; overflow-x: auto; white-space: pre; }
+    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .toc a { font-size: 13px; }
+    .faq dt { font-size: 14.5px; font-weight: 600; color: #fff; margin-top: 14px; }
+    .faq dt:first-child { margin-top: 0; }
+    .faq dd { font-size: 14.5px; line-height: 1.6; color: var(--p3-dim); margin: 6px 0 0; }
+    .byline { font-size: 13px; color: var(--p3-faint); margin-top: 10px; }
+    .next { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    @media (max-width: 860px) { .next { grid-template-columns: minmax(0, 1fr); } }
+    .card .tw + p:not(.note), .card ul + p, .card ol + p, .card ul + .tw, .card p + .tw { margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="topbar" aria-label="Main">
+      <div class="topbar-left"><a href="/"><img src="/assets/orb.png" alt="" width="26" height="26" /><strong>Spark OS Lab</strong></a></div>
+      <div class="topbar-right">
+        <a class="pill" href="/">Leaderboard</a>
+        <a class="pill" href="/tools/">Tools</a>
+        <a class="pill" href="/guides/">Guides</a>
+        <a class="pill" href="/kits/">Kits</a>
+      </div>
+    </nav>
+
+    <header class="lead">
+      <h1>LLM quantization and decode speed: what sets your tokens per second</h1>
+      <p>Two numbers decide how fast a local model writes: how many bytes it reads for each token, and how fast your memory delivers them. Here is the arithmetic, what quantization does to both numbers, and where the estimate goes wrong.</p>
+      <p class="byline">Spark OS Lab &middot; estimates are labeled as estimates, measurements as measurements &middot; December 2026</p>
+    </header>
+
+    <nav class="toc" aria-label="On this page">
+      <a class="pill" href="#formula">The formula</a>
+      <a class="pill" href="#moe">Active vs total</a>
+      <a class="pill" href="#hardware">By machine</a>
+      <a class="pill" href="#kv">KV cache</a>
+      <a class="pill" href="#limits">Where it goes wrong</a>
+      <a class="pill" href="#prefill-measured">Prompt reading, measured</a>
+      <a class="pill" href="#pick">Picking a format</a>
+      <a class="pill" href="#faq">FAQ</a>
+    </nav>
+
+    <section class="card" id="formula">
+      <h2>Decode speed is a division</h2>
+      <p>To write one token, the model reads every weight it uses, once. The math on each byte is light, so the chip mostly waits for memory. That gives a ceiling:</p>
+      <span class="formula">ceiling (tok/s) = memory bandwidth / bytes read per token
+
+bytes read per token = active parameters x bits per weight / 8</span>
+      <p>A dense 70B model at Q4_K_M reads 42.8 GB per token. One DGX Spark moves 273 GB/s, so its ceiling is 273 / 42.8 = <strong>6.4 tok/s</strong>. We plan around 70 to 85% of the ceiling, which is 4.5 to 5.4 tok/s. That range is our assumption, not a benchmark.</p>
+      <p>The <a href="/tools/llm-quant-speed-estimator/">free speed estimator</a> does this for eight machines and seven formats, or for numbers you type in.</p>
+    </section>
+
+    <section class="card" id="moe">
+      <h2>Active parameters set the speed, total parameters set the memory</h2>
+      <p>A mixture-of-experts (MoE) model holds many expert blocks and uses only a few for each token. All of it must fit in memory, but only the active part is read. On one Spark at Q4_K_M, a 95B MoE with 6.7B active weighs 57.7 GB yet reads only 4.1 GB per token. Its ceiling is 67.2 tok/s, about 10.5 times the dense 70B, though the model is larger.</p>
+      <div class="tw"><table><thead><tr><th>Model at EXL3 3.5 bpw</th><th>Weights</th><th>Read per token</th><th>Ceiling at 273 GB/s</th><th>70 to 85%</th></tr></thead><tbody><tr><td>8B dense (Qwen3-8B)</td><td>3.9 GB</td><td>3.9 GB</td><td>70.2</td><td>49.1 to 59.6</td></tr><tr><td>32B dense (Qwen2.5-32B)</td><td>15.6 GB</td><td>15.6 GB</td><td>17.5</td><td>12.3 to 14.9</td></tr><tr><td>35B MoE, 3B active (Qwen3.6-35B-A3B)</td><td>17.1 GB</td><td>1.4 GB</td><td>192</td><td>134 to 163</td></tr><tr><td>70B dense (Llama 3.3 70B)</td><td>33.5 GB</td><td>33.5 GB</td><td>8.1</td><td>5.7 to 6.9</td></tr><tr><td>95B MoE, 6.7B active (NemoChonk-Nano)</td><td>45.2 GB</td><td>3.2 GB</td><td>85.8</td><td>60.0 to 72.9</td></tr><tr><td>422B MoE, 24.1B active (NemoChonk-Flash)</td><td>200.5 GB</td><td>11.4 GB</td><td>23.8</td><td>16.7 to 20.3</td></tr></tbody></table></div>
+      <p class="note">Estimates in tok/s, one chat, near-empty cache, no draft model. The 422B model needs two Sparks. It is shown split by layers, where the two take turns and the bandwidth stays 273 GB/s.</p>
+      <p>When you compare two models for speed, compare the active counts. They are on the model card, and often in the name: A3B means 3 billion active.</p>
+    </section>
+
+    <section class="card" id="hardware">
+      <h2>The same two models on eight machines</h2>
+      <div class="tw"><table><thead><tr><th>Hardware</th><th>8B at Q4_K_M, tok/s</th><th>70B at Q4_K_M</th><th>70B, tok/s</th></tr></thead><tbody><tr><td>RTX 3090, 24 GB</td><td>132 to 160</td><td><span class="tight">Offload needed</span></td><td>2.5 to 3.0</td></tr><tr><td>RTX 4090, 24 GB</td><td>142 to 173</td><td><span class="tight">Offload needed</span></td><td>2.5 to 3.0</td></tr><tr><td>RTX 5090, 32 GB</td><td>253 to 307</td><td><span class="tight">Offload needed</span></td><td>3.5 to 4.3</td></tr><tr><td>Mac M4 Pro, 48 GB</td><td>38.5 to 46.7</td><td><span class="no">Won't fit</span></td><td>none</td></tr><tr><td>Mac M4 Max, 128 GB</td><td>77.0 to 93.5</td><td><span class="yes">Fits</span></td><td>8.9 to 10.9</td></tr><tr><td>Mac Studio M3 Ultra, 256 GB</td><td>115 to 140</td><td><span class="yes">Fits</span></td><td>13.4 to 16.3</td></tr><tr><td>1x DGX Spark, 128 GB</td><td>38.5 to 46.7</td><td><span class="yes">Fits</span></td><td>4.5 to 5.4</td></tr><tr><td>2x DGX Spark, 256 GB</td><td>77.0 to 93.5</td><td><span class="yes">Fits</span></td><td>8.9 to 10.9</td></tr></tbody></table></div>
+      <p class="note">Bandwidth-bound estimates at 70 to 85% of the ceiling, 32K context reserved, near-empty cache, no draft model. The two Sparks are shown in tensor parallel with no link delay counted, so theirs is a best case, and a small model gains least from the second one.</p>
+      <p><strong>Fast memory only helps if the model fits in it.</strong> An RTX 4090 has 1,008 GB/s, enough for a 23.6 tok/s ceiling on this 70B. But about 55% of it spills into system RAM at 89.6 GB/s, and the estimate drops to 2.5 to 3.0 tok/s. The slow part sets the pace.</p>
+      <p>The bandwidth figures are published specs. For the RTX cards you can check them yourself: bus width x data rate / 8.</p>
+      <span class="formula">RTX 3090   384 bits x 19.5 Gb/s / 8 =   936 GB/s
+RTX 4090   384 bits x 21   Gb/s / 8 = 1,008 GB/s
+RTX 5090   512 bits x 28   Gb/s / 8 = 1,792 GB/s</span>
+    </section>
+
+    <section class="card" id="kv">
+      <h2>The KV cache takes memory, then takes speed</h2>
+      <p>The cache stores two vectors per layer for every token in the chat. Most sizing guides stop at the memory. But the model also reads the cache back for each new token, so a long chat slows down.</p>
+      <span class="formula">KV cache = 2 x layers x KV heads x head size x context x bytes per number
+ceiling with a full context = bandwidth / (active bytes + KV cache)</span>
+      <p>Take the 70B at Q4_K_M on an M4 Max at 546 GB/s. Its ceiling starts at 12.8 tok/s. With 128K tokens of FP16 cache (40.0 GiB), it ends at 6.4.</p>
+      <div class="tw"><table><thead><tr><th>Cache precision</th><th>32K context</th><th>tok/s when full</th><th>128K context</th><th>tok/s when full</th></tr></thead><tbody><tr><td>FP16</td><td>10.0 GiB</td><td>7.1 to 8.7</td><td>40.0 GiB</td><td>4.5 to 5.4</td></tr><tr><td>FP8</td><td>5.0 GiB</td><td>7.9 to 9.6</td><td>20.0 GiB</td><td>5.9 to 7.2</td></tr><tr><td>Q8_0</td><td>5.3 GiB</td><td>7.9 to 9.6</td><td>21.3 GiB</td><td>5.8 to 7.1</td></tr><tr><td>Q4_0</td><td>2.8 GiB</td><td>8.3 to 10.1</td><td>11.3 GiB</td><td>7.0 to 8.5</td></tr></tbody></table></div>
+      <p class="note">70B dense, 80 layers, 8 KV heads of 128. Speeds are 70 to 85% of the ceiling.</p>
+      <ul>
+        <li><strong>FP8 or Q8_0</strong> halves the cache, near enough. Try it first when a long context will not fit.</li>
+        <li><strong>Q4_0</strong> cuts it to about 28% of FP16. It carries the most risk, so test long chats and tool calls before you rely on it.</li>
+        <li><strong>Do not assume it is free.</strong> What it costs depends on the model and the engine. The <a href="/guides/dgx-spark-local-llm-vram-kv-cache.html">memory guide</a> has our own FP8 cache scores, and why they do not settle it.</li>
+        <li><strong>Some models barely need it.</strong> Newer designs keep a growing cache in only a few layers. The 95B model above uses 8.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="limits">
+      <h2>Where the estimate goes wrong</h2>
+      <h3>Smaller files do not speed up in proportion</h3>
+      <p>The formula says a file half the size runs twice as fast. Real engines fall short, because unpacking small formats takes work too. The llama.cpp project publishes a speed table for Llama 3.1 8B. Multiply file size by speed and you get the memory traffic it really reached:</p>
+      <div class="tw"><table><thead><tr><th>Format</th><th>File</th><th>Measured tok/s</th><th>Implied read rate</th></tr></thead><tbody><tr><td>F16</td><td>14.96 GiB</td><td>29.2</td><td>469 GB/s</td></tr><tr><td>Q8_0</td><td>7.95 GiB</td><td>50.9</td><td>435 GB/s</td></tr><tr><td>Q6_K</td><td>6.14 GiB</td><td>58.7</td><td>387 GB/s</td></tr><tr><td>Q4_K_M</td><td>4.58 GiB</td><td>71.9</td><td>354 GB/s</td></tr><tr><td>Q3_K_M</td><td>3.74 GiB</td><td>71.7</td><td>288 GB/s</td></tr></tbody></table></div>
+      <p class="note">First three columns from the <a href="https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md" target="_blank" rel="noopener">llama.cpp quantize README</a>, read December 29, 2026. The last is our multiplication. The table does not name the machine.</p>
+      <p>Q3_K_M is smaller than Q4_K_M there and no faster. Going below 4 bits is a way to fit a model, not a reliable way to speed it up. Expect the estimate to run high for small models in small formats.</p>
+      <h3>Draft models beat the ceiling</h3>
+      <p>With speculative decoding, a small draft guesses several tokens and the big model checks them in one read. Two of our own <a href="/">leaderboard</a> runs show it:</p>
+      <ul>
+        <li><strong>NemoChonk-Nano-95B on one Spark, MXFP8:</strong> ceiling about 39.5 tok/s without drafting. We measured 63.7 for one chat, with drafting on.</li>
+        <li><strong>NemoChonk-Flash-422B on two Sparks, 3.5 bpw, tensor parallel:</strong> ceiling about 47.7. We measured 46.4 for one chat, with drafting on and 57% of drafted tokens accepted.</li>
+      </ul>
+      <h3>Reading the prompt is a different limit</h3>
+      <p>Prompt processing handles many tokens per read, so it depends on compute, not bandwidth. This page and the estimator estimate only the writing part. The next section has a prompt-reading run we measured. Several chats at once share each read too, so the total goes up while each chat stays slower.</p>
+    </section>
+
+    <section class="card" id="prefill-measured">
+      <h2>Measured: prompt reading on one DGX Spark with NemoChonk-Engine v1.1</h2>
+      <p>Reading the prompt is the limit this page does not estimate, so here is one we measured. On December 30, 2026 we built <a href="https://github.com/MiaAI-Lab/NemoChonk-Engine" rel="noopener">MiaAI-Lab's NemoChonk-Engine</a> v1.1 at commit <code>36b3cf2</code>, the MXFP8 update released that day, and ran <a href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview" rel="noopener">NemoChonk-Nano-95B</a> on one DGX Spark. Nothing was cached: every prompt was new to the engine.</p>
+      <div class="tw"><table><thead><tr><th>Prompt</th><th>Tokens</th><th>Time to first token</th><th>Measured</th><th>Maker's v1.1 figure</th><th>v1.04 README figure</th></tr></thead><tbody>
+        <tr><td>4k</td><td>4,911</td><td>863 ms</td><td>5,692 tok/s</td><td>5,334</td><td>3,902</td></tr>
+        <tr><td>32k</td><td>39,456</td><td>6,653 ms</td><td>5,931 tok/s</td><td>5,296</td><td>3,556</td></tr>
+        <tr><td>64k</td><td>78,862</td><td>13,465 ms</td><td>5,857 tok/s</td><td>5,176</td><td>3,512</td></tr>
+      </tbody></table></div>
+      <p>That is 45.9% to 66.8% above the v1.04 README figures, and 26.6% above our own earlier 64k run of 4,626 tok/s on v1.03. A 64k prompt started answering in about 13.5 seconds.</p>
+      <div class="tw"><table><thead><tr><th>Chats at once</th><th>Writing speed, measured</th><th>Each chat</th><th>Maker's v1.1 figure</th></tr></thead><tbody>
+        <tr><td>1</td><td>68.6 tok/s</td><td>68.6 tok/s</td><td>76.4</td></tr>
+        <tr><td>4</td><td>170.4 tok/s in total</td><td>44.9 tok/s</td><td>204.8</td></tr>
+      </tbody></table></div>
+      <p><strong>Read the writing speeds with care.</strong> They came in under the maker's figures, and ours is not a like-for-like repeat of the maker's test. We kept an older sidecar file, <code>nc_pca256.bin</code>, in place of the <code>nc_pca256_cov_r3.bin</code> that v1.1 ships. Replies were 300 tokens with thinking on. The four-chat figure is the second round, after a first round at 143.4 tok/s while the engine warmed up. The engine was ready in 74 to 78 seconds and held 75.3 GiB with eight slots and a 524,288-token context.</p>
+      <p class="note">One session on our own DGX Spark. The engine and its MXFP8 work are MiaAI-Lab's, and the model is Mistral AI's. We ran them and wrote down the numbers. Independent of both.</p>
+    </section>
+
+    <section class="card" id="pick">
+      <h2>Picking a format</h2>
+      <ol>
+        <li><strong>Start with fit.</strong> Weights plus cache at the context you really use, with about 10% left over.</li>
+        <li><strong>Take the most precise format that fits and is fast enough.</strong> On an MoE model that is often 8-bit, because so little is read per token.</li>
+        <li><strong>On a dense 32B or 70B, 4-bit is the usual trade.</strong> FP16 to Q4_K_M cuts the bytes read by about 70%.</li>
+        <li><strong>Go to 3.5 bits to make a big model fit,</strong> then check its answers on your own tasks.</li>
+        <li><strong>Quantize the cache last,</strong> and only if the context needs it.</li>
+        <li><strong>Measure.</strong> If real speed without a draft model is under half the ceiling, look at the engine and its settings before buying hardware.</li>
+      </ol>
+      <p><a href="/tools/llm-quant-speed-estimator/">Open the estimator</a> to compare all seven formats on your setup. The <a href="/tools/vram-calculator/">memory calculator</a> covers 11 models, with real file sizes where we have them, and the <a href="/guides/local-llm-vs-cloud-api-tco-guide.html">cost guide</a> covers whether the hardware pays for itself.</p>
+    </section>
+
+    <section class="card faq" id="faq">
+      <h2>Frequently asked</h2>
+      <dl>
+        <dt>Does quantization make a local LLM faster?</dt>
+        <dd>Usually, because fewer bytes are read per token. In llama.cpp's own table, Llama 3.1 8B goes from 29.2 tok/s at F16 to 71.9 at Q4_K_M. Below 4 bits the gain can stop: Q3_K_M ran at 71.7.</dd>
+        <dt>How do I estimate tokens per second for a local LLM?</dt>
+        <dd>Divide memory bandwidth in GB/s by the gigabytes of active weights read per token. That is the ceiling for one chat without a draft model. Plan on 70 to 85% of it, and less once the context is long.</dd>
+        <dt>Why is a 95B MoE faster than a 70B dense model?</dt>
+        <dd>It reads only its active experts for each token. With 6.7B active parameters at Q4_K_M that is 4.1 GB, against 42.8 GB for a dense 70B. It still needs memory for all 95B.</dd>
+        <dt>Can an RTX 4090 run a 70B model?</dt>
+        <dd>Not entirely on the card at Q4_K_M. The weights alone are 42.8 GB and the card has 24 GB. The rest can run from system RAM, but that part is slow: we estimate 2.5 to 3.0 tok/s.</dd>
+        <dt>Is Q8_0 the same size as FP8?</dt>
+        <dd>Nearly. Q8_0 stores a scale for each block of 32 weights, so it averages 8.5 bits. FP8 is 8 bits plus small per-tensor or per-channel scales. Which one you can use depends on the engine.</dd>
+        <dt>Do two DGX Sparks double the speed?</dt>
+        <dd>They double the memory. In tensor parallel the ceiling doubles too, but the link between them adds a delay to every layer, so real single-chat speed gains less. Split by layers, the two take turns and the ceiling does not move.</dd>
+      </dl>
+    </section>
+
+    <section class="card cta">
+      <div><h2>From estimate to a setup that works</h2><p>The Field Guide has our launch scripts and settings for one and two DGX Sparks. The Benchmark Kit measures speed and checks whether a quantized model still finishes the job.</p></div>
+      <div class="go"><a class="buy" data-checkout-slot="gumroad-product-1" data-price="$19" href="/kits/#field-guide">DGX Spark Field Guide, $19</a><a class="demo" data-checkout-slot="gumroad-product-3" data-price="$25" href="/kits/#agent-eval">Agent Benchmark Kit, $25</a><a class="demo" data-checkout-slot="gumroad-all6-bundle" data-price="$99" href="/kits/#all6-bundle">All 6 kits, $99</a></div>
+    </section>
+
+    <div class="next">
+      <a class="card pick" href="/tools/llm-quant-speed-estimator/"><div><h2>Run your own numbers</h2><p>Fit, cache and speed for eight machines and seven formats, with a link you can share.</p><span>Open the speed estimator</span></div></a>
+      <a class="card pick" href="/guides/dgx-spark-local-llm-vram-kv-cache.html"><div><h2>Next guide: memory sizing</h2><p>Weights by format, the cache formula worked through, and what fits on one Spark or two.</p><span>Read the memory guide</span></div></a>
+    </div>
+
+    <footer>
+      <span><strong>Spark OS</strong> Lab</span>
+      <a href="https://x.com/sparkoslab">@sparkoslab on X</a>
+    </footer>
+  </main>
+  <script src="/kits/kits-config.js"></script>
+  <script>
+    /* When a kit's checkout link is filled in kits-config.js, its button here goes straight to checkout. Until then it opens the kit's card. */
+    (function () {
+      var cfg = window.SPARK_KITS || {};
+      document.querySelectorAll("[data-checkout-slot]").forEach(function (a) {
+        var url = String(cfg[a.getAttribute("data-checkout-slot")] || "").trim();
+        if (!/^https:\/\/\S+$/.test(url)) return;          // empty or malformed: keep the link to the kit's card
+        a.href = url; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = a.textContent.replace(/^See the /, "Buy the ");
+      });
+    })();
+  </script>
+</body>
+</html>

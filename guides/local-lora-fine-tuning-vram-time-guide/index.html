@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Local LoRA Fine-Tuning: VRAM, Hours, 70B QLoRA | Spark OS Lab</title>
+  <meta name="description" content="How much VRAM LoRA and QLoRA need, what gradient checkpointing trades, how to estimate training hours, and why 70B fits on a DGX Spark, not an RTX card." />
+<!-- seo -->
+<link rel="canonical" href="https://sparkoslab.github.io/guides/local-lora-fine-tuning-vram-time-guide/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Spark OS Lab" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://sparkoslab.github.io/guides/local-lora-fine-tuning-vram-time-guide/" />
+<meta property="og:title" content="Local LoRA Fine-Tuning: VRAM, Hours, 70B QLoRA | Spark OS Lab" />
+<meta property="og:description" content="How much VRAM LoRA and QLoRA need, what gradient checkpointing trades, how to estimate training hours, and why 70B fits on a DGX Spark, not an RTX card." />
+<meta property="og:image" content="https://sparkoslab.github.io/tools/assets/fine-tune-lora-vram-time-calculator.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="720" />
+<meta property="og:image:alt" content="The fine-tuning calculator this guide explains, with memory, training time and cost" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@sparkoslab" />
+<meta name="twitter:title" content="Local LoRA Fine-Tuning: VRAM, Hours, 70B QLoRA | Spark OS Lab" />
+<meta name="twitter:description" content="How much VRAM LoRA and QLoRA need, what gradient checkpointing trades, how to estimate training hours, and why 70B fits on a DGX Spark, not an RTX card." />
+<meta name="twitter:image" content="https://sparkoslab.github.io/tools/assets/fine-tune-lora-vram-time-calculator.jpg" />
+<meta name="twitter:image:alt" content="The fine-tuning calculator this guide explains, with memory, training time and cost" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://sparkoslab.github.io/#org",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/",
+   "logo": "https://sparkoslab.github.io/assets/orb.png",
+   "sameAs": [
+    "https://github.com/sparkoslab",
+    "https://x.com/sparkoslab",
+    "https://www.youtube.com/@SparkOSLab",
+    "https://www.instagram.com/sparkoslab/",
+    "https://www.tiktok.com/@sparkoslab",
+    "https://www.facebook.com/SparkOSLab"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://sparkoslab.github.io/#site",
+   "url": "https://sparkoslab.github.io/",
+   "name": "Spark OS Lab",
+   "inLanguage": "en-US",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://sparkoslab.github.io/guides/local-lora-fine-tuning-vram-time-guide/#page",
+   "url": "https://sparkoslab.github.io/guides/local-lora-fine-tuning-vram-time-guide/",
+   "name": "Local LoRA Fine-Tuning: VRAM, Hours, 70B QLoRA | Spark OS Lab",
+   "description": "How much VRAM LoRA and QLoRA need, what gradient checkpointing trades, how to estimate training hours, and why 70B fits on a DGX Spark, not an RTX card.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://sparkoslab.github.io/#site"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "primaryImageOfPage": "https://sparkoslab.github.io/tools/assets/fine-tune-lora-vram-time-calculator.jpg",
+   "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Spark OS Lab",
+      "item": "https://sparkoslab.github.io/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://sparkoslab.github.io/guides/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Local LoRA and QLoRA fine-tuning: VRAM, time and why 70B fits on a desk"
+     }
+    ]
+   }
+  },
+  {
+   "@type": "TechArticle",
+   "@id": "https://sparkoslab.github.io/guides/local-lora-fine-tuning-vram-time-guide/#article",
+   "url": "https://sparkoslab.github.io/guides/local-lora-fine-tuning-vram-time-guide/",
+   "mainEntityOfPage": {
+    "@id": "https://sparkoslab.github.io/guides/local-lora-fine-tuning-vram-time-guide/#page"
+   },
+   "headline": "Local LoRA and QLoRA fine-tuning: VRAM, time and why 70B fits on a desk",
+   "name": "Local LoRA Fine-Tuning: VRAM, Hours, 70B QLoRA | Spark OS Lab",
+   "description": "How much VRAM LoRA and QLoRA need, what gradient checkpointing trades, how to estimate training hours, and why 70B fits on a DGX Spark, not an RTX card.",
+   "image": "https://sparkoslab.github.io/tools/assets/fine-tune-lora-vram-time-calculator.jpg",
+   "inLanguage": "en-US",
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "LoRA fine-tuning"
+    },
+    {
+     "@type": "Thing",
+     "name": "QLoRA"
+    },
+    {
+     "@type": "Thing",
+     "name": "GPU memory sizing"
+    },
+    {
+     "@type": "Thing",
+     "name": "Gradient checkpointing"
+    },
+    {
+     "@type": "Thing",
+     "name": "NVIDIA DGX Spark"
+    }
+   ],
+   "proficiencyLevel": "Expert",
+   "isAccessibleForFree": true,
+   "author": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "mentions": [
+    {
+     "@id": "https://sparkoslab.github.io/tools/fine-tune-lora-vram-time-calculator/#app"
+    },
+    {
+     "@id": "https://sparkoslab.github.io/kits/#field-guide"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://sparkoslab.github.io/guides/local-lora-fine-tuning-vram-time-guide/#faq",
+   "url": "https://sparkoslab.github.io/guides/local-lora-fine-tuning-vram-time-guide/",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://sparkoslab.github.io/guides/local-lora-fine-tuning-vram-time-guide/#page"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How much VRAM do I need to fine-tune a 70B model?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "About 48.6 GiB plus overhead with QLoRA at rank 16, 2,048 tokens and checkpointing on. That fits an 80 GB cloud card, a 128 GB DGX Spark or a large Mac Studio. It does not fit one 24 GB or 32 GB card."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I fine-tune an LLM on an RTX 4090?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, up to about 14B with QLoRA at 2,048 tokens. An 8B model also fits in BF16, but it is tight. 32B is over the line at these settings."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is QLoRA slower than LoRA?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually, yes. The 4-bit weights are unpacked every time a layer runs. Our time estimate does not include that, so expect QLoRA to take longer than the figure shown."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does LoRA rank use much memory?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not next to the model. On an 8B model, rank 16 trains 43.6 million weights and takes about 0.4 GiB with gradients and an 8-bit optimizer. Rank 128 takes about 3.3 GiB."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can a DGX Spark fine-tune a 70B model?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, with QLoRA on one Spark. With the base model in BF16 it takes two, sharing the weights. We estimate 4.0 hours on one Spark for 1.5 million tokens at 35% MFU. It is a theoretical figure, not a benchmark."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why does my run crash at long sequence lengths with checkpointing on?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Often it is the loss, not the layers. It needs about 14 bytes per vocabulary entry per token, which is 16.2 GiB at 8,192 tokens for an 8B model with a 151,936-word vocabulary. Use a trainer that computes the loss in chunks, or shorten the sequence."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is it cheaper to rent an H100 for fine-tuning?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For one job, almost always. We estimate $2.24 of rent for the 70B example. A local machine makes sense when data must stay private, or when you train often and use the machine for other work too."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- /seo -->
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="/assets/orb.png" type="image/png" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --p3-r: 20px;
+      --p3-r2: 14px;
+      --p3-spring: cubic-bezier(.22, 1, .36, 1);
+      --p3-ice: #50d7ff;
+      --p3-opal: #edf6ff;
+      --p3-txt: #f3f6fb;
+      --p3-dim: rgba(214, 224, 240, .68);
+      --p3-faint: rgba(214, 224, 240, .48);
+      --so-ok: #7dffc0;
+      --so-bad: #ff6a5a;
+      --so-line: rgba(206, 220, 244, .1);
+      --so-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Figtree", system-ui, sans-serif;
+      --so-mono: "SF Mono", ui-monospace, Menlo, monospace;
+
+      /* Spark OS Clear Liquid Glass v5 (pure black canvas + whisper-clear frosted glass, zero purple) */
+      --p3-panel: linear-gradient(180deg, rgba(228, 246, 255, .062), transparent min(20%, 24px)), rgba(205, 238, 255, .028);
+      --p3-sub: linear-gradient(180deg, rgba(228, 246, 255, .11), transparent min(20%, 10px)), rgba(205, 238, 255, .045);
+      --p3-on: linear-gradient(180deg, rgba(228, 246, 255, .17), transparent min(20%, 14px)), rgba(40, 155, 255, .20);
+      --p3-edge: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14), 0 12px 28px rgba(0, 0, 0, .55);
+      --p3-edge-sub: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14);
+      --p3-lit: inset 0 0 0 1px rgba(150, 226, 255, .44), inset 0 1px .5px rgba(255, 255, 255, .68), inset 0 -1px .5px rgba(100, 215, 255, .40), 0 0 22px -6px rgba(80, 205, 255, .45);
+      --p3-pearl: radial-gradient(circle at 34% 26%, #fff, #f2f5fb 42%, #cdd5e4 78%, #b4bed2);
+      --p3-bar: linear-gradient(90deg, rgba(20, 120, 205, .62), #62c8ff 58%, #edf6ff);
+      --p3-track: rgba(206, 220, 244, .11);
+      --p3-tip: 0 0 6px rgba(237, 246, 255, .82), 0 0 16px rgba(98, 200, 255, .56);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #000000 !important;
+      color: var(--p3-txt);
+      font-family: var(--so-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    ::selection { background: rgba(80, 215, 255, .28); color: #fff; }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 20px 68px;
+    }
+
+    /* Top Status Capsule */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge);
+      margin-bottom: 22px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--p3-dim);
+      font-variant-numeric: tabular-nums;
+    }
+    .topbar-left strong { color: var(--p3-txt); font-weight: 600; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex: none;
+    }
+    .dot.ok { background: var(--so-ok); box-shadow: 0 0 9px var(--so-ok); }
+    .dot.ice { background: var(--p3-ice); box-shadow: 0 0 9px var(--p3-ice); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--p3-opal);
+      background: var(--p3-sub);
+      box-shadow: var(--p3-edge-sub);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      transition: box-shadow .22s ease, transform .28s var(--p3-spring), background .22s ease;
+    }
+    .pill.ok { color: var(--so-ok); }
+    .pill.ice { color: var(--p3-ice); }
+    a.pill:hover { box-shadow: var(--p3-lit); transform: translateY(-1px); }
+
+    footer {
+      margin-top: 16px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge-sub);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--p3-faint);
+    }
+    footer a { color: var(--p3-opal); }
+
+    
+    .topbar-left a { display: inline-flex; align-items: center; gap: 10px; }
+    .topbar-left img { width: 26px; height: 26px; border-radius: 50%; }
+    .pill[aria-current] { background: var(--p3-on); box-shadow: var(--p3-lit); color: #fff; }
+    .lead { padding: 22px 4px 20px; max-width: 780px; }
+    .lead h1 { font-size: clamp(28px, 4.6vw, 42px); line-height: 1.1; letter-spacing: -.03em; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .lead p { font-size: 16px; line-height: 1.55; color: var(--p3-dim); }
+    .card { border-radius: var(--p3-r); background: var(--p3-panel); box-shadow: var(--p3-edge); padding: 22px 24px; margin-bottom: 18px; min-width: 0; }
+    .card h2 { font-size: 18px; letter-spacing: -.01em; color: #fff; margin-bottom: 12px; }
+    .card p, .card li { font-size: 14.5px; line-height: 1.6; color: var(--p3-dim); }
+    .card p + p { margin-top: 10px; }
+    .card strong { color: var(--p3-txt); font-weight: 600; }
+    .card p a, .card li a, .card td a { color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px; }
+    .tool { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 18px; align-items: start; }
+    .form { display: grid; gap: 14px; }
+    .form label { display: grid; gap: 6px; font-size: 13px; font-weight: 500; color: var(--p3-dim); }
+    .form small { font-size: 12px; line-height: 1.4; color: var(--p3-dim); font-weight: 400; }
+    .form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
+    input, select { width: 100%; min-height: 46px; padding: 0 14px; border: 0; border-radius: var(--p3-r2); font: inherit; font-size: 16px; color: #fff; background: var(--p3-sub); box-shadow: var(--p3-edge-sub); font-variant-numeric: tabular-nums; }
+    select { appearance: none; -webkit-appearance: none; padding-right: 34px; background: var(--p3-sub), #0b1116; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2350d7ff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; text-overflow: ellipsis; }
+    option { background: #0b1116; color: #fff; }
+    input[type=range] { padding: 0; background: none; box-shadow: none; accent-color: #50d7ff; min-height: 34px; }
+    input:focus-visible, select:focus-visible, a:focus-visible, .tw:focus-visible { outline: 2px solid var(--p3-ice); outline-offset: 2px; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stats.size { grid-template-columns: 1fr 1.35fr 1.1fr; }
+    .stat { border-radius: var(--p3-r2); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); padding: 12px 14px; min-width: 0; }
+    .stat span { display: block; font-size: 12px; color: var(--p3-dim); }
+    .stat b { display: block; font-size: 21px; line-height: 1.25; font-weight: 650; letter-spacing: -.02em; color: #fff; font-variant-numeric: tabular-nums; margin: 3px 0 2px; overflow-wrap: anywhere; }
+    .msg { border-radius: var(--p3-r2); padding: 13px 16px; font-size: 14.5px; line-height: 1.5; color: var(--p3-txt); background: var(--p3-on); box-shadow: var(--p3-edge-sub); margin-bottom: 14px; }
+    .msg.good { box-shadow: inset 3px 0 0 var(--so-ok), var(--p3-edge-sub); }
+    .msg.warn { box-shadow: inset 3px 0 0 #ffd27a, var(--p3-edge-sub); }
+    .msg.bad { box-shadow: inset 3px 0 0 var(--so-bad), var(--p3-edge-sub); }
+    .tw { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+    th { text-align: left; font-weight: 500; color: var(--p3-dim); padding: 7px 14px 7px 0; vertical-align: bottom; }
+    td { padding: 9px 14px 9px 0; border-top: 1px solid var(--so-line); color: var(--p3-opal); vertical-align: top; }
+    tr.on td { color: #fff; font-weight: 600; background: rgba(80, 215, 255, .09); }
+    .yes { color: var(--so-ok); } .no { color: #ff8d80; } .tight { color: #ffd27a; }
+    .note { font-size: 12.5px !important; line-height: 1.5; color: var(--p3-dim); margin-top: 10px; }
+    .draw svg { display: block; width: 100%; height: auto; max-height: 460px; }
+    .bar { display: flex; height: 30px; border-radius: 999px; overflow: hidden; background: var(--p3-track); margin: 4px 0 10px; }
+    .bar i { display: block; height: 100%; min-width: 0; }
+    .bar .w { background: #62c8ff; } .bar .k { background: #edf6ff; } .bar .o { background: var(--so-bad); }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--p3-dim); margin-bottom: 14px; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; }
+    .cta { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: center; background: var(--p3-on); box-shadow: var(--p3-lit); }
+    .cta .go { display: grid; gap: 10px; }
+    .buy, .demo { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 46px; padding: 6px 18px; border-radius: 999px; font-size: 14.5px; font-weight: 600; }
+    .buy { color: #04121c; background: var(--p3-pearl); }
+    .demo { color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); }
+    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .pick { display: flex; flex-direction: column; padding: 0; overflow: hidden; margin: 0; transition: box-shadow .22s ease; }
+    .pick:hover { box-shadow: var(--p3-lit); }
+    .pick img { display: block; width: 100%; height: auto; }
+    .pick div { padding: 18px 20px 20px; }
+    .pick h2 { margin-bottom: 6px; }
+    .pick span { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--p3-ice); }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 860px) { .tool, .cta, .grid3 { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 760px) {
+      .card { padding: 18px 16px; }
+      .pick { padding: 0; }
+      .stats, .stats.size { grid-template-columns: 1fr 1fr; }
+      .stats.size .stat:nth-child(2) { grid-column: 1 / -1; order: -1; }
+      .topbar { border-radius: var(--p3-r); }
+      .topbar .pill, .topbar-left a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
+      footer { border-radius: var(--p3-r2); }
+      .matrix table { min-width: 860px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    /* Guide pages: long-form reading on top of the same Clear Liquid Glass tokens. */
+    .card h3 { font-size: 15.5px; color: #fff; letter-spacing: -.01em; margin: 16px 0 8px; }
+    .card h3:first-child { margin-top: 0; }
+    .card ul, .card ol { margin: 8px 0 0 20px; display: grid; gap: 6px; }
+    .card li::marker { color: var(--p3-ice); }
+    .card p + h3, .card table + h3, .card .tw + h3, .card ul + h3, .card ol + h3 { margin-top: 18px; }
+    .formula { display: block; font-family: var(--so-mono); font-size: 13.5px; line-height: 1.6; color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); border-radius: var(--p3-r2); padding: 13px 16px; margin: 10px 0; overflow-x: auto; white-space: pre; }
+    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .toc a { font-size: 13px; }
+    .faq dt { font-size: 14.5px; font-weight: 600; color: #fff; margin-top: 14px; }
+    .faq dt:first-child { margin-top: 0; }
+    .faq dd { font-size: 14.5px; line-height: 1.6; color: var(--p3-dim); margin: 6px 0 0; }
+    .byline { font-size: 13px; color: var(--p3-faint); margin-top: 10px; }
+    .next { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    @media (max-width: 860px) { .next { grid-template-columns: minmax(0, 1fr); } }
+    .card .tw + p:not(.note), .card ul + p, .card ol + p, .card ul + .tw, .card p + .tw { margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="topbar" aria-label="Main">
+      <div class="topbar-left"><a href="/"><img src="/assets/orb.png" alt="" width="26" height="26" /><strong>Spark OS Lab</strong></a></div>
+      <div class="topbar-right">
+        <a class="pill" href="/">Leaderboard</a>
+        <a class="pill" href="/tools/">Tools</a>
+        <a class="pill" href="/guides/">Guides</a>
+        <a class="pill" href="/kits/">Kits</a>
+      </div>
+    </nav>
+
+    <header class="lead">
+      <h1>Local LoRA and QLoRA fine-tuning: VRAM, time and why 70B fits on a desk</h1>
+      <p>Fine-tuning runs out of memory for reasons you can add up in advance. Here is where every gigabyte goes, what gradient checkpointing really trades, how to estimate the hours, and when renting a GPU for an afternoon is the better deal.</p>
+      <p class="byline">Spark OS Lab &middot; memory is counted, time is a labeled estimate, specs are cited &middot; December 2026</p>
+    </header>
+
+    <nav class="toc" aria-label="On this page">
+      <a class="pill" href="#memory">Where memory goes</a>
+      <a class="pill" href="#qlora">QLoRA vs BF16</a>
+      <a class="pill" href="#checkpointing">Checkpointing</a>
+      <a class="pill" href="#fits">What fits</a>
+      <a class="pill" href="#time">Hours</a>
+      <a class="pill" href="#rent">Rent or own</a>
+      <a class="pill" href="#oom">Fix an OOM</a>
+      <a class="pill" href="#faq">FAQ</a>
+      <a class="pill" href="#sources">Sources</a>
+    </nav>
+
+    <section class="card" id="memory">
+      <h2>The six things that fill the memory</h2>
+      <p>Running a model needs weights and a cache. Training needs six things at once:</p>
+      <span class="formula">base weights  = linear weights x bits / 8 + embedding and output weights x 4 bytes (2 in BF16)
+LoRA adapters = rank x (inputs + outputs) of every linear layer x 4 bytes
+gradients     = trained weights x 4 bytes (2 in a full BF16 tune)
+optimizer     = trained weights x 8 bytes for FP32 AdamW, 2 bytes for 8-bit
+activations   = what the backward pass keeps for each token, plus the loss
+overhead      = driver, CUDA, framework, desktop (we allow 1.5 GiB on a card, 8 on a Spark)</span>
+      <p>This is GiB for two models at rank 16, one sequence of 2,048 tokens, checkpointing on and an 8-bit optimizer, before overhead:</p>
+      <div class="tw"><table><thead><tr><th>Model and method</th><th>Weights</th><th>Adapters</th><th>Optimizer</th><th>Gradients</th><th>Activations</th><th>Total</th></tr></thead><tbody><tr><td>8B, QLoRA 4-bit</td><td>8.0</td><td>0.2</td><td>0.1</td><td>0.2</td><td>4.6</td><td>13.0</td></tr><tr><td>8B, LoRA 8-bit</td><td>11.1</td><td>0.2</td><td>0.1</td><td>0.2</td><td>4.6</td><td>16.1</td></tr><tr><td>8B, LoRA BF16</td><td>15.3</td><td>0.2</td><td>0.1</td><td>0.2</td><td>4.6</td><td>20.3</td></tr><tr><td>8B, Full BF16</td><td>15.3</td><td>0.0</td><td>15.3</td><td>15.3</td><td>4.6</td><td>50.4</td></tr><tr><td>70B, QLoRA 4-bit</td><td>40.7</td><td>0.8</td><td>0.4</td><td>0.8</td><td>5.9</td><td>48.6</td></tr><tr><td>70B, LoRA 8-bit</td><td>71.6</td><td>0.8</td><td>0.4</td><td>0.8</td><td>5.9</td><td>79.4</td></tr><tr><td>70B, LoRA BF16</td><td>131.4</td><td>0.8</td><td>0.4</td><td>0.8</td><td>5.9</td><td>139.3</td></tr><tr><td>70B, Full BF16</td><td>131.4</td><td>0.0</td><td>131.4</td><td>131.4</td><td>5.9</td><td>400.2</td></tr></tbody></table></div>
+      <p><strong>With LoRA, the base weights are nearly the whole bill.</strong> On the 70B model the adapters, their gradients and their optimizer come to 1.9 GiB together, because only 207 million weights are trained. That is 0.3% of the model.</p>
+      <p><strong>A full tune is a different job.</strong> With FP32 AdamW it needs 12 bytes for every weight: 2 for the weight, 2 for its gradient and 8 for the optimizer. An 8B model is 98 GB before a single activation. The 8-bit optimizer cuts that to 6 bytes.</p>
+      <p>The <a href="/tools/fine-tune-lora-vram-time-calculator/">free fine-tuning calculator</a> does this sum for your model, hardware and settings.</p>
+    </section>
+
+    <section class="card" id="qlora">
+      <h2>QLoRA vs LoRA in BF16</h2>
+      <p>Both train the same small adapters. The difference is how the frozen model underneath is stored. BF16 uses 16 bits a weight. QLoRA uses 4 bits plus 0.127 bits of scaling constants, so 4.127.</p>
+      <p>The 70B model drops from 131.4 GiB to 40.7 GiB, which is about a third, not a quarter. The reason is easy to miss: <strong>the embedding and output layers are not quantized</strong>. PEFT's setup step for 4-bit and 8-bit training turns them into 32-bit numbers. On the 70B model that is 2.1 billion weights and 7.8 GiB, next to 32.9 GiB for everything else.</p>
+      <p>Some trainers keep those layers in 16-bit, which saves half of that part. If you are a gigabyte or two short, look there first.</p>
+      <h3>Which one to use</h3>
+      <ul>
+        <li><strong>BF16 fits with room to spare:</strong> use it. Nothing is unpacked on the way, so it usually runs faster, and the adapter is trained on the exact weights you will merge it into.</li>
+        <li><strong>BF16 does not fit:</strong> use QLoRA. The QLoRA paper tuned a 65B model on one 48 GB GPU and found it matched 16-bit tuning in its tests.</li>
+        <li><strong>8-bit LoRA</strong> sits in the middle on memory. It earns its place when BF16 is just out of reach.</li>
+      </ul>
+      <h3>What rank costs</h3>
+      <div class="tw"><table><thead><tr><th>Rank</th><th>8B, trained</th><th>Adapters, gradients, optimizer</th><th>70B, trained</th><th>Adapters, gradients, optimizer</th></tr></thead><tbody><tr><td>8</td><td>21.8M</td><td>0.20 GiB</td><td>103.5M</td><td>0.96 GiB</td></tr><tr><td>16</td><td>43.6M</td><td>0.41 GiB</td><td>207.1M</td><td>1.93 GiB</td></tr><tr><td>32</td><td>87.3M</td><td>0.81 GiB</td><td>414.2M</td><td>3.86 GiB</td></tr><tr><td>64</td><td>174.6M</td><td>1.63 GiB</td><td>828.4M</td><td>7.71 GiB</td></tr><tr><td>128</td><td>349.2M</td><td>3.25 GiB</td><td>1,656.8M</td><td>15.43 GiB</td></tr></tbody></table></div>
+      <p>Every linear layer has an adapter here, and memory grows in step with rank. Unsloth's guide says to start at 16 or 32. Rank is rarely what runs you out of memory.</p>
+      <h3>Optimizer choice barely matters for LoRA</h3>
+      <div class="tw"><table><thead><tr><th>Optimizer</th><th>State per trained weight</th><th>8B LoRA, rank 16</th><th>8B full tune</th></tr></thead><tbody><tr><td>AdamW 8-bit</td><td>2 bytes</td><td>0.08 GiB</td><td>15.3 GiB</td></tr><tr><td>AdamW FP32</td><td>8 bytes</td><td>0.33 GiB</td><td>61.0 GiB</td></tr></tbody></table></div>
+      <p>A <em>paged</em> optimizer can also move its state to system RAM when the card runs out. It is built on CUDA. It helps on a graphics card and does nothing on a DGX Spark, where system RAM and GPU memory are the same memory.</p>
+    </section>
+
+    <section class="card" id="checkpointing">
+      <h2>Gradient checkpointing: a quarter of the memory, more compute</h2>
+      <p>To work backward through a model, PyTorch keeps many values from the forward pass. Checkpointing keeps only one per layer and works out the rest again when it needs them. For an 8B model, one sequence at a time:</p>
+      <div class="tw"><table><thead><tr><th>Sequence length</th><th>Checkpointing on</th><th>Checkpointing off</th><th>Off needs</th></tr></thead><tbody><tr><td>512</td><td>1.2 GiB</td><td>5.0 GiB</td><td>4.3x</td></tr><tr><td>2,048</td><td>4.6 GiB</td><td>20.1 GiB</td><td>4.3x</td></tr><tr><td>8,192</td><td>18.5 GiB</td><td>80.4 GiB</td><td>4.3x</td></tr><tr><td>32,768</td><td>73.9 GiB</td><td>321.4 GiB</td><td>4.3x</td></tr></tbody></table></div>
+      <p>The price is one extra forward pass. A LoRA run goes from two passes to three, so up to 50% more compute. A full tune goes from three to four, so up to a third more.</p>
+      <p><strong>Leave it on unless you have memory to burn.</strong> On a machine with 128 GB and a small model, turning it off is free speed.</p>
+      <h3>The part checkpointing cannot shrink</h3>
+      <p>The loss compares every token with every word in the vocabulary. At its peak that takes about 14 bytes per word per token. For the 8B model, whose vocabulary has 151,936 entries, that is 16.2 GiB at 8,192 tokens and 64.9 GiB at 32,768. If long sequences run out of memory with checkpointing already on, this is usually why. Trainers that work out the loss in chunks avoid most of it.</p>
+      <p class="note">We checked these counts against PyTorch's own allocations on ten setups with 7B, 8B, 14B and 70B layouts. All ten came within 6%, and always a little low. Nine of the ten were within 2%.</p>
+    </section>
+
+    <section class="card" id="fits">
+      <h2>What fits where</h2>
+      <p>QLoRA, rank 16, 2,048 tokens, batch of 1, checkpointing on, our overhead included:</p>
+      <div class="tw"><table><thead><tr><th>QLoRA 4-bit</th><th>RTX 4090</th><th>RTX 5090</th><th>H100 80 GB</th><th>One Spark</th><th>M3 Ultra 256 GB</th><th>Two Sparks</th></tr></thead><tbody><tr><td>7B</td><td class="yes">Fits</td><td class="yes">Fits</td><td class="yes">Fits</td><td class="yes">Fits</td><td class="yes">Fits</td><td class="yes">Fits</td></tr><tr><td>8B</td><td class="yes">Fits</td><td class="yes">Fits</td><td class="yes">Fits</td><td class="yes">Fits</td><td class="yes">Fits</td><td class="yes">Fits</td></tr><tr><td>14B</td><td class="yes">Fits</td><td class="yes">Fits</td><td class="yes">Fits</td><td class="yes">Fits</td><td class="yes">Fits</td><td class="yes">Fits</td></tr><tr><td>32B</td><td class="no">OOM</td><td class="tight">Tight</td><td class="yes">Fits</td><td class="yes">Fits</td><td class="yes">Fits</td><td class="yes">Fits</td></tr><tr><td>70B</td><td class="no">OOM</td><td class="no">OOM</td><td class="yes">Fits</td><td class="yes">Fits</td><td class="yes">Fits</td><td class="yes">Fits</td></tr><tr><td>95B MoE, 6.7B active</td><td class="no">OOM</td><td class="no">OOM</td><td class="yes">Fits</td><td class="yes">Fits</td><td class="yes">Fits</td><td class="yes">Fits</td></tr></tbody></table></div>
+      <p>The same with the base model in BF16:</p>
+      <div class="tw"><table><thead><tr><th>LoRA BF16</th><th>RTX 4090</th><th>RTX 5090</th><th>H100 80 GB</th><th>One Spark</th><th>M3 Ultra 256 GB</th><th>Two Sparks</th></tr></thead><tbody><tr><td>7B</td><td class="yes">Fits</td><td class="yes">Fits</td><td class="yes">Fits</td><td class="yes">Fits</td><td class="yes">Fits</td><td class="yes">Fits</td></tr><tr><td>8B</td><td class="tight">Tight</td><td class="yes">Fits</td><td class="yes">Fits</td><td class="yes">Fits</td><td class="yes">Fits</td><td class="yes">Fits</td></tr><tr><td>14B</td><td class="no">OOM</td><td class="no">OOM</td><td class="yes">Fits</td><td class="yes">Fits</td><td class="yes">Fits</td><td class="yes">Fits</td></tr><tr><td>32B</td><td class="no">OOM</td><td class="no">OOM</td><td class="yes">Fits</td><td class="yes">Fits</td><td class="yes">Fits</td><td class="yes">Fits</td></tr><tr><td>70B</td><td class="no">OOM</td><td class="no">OOM</td><td class="no">OOM</td><td class="no">OOM</td><td class="yes">Fits</td><td class="yes">Fits</td></tr><tr><td>95B MoE, 6.7B active</td><td class="no">OOM</td><td class="no">OOM</td><td class="no">OOM</td><td class="no">OOM</td><td class="tight">Tight</td><td class="yes">Fits</td></tr></tbody></table></div>
+      <p class="note">Tight means under 10% to spare. A 32B QLoRA run needs about 28.9 GiB here. A trainer that keeps the embedding and output layers in 16-bit needs 2.9 GiB less, so with short sequences some people squeeze it onto 24 GB.</p>
+      <h3>Why unified memory changes the answer for 70B</h3>
+      <p>A graphics card is fast, but its memory is a hard wall. A 70B QLoRA run needs 56.6 GiB on one Spark with overhead. A card needs less overhead, but the run is still 26.1 GiB too big for an RTX 4090 and 18.1 GiB too big for an RTX 5090. The 4-bit weights alone are 40.7 GiB, so no setting closes that gap on one card.</p>
+      <p>A DGX Spark and a Mac Studio use one pool of memory for everything. One 128 GB Spark holds the same run with 65.1 GiB left for longer sequences or bigger batches. Two linked Sparks can train the 70B in BF16: each holds half the weights, 65.7 GiB, and needs 80.6 GiB in all.</p>
+      <p><strong>The catch is speed.</strong> Unified memory lets the job run. It does not make it fast. That is the next section.</p>
+      <h3>On a Mac</h3>
+      <p>The memory math is the same, but the tools differ. The paged and 8-bit optimizers in this guide come from bitsandbytes and are built for NVIDIA. On a Mac, MLX is the usual way to train LoRA adapters. The M3 Ultra came with 96, 256 or 512 GB, so check which one you have.</p>
+    </section>
+
+    <section class="card" id="time">
+      <h2>How long it takes: an estimate you can redo</h2>
+      <p>The usual rule is 6 x N x tokens: two operations per weight for the forward pass and four for the backward pass. N is the number of <em>active</em> weights, so a mixture of experts trains far faster than its size suggests.</p>
+      <p>LoRA skips the weight gradients for the frozen model, which saves one pass, and checkpointing adds one back. So LoRA with checkpointing lands on 6 again:</p>
+      <span class="formula">LoRA, checkpointing off    4 x N x tokens
+LoRA, checkpointing on     6 x N x tokens
+full tune, off             6 x N x tokens
+full tune, on              8 x N x tokens</span>
+      <p>A 70B QLoRA run on one DGX Spark, with 1,000 examples of 500 tokens and 3 epochs:</p>
+      <span class="formula">tokens     = 1,000 examples x 500 tokens x 3 epochs = 1,500,000
+operations = 6 x 70.55 billion x 1,500,000 = 6.35 x 10^17
+speed      = 125 TFLOPS x 35% = 43.75 TFLOPS
+time       = 14,514 seconds = 4.0 hours
+power      = 4.0 h x 160 W = 0.65 kWh x $0.16 = $0.10</span>
+      <h3>MFU is the honest unknown</h3>
+      <p>MFU is the share of a chip's peak speed a real run gets. <strong>Our 35% is an assumption, not a measurement.</strong> It moves the answer more than anything else on this page:</p>
+      <div class="tw"><table><thead><tr><th>MFU</th><th>70B on one Spark</th><th>70B on one H100</th><th>H100 rent</th></tr></thead><tbody><tr><td>20%</td><td>7.1 hours</td><td>53 min</td><td>$3.91</td></tr><tr><td>35%</td><td>4.0 hours</td><td>31 min</td><td>$2.24</td></tr><tr><td>50%</td><td>2.8 hours</td><td>21 min</td><td>$1.57</td></tr></tbody></table></div>
+      <p>One outside check: a user on NVIDIA's forum reports 1,633 training tokens per second for a Llama 3.1 8B LoRA on a DGX Spark. By the rule above that is 42% MFU with checkpointing off or 63% with it on, and the post does not say which. In the same post, one common trainer at its default settings took about 4 to 6 times as long as the fastest engine. So time 20 steps, work out your own MFU, and type it in.</p>
+      <h3>Use the BF16 speed, not the box speed</h3>
+      <ul>
+        <li><strong>RTX cards:</strong> NVIDIA rates the RTX 4090 at 330 TFLOPS for FP16 but 165 for BF16, and the RTX 5090 at 419 and 209.5. Training normally uses BF16.</li>
+        <li><strong>H100:</strong> 1,979 TFLOPS is with sparsity. Dense math gets half, about 990.</li>
+        <li><strong>DGX Spark:</strong> "1 petaFLOP" is FP4 with sparsity. Halve it for dense math, then twice more for 8-bit and 16-bit, and you get 125. StorageReview measured 99.8.</li>
+        <li><strong>Macs:</strong> Apple prints no TFLOPS figure. Ours is an unofficial one from hardware comparison sites that we could not confirm, so treat the Mac hours as the roughest here.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="rent">
+      <h2>Rent or own?</h2>
+      <p>The same small job, QLoRA with 1.5 million tokens in all, at 35% MFU on every machine. Cost is electricity at $0.16 per kWh for your own machine and rent for the cloud:</p>
+      <div class="tw"><table><thead><tr><th>Machine</th><th>8B, time</th><th>8B, cost</th><th>70B, time</th><th>70B, cost</th></tr></thead><tbody><tr><td>RTX 4090, 24 GB</td><td>21 min</td><td>$0.03</td><td>OOM</td><td></td></tr><tr><td>RTX 5090, 32 GB</td><td>17 min</td><td>$0.03</td><td>OOM</td><td></td></tr><tr><td>1x DGX Spark, 128 GB</td><td>28 min</td><td>$0.01</td><td>4.0 hours</td><td>$0.10</td></tr><tr><td>Mac Studio M3 Ultra, 256 GB</td><td>2.1 hours</td><td>$0.09</td><td>17.7 hours</td><td>$0.77</td></tr><tr><td>Cloud A100, 80 GB</td><td>11 min</td><td>$0.41</td><td>1.6 hours</td><td>$3.54</td></tr><tr><td>Cloud H100, 80 GB</td><td>4 min</td><td>$0.26</td><td>31 min</td><td>$2.24</td></tr></tbody></table></div>
+      <p class="note">Theoretical estimates. Rent is Runpod's Secure Cloud price on December 30, 2026: $4.39 an hour for an H100 SXM and $2.19 for an A100 SXM. It leaves out setup time, storage and failed runs.</p>
+      <p><strong>For one run, rent.</strong> The 70B job is about $2.24 and 31 minutes on an H100, against 4.0 hours and $0.10 of power on a Spark you already own. Nobody should buy a machine to save $2.24.</p>
+      <p><strong>Your own machine wins on everything around the run:</strong> data that cannot leave the building, twenty small experiments in a week, and a model you then use on the same box. Ten times the data is 40 hours at home for $1.03, or $22.36 rented.</p>
+      <p>To judge the purchase itself, use the <a href="/tools/ai-server-power-cost-calculator/">power cost calculator</a> and the <a href="/tools/local-vs-api-breakeven.html">break-even calculator</a>.</p>
+    </section>
+
+    <section class="card" id="oom">
+      <h2>Out of memory? Change things in this order</h2>
+      <ol>
+        <li><strong>Turn on gradient checkpointing.</strong> It cuts activations to about a quarter and does not change the result.</li>
+        <li><strong>Drop the micro-batch to 1</strong> and raise gradient accumulation to match. The learning is nearly the same.</li>
+        <li><strong>Go from BF16 to QLoRA.</strong> This is the biggest single cut to the weights.</li>
+        <li><strong>Shorten the sequence.</strong> Look at your data first. If 95% of examples are under 1,024 tokens, a limit of 8,192 only costs memory.</li>
+        <li><strong>Lower the rank last.</strong> It saves the least.</li>
+      </ol>
+      <p>Then leave some room. A run that starts with 200 MB free can still fail on its first long example.</p>
+      <h3>After training</h3>
+      <p>Merge the adapter or load it beside the base model, then quantize for use. The <a href="/tools/llm-quant-speed-estimator/">quantization speed estimator</a> shows which format fits and how many tokens per second to expect. Test the tuned model on work it has not seen before you trust it.</p>
+    </section>
+
+    <section class="card faq" id="faq">
+      <h2>Frequently asked</h2>
+      <dl>
+        <dt>How much VRAM do I need to fine-tune a 70B model?</dt>
+        <dd>About 48.6 GiB plus overhead with QLoRA at rank 16, 2,048 tokens and checkpointing on. That fits an 80 GB cloud card, a 128 GB DGX Spark or a large Mac Studio. It does not fit one 24 GB or 32 GB card.</dd>
+        <dt>Can I fine-tune an LLM on an RTX 4090?</dt>
+        <dd>Yes, up to about 14B with QLoRA at 2,048 tokens. An 8B model also fits in BF16, but it is tight. 32B is over the line at these settings.</dd>
+        <dt>Is QLoRA slower than LoRA?</dt>
+        <dd>Usually, yes. The 4-bit weights are unpacked every time a layer runs. Our time estimate does not include that, so expect QLoRA to take longer than the figure shown.</dd>
+        <dt>Does LoRA rank use much memory?</dt>
+        <dd>Not next to the model. On an 8B model, rank 16 trains 43.6 million weights and takes about 0.4 GiB with gradients and an 8-bit optimizer. Rank 128 takes about 3.3 GiB.</dd>
+        <dt>Can a DGX Spark fine-tune a 70B model?</dt>
+        <dd>Yes, with QLoRA on one Spark. With the base model in BF16 it takes two, sharing the weights. We estimate 4.0 hours on one Spark for 1.5 million tokens at 35% MFU. It is a theoretical figure, not a benchmark.</dd>
+        <dt>Why does my run crash at long sequence lengths with checkpointing on?</dt>
+        <dd>Often it is the loss, not the layers. It needs about 14 bytes per vocabulary entry per token, which is 16.2 GiB at 8,192 tokens for an 8B model with a 151,936-word vocabulary. Use a trainer that computes the loss in chunks, or shorten the sequence.</dd>
+        <dt>Is it cheaper to rent an H100 for fine-tuning?</dt>
+        <dd>For one job, almost always. We estimate $2.24 of rent for the 70B example. A local machine makes sense when data must stay private, or when you train often and use the machine for other work too.</dd>
+      </dl>
+    </section>
+
+    <section class="card cta">
+      <div><h2>Set up the box, then prove the tune worked</h2><p>The Field Guide has our setups and launch scripts for one and two DGX Sparks. The Benchmark Kit scores a model before and after tuning on real tasks. The Homelab Ops kit shows a long run's machine health on one page.</p></div>
+      <div class="go"><a class="buy" data-checkout-slot="gumroad-product-1" data-price="$19" href="/kits/#field-guide">See the DGX Spark Field Guide, $19</a><a class="demo" data-checkout-slot="gumroad-product-3" data-price="$25" href="/kits/#agent-eval">See the Agent Benchmark Kit, $25</a><a class="demo" data-checkout-slot="gumroad-product-2" data-price="$15" href="/kits/#glass-ops">See the Homelab Ops Kit, $15</a><a class="demo" data-checkout-slot="gumroad-all6-bundle" data-price="$99" href="/kits/#all6-bundle">All 6 kits, $99</a></div>
+    </section>
+
+    <section class="card" id="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><strong>QLoRA:</strong> <a href="https://arxiv.org/abs/2305.14314" rel="noopener">Dettmers and others, 2023</a>, for 0.127 bits of constants per weight and 65B on one 48 GB GPU.</li>
+        <li><strong>32-bit embedding and output layers:</strong> PEFT's own <a href="https://github.com/huggingface/peft/blob/main/src/peft/utils/other.py" rel="noopener">prepare_model_for_kbit_training</a>. <strong>32-bit adapters:</strong> the <a href="https://huggingface.co/docs/peft/package_reference/peft_model" rel="noopener">PEFT reference</a>.</li>
+        <li><strong>8-bit and paged optimizers:</strong> the <a href="https://huggingface.co/docs/bitsandbytes/main/en/explanations/optimizers" rel="noopener">bitsandbytes documentation</a>.</li>
+        <li><strong>6 x N x tokens:</strong> <a href="https://arxiv.org/abs/2001.08361" rel="noopener">Kaplan and others, 2020</a>, section 2.1.</li>
+        <li><strong>RTX 3090, 4090 and 5090 BF16 speed:</strong> NVIDIA's <a href="https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf" rel="noopener">Blackwell architecture paper</a>, which lists all three.</li>
+        <li><strong>Cloud cards:</strong> NVIDIA, <a href="https://www.nvidia.com/en-us/data-center/h100/" rel="noopener">H100</a> and <a href="https://www.nvidia.com/en-us/data-center/a100/" rel="noopener">A100</a>. <strong>Rent:</strong> <a href="https://www.runpod.io/pricing" rel="noopener">Runpod pricing</a>.</li>
+        <li><strong>DGX Spark:</strong> NVIDIA's <a href="https://docs.nvidia.com/dgx/dgx-spark/hardware.html" rel="noopener">hardware page</a>, and <a href="https://storagereview.com/review/nvidia-dgx-spark-review-the-ai-appliance-bringing-datacenter-capabilities-to-desktops" rel="noopener">StorageReview's measured BF16 speed</a>. <strong>User report:</strong> <a href="https://forums.developer.nvidia.com/t/lora-fine-tuning-on-dgx-spark-2-2-2-9x-faster-than-unsloth-at-the-same-loss-on-gemma-4-and-qwen-3-5-plus-35b-moe-and-multi-gpu-apache-2-0/387379" rel="noopener">NVIDIA developer forum</a>.</li>
+        <li><strong>Macs:</strong> Apple's <a href="https://support.apple.com/en-us/122211" rel="noopener">Mac Studio specifications</a> for memory. The TFLOPS figure is unofficial and has no source we could confirm.</li>
+        <li><strong>Rank advice:</strong> <a href="https://unsloth.ai/docs/get-started/fine-tuning-llms-guide/lora-hyperparameters-guide" rel="noopener">Unsloth's LoRA guide</a>. <strong>Watts:</strong> see our <a href="/guides/home-ai-server-power-cost-guide/#sources">power cost guide</a>.</li>
+      </ul>
+      <p class="note">Read on December 30, 2026. Model shapes come from each model's public config. Independent of NVIDIA, Apple and Runpod. No affiliate links.</p>
+    </section>
+
+    <div class="next">
+      <a class="card pick" href="/tools/fine-tune-lora-vram-time-calculator/"><div><h2>Run your own numbers</h2><p>Memory line by line, hours, power and cloud rent for all four methods, with a link you can share.</p><span>Open the fine-tuning calculator</span></div></a>
+      <a class="card pick" href="/guides/local-llm-quantization-speed-guide/"><div><h2>Next guide: speed after training</h2><p>Why active parameters and memory bandwidth set your tokens per second, and what each format costs.</p><span>Read the speed guide</span></div></a>
+    </div>
+
+    <footer>
+      <span><strong>Spark OS</strong> Lab</span>
+      <a href="https://x.com/sparkoslab">@sparkoslab on X</a>
+    </footer>
+  </main>
+  <script src="/kits/kits-config.js"></script>
+  <script>
+    /* When a kit's checkout link is filled in kits-config.js, its button here goes straight to checkout. Until then it opens the kit's card. */
+    (function () {
+      var cfg = window.SPARK_KITS || {};
+      document.querySelectorAll("[data-checkout-slot]").forEach(function (a) {
+        var url = String(cfg[a.getAttribute("data-checkout-slot")] || "").trim();
+        if (!/^https:\/\/\S+$/.test(url)) return;          // empty or malformed: keep the link to the kit's card
+        a.href = url; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = a.textContent.replace(/^See the /, "Buy the ");
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>3D Printing Cost &amp; Profit: Purge Waste, Etsy Fees | Spark OS Lab</title>
+  <meta name="description" content="What a 3D print really costs: filament, AMS purge waste, failed prints, power, wear, time, postage and Etsy or eBay fees, with a worked example." />
+<!-- seo -->
+<link rel="canonical" href="https://sparkoslab.github.io/guides/3d-printing-cost-profit-guide.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Spark OS Lab" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://sparkoslab.github.io/guides/3d-printing-cost-profit-guide.html" />
+<meta property="og:title" content="3D Printing Cost &amp; Profit: Purge Waste, Etsy Fees | Spark OS Lab" />
+<meta property="og:description" content="What a 3D print really costs: filament, AMS purge waste, failed prints, power, wear, time, postage and Etsy or eBay fees, with a worked example." />
+<meta property="og:image" content="https://sparkoslab.github.io/tools/assets/3d-print-cost-profit.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="720" />
+<meta property="og:image:alt" content="The 3D print calculator this guide explains, with profit, landed cost and suggested prices" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@sparkoslab" />
+<meta name="twitter:title" content="3D Printing Cost &amp; Profit: Purge Waste, Etsy Fees | Spark OS Lab" />
+<meta name="twitter:description" content="What a 3D print really costs: filament, AMS purge waste, failed prints, power, wear, time, postage and Etsy or eBay fees, with a worked example." />
+<meta name="twitter:image" content="https://sparkoslab.github.io/tools/assets/3d-print-cost-profit.jpg" />
+<meta name="twitter:image:alt" content="The 3D print calculator this guide explains, with profit, landed cost and suggested prices" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://sparkoslab.github.io/#org",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/",
+   "logo": "https://sparkoslab.github.io/assets/orb.png",
+   "sameAs": [
+    "https://github.com/sparkoslab",
+    "https://x.com/sparkoslab",
+    "https://www.youtube.com/@SparkOSLab",
+    "https://www.instagram.com/sparkoslab/",
+    "https://www.tiktok.com/@sparkoslab",
+    "https://www.facebook.com/SparkOSLab"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://sparkoslab.github.io/#site",
+   "url": "https://sparkoslab.github.io/",
+   "name": "Spark OS Lab",
+   "inLanguage": "en-US",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://sparkoslab.github.io/guides/3d-printing-cost-profit-guide.html#page",
+   "url": "https://sparkoslab.github.io/guides/3d-printing-cost-profit-guide.html",
+   "name": "3D Printing Cost & Profit: Purge Waste, Etsy Fees | Spark OS Lab",
+   "description": "What a 3D print really costs: filament, AMS purge waste, failed prints, power, wear, time, postage and Etsy or eBay fees, with a worked example.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://sparkoslab.github.io/#site"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "primaryImageOfPage": "https://sparkoslab.github.io/tools/assets/3d-print-cost-profit.jpg",
+   "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Spark OS Lab",
+      "item": "https://sparkoslab.github.io/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://sparkoslab.github.io/guides/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "What a 3D print really costs, and what to charge for it"
+     }
+    ]
+   }
+  },
+  {
+   "@type": "TechArticle",
+   "@id": "https://sparkoslab.github.io/guides/3d-printing-cost-profit-guide.html#article",
+   "url": "https://sparkoslab.github.io/guides/3d-printing-cost-profit-guide.html",
+   "mainEntityOfPage": {
+    "@id": "https://sparkoslab.github.io/guides/3d-printing-cost-profit-guide.html#page"
+   },
+   "headline": "What a 3D print really costs, and what to charge for it",
+   "name": "3D Printing Cost & Profit: Purge Waste, Etsy Fees | Spark OS Lab",
+   "description": "What a 3D print really costs: filament, AMS purge waste, failed prints, power, wear, time, postage and Etsy or eBay fees, with a worked example.",
+   "image": "https://sparkoslab.github.io/tools/assets/3d-print-cost-profit.jpg",
+   "inLanguage": "en-US",
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "3D printing"
+    },
+    {
+     "@type": "Thing",
+     "name": "Fused filament fabrication"
+    },
+    {
+     "@type": "Thing",
+     "name": "Unit economics"
+    },
+    {
+     "@type": "Thing",
+     "name": "Product pricing"
+    },
+    {
+     "@type": "Thing",
+     "name": "Etsy seller fees"
+    }
+   ],
+   "proficiencyLevel": "Expert",
+   "isAccessibleForFree": true,
+   "author": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "mentions": [
+    {
+     "@id": "https://sparkoslab.github.io/tools/3d-print-cost-profit.html#app"
+    },
+    {
+     "@id": "https://sparkoslab.github.io/kits/#all6-bundle"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://sparkoslab.github.io/guides/3d-printing-cost-profit-guide.html#faq",
+   "url": "https://sparkoslab.github.io/guides/3d-printing-cost-profit-guide.html",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://sparkoslab.github.io/guides/3d-printing-cost-profit-guide.html#page"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How much does it cost to 3D print something?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The filament is often only a dollar or two. In our example a 65 g phone stand uses $1.30 of PLA, but costs $10.73 once failures, wear, 8 minutes of work, packaging and postage are counted."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much should I charge for a 3D print?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Start at two and a half to four times the cost to make, then add postage. Never go under the break-even price, which covers your costs, your pay and the store's fees. For our phone stand on Etsy that is $12.35."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much filament does an AMS waste?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It depends on the number of color changes, not the size of the part. It can be close to nothing for a few changes, or several times the part's weight when colors switch on every layer. Your slicer shows flushed and tower grams after slicing."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I add failed prints to my price?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Divide the cost of one print by one minus your failure rate. At 10% failed, divide by 0.9. At 20%, divide by 0.8. Adding the percentage instead undercounts, and the gap grows with the failure rate."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much electricity does a 3D printer use?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Bambu Lab lists averages of 80 to 200 W for PLA on the six printers here. A 10-hour PLA print on a P1S at 105 W uses 1.05 kWh, about $0.19 at $0.18 per kWh."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does Etsy take from a $20 sale?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "About $2.35 for a US seller: 6.5% plus a 3% card fee, a $0.25 card fee and a $0.20 listing fee. If the buyer came through an Offsite Ad, add 15% for most small shops, which makes it $5.35."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- /seo -->
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="/assets/orb.png" type="image/png" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --p3-r: 20px;
+      --p3-r2: 14px;
+      --p3-spring: cubic-bezier(.22, 1, .36, 1);
+      --p3-ice: #50d7ff;
+      --p3-opal: #edf6ff;
+      --p3-txt: #f3f6fb;
+      --p3-dim: rgba(214, 224, 240, .68);
+      --p3-faint: rgba(214, 224, 240, .48);
+      --so-ok: #7dffc0;
+      --so-bad: #ff6a5a;
+      --so-line: rgba(206, 220, 244, .1);
+      --so-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Figtree", system-ui, sans-serif;
+      --so-mono: "SF Mono", ui-monospace, Menlo, monospace;
+
+      /* Spark OS Clear Liquid Glass v5 (pure black canvas + whisper-clear frosted glass, zero purple) */
+      --p3-panel: linear-gradient(180deg, rgba(228, 246, 255, .062), transparent min(20%, 24px)), rgba(205, 238, 255, .028);
+      --p3-sub: linear-gradient(180deg, rgba(228, 246, 255, .11), transparent min(20%, 10px)), rgba(205, 238, 255, .045);
+      --p3-on: linear-gradient(180deg, rgba(228, 246, 255, .17), transparent min(20%, 14px)), rgba(40, 155, 255, .20);
+      --p3-edge: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14), 0 12px 28px rgba(0, 0, 0, .55);
+      --p3-edge-sub: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14);
+      --p3-lit: inset 0 0 0 1px rgba(150, 226, 255, .44), inset 0 1px .5px rgba(255, 255, 255, .68), inset 0 -1px .5px rgba(100, 215, 255, .40), 0 0 22px -6px rgba(80, 205, 255, .45);
+      --p3-pearl: radial-gradient(circle at 34% 26%, #fff, #f2f5fb 42%, #cdd5e4 78%, #b4bed2);
+      --p3-bar: linear-gradient(90deg, rgba(20, 120, 205, .62), #62c8ff 58%, #edf6ff);
+      --p3-track: rgba(206, 220, 244, .11);
+      --p3-tip: 0 0 6px rgba(237, 246, 255, .82), 0 0 16px rgba(98, 200, 255, .56);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #000000 !important;
+      color: var(--p3-txt);
+      font-family: var(--so-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    ::selection { background: rgba(80, 215, 255, .28); color: #fff; }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 20px 68px;
+    }
+
+    /* Top Status Capsule */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge);
+      margin-bottom: 22px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--p3-dim);
+      font-variant-numeric: tabular-nums;
+    }
+    .topbar-left strong { color: var(--p3-txt); font-weight: 600; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex: none;
+    }
+    .dot.ok { background: var(--so-ok); box-shadow: 0 0 9px var(--so-ok); }
+    .dot.ice { background: var(--p3-ice); box-shadow: 0 0 9px var(--p3-ice); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--p3-opal);
+      background: var(--p3-sub);
+      box-shadow: var(--p3-edge-sub);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      transition: box-shadow .22s ease, transform .28s var(--p3-spring), background .22s ease;
+    }
+    .pill.ok { color: var(--so-ok); }
+    .pill.ice { color: var(--p3-ice); }
+    a.pill:hover { box-shadow: var(--p3-lit); transform: translateY(-1px); }
+
+    footer {
+      margin-top: 16px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge-sub);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--p3-faint);
+    }
+    footer a { color: var(--p3-opal); }
+
+    
+    .topbar-left a { display: inline-flex; align-items: center; gap: 10px; }
+    .topbar-left img { width: 26px; height: 26px; border-radius: 50%; }
+    .pill[aria-current] { background: var(--p3-on); box-shadow: var(--p3-lit); color: #fff; }
+    .lead { padding: 22px 4px 20px; max-width: 780px; }
+    .lead h1 { font-size: clamp(28px, 4.6vw, 42px); line-height: 1.1; letter-spacing: -.03em; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .lead p { font-size: 16px; line-height: 1.55; color: var(--p3-dim); }
+    .card { border-radius: var(--p3-r); background: var(--p3-panel); box-shadow: var(--p3-edge); padding: 22px 24px; margin-bottom: 18px; min-width: 0; }
+    .card h2 { font-size: 18px; letter-spacing: -.01em; color: #fff; margin-bottom: 12px; }
+    .card p, .card li { font-size: 14.5px; line-height: 1.6; color: var(--p3-dim); }
+    .card p + p { margin-top: 10px; }
+    .card strong { color: var(--p3-txt); font-weight: 600; }
+    .card p a, .card li a, .card td a { color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px; }
+    .tool { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 18px; align-items: start; }
+    .form { display: grid; gap: 14px; }
+    .form label { display: grid; gap: 6px; font-size: 13px; font-weight: 500; color: var(--p3-dim); }
+    .form small { font-size: 12px; line-height: 1.4; color: var(--p3-dim); font-weight: 400; }
+    .form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
+    input, select { width: 100%; min-height: 46px; padding: 0 14px; border: 0; border-radius: var(--p3-r2); font: inherit; font-size: 16px; color: #fff; background: var(--p3-sub); box-shadow: var(--p3-edge-sub); font-variant-numeric: tabular-nums; }
+    select { appearance: none; -webkit-appearance: none; padding-right: 34px; background: var(--p3-sub), #0b1116; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2350d7ff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; text-overflow: ellipsis; }
+    option { background: #0b1116; color: #fff; }
+    input[type=range] { padding: 0; background: none; box-shadow: none; accent-color: #50d7ff; min-height: 34px; }
+    input:focus-visible, select:focus-visible, a:focus-visible, .tw:focus-visible { outline: 2px solid var(--p3-ice); outline-offset: 2px; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stats.size { grid-template-columns: 1fr 1.35fr 1.1fr; }
+    .stat { border-radius: var(--p3-r2); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); padding: 12px 14px; min-width: 0; }
+    .stat span { display: block; font-size: 12px; color: var(--p3-dim); }
+    .stat b { display: block; font-size: 21px; line-height: 1.25; font-weight: 650; letter-spacing: -.02em; color: #fff; font-variant-numeric: tabular-nums; margin: 3px 0 2px; overflow-wrap: anywhere; }
+    .msg { border-radius: var(--p3-r2); padding: 13px 16px; font-size: 14.5px; line-height: 1.5; color: var(--p3-txt); background: var(--p3-on); box-shadow: var(--p3-edge-sub); margin-bottom: 14px; }
+    .msg.good { box-shadow: inset 3px 0 0 var(--so-ok), var(--p3-edge-sub); }
+    .msg.warn { box-shadow: inset 3px 0 0 #ffd27a, var(--p3-edge-sub); }
+    .msg.bad { box-shadow: inset 3px 0 0 var(--so-bad), var(--p3-edge-sub); }
+    .tw { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+    th { text-align: left; font-weight: 500; color: var(--p3-dim); padding: 7px 14px 7px 0; vertical-align: bottom; }
+    td { padding: 9px 14px 9px 0; border-top: 1px solid var(--so-line); color: var(--p3-opal); vertical-align: top; }
+    tr.on td { color: #fff; font-weight: 600; background: rgba(80, 215, 255, .09); }
+    .yes { color: var(--so-ok); } .no { color: #ff8d80; } .tight { color: #ffd27a; }
+    .note { font-size: 12.5px !important; line-height: 1.5; color: var(--p3-dim); margin-top: 10px; }
+    .draw svg { display: block; width: 100%; height: auto; max-height: 460px; }
+    .bar { display: flex; height: 30px; border-radius: 999px; overflow: hidden; background: var(--p3-track); margin: 4px 0 10px; }
+    .bar i { display: block; height: 100%; min-width: 0; }
+    .bar .w { background: #62c8ff; } .bar .k { background: #edf6ff; } .bar .o { background: var(--so-bad); }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--p3-dim); margin-bottom: 14px; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; }
+    .cta { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: center; background: var(--p3-on); box-shadow: var(--p3-lit); }
+    .cta .go { display: grid; gap: 10px; }
+    .buy, .demo { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 46px; padding: 6px 18px; border-radius: 999px; font-size: 14.5px; font-weight: 600; }
+    .buy { color: #04121c; background: var(--p3-pearl); }
+    .demo { color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); }
+    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .pick { display: flex; flex-direction: column; padding: 0; overflow: hidden; margin: 0; transition: box-shadow .22s ease; }
+    .pick:hover { box-shadow: var(--p3-lit); }
+    .pick img { display: block; width: 100%; height: auto; }
+    .pick div { padding: 18px 20px 20px; }
+    .pick h2 { margin-bottom: 6px; }
+    .pick span { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--p3-ice); }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 860px) { .tool, .cta, .grid3 { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 760px) {
+      .card { padding: 18px 16px; }
+      .pick { padding: 0; }
+      .stats, .stats.size { grid-template-columns: 1fr 1fr; }
+      .stats.size .stat:nth-child(2) { grid-column: 1 / -1; order: -1; }
+      .topbar { border-radius: var(--p3-r); }
+      .topbar .pill, .topbar-left a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
+      footer { border-radius: var(--p3-r2); }
+      .matrix table { min-width: 860px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    /* Guide pages: long-form reading on top of the same Clear Liquid Glass tokens. */
+    .card h3 { font-size: 15.5px; color: #fff; letter-spacing: -.01em; margin: 16px 0 8px; }
+    .card h3:first-child { margin-top: 0; }
+    .card ul, .card ol { margin: 8px 0 0 20px; display: grid; gap: 6px; }
+    .card li::marker { color: var(--p3-ice); }
+    .card p + h3, .card table + h3, .card .tw + h3, .card ul + h3, .card ol + h3 { margin-top: 18px; }
+    .formula { display: block; font-family: var(--so-mono); font-size: 13.5px; line-height: 1.6; color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); border-radius: var(--p3-r2); padding: 13px 16px; margin: 10px 0; overflow-x: auto; white-space: pre; }
+    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .toc a { font-size: 13px; }
+    .faq dt { font-size: 14.5px; font-weight: 600; color: #fff; margin-top: 14px; }
+    .faq dt:first-child { margin-top: 0; }
+    .faq dd { font-size: 14.5px; line-height: 1.6; color: var(--p3-dim); margin: 6px 0 0; }
+    .byline { font-size: 13px; color: var(--p3-faint); margin-top: 10px; }
+    .next { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    @media (max-width: 860px) { .next { grid-template-columns: minmax(0, 1fr); } }
+    .card .tw + p:not(.note), .card ul + p, .card ul + .tw, .card p + .tw { margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="topbar" aria-label="Main">
+      <div class="topbar-left"><a href="/"><img src="/assets/orb.png" alt="" width="26" height="26" /><strong>Spark OS Lab</strong></a></div>
+      <div class="topbar-right">
+        <a class="pill" href="/">Leaderboard</a>
+        <a class="pill" href="/tools/">Tools</a>
+        <a class="pill" href="/guides/">Guides</a>
+        <a class="pill" href="/kits/">Kits</a>
+      </div>
+    </nav>
+
+    <header class="lead">
+      <h1>What a 3D print really costs, and what to charge for it</h1>
+      <p>Most sellers price from the filament in the part. That is often a small share of the real cost. This guide goes through the rest: purge waste, failed prints, power, wear, your time, postage and store fees, with the arithmetic shown.</p>
+      <p class="byline">Spark OS Lab &middot; fees, prices and watts read December 29, 2026 &middot; the example jobs are made up, but typical</p>
+    </header>
+
+    <nav class="toc" aria-label="On this page">
+      <a class="pill" href="#short">Short answer</a>
+      <a class="pill" href="#formula">The formula</a>
+      <a class="pill" href="#example">Worked example</a>
+      <a class="pill" href="#purge">Purge waste</a>
+      <a class="pill" href="#failures">Failed prints</a>
+      <a class="pill" href="#power">Power and wear</a>
+      <a class="pill" href="#fees">Store fees</a>
+      <a class="pill" href="#price">Setting a price</a>
+      <a class="pill" href="#faq">FAQ</a>
+      <a class="pill" href="#sources">Sources</a>
+    </nav>
+
+    <section class="card" id="short">
+      <h2>The short answer</h2>
+      <ul>
+        <li><strong>Filament in the part is a small share of the cost.</strong> Our example four-color sign holds $1.60 of PLA and costs $16.25 by the time it reaches the buyer, more than 10 times as much.</li>
+        <li><strong>Purge waste can cost more than the part.</strong> On that sign the flushed filament and prime tower cost $2.40.</li>
+        <li><strong>Failures grow faster than they look.</strong> At 10% failed you start 1.11 prints for each good one. At 50% you start two.</li>
+        <li><strong>Electricity barely matters.</strong> Nine hours on a Bambu Lab P1S costs about $0.17.</li>
+        <li><strong>Your time and postage are big.</strong> In all four of our examples, the two together cost more than the filament in the part.</li>
+      </ul>
+      <p>Put your own print in the <a href="/tools/3d-print-cost-profit.html">free cost and profit calculator</a>. Every table below comes from the same code.</p>
+    </section>
+
+    <section class="card" id="formula">
+      <h2>The formula</h2>
+      <span class="formula">one print    = filament + purge waste + electricity + wear
+per good one = one print / (1 - failure rate)
+cost to make = per good one / items on the plate + your pay + packaging
+landed cost  = cost to make + postage
+store fees   = (price + shipping charged) x fee % + fixed fee
+net profit   = price + shipping charged - store fees - landed cost
+you earn     = (net profit + your pay) / your hands-on hours</span>
+      <p>Your pay is a cost here, so a net profit of zero means you earned exactly the hourly rate you set. A negative number means you earned less than that, and maybe nothing.</p>
+      <p>We count a failed print as fully lost. If you catch failures early, your real loss is smaller.</p>
+      <h3>Filament prices we start from</h3>
+      <div class="tw"><table><thead><tr><th>Filament</th><th>Per kg</th><th>Per 100 g</th><th>Per ounce</th></tr></thead><tbody><tr><td>PLA Basic</td><td>$20.00</td><td>$2.00</td><td>$0.57</td></tr><tr><td>PETG</td><td>$22.00</td><td>$2.20</td><td>$0.62</td></tr><tr><td>ASA</td><td>$30.00</td><td>$3.00</td><td>$0.85</td></tr><tr><td>Carbon-fiber blend</td><td>$45.00</td><td>$4.50</td><td>$1.28</td></tr></tbody></table></div>
+      <p class="note">Round numbers for a brand-name spool, on the safe side. On December 29, 2026 Bambu Lab's US store listed 1 kg of PLA Basic at $14.99, PETG Basic at $13.99, ASA at $17.99 on sale ($29.99 normally) and PETG-CF at $31.99, before shipping. Use what you really paid.</p>
+    </section>
+
+    <section class="card" id="example">
+      <h2>Worked example: a four-color sign at $19.99</h2>
+      <p>An 80 g sign in PLA, nine hours on the printer, with color changes through most of its height. It sells on Etsy for $19.99 with free shipping, and it takes 12 minutes of hands-on time.</p>
+      <span class="formula">filament   = 80 g / 1,000 x $20                   = $1.60
+purge      = $1.60 x 150%                         = $2.40
+electric   = 105 W / 1,000 x 9 h x $0.18          = $0.17
+wear       = 9 h x $0.15                          = $1.35
+one print  = $1.60 + $2.40 + $0.17 + $1.35        = $5.52
+per good   = $5.52 / (1 - 0.08)                   = $6.00
+to make    = $6.00 + $4.00 pay + $0.75 packaging  = $10.75
+landed     = $10.75 + $5.50 postage               = $16.25
+fees       = $19.99 x 9.5% + $0.45                = $2.35
+net profit = $19.99 - $2.35 - $16.25              = $1.39</span>
+      <p>Here is the same sale, one line at a time.</p>
+      <div class="tw"><table><thead><tr><th>Step</th><th>Amount</th><th>What is left</th></tr></thead><tbody><tr><td>Buyer pays, shipping included</td><td>$19.99</td><td>$19.99</td></tr><tr><td>Filament in the sign, 80 g</td><td>&minus;$1.60</td><td>$18.39</td></tr><tr><td>Purge waste, 120 g</td><td>&minus;$2.40</td><td>$15.99</td></tr><tr><td>Electricity, 9 hours</td><td>&minus;$0.17</td><td>$15.82</td></tr><tr><td>Machine wear</td><td>&minus;$1.35</td><td>$14.47</td></tr><tr><td>Failed prints, 8%</td><td>&minus;$0.48</td><td>$13.99</td></tr><tr><td>Packaging</td><td>&minus;$0.75</td><td>$13.24</td></tr><tr><td>Postage</td><td>&minus;$5.50</td><td>$7.74</td></tr><tr><td>Etsy fees</td><td>&minus;$2.35</td><td>$5.39</td></tr><tr><td>Your pay, 12 minutes at $20 an hour</td><td>&minus;$4.00</td><td>$1.39</td></tr></tbody></table></div>
+      <p>A seller who only counts the filament thinks this sale makes $18.39. It makes $1.39 after paying for their time, or $26.95 an hour in total. If the same sign takes 30 minutes of messages, cleanup and packing, net profit drops to &minus;$4.61 and the pay drops to $10.78 an hour.</p>
+    </section>
+
+    <section class="card" id="purge">
+      <h2>Purge waste: the cost of color changes</h2>
+      <p>A single-nozzle printer with an AMS has to push the old color out every time it switches. That filament becomes flushed waste, and more goes into a prime tower. The amount depends on how many changes there are, not on how big the part is.</p>
+      <div class="tw"><table><thead><tr><th>Purge, % of the part</th><th>Purged filament</th><th>Purge cost</th><th>Cost to make</th><th>Net profit at $19.99</th></tr></thead><tbody><tr><td>0%</td><td>0 g</td><td>$0.00</td><td>$8.14</td><td><span class="yes">$4.00</span></td></tr><tr><td>25%</td><td>20 g</td><td>$0.40</td><td>$8.58</td><td><span class="yes">$3.56</span></td></tr><tr><td>50%</td><td>40 g</td><td>$0.80</td><td>$9.01</td><td><span class="yes">$3.13</span></td></tr><tr><td>100%</td><td>80 g</td><td>$1.60</td><td>$9.88</td><td><span class="tight">$2.26</span></td></tr><tr><td>150%</td><td>120 g</td><td>$2.40</td><td>$10.75</td><td><span class="tight">$1.39</span></td></tr><tr><td>300%</td><td>240 g</td><td>$4.80</td><td>$13.36</td><td><span class="no">&minus;$1.22</span></td></tr></tbody></table></div>
+      <p class="note">The 80 g sign on Etsy, with print time held at nine hours. Real color changes add hours too, so high-waste rows are a little worse than shown.</p>
+      <p>Over 100% is not rare. In one example on Bambu Lab's own wiki, turning a part of about 35 g on its side saved almost 180 g of filament and 11 hours.</p>
+      <h3>Find your real number</h3>
+      <p>Slice the file and read the filament table in the preview. Add the flushed grams and the tower grams, then divide by the model grams. That is your purge percent.</p>
+      <h3>Four ways to cut it</h3>
+      <ul>
+        <li><strong>Fill the plate.</strong> Changes happen per layer, so four copies printed together need about the same number of changes as one.</li>
+        <li><strong>Turn the part.</strong> Lay it so the colors sit in a few layers. A flat sign with color only on its top face needs very few changes.</li>
+        <li><strong>Flush into something useful.</strong> Bambu Studio can flush into infill, supports or a second object.</li>
+        <li><strong>Lower the flushing multiplier in small steps.</strong> Watch light colors that follow dark ones, because that is where the old color shows first.</li>
+      </ul>
+      <div class="tw"><table><thead><tr><th>Copies on the plate</th><th>Purged in total</th><th>Purged per copy</th><th>Purge cost per copy</th></tr></thead><tbody><tr><td>1</td><td>120 g</td><td>120 g</td><td>$2.40</td></tr><tr><td>2</td><td>120 g</td><td>60 g</td><td>$1.20</td></tr><tr><td>4</td><td>120 g</td><td>30 g</td><td>$0.60</td></tr></tbody></table></div>
+      <p class="note">Assumes the purged total stays the same when copies are added, which is the ideal case. The trade-off: one failure can now ruin the whole plate.</p>
+    </section>
+
+    <section class="card" id="failures">
+      <h2>Failed prints: divide, don't add</h2>
+      <p>If 10% of prints fail, it is tempting to add 10% to the cost. The right step is to divide by 0.9, which adds 11%. At low rates the gap is small. At 50% it is the difference between adding half and doubling.</p>
+      <div class="tw"><table><thead><tr><th>Prints that fail</th><th>Started per good one</th><th>Cost of failures</th><th>Cost to make</th><th>Net profit at $19.99</th></tr></thead><tbody><tr><td>0%</td><td>1.00</td><td>$0.00</td><td>$10.27</td><td><span class="tight">$1.87</span></td></tr><tr><td>5%</td><td>1.05</td><td>$0.29</td><td>$10.56</td><td><span class="tight">$1.58</span></td></tr><tr><td>10%</td><td>1.11</td><td>$0.61</td><td>$10.88</td><td><span class="tight">$1.26</span></td></tr><tr><td>20%</td><td>1.25</td><td>$1.38</td><td>$11.65</td><td><span class="tight">$0.49</span></td></tr><tr><td>30%</td><td>1.43</td><td>$2.37</td><td>$12.64</td><td><span class="no">&minus;$0.49</span></td></tr><tr><td>50%</td><td>2.00</td><td>$5.52</td><td>$15.79</td><td><span class="no">&minus;$3.65</span></td></tr></tbody></table></div>
+      <p class="note">The same four-color sign. Failures lose filament, purge, power and wear. Your cleanup time after a failure is extra.</p>
+      <p>Failures hurt most on long multi-color prints, because each one throws away the purge as well. Keep a simple count of prints started and prints sold for a month. Your own number beats any default, ours included.</p>
+    </section>
+
+    <section class="card" id="power">
+      <h2>Electricity and machine wear</h2>
+      <div class="tw"><table><thead><tr><th>Printer</th><th>PLA</th><th>ABS</th><th>Power for a 10-hour PLA print</th></tr></thead><tbody><tr><td>Bambu Lab A1 mini</td><td>80 W</td><td>not listed</td><td>$0.14</td></tr><tr><td>Bambu Lab A1</td><td>95 W</td><td>200 W</td><td>$0.17</td></tr><tr><td>Bambu Lab P1S</td><td>105 W</td><td>140 W</td><td>$0.19</td></tr><tr><td>Bambu Lab X1 Carbon</td><td>105 W</td><td>150 W</td><td>$0.19</td></tr><tr><td>Bambu Lab P2S</td><td>200 W</td><td>not listed</td><td>$0.36</td></tr><tr><td>Bambu Lab H2D</td><td>197 W</td><td>not listed</td><td>$0.35</td></tr></tbody></table></div>
+      <p class="note">Bambu Lab's published average watts, at $0.18 per kWh. The US home average was 18.17 cents in September 2026.</p>
+      <ul>
+        <li><strong>Use average watts, not the rating on the label.</strong> A P1S on US power can pull up to 350 W while the bed heats, then averages about 105 W on PLA. Pricing from the peak makes power look several times more expensive than it is.</li>
+        <li><strong>Even at 200 W, an hour of printing costs $0.04.</strong> Power is worth counting, but it will not decide whether you make money.</li>
+        <li><strong>Wear usually costs more than power.</strong> A $500 printer spread over 5,000 hours is $0.10 an hour. We add $0.05 for nozzles, plates and belts. Both are our estimates, so change them if you keep records.</li>
+        <li><strong>Carbon fiber wears parts faster.</strong> It needs a hardened nozzle. Raise the wear number if you print it all day.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="fees">
+      <h2>What each store takes</h2>
+      <div class="tw"><table><thead><tr><th>Where</th><th>Percent of the order</th><th>Per order</th><th>Fees on a $20 sale</th></tr></thead><tbody><tr><td>Direct, card payment</td><td>2.9%</td><td>$0.30</td><td>$0.88</td></tr><tr><td>Etsy</td><td>9.5%</td><td>$0.45</td><td>$2.35</td></tr><tr><td>Etsy, sold by an Offsite Ad</td><td>24.5%</td><td>$0.45</td><td>$5.35</td></tr><tr><td>eBay, no store</td><td>13.6%</td><td>$0.40</td><td>$3.12</td></tr></tbody></table></div>
+      <p>And the same four-color sign, sold for $19.99 in each place:</p>
+      <div class="tw"><table><thead><tr><th>Where</th><th>Fees</th><th>Net profit</th><th>You earn, per hour</th><th>Break-even price</th></tr></thead><tbody><tr><td>Direct, card payment</td><td>$0.88</td><td><span class="tight">$2.86</span></td><td>$34.30</td><td>$17.04</td></tr><tr><td>Etsy</td><td>$2.35</td><td><span class="tight">$1.39</span></td><td>$26.95</td><td>$18.45</td></tr><tr><td>Etsy, sold by an Offsite Ad</td><td>$5.35</td><td><span class="no">&minus;$1.61</span></td><td>$11.96</td><td>$22.12</td></tr><tr><td>eBay, no store</td><td>$3.12</td><td><span class="tight">$0.62</span></td><td>$23.11</td><td>$19.27</td></tr></tbody></table></div>
+      <ul>
+        <li><strong>Etsy is two fees in one.</strong> 6.5% on the item, shipping and gift wrap, then 3% + $0.25 for the card, plus $0.20 to list the item again after it sells.</li>
+        <li><strong>Offsite Ads can flip a sale to a loss.</strong> When a buyer comes through one of Etsy's outside ads, Etsy takes another 15%. On this sign, fees go to $5.35 and net profit to &minus;$1.61. Shops that have never made $10,000 in a year can switch these ads off. Bigger shops pay 12% and cannot.</li>
+        <li><strong>Free shipping does not avoid fees.</strong> Etsy and eBay charge their percentage on shipping too, so it makes no difference whether you fold it into the price.</li>
+        <li><strong>Fees also touch sales tax.</strong> At 8% tax on a $20 order, Etsy's card fee adds about $0.05 and eBay's percentage adds about $0.22. Our tables leave that out.</li>
+        <li><strong>Direct sales look cheapest here, but the buyers are not free.</strong> You bring them yourself, with your time or with ads.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="price">
+      <h2>Setting a price</h2>
+      <p>A common rule is to charge two and a half to four times what the item costs to make. We apply it to the cost to make, then add postage at cost. Marking up postage only makes the listing look expensive.</p>
+      <div class="tw"><table><thead><tr><th>Times cost to make</th><th>Price, shipping included</th><th>Etsy fees</th><th>Net profit</th><th>You earn, per hour</th></tr></thead><tbody><tr><td>2&times;</td><td>$27.00</td><td>$3.02</td><td><span class="yes">$7.74</span></td><td>$58.68</td></tr><tr><td>2.5&times;</td><td>$32.38</td><td>$3.53</td><td><span class="yes">$12.60</span></td><td>$83.00</td></tr><tr><td>3&times;</td><td>$37.75</td><td>$4.04</td><td><span class="yes">$17.46</span></td><td>$107.32</td></tr><tr><td>4&times;</td><td>$48.50</td><td>$5.06</td><td><span class="yes">$27.19</span></td><td>$155.96</td></tr></tbody></table></div>
+      <p>At 3&times; the sign should sell for $37.75, not $19.99. If buyers won't pay that, the multiple isn't wrong. The product is, or the way it is made. Fewer color changes, more copies per plate or a smaller part will move the cost. A lower price will not.</p>
+      <h3>Four jobs side by side</h3>
+      <div class="tw"><table><thead><tr><th>Job</th><th>Filament in the part</th><th>Landed cost</th><th>Price</th><th>Net profit</th><th>You earn, per hour</th><th>Break-even price</th></tr></thead><tbody><tr><td>Phone stand, one color</td><td>$1.30</td><td>$10.73</td><td>$17.99</td><td><span class="yes">$5.10</span></td><td>$58.26</td><td>$12.35</td></tr><tr><td>Desk sign, four colors</td><td>$1.60</td><td>$16.25</td><td>$19.99</td><td><span class="tight">$1.39</span></td><td>$26.95</td><td>$18.45</td></tr><tr><td>Outdoor bracket, ASA</td><td>$3.60</td><td>$15.22</td><td>$24.99</td><td><span class="yes">$6.94</span></td><td>$54.71</td><td>$17.32</td></tr><tr><td>Tool mount, carbon fiber</td><td>$6.75</td><td>$20.44</td><td>$39.99</td><td><span class="yes">$15.30</span></td><td>$96.51</td><td>$23.08</td></tr></tbody></table></div>
+      <p class="note">On Etsy, with a Bambu Lab P1S and $20 an hour for your time. The weights, times, postage and prices are examples, not a survey of real shops.</p>
+      <h3>Before you list something</h3>
+      <ol>
+        <li>Slice it and write down model, flushed and tower grams, and the print time.</li>
+        <li>Time yourself once, from taking the part off the plate to dropping off the package.</li>
+        <li>Weigh the packed box and look up the real postage for a far-away address.</li>
+        <li>Put those numbers in the <a href="/tools/3d-print-cost-profit.html">calculator</a> and read the break-even price.</li>
+        <li>Check that the design's license allows sales. Many free models are for personal use only.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="left">
+      <h2>What this math leaves out</h2>
+      <ul>
+        <li><strong>Income tax.</strong> Net profit here is before your own taxes.</li>
+        <li><strong>Refunds and lost packages.</strong> One remake costs a second landed cost with no second sale.</li>
+        <li><strong>Design time and paid licenses.</strong> Spread them over the number you expect to sell.</li>
+        <li><strong>Slow sellers.</strong> Etsy charges $0.20 every four months to keep a listing up, sold or not.</li>
+        <li><strong>Room, dryer and filter costs.</strong> Add them to wear per hour if they matter to you.</li>
+      </ul>
+    </section>
+
+    <section class="card faq" id="faq">
+      <h2>Frequently asked</h2>
+      <dl>
+        <dt>How much does it cost to 3D print something?</dt>
+        <dd>The filament is often only a dollar or two. In our example a 65 g phone stand uses $1.30 of PLA, but costs $10.73 once failures, wear, 8 minutes of work, packaging and postage are counted.</dd>
+        <dt>How much should I charge for a 3D print?</dt>
+        <dd>Start at two and a half to four times the cost to make, then add postage. Never go under the break-even price, which covers your costs, your pay and the store's fees. For our phone stand on Etsy that is $12.35.</dd>
+        <dt>How much filament does an AMS waste?</dt>
+        <dd>It depends on the number of color changes, not the size of the part. It can be close to nothing for a few changes, or several times the part's weight when colors switch on every layer. Your slicer shows flushed and tower grams after slicing.</dd>
+        <dt>How do I add failed prints to my price?</dt>
+        <dd>Divide the cost of one print by one minus your failure rate. At 10% failed, divide by 0.9. At 20%, divide by 0.8. Adding the percentage instead undercounts, and the gap grows with the failure rate.</dd>
+        <dt>How much electricity does a 3D printer use?</dt>
+        <dd>Bambu Lab lists averages of 80 to 200 W for PLA on the six printers here. A 10-hour PLA print on a P1S at 105 W uses 1.05 kWh, about $0.19 at $0.18 per kWh.</dd>
+        <dt>What does Etsy take from a $20 sale?</dt>
+        <dd>About $2.35 for a US seller: 6.5% plus a 3% card fee, a $0.25 card fee and a $0.20 listing fee. If the buyer came through an Offsite Ad, add 15% for most small shops, which makes it $5.35.</dd>
+      </dl>
+    </section>
+
+    <section class="card cta">
+      <div><h2>Selling more than prints?</h2><p>Our six kits are not about 3D printing. They cover the rest of a one-person shop: local AI, a dashboard for your machines, automation, print-book checks and audio mastering.</p></div>
+      <div class="go"><a class="buy" data-checkout-slot="gumroad-all6-bundle" data-price="$99" href="/kits/#all6-bundle">See the All-6 Bundle, $99</a><a class="demo" href="/kits/">See each kit, $15 to $39</a></div>
+    </section>
+
+    <section class="card" id="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><strong>Etsy:</strong> <a href="https://help.etsy.com/hc/en-us/articles/360035902374" rel="noopener">listing and transaction fees</a>, <a href="https://help.etsy.com/hc/en-us/articles/115015628847" rel="noopener">card fees by country</a> and <a href="https://help.etsy.com/hc/en-us/articles/360000338367" rel="noopener">Offsite Ads</a>.</li>
+        <li><strong>eBay:</strong> <a href="https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822" rel="noopener">selling fees without a store</a>.</li>
+        <li><strong>Card payments:</strong> <a href="https://stripe.com/pricing" rel="noopener">Stripe pricing</a>.</li>
+        <li><strong>Printer watts:</strong> <a href="https://wiki.bambulab.com/en/general/power-consumption" rel="noopener">Bambu Lab wiki, power consumption</a>.</li>
+        <li><strong>Purge waste:</strong> <a href="https://wiki.bambulab.com/en/software/bambu-studio/reduce-wasting-during-filament-change" rel="noopener">Bambu Lab wiki, reducing waste during filament changes</a>.</li>
+        <li><strong>Filament prices:</strong> Bambu Lab US store, <a href="https://us.store.bambulab.com/products/pla-basic-filament" rel="noopener">PLA Basic</a>, <a href="https://us.store.bambulab.com/products/petg-hf" rel="noopener">PETG</a>, <a href="https://us.store.bambulab.com/products/asa-filament" rel="noopener">ASA</a> and <a href="https://us.store.bambulab.com/products/petg-cf" rel="noopener">PETG-CF</a>.</li>
+        <li><strong>Electricity:</strong> US Energy Information Administration, Electric Power Monthly, <a href="https://energyfactbook.com/electric-power-monthly/" rel="noopener">summarized here by state</a>.</li>
+        <li><strong>Our own estimates:</strong> wear per hour, pay per hour, postage, packaging, and every number in the four example jobs.</li>
+      </ul>
+      <p class="note">Independent of Bambu Lab, Etsy, eBay and Stripe. No affiliate links.</p>
+    </section>
+
+    <div class="next">
+      <a class="card pick" href="/tools/3d-print-cost-profit.html"><div><h2>Price your own print</h2><p>The free calculator behind every table on this page. Change any price, weight, fee or failure rate.</p><span>Open the 3D print calculator</span></div></a>
+      <a class="card pick" href="/guides/local-llm-vs-cloud-api-tco-guide.html"><div><h2>Next guide: does a local AI machine pay off?</h2><p>The same kind of math for a DGX Spark against cloud prices, with the power bill.</p><span>Read the cost guide</span></div></a>
+    </div>
+
+    <footer>
+      <span><strong>Spark OS</strong> Lab</span>
+      <a href="https://x.com/sparkoslab">@sparkoslab on X</a>
+    </footer>
+  </main>
+  <script src="/kits/kits-config.js"></script>
+  <script>
+    /* When a kit's checkout link is filled in kits-config.js, its button here goes straight to checkout. Until then it opens the kit's card. */
+    (function () {
+      var cfg = window.SPARK_KITS || {};
+      document.querySelectorAll("[data-checkout-slot]").forEach(function (a) {
+        var url = String(cfg[a.getAttribute("data-checkout-slot")] || "").trim();
+        if (!/^https:\/\/\S+$/.test(url)) return;          // empty or malformed: keep the link to the kit's card
+        a.href = url; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = a.textContent.replace(/^See the /, "Buy the ");
+      });
+    })();
+  </script>
+</body>
+</html>

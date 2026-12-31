@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Audiobook &amp; Podcast Mastering: &minus;16 LUFS, ACX RMS | Spark OS Lab</title>
+  <meta name="description" content="Master podcasts at -16 LUFS and audiobooks at ACX levels: -23 to -18 dB RMS, -3 dB peak, 192 kbps CBR, with the ffmpeg commands that measure each." />
+<!-- seo -->
+<link rel="canonical" href="https://sparkoslab.github.io/guides/broadcast-audiobook-lufs-acx-mastering-guide.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Spark OS Lab" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://sparkoslab.github.io/guides/broadcast-audiobook-lufs-acx-mastering-guide.html" />
+<meta property="og:title" content="Audiobook &amp; Podcast Mastering: −16 LUFS, ACX RMS | Spark OS Lab" />
+<meta property="og:description" content="Master podcasts at -16 LUFS and audiobooks at ACX levels: -23 to -18 dB RMS, -3 dB peak, 192 kbps CBR, with the ffmpeg commands that measure each." />
+<meta property="og:image" content="https://sparkoslab.github.io/tools/assets/audio-calc.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="720" />
+<meta property="og:image:alt" content="The audiobook planner this guide explains, with file sizes and store limits" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@sparkoslab" />
+<meta name="twitter:title" content="Audiobook &amp; Podcast Mastering: −16 LUFS, ACX RMS | Spark OS Lab" />
+<meta name="twitter:description" content="Master podcasts at -16 LUFS and audiobooks at ACX levels: -23 to -18 dB RMS, -3 dB peak, 192 kbps CBR, with the ffmpeg commands that measure each." />
+<meta name="twitter:image" content="https://sparkoslab.github.io/tools/assets/audio-calc.jpg" />
+<meta name="twitter:image:alt" content="The audiobook planner this guide explains, with file sizes and store limits" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://sparkoslab.github.io/#org",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/",
+   "logo": "https://sparkoslab.github.io/assets/orb.png",
+   "sameAs": [
+    "https://github.com/sparkoslab",
+    "https://x.com/sparkoslab",
+    "https://www.youtube.com/@SparkOSLab",
+    "https://www.instagram.com/sparkoslab/",
+    "https://www.tiktok.com/@sparkoslab",
+    "https://www.facebook.com/SparkOSLab"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://sparkoslab.github.io/#site",
+   "url": "https://sparkoslab.github.io/",
+   "name": "Spark OS Lab",
+   "inLanguage": "en-US",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://sparkoslab.github.io/guides/broadcast-audiobook-lufs-acx-mastering-guide.html#page",
+   "url": "https://sparkoslab.github.io/guides/broadcast-audiobook-lufs-acx-mastering-guide.html",
+   "name": "Audiobook & Podcast Mastering: −16 LUFS, ACX RMS | Spark OS Lab",
+   "description": "Master podcasts at -16 LUFS and audiobooks at ACX levels: -23 to -18 dB RMS, -3 dB peak, 192 kbps CBR, with the ffmpeg commands that measure each.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://sparkoslab.github.io/#site"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "primaryImageOfPage": "https://sparkoslab.github.io/tools/assets/audio-calc.jpg",
+   "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Spark OS Lab",
+      "item": "https://sparkoslab.github.io/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://sparkoslab.github.io/guides/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "-16 LUFS, -3 dBTP and the ACX window: the audio mastering reference"
+     }
+    ]
+   }
+  },
+  {
+   "@type": "TechArticle",
+   "@id": "https://sparkoslab.github.io/guides/broadcast-audiobook-lufs-acx-mastering-guide.html#article",
+   "url": "https://sparkoslab.github.io/guides/broadcast-audiobook-lufs-acx-mastering-guide.html",
+   "mainEntityOfPage": {
+    "@id": "https://sparkoslab.github.io/guides/broadcast-audiobook-lufs-acx-mastering-guide.html#page"
+   },
+   "headline": "-16 LUFS, -3 dBTP and the ACX window: the audio mastering reference",
+   "name": "Audiobook & Podcast Mastering: −16 LUFS, ACX RMS | Spark OS Lab",
+   "description": "Master podcasts at -16 LUFS and audiobooks at ACX levels: -23 to -18 dB RMS, -3 dB peak, 192 kbps CBR, with the ffmpeg commands that measure each.",
+   "image": "https://sparkoslab.github.io/tools/assets/audio-calc.jpg",
+   "inLanguage": "en-US",
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Audio mastering"
+    },
+    {
+     "@type": "Thing",
+     "name": "Loudness normalization"
+    },
+    {
+     "@type": "Thing",
+     "name": "Audiobook production"
+    },
+    {
+     "@type": "Thing",
+     "name": "ACX quality control"
+    },
+    {
+     "@type": "Thing",
+     "name": "Podcasting"
+    }
+   ],
+   "proficiencyLevel": "Expert",
+   "isAccessibleForFree": true,
+   "author": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "mentions": [
+    {
+     "@id": "https://sparkoslab.github.io/tools/audio-calc/#app"
+    },
+    {
+     "@id": "https://sparkoslab.github.io/kits/#audio-studio-kit"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://sparkoslab.github.io/guides/broadcast-audiobook-lufs-acx-mastering-guide.html#faq",
+   "url": "https://sparkoslab.github.io/guides/broadcast-audiobook-lufs-acx-mastering-guide.html",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://sparkoslab.github.io/guides/broadcast-audiobook-lufs-acx-mastering-guide.html#page"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What LUFS should a podcast be?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "−16 LUFS integrated for stereo and −19 LUFS for mono, with a true peak ceiling of −1 dBTP. That is the widely used podcast convention and what Apple's own guidance targets; music streaming platforms normalize nearer −14 LUFS, which is a different job."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What are the ACX audio requirements?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Each file must measure −23 dB to −18 dB RMS, peak no higher than −3 dB, and a noise floor at or below −60 dB RMS, delivered as 192 kbps CBR MP3 at 44.1 kHz with 0.5-1 s of room tone at the head and 1-5 s at the tail, under 120 minutes, with human narration."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is −16 LUFS the same as −20 dB RMS?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. LUFS is K-weighted and gated, dB RMS is neither. For lightly compressed speech the two tend to sit about 3-4 dB apart, which is why −19 to −20 LUFS often lands inside ACX's window, but the relationship depends on your content's crest factor. Measure both."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why does my file fail the ACX peak check after exporting?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Because MP3 encoding moves peaks. Limit the master to about −3.5 dB rather than exactly −3 dB, then re-measure the encoded MP3 and not the WAV."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I just use ffmpeg loudnorm once?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not for a master. Single-pass loudnorm applies dynamic, time-varying gain and will pump speech while still missing the target. Run the measuring pass, then feed those values back with linear=true so a single constant gain is applied."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How long should each audiobook chapter be?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Keep files under 119 minutes and under 170 MB at 192 kbps, which works out near 118 minutes. For most books, splitting at natural chapter breaks keeps you far inside both; for a long single-narrative file, split on the size limit rather than the duration limit."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- /seo -->
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="/assets/orb.png" type="image/png" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --p3-r: 20px;
+      --p3-r2: 14px;
+      --p3-spring: cubic-bezier(.22, 1, .36, 1);
+      --p3-ice: #50d7ff;
+      --p3-opal: #edf6ff;
+      --p3-txt: #f3f6fb;
+      --p3-dim: rgba(214, 224, 240, .68);
+      --p3-faint: rgba(214, 224, 240, .48);
+      --so-ok: #7dffc0;
+      --so-bad: #ff6a5a;
+      --so-line: rgba(206, 220, 244, .1);
+      --so-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Figtree", system-ui, sans-serif;
+      --so-mono: "SF Mono", ui-monospace, Menlo, monospace;
+
+      /* Spark OS Clear Liquid Glass v5 (pure black canvas + whisper-clear frosted glass, zero purple) */
+      --p3-panel: linear-gradient(180deg, rgba(228, 246, 255, .062), transparent min(20%, 24px)), rgba(205, 238, 255, .028);
+      --p3-sub: linear-gradient(180deg, rgba(228, 246, 255, .11), transparent min(20%, 10px)), rgba(205, 238, 255, .045);
+      --p3-on: linear-gradient(180deg, rgba(228, 246, 255, .17), transparent min(20%, 14px)), rgba(40, 155, 255, .20);
+      --p3-edge: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14), 0 12px 28px rgba(0, 0, 0, .55);
+      --p3-edge-sub: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14);
+      --p3-lit: inset 0 0 0 1px rgba(150, 226, 255, .44), inset 0 1px .5px rgba(255, 255, 255, .68), inset 0 -1px .5px rgba(100, 215, 255, .40), 0 0 22px -6px rgba(80, 205, 255, .45);
+      --p3-pearl: radial-gradient(circle at 34% 26%, #fff, #f2f5fb 42%, #cdd5e4 78%, #b4bed2);
+      --p3-bar: linear-gradient(90deg, rgba(20, 120, 205, .62), #62c8ff 58%, #edf6ff);
+      --p3-track: rgba(206, 220, 244, .11);
+      --p3-tip: 0 0 6px rgba(237, 246, 255, .82), 0 0 16px rgba(98, 200, 255, .56);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #000000 !important;
+      color: var(--p3-txt);
+      font-family: var(--so-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    ::selection { background: rgba(80, 215, 255, .28); color: #fff; }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 20px 68px;
+    }
+
+    /* Top Status Capsule */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge);
+      margin-bottom: 22px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--p3-dim);
+      font-variant-numeric: tabular-nums;
+    }
+    .topbar-left strong { color: var(--p3-txt); font-weight: 600; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex: none;
+    }
+    .dot.ok { background: var(--so-ok); box-shadow: 0 0 9px var(--so-ok); }
+    .dot.ice { background: var(--p3-ice); box-shadow: 0 0 9px var(--p3-ice); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--p3-opal);
+      background: var(--p3-sub);
+      box-shadow: var(--p3-edge-sub);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      transition: box-shadow .22s ease, transform .28s var(--p3-spring), background .22s ease;
+    }
+    .pill.ok { color: var(--so-ok); }
+    .pill.ice { color: var(--p3-ice); }
+    a.pill:hover { box-shadow: var(--p3-lit); transform: translateY(-1px); }
+
+    footer {
+      margin-top: 16px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge-sub);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--p3-faint);
+    }
+    footer a { color: var(--p3-opal); }
+
+    
+    .topbar-left a { display: inline-flex; align-items: center; gap: 10px; }
+    .topbar-left img { width: 26px; height: 26px; border-radius: 50%; }
+    .pill[aria-current] { background: var(--p3-on); box-shadow: var(--p3-lit); color: #fff; }
+    .lead { padding: 22px 4px 20px; max-width: 780px; }
+    .lead h1 { font-size: clamp(28px, 4.6vw, 42px); line-height: 1.1; letter-spacing: -.03em; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .lead p { font-size: 16px; line-height: 1.55; color: var(--p3-dim); }
+    .card { border-radius: var(--p3-r); background: var(--p3-panel); box-shadow: var(--p3-edge); padding: 22px 24px; margin-bottom: 18px; min-width: 0; }
+    .card h2 { font-size: 18px; letter-spacing: -.01em; color: #fff; margin-bottom: 12px; }
+    .card p, .card li { font-size: 14.5px; line-height: 1.6; color: var(--p3-dim); }
+    .card p + p { margin-top: 10px; }
+    .card strong { color: var(--p3-txt); font-weight: 600; }
+    .card p a, .card li a, .card td a { color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px; }
+    .tool { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 18px; align-items: start; }
+    .form { display: grid; gap: 14px; }
+    .form label { display: grid; gap: 6px; font-size: 13px; font-weight: 500; color: var(--p3-dim); }
+    .form small { font-size: 12px; line-height: 1.4; color: var(--p3-dim); font-weight: 400; }
+    .form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
+    input, select { width: 100%; min-height: 46px; padding: 0 14px; border: 0; border-radius: var(--p3-r2); font: inherit; font-size: 16px; color: #fff; background: var(--p3-sub); box-shadow: var(--p3-edge-sub); font-variant-numeric: tabular-nums; }
+    select { appearance: none; -webkit-appearance: none; padding-right: 34px; background: var(--p3-sub), #0b1116; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2350d7ff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; text-overflow: ellipsis; }
+    option { background: #0b1116; color: #fff; }
+    input[type=range] { padding: 0; background: none; box-shadow: none; accent-color: #50d7ff; min-height: 34px; }
+    input:focus-visible, select:focus-visible, a:focus-visible, .tw:focus-visible { outline: 2px solid var(--p3-ice); outline-offset: 2px; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stats.size { grid-template-columns: 1fr 1.35fr 1.1fr; }
+    .stat { border-radius: var(--p3-r2); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); padding: 12px 14px; min-width: 0; }
+    .stat span { display: block; font-size: 12px; color: var(--p3-dim); }
+    .stat b { display: block; font-size: 21px; line-height: 1.25; font-weight: 650; letter-spacing: -.02em; color: #fff; font-variant-numeric: tabular-nums; margin: 3px 0 2px; overflow-wrap: anywhere; }
+    .msg { border-radius: var(--p3-r2); padding: 13px 16px; font-size: 14.5px; line-height: 1.5; color: var(--p3-txt); background: var(--p3-on); box-shadow: var(--p3-edge-sub); margin-bottom: 14px; }
+    .msg.good { box-shadow: inset 3px 0 0 var(--so-ok), var(--p3-edge-sub); }
+    .msg.warn { box-shadow: inset 3px 0 0 #ffd27a, var(--p3-edge-sub); }
+    .msg.bad { box-shadow: inset 3px 0 0 var(--so-bad), var(--p3-edge-sub); }
+    .tw { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+    th { text-align: left; font-weight: 500; color: var(--p3-dim); padding: 7px 14px 7px 0; vertical-align: bottom; }
+    td { padding: 9px 14px 9px 0; border-top: 1px solid var(--so-line); color: var(--p3-opal); vertical-align: top; }
+    tr.on td { color: #fff; font-weight: 600; background: rgba(80, 215, 255, .09); }
+    .yes { color: var(--so-ok); } .no { color: #ff8d80; } .tight { color: #ffd27a; }
+    .note { font-size: 12.5px !important; line-height: 1.5; color: var(--p3-dim); margin-top: 10px; }
+    .draw svg { display: block; width: 100%; height: auto; max-height: 460px; }
+    .bar { display: flex; height: 30px; border-radius: 999px; overflow: hidden; background: var(--p3-track); margin: 4px 0 10px; }
+    .bar i { display: block; height: 100%; min-width: 0; }
+    .bar .w { background: #62c8ff; } .bar .k { background: #edf6ff; } .bar .o { background: var(--so-bad); }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--p3-dim); margin-bottom: 14px; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; }
+    .cta { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: center; background: var(--p3-on); box-shadow: var(--p3-lit); }
+    .cta .go { display: grid; gap: 10px; }
+    .buy, .demo { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 46px; padding: 6px 18px; border-radius: 999px; font-size: 14.5px; font-weight: 600; }
+    .buy { color: #04121c; background: var(--p3-pearl); }
+    .demo { color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); }
+    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .pick { display: flex; flex-direction: column; padding: 0; overflow: hidden; margin: 0; transition: box-shadow .22s ease; }
+    .pick:hover { box-shadow: var(--p3-lit); }
+    .pick img { display: block; width: 100%; height: auto; }
+    .pick div { padding: 18px 20px 20px; }
+    .pick h2 { margin-bottom: 6px; }
+    .pick span { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--p3-ice); }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 860px) { .tool, .cta, .grid3 { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 760px) {
+      .card { padding: 18px 16px; }
+      .pick { padding: 0; }
+      .stats, .stats.size { grid-template-columns: 1fr 1fr; }
+      .stats.size .stat:nth-child(2) { grid-column: 1 / -1; order: -1; }
+      .topbar { border-radius: var(--p3-r); }
+      .topbar .pill, .topbar-left a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
+      footer { border-radius: var(--p3-r2); }
+      .matrix table { min-width: 860px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    /* Guide pages: long-form reading on top of the same Clear Liquid Glass tokens. */
+    .card h3 { font-size: 15.5px; color: #fff; letter-spacing: -.01em; margin: 16px 0 8px; }
+    .card h3:first-child { margin-top: 0; }
+    .card ul, .card ol { margin: 8px 0 0 20px; display: grid; gap: 6px; }
+    .card li::marker { color: var(--p3-ice); }
+    .card p + h3, .card table + h3, .card .tw + h3, .card ul + h3, .card ol + h3 { margin-top: 18px; }
+    .formula { display: block; font-family: var(--so-mono); font-size: 13.5px; line-height: 1.6; color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); border-radius: var(--p3-r2); padding: 13px 16px; margin: 10px 0; overflow-x: auto; white-space: pre; }
+    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .toc a { font-size: 13px; }
+    .faq dt { font-size: 14.5px; font-weight: 600; color: #fff; margin-top: 14px; }
+    .faq dt:first-child { margin-top: 0; }
+    .faq dd { font-size: 14.5px; line-height: 1.6; color: var(--p3-dim); margin: 6px 0 0; }
+    .byline { font-size: 13px; color: var(--p3-faint); margin-top: 10px; }
+    .next { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    @media (max-width: 860px) { .next { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="topbar" aria-label="Main">
+      <div class="topbar-left"><a href="/"><img src="/assets/orb.png" alt="" width="26" height="26" /><strong>Spark OS Lab</strong></a></div>
+      <div class="topbar-right">
+        <a class="pill" href="/">Leaderboard</a>
+        <a class="pill" href="/tools/">Tools</a>
+        <a class="pill" href="/guides/">Guides</a>
+        <a class="pill" href="/kits/">Kits</a>
+      </div>
+    </nav>
+
+    <header class="lead">
+      <h1>&minus;16 LUFS, &minus;3 dBTP and the ACX window: the audio mastering reference</h1>
+      <p>Two different jobs get confused constantly: mastering a podcast to &minus;16 LUFS, and passing ACX or Author's Republic audiobook QC at &minus;23 to &minus;18 dB RMS with a &minus;3 dB peak and a &minus;60 dB noise floor. Here are both targets, why they are not the same scale, and the exact commands that measure each.</p>
+      <p class="byline">Spark OS Lab &middot; the chain our own audiobooks and audio dramas ship through &middot; last reviewed December 2026</p>
+    </header>
+
+    <nav class="toc" aria-label="On this page">
+      <a class="pill" href="#targets">The two targets</a>
+      <a class="pill" href="#lufs">LUFS vs dB RMS</a>
+      <a class="pill" href="#acx">ACX QC, line by line</a>
+      <a class="pill" href="#measure">Measuring with ffmpeg</a>
+      <a class="pill" href="#chain">The mastering chain</a>
+      <a class="pill" href="#stores">Store limits</a>
+      <a class="pill" href="#faq">FAQ</a>
+    </nav>
+
+    <section class="card" id="targets">
+      <h2>Know which standard you are shipping to</h2>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Spec</th><th>Podcast / broadcast master</th><th>Audiobook (ACX, Author's Republic)</th></tr></thead>
+          <tbody>
+            <tr><td>Loudness</td><td>&minus;16 LUFS integrated (stereo), &minus;19 LUFS (mono)</td><td>&minus;23 to &minus;18 dB RMS, per file</td></tr>
+            <tr><td>Peak</td><td>&minus;1 dBTP true peak</td><td>&minus;3 dB peak maximum</td></tr>
+            <tr><td>Noise floor</td><td>No formal rule; aim &le; &minus;60 dBFS RMS</td><td>&le; &minus;60 dB RMS, measured in room tone</td></tr>
+            <tr><td>Delivery</td><td>MP3 or AAC, 44.1 or 48 kHz</td><td>MP3, 192 kbps CBR, 44.1 kHz</td></tr>
+            <tr><td>Channels</td><td>Stereo or mono</td><td>Mono or stereo, consistent across every file</td></tr>
+            <tr><td>Head / tail silence</td><td>Trimmed tight</td><td>0.5 to 1 s room tone at the head, 1 to 5 s at the tail</td></tr>
+            <tr><td>Per-file limit</td><td>None</td><td>Under 120 min; Author's Republic caps at 119 min and 170 MB</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>If you master a chapter to &minus;16 LUFS with a &minus;1 dBTP ceiling and upload it to ACX, expect "peaks exceed &minus;3 dB" straight back. If you master to ACX's window and publish it as a podcast, it will sound quiet next to everything else in the feed. Same recording, two deliverables, two masters.</p>
+    </section>
+
+    <section class="card" id="lufs">
+      <h2>LUFS and dB RMS are not the same measurement</h2>
+      <p>They answer different questions, which is why you have to measure both rather than converting between them.</p>
+      <ul>
+        <li><strong>LUFS</strong> (ITU-R BS.1770 / EBU R128) is <em>perceptual</em>: a K-weighting filter boosts the presence region and rolls off the low end before the energy is summed, and gated integration ignores silence. It models how loud something <em>sounds</em>.</li>
+        <li><strong>dB RMS</strong> is the plain average energy of the samples, unweighted and ungated. ACX uses it because it is simple to measure consistently.</li>
+        <li><strong>dBTP</strong> (true peak) reconstructs the waveform between samples, so it catches the inter-sample peaks that clip after MP3 encoding. A sample peak of exactly &minus;1.0 dBFS can be &minus;0.3 dBTP after encoding.</li>
+      </ul>
+      <p>For spoken word recorded dry and compressed moderately, a file sitting at &minus;19 to &minus;20 LUFS usually measures inside ACX's &minus;23 to &minus;18 dB RMS window, because speech has a fairly predictable crest factor. <strong>Usually is not a spec.</strong> Dense music beds, heavy limiting or an unusual voice can move RMS by several dB at the same LUFS, so measure the number the store actually checks.</p>
+      <span class="formula">crest factor = peak level - RMS level
+
+Spoken word, lightly compressed:  12-18 dB
+Heavily limited audio drama:       8-12 dB</span>
+      <p>That relationship is the practical reason ACX's window and its peak rule fit together: hit &minus;20 dB RMS with a 14 dB crest factor and your peaks land near &minus;6 dB, comfortably under &minus;3 dB.</p>
+    </section>
+
+    <section class="card" id="acx">
+      <h2>ACX and Author's Republic QC, line by line</h2>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Check</th><th>Requirement</th><th>What fails it</th></tr></thead>
+          <tbody>
+            <tr><td>RMS</td><td>&minus;23 dB to &minus;18 dB</td><td>Normalizing to peak instead of RMS; a quiet chapter next to a loud one</td></tr>
+            <tr><td>Peak</td><td>&le; &minus;3 dB</td><td>A &minus;1 dBTP podcast ceiling; one unclipped mouth noise</td></tr>
+            <tr><td>Noise floor</td><td>&le; &minus;60 dB RMS</td><td>Room tone recorded with a fan, laptop or air handler running</td></tr>
+            <tr><td>Room tone</td><td>0.5-1 s head, 1-5 s tail</td><td>Digital-silence padding, which sounds like a dropout</td></tr>
+            <tr><td>Format</td><td>MP3, 192 kbps CBR, 44.1 kHz</td><td>VBR exports; 128 kbps; 48 kHz left from video tooling</td></tr>
+            <tr><td>Consistency</td><td>Same channel count, sample rate and loudness on every file</td><td>One mono chapter in a stereo book</td></tr>
+            <tr><td>Structure</td><td>Opening and closing credits, retail sample</td><td>Missing credits files, which hold up the whole title</td></tr>
+            <tr><td>Narration</td><td>ACX requires human narration</td><td>Synthetic voices on ACX; other aggregators have their own rules</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Store rules move. Author's Republic distributes to dozens of retailers and its own file caps (119 min, 170 MB, 192 kbps) are the tightest in the chain, so meeting them usually means meeting everyone else. Our <a href="/tools/audio-calc/">free audiobook planner</a> checks an average chapter against six stores' written limits and tells you how many chapters a book of your length needs.</p>
+      <h3>AI narration, stated plainly</h3>
+      <p>ACX requires human narration. Several other distributors accept synthetic or assisted voices, sometimes with a disclosure requirement, and the policies change often. If you are using a synthetic voice, pick the distributor first and read its current policy before you record a single chapter.</p>
+    </section>
+
+    <section class="card" id="measure">
+      <h2>Measuring it: ffmpeg commands that answer each question</h2>
+      <h3>Integrated loudness and true peak (podcast)</h3>
+      <span class="formula">ffmpeg -i chapter.wav -af ebur128=peak=true -f null -
+# reads: I (integrated LUFS), LRA (range), true peak dBTP</span>
+      <h3>RMS, peak and noise floor (ACX)</h3>
+      <span class="formula">ffmpeg -i chapter.wav -af astats=measure_overall=RMS_level+Peak_level -f null -
+# RMS_level and Peak_level are the two numbers ACX checks
+
+# noise floor: measure 1 s of room tone on its own
+ffmpeg -i chapter.wav -ss 0 -t 1 -af astats=measure_overall=RMS_level -f null -</span>
+      <h3>Normalizing to a target, in two passes</h3>
+      <span class="formula"># pass 1: measure
+ffmpeg -i in.wav -af loudnorm=I=-16:TP=-1:LRA=11:print_format=json -f null -
+
+# pass 2: apply, using the measured values from pass 1
+ffmpeg -i in.wav -af loudnorm=I=-16:TP=-1:LRA=11:measured_I=...:measured_TP=...:\
+measured_LRA=...:measured_thresh=...:linear=true -ar 44100 out.wav</span>
+      <p><strong>Single-pass loudnorm is the most common mistake in this whole document.</strong> In one pass the filter works dynamically and applies time-varying gain, which pumps speech and still misses the target. Two passes with <code>linear=true</code> applies one constant gain, which is what mastering means.</p>
+      <h3>The ACX export</h3>
+      <span class="formula">ffmpeg -i mastered.wav -codec:a libmp3lame -b:a 192k -ar 44100 -ac 1 chapter.mp3
+# 192 kbps CBR (-b:a, not -q:a), 44.1 kHz, mono - then re-measure the MP3,
+# because encoding moves both peak and RMS slightly.</span>
+      <p>Always re-measure after encoding. A WAV at exactly &minus;3.0 dB peak can encode to &minus;2.8 dB and fail. Leave yourself 0.5 dB of headroom and the problem disappears.</p>
+    </section>
+
+    <section class="card" id="chain">
+      <h2>The chain, in order, and why each stage is there</h2>
+      <ol>
+        <li><strong>High-pass at 70-80 Hz.</strong> Removes rumble, HVAC and plosive energy that eats RMS without adding audible content.</li>
+        <li><strong>De-noise, gently.</strong> A few dB of broadband reduction gets room tone under &minus;60 dB. Heavy de-noising leaves the watery artifacts a QC reviewer flags immediately.</li>
+        <li><strong>De-ess.</strong> Sibilance is what pushes peaks up after compression. Tame it before the compressor, not after the limiter.</li>
+        <li><strong>Compress, 2:1 to 3:1.</strong> Moderate ratio, slow-ish attack to keep consonants, enough gain reduction to shrink the crest factor into the 12-16 dB range.</li>
+        <li><strong>Set the level to the target.</strong> Two-pass loudnorm for &minus;16 LUFS, or constant gain to land RMS at about &minus;20 dB for ACX.</li>
+        <li><strong>Limit to the ceiling.</strong> &minus;1 dBTP for podcast, &minus;3.5 dB for ACX so the MP3 encode still lands under &minus;3.</li>
+        <li><strong>Room tone, not silence.</strong> Paste real recorded tone: 0.5-1 s at the head, 1-5 s at the tail.</li>
+        <li><strong>Export, then measure the export.</strong> Never ship numbers measured on the pre-encode WAV.</li>
+      </ol>
+      <p>Run the same chain on every chapter with the same settings. Per-chapter "fixes" by ear are how a book ends up with one file at &minus;17 dB RMS and one at &minus;24 dB.</p>
+    </section>
+
+    <section class="card" id="stores">
+      <h2>Per-file limits that decide your chapter plan</h2>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Store</th><th>Per-file limit</th><th>Bitrate floor</th><th>Note</th></tr></thead>
+          <tbody>
+            <tr><td>ACX / Audible</td><td>120 min</td><td>192 kbps</td><td>Human narration required</td></tr>
+            <tr><td>Author's Republic</td><td>119 min, 170 MB</td><td>192 kbps</td><td>Tightest in the chain: meet this and you meet most others</td></tr>
+            <tr><td>Spotify for Authors</td><td>120 min</td><td>192 kbps</td><td>&mdash;</td></tr>
+            <tr><td>Kobo Writing Life</td><td>200 MB per file, 2 GB total</td><td>&mdash;</td><td>Size-based, not duration-based</td></tr>
+            <tr><td>Google Play Books</td><td>5 min to 100 h total</td><td>128 kbps</td><td>Rejects very short total runtimes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <span class="formula">MP3 megabytes = seconds x kbps / 8000
+
+119 min at 192 kbps = 7140 x 192 / 8000 = 171 MB  -> over Author's Republic's 170 MB cap</span>
+      <p>That example is the trap worth remembering: a chapter can be inside the duration limit and over the size limit at the same bitrate. The planner does this arithmetic for your word count, including finished hours at 140, 155 and 170 words per minute, and the minimum number of chapters your book needs to stay inside every cap.</p>
+    </section>
+
+    <section class="card faq" id="faq">
+      <h2>Frequently asked</h2>
+      <dl>
+        <dt>What LUFS should a podcast be?</dt>
+        <dd>&minus;16 LUFS integrated for stereo and &minus;19 LUFS for mono, with a true peak ceiling of &minus;1 dBTP. That is the widely used podcast convention and what Apple's own guidance targets; music streaming platforms normalize nearer &minus;14 LUFS, which is a different job.</dd>
+        <dt>What are the ACX audio requirements?</dt>
+        <dd>Each file must measure &minus;23 dB to &minus;18 dB RMS, peak no higher than &minus;3 dB, and a noise floor at or below &minus;60 dB RMS, delivered as 192 kbps CBR MP3 at 44.1 kHz with 0.5-1 s of room tone at the head and 1-5 s at the tail, under 120 minutes, with human narration.</dd>
+        <dt>Is &minus;16 LUFS the same as &minus;20 dB RMS?</dt>
+        <dd>No. LUFS is K-weighted and gated, dB RMS is neither. For lightly compressed speech the two tend to sit about 3-4 dB apart, which is why &minus;19 to &minus;20 LUFS often lands inside ACX's window, but the relationship depends on your content's crest factor. Measure both.</dd>
+        <dt>Why does my file fail the ACX peak check after exporting?</dt>
+        <dd>Because MP3 encoding moves peaks. Limit the master to about &minus;3.5 dB rather than exactly &minus;3 dB, then re-measure the encoded MP3 and not the WAV.</dd>
+        <dt>Can I just use ffmpeg loudnorm once?</dt>
+        <dd>Not for a master. Single-pass loudnorm applies dynamic, time-varying gain and will pump speech while still missing the target. Run the measuring pass, then feed those values back with <code>linear=true</code> so a single constant gain is applied.</dd>
+        <dt>How long should each audiobook chapter be?</dt>
+        <dd>Keep files under 119 minutes and under 170 MB at 192 kbps, which works out near 118 minutes. For most books, splitting at natural chapter breaks keeps you far inside both; for a long single-narrative file, split on the size limit rather than the duration limit.</dd>
+      </dl>
+    </section>
+
+    <section class="card cta">
+      <div><h2>Ship it right the first time</h2><p>The planner is free and stays free. The Broadcast Studio is the chain itself: measured mastering presets, the two-pass loudnorm scripts, per-store QC checks and the batch runner we use on whole books and multi-episode audio dramas.</p></div>
+      <div class="go"><a class="buy" data-checkout-slot="gumroad-product-6" data-price="$29" href="/kits/#audio-studio-kit">See the Broadcast Studio, $29</a><a class="demo" href="/tools/audio-calc/">Open the free planner</a></div>
+    </section>
+
+    <div class="next">
+      <a class="card pick" href="/guides/kdp-trim-size-bleed-spine-preflight-guide.html"><div><h2>Next guide: KDP print specs</h2><p>Trim sizes, 0.125 in bleed, spine math per paper and a five-check preflight pass.</p><span>Read the KDP guide</span></div></a>
+      <a class="card pick" href="/guides/dgx-spark-local-llm-vram-kv-cache.html"><div><h2>Next guide: local AI memory</h2><p>Weights, KV cache and NVFP4 sizing on single and dual DGX Spark, with the arithmetic.</p><span>Read the VRAM guide</span></div></a>
+    </div>
+
+    <footer>
+      <span><strong>Spark OS</strong> Lab</span>
+      <a href="https://x.com/sparkoslab">@sparkoslab on X</a>
+    </footer>
+  </main>
+  <script src="/kits/kits-config.js"></script>
+  <script>
+    /* When a kit's checkout link is filled in kits-config.js, its button here goes straight to checkout. Until then it opens the kit's card. */
+    (function () {
+      var cfg = window.SPARK_KITS || {};
+      document.querySelectorAll("[data-checkout-slot]").forEach(function (a) {
+        var url = String(cfg[a.getAttribute("data-checkout-slot")] || "").trim();
+        if (!/^https:\/\/\S+$/.test(url)) return;          // empty or malformed: keep the link to the kit's card
+        a.href = url; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = a.textContent.replace(/^See the /, "Buy the ");
+      });
+    })();
+  </script>
+</body>
+</html>

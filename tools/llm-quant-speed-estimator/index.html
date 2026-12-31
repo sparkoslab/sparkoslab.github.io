@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>LLM Quantization &amp; Token Speed Estimator (tok/s) | Spark OS Lab</title>
+  <meta name="description" content="Free estimator: will a local LLM fit, and how fast? Weights, KV cache and tokens per second for 7 quant formats on RTX, Mac and DGX Spark hardware." />
+<!-- seo -->
+<link rel="canonical" href="https://sparkoslab.github.io/tools/llm-quant-speed-estimator/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Spark OS Lab" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://sparkoslab.github.io/tools/llm-quant-speed-estimator/" />
+<meta property="og:title" content="LLM Quantization &amp; Token Speed Estimator (tok/s) | Spark OS Lab" />
+<meta property="og:description" content="Free estimator: will a local LLM fit, and how fast? Weights, KV cache and tokens per second for 7 quant formats on RTX, Mac and DGX Spark hardware." />
+<meta property="og:image" content="https://sparkoslab.github.io/tools/assets/llm-quant-speed-estimator.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="720" />
+<meta property="og:image:alt" content="The speed estimator with fit, KV cache and tokens per second for a 70B model" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@sparkoslab" />
+<meta name="twitter:title" content="LLM Quantization &amp; Token Speed Estimator (tok/s) | Spark OS Lab" />
+<meta name="twitter:description" content="Free estimator: will a local LLM fit, and how fast? Weights, KV cache and tokens per second for 7 quant formats on RTX, Mac and DGX Spark hardware." />
+<meta name="twitter:image" content="https://sparkoslab.github.io/tools/assets/llm-quant-speed-estimator.jpg" />
+<meta name="twitter:image:alt" content="The speed estimator with fit, KV cache and tokens per second for a 70B model" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://sparkoslab.github.io/#org",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/",
+   "logo": "https://sparkoslab.github.io/assets/orb.png",
+   "sameAs": [
+    "https://github.com/sparkoslab",
+    "https://x.com/sparkoslab",
+    "https://www.youtube.com/@SparkOSLab",
+    "https://www.instagram.com/sparkoslab/",
+    "https://www.tiktok.com/@sparkoslab",
+    "https://www.facebook.com/SparkOSLab"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://sparkoslab.github.io/#site",
+   "url": "https://sparkoslab.github.io/",
+   "name": "Spark OS Lab",
+   "inLanguage": "en-US",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "@id": "https://sparkoslab.github.io/tools/llm-quant-speed-estimator/#app",
+   "url": "https://sparkoslab.github.io/tools/llm-quant-speed-estimator/",
+   "name": "LLM Quantization and Token Speed Estimator",
+   "description": "Free estimator: will a local LLM fit, and how fast? Weights, KV cache and tokens per second for 7 quant formats on RTX, Mac and DGX Spark hardware.",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Requires JavaScript.",
+   "inLanguage": "en-US",
+   "image": "https://sparkoslab.github.io/tools/assets/llm-quant-speed-estimator.jpg",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "isRelatedTo": {
+    "@id": "https://sparkoslab.github.io/kits/#field-guide"
+   }
+  }
+ ]
+}
+</script>
+<!-- /seo -->
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="/assets/orb.png" type="image/png" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --p3-r: 20px;
+      --p3-r2: 14px;
+      --p3-spring: cubic-bezier(.22, 1, .36, 1);
+      --p3-ice: #50d7ff;
+      --p3-opal: #edf6ff;
+      --p3-txt: #f3f6fb;
+      --p3-dim: rgba(214, 224, 240, .68);
+      --p3-faint: rgba(214, 224, 240, .48);
+      --so-ok: #7dffc0;
+      --so-bad: #ff6a5a;
+      --so-line: rgba(206, 220, 244, .1);
+      --so-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Figtree", system-ui, sans-serif;
+      --so-mono: "SF Mono", ui-monospace, Menlo, monospace;
+
+      /* Spark OS Clear Liquid Glass v5 (pure black canvas + whisper-clear frosted glass, zero purple) */
+      --p3-panel: linear-gradient(180deg, rgba(228, 246, 255, .062), transparent min(20%, 24px)), rgba(205, 238, 255, .028);
+      --p3-sub: linear-gradient(180deg, rgba(228, 246, 255, .11), transparent min(20%, 10px)), rgba(205, 238, 255, .045);
+      --p3-on: linear-gradient(180deg, rgba(228, 246, 255, .17), transparent min(20%, 14px)), rgba(40, 155, 255, .20);
+      --p3-edge: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14), 0 12px 28px rgba(0, 0, 0, .55);
+      --p3-edge-sub: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14);
+      --p3-lit: inset 0 0 0 1px rgba(150, 226, 255, .44), inset 0 1px .5px rgba(255, 255, 255, .68), inset 0 -1px .5px rgba(100, 215, 255, .40), 0 0 22px -6px rgba(80, 205, 255, .45);
+      --p3-pearl: radial-gradient(circle at 34% 26%, #fff, #f2f5fb 42%, #cdd5e4 78%, #b4bed2);
+      --p3-bar: linear-gradient(90deg, rgba(20, 120, 205, .62), #62c8ff 58%, #edf6ff);
+      --p3-track: rgba(206, 220, 244, .11);
+      --p3-tip: 0 0 6px rgba(237, 246, 255, .82), 0 0 16px rgba(98, 200, 255, .56);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #000000 !important;
+      color: var(--p3-txt);
+      font-family: var(--so-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    ::selection { background: rgba(80, 215, 255, .28); color: #fff; }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 20px 68px;
+    }
+
+    /* Top Status Capsule */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge);
+      margin-bottom: 22px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--p3-dim);
+      font-variant-numeric: tabular-nums;
+    }
+    .topbar-left strong { color: var(--p3-txt); font-weight: 600; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex: none;
+    }
+    .dot.ok { background: var(--so-ok); box-shadow: 0 0 9px var(--so-ok); }
+    .dot.ice { background: var(--p3-ice); box-shadow: 0 0 9px var(--p3-ice); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--p3-opal);
+      background: var(--p3-sub);
+      box-shadow: var(--p3-edge-sub);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      transition: box-shadow .22s ease, transform .28s var(--p3-spring), background .22s ease;
+    }
+    .pill.ok { color: var(--so-ok); }
+    .pill.ice { color: var(--p3-ice); }
+    a.pill:hover { box-shadow: var(--p3-lit); transform: translateY(-1px); }
+
+    footer {
+      margin-top: 16px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge-sub);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--p3-faint);
+    }
+    footer a { color: var(--p3-opal); }
+
+    
+    .topbar-left a { display: inline-flex; align-items: center; gap: 10px; }
+    .topbar-left img { width: 26px; height: 26px; border-radius: 50%; }
+    .pill[aria-current] { background: var(--p3-on); box-shadow: var(--p3-lit); color: #fff; }
+    .lead { padding: 22px 4px 20px; max-width: 780px; }
+    .lead h1 { font-size: clamp(28px, 4.6vw, 42px); line-height: 1.1; letter-spacing: -.03em; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .lead p { font-size: 16px; line-height: 1.55; color: var(--p3-dim); }
+    .card { border-radius: var(--p3-r); background: var(--p3-panel); box-shadow: var(--p3-edge); padding: 22px 24px; margin-bottom: 18px; min-width: 0; }
+    .card h2 { font-size: 18px; letter-spacing: -.01em; color: #fff; margin-bottom: 12px; }
+    .card p, .card li { font-size: 14.5px; line-height: 1.6; color: var(--p3-dim); }
+    .card p + p { margin-top: 10px; }
+    .card strong { color: var(--p3-txt); font-weight: 600; }
+    .card p a, .card li a, .card td a { color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px; }
+    .tool { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 18px; align-items: start; }
+    .form { display: grid; gap: 14px; }
+    .form label { display: grid; gap: 6px; font-size: 13px; font-weight: 500; color: var(--p3-dim); }
+    .form small { font-size: 12px; line-height: 1.4; color: var(--p3-dim); font-weight: 400; }
+    .form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
+    input, select { width: 100%; min-height: 46px; padding: 0 14px; border: 0; border-radius: var(--p3-r2); font: inherit; font-size: 16px; color: #fff; background: var(--p3-sub); box-shadow: var(--p3-edge-sub); font-variant-numeric: tabular-nums; }
+    select { appearance: none; -webkit-appearance: none; padding-right: 34px; background: var(--p3-sub), #0b1116; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2350d7ff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; text-overflow: ellipsis; }
+    option { background: #0b1116; color: #fff; }
+    input[type=range] { padding: 0; background: none; box-shadow: none; accent-color: #50d7ff; min-height: 34px; }
+    input:focus-visible, select:focus-visible, a:focus-visible, .tw:focus-visible { outline: 2px solid var(--p3-ice); outline-offset: 2px; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stats.size { grid-template-columns: 1fr 1.35fr 1.1fr; }
+    .stat { border-radius: var(--p3-r2); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); padding: 12px 14px; min-width: 0; }
+    .stat span { display: block; font-size: 12px; color: var(--p3-dim); }
+    .stat b { display: block; font-size: 21px; line-height: 1.25; font-weight: 650; letter-spacing: -.02em; color: #fff; font-variant-numeric: tabular-nums; margin: 3px 0 2px; overflow-wrap: anywhere; }
+    .msg { border-radius: var(--p3-r2); padding: 13px 16px; font-size: 14.5px; line-height: 1.5; color: var(--p3-txt); background: var(--p3-on); box-shadow: var(--p3-edge-sub); margin-bottom: 14px; }
+    .msg.good { box-shadow: inset 3px 0 0 var(--so-ok), var(--p3-edge-sub); }
+    .msg.warn { box-shadow: inset 3px 0 0 #ffd27a, var(--p3-edge-sub); }
+    .msg.bad { box-shadow: inset 3px 0 0 var(--so-bad), var(--p3-edge-sub); }
+    .tw { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+    th { text-align: left; font-weight: 500; color: var(--p3-dim); padding: 7px 14px 7px 0; vertical-align: bottom; }
+    td { padding: 9px 14px 9px 0; border-top: 1px solid var(--so-line); color: var(--p3-opal); vertical-align: top; }
+    tr.on td { color: #fff; font-weight: 600; background: rgba(80, 215, 255, .09); }
+    .yes { color: var(--so-ok); } .no { color: #ff8d80; } .tight { color: #ffd27a; }
+    .note { font-size: 12.5px !important; line-height: 1.5; color: var(--p3-dim); margin-top: 10px; }
+    .draw svg { display: block; width: 100%; height: auto; max-height: 460px; }
+    .bar { display: flex; height: 30px; border-radius: 999px; overflow: hidden; background: var(--p3-track); margin: 4px 0 10px; }
+    .bar i { display: block; height: 100%; min-width: 0; }
+    .bar .w { background: #62c8ff; } .bar .k { background: #edf6ff; } .bar .o { background: var(--so-bad); }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--p3-dim); margin-bottom: 14px; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; }
+    .cta { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: center; background: var(--p3-on); box-shadow: var(--p3-lit); }
+    .cta .go { display: grid; gap: 10px; }
+    .buy, .demo { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 46px; padding: 6px 18px; border-radius: 999px; font-size: 14.5px; font-weight: 600; }
+    .buy { color: #04121c; background: var(--p3-pearl); }
+    .demo { color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); }
+    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .pick { display: flex; flex-direction: column; padding: 0; overflow: hidden; margin: 0; transition: box-shadow .22s ease; }
+    .pick:hover { box-shadow: var(--p3-lit); }
+    .pick img { display: block; width: 100%; height: auto; }
+    .pick div { padding: 18px 20px 20px; }
+    .pick h2 { margin-bottom: 6px; }
+    .pick span { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--p3-ice); }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 860px) { .tool, .cta, .grid3 { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 760px) {
+      .card { padding: 18px 16px; }
+      .pick { padding: 0; }
+      .stats, .stats.size { grid-template-columns: 1fr 1fr; }
+      .stats.size .stat:nth-child(2) { grid-column: 1 / -1; order: -1; }
+      .topbar { border-radius: var(--p3-r); }
+      .topbar .pill, .topbar-left a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
+      footer { border-radius: var(--p3-r2); }
+      .matrix table { min-width: 860px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    .form fieldset { border: 0; display: grid; gap: 14px; min-width: 0; padding-bottom: 8px; }
+    .form [hidden], [hidden].card { display: none; }
+    .form details { border-top: 1px solid var(--so-line); padding-top: 4px; }
+    .form summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--p3-ice); list-style: none; }
+    .form summary::-webkit-details-marker { display: none; }
+    .form summary::after { content: "+"; margin-left: auto; font-size: 18px; } .form details[open] summary::after { content: "\2212"; }
+    .form summary:focus-visible, button:focus-visible { outline: 2px solid var(--p3-ice); outline-offset: 2px; }
+    .form small:empty { display: none; }
+    button.demo { width: 100%; border: 0; font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; }
+    .formula { display: block; font-family: var(--so-mono); font-size: 13.5px; line-height: 1.6; color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); border-radius: var(--p3-r2); padding: 13px 16px; margin: 10px 0; overflow-x: auto; white-space: pre; }
+    #all td { white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="topbar" aria-label="Main">
+      <div class="topbar-left"><a href="/"><img src="/assets/orb.png" alt="" width="26" height="26" /><strong>Spark OS Lab</strong></a></div>
+      <div class="topbar-right">
+        <a class="pill" href="/">Leaderboard</a>
+        <a class="pill" href="/tools/">Tools</a>
+        <a class="pill" href="/kits/">Kits</a>
+      </div>
+    </nav>
+
+    <header class="lead">
+      <h1>LLM Quantization &amp; Token Speed Estimator</h1>
+      <p>Pick your hardware, a model and a quantization. You see whether it fits, how much room the KV cache takes, and the tokens per second your memory bandwidth allows, for seven formats side by side. Free, no sign-up, and it runs in this page.</p>
+    </header>
+    <div class="tool">
+      <form class="card form" id="f" autocomplete="off">
+        <label>Hardware <select id="hw"></select><small id="hwnote"></small></label>
+        <label id="splitbox">How the two share the work <select id="split"><option value="tensor">Tensor parallel: both read at once</option><option value="layer">Layer split: one after the other</option></select><small>Delay on the link between them is not counted, so tensor parallel is a best case.</small></label>
+        <label>Model <select id="model"></select><small id="modelnote"></small></label>
+        <div class="two"><label>Quantization <select id="quant"></select></label><label>Context, tokens <select id="ctx"></select></label></div>
+        <label>KV cache precision <select id="kv"></select></label>
+        <details id="hwmore">
+          <summary>Hardware details</summary>
+          <fieldset>
+            <div class="two"><label>Memory, GiB <input id="mem" type="number" inputmode="decimal" min="0" step="any" /></label><label>Bandwidth, GB/s <input id="bw" type="number" inputmode="decimal" min="0" step="any" /></label></div>
+            <label>Kept free for the system, GiB <input id="keep" type="number" inputmode="decimal" min="0" step="any" /><small>Our starting guess. Change it to match yours.</small></label>
+            <div class="two"><label>Spare system RAM, GiB <input id="ram" type="number" inputmode="decimal" min="0" step="any" /></label><label>System RAM, GB/s <input id="rambw" type="number" inputmode="decimal" min="0" step="any" /></label></div>
+            <small>Used only when a model spills out of a graphics card. Unified memory has nothing to spill into, so it is 0. 89.6 GB/s is two channels of DDR5-5600.</small>
+          </fieldset>
+        </details>
+        <details id="modelmore">
+          <summary>Model details</summary>
+          <fieldset>
+            <div class="two"><label>Total, billions <input id="total" type="number" inputmode="decimal" min="0" step="any" /></label><label>Active, billions <input id="active" type="number" inputmode="decimal" min="0" step="any" /></label></div>
+            <small>Dense models read everything, so both are the same. A mixture-of-experts (MoE) model reads only its active part.</small>
+            <div class="two"><label>Layers with a cache <input id="layers" type="number" inputmode="decimal" min="0" step="any" /></label><label>KV heads x head size <input id="width" type="number" inputmode="decimal" min="0" step="any" /></label></div>
+            <small>From the model's config.json: num_hidden_layers, and num_key_value_heads x head_dim.</small>
+          </fieldset>
+        </details>
+        <button class="demo" type="button" id="copy">Copy link to this setup</button>
+        <label id="linkbox" hidden>Link to this setup <input id="link" type="text" readonly /></label>
+      </form>
+      <div>
+        <section class="card" aria-label="Result">
+          <h2>Fit and speed</h2>
+          <div id="out" aria-live="polite"></div>
+        </section>
+        <section class="card" aria-label="Every quantization">
+          <h2>All seven formats on this setup</h2>
+          <div class="tw" id="all" tabindex="0" role="region" aria-label="Comparison of seven formats"></div>
+          <p class="note">Same model, context and KV cache as above. Speeds are bandwidth-bound estimates at 70 to 85% of the ceiling, for one chat with no draft model.</p>
+        </section>
+      </div>
+    </div>
+    <section class="card cta">
+      <div><h2>An estimate gets you close. A test tells you.</h2><p>The Field Guide has the launch settings we use on one and two DGX Sparks. The Benchmark Kit measures real speed, and whether a smaller format still finishes the job.</p></div>
+      <div class="go"><a class="buy" data-checkout-slot="gumroad-product-1" data-price="$19" href="/kits/#field-guide">DGX Spark Field Guide, $19</a><a class="demo" data-checkout-slot="gumroad-product-3" data-price="$25" href="/kits/#agent-eval">Agent Benchmark Kit, $25</a><a class="demo" data-checkout-slot="gumroad-all6-bundle" data-price="$99" href="/kits/#all6-bundle">All 6 kits, $99</a></div>
+    </section>
+    <section class="card">
+      <h2>How the estimate works</h2>
+      <span class="formula">weights   = total parameters x bits per weight / 8
+KV cache  = 2 x layers x KV heads x head size x context x bytes per number
+ceiling   = memory bandwidth / (active parameters x bits per weight / 8)
+ceiling with a full context = memory bandwidth / (active bytes + KV cache)
+shown     = 70% to 85% of the ceiling</span>
+      <p><strong>Why there are two speeds.</strong> To write each new token, the model also reads back the whole cache. A long chat is slower than a fresh one, and on a mixture-of-experts model the cache can outweigh the active weights.</p>
+      <p><strong>What is published and what is ours.</strong> Bandwidth is each maker's published number. Parameter counts come from the model cards. The 70 to 85% range is our planning assumption, not a measurement. Reading your prompt is a separate step that this page does not estimate.</p>
+      <p><strong>When real speed is higher.</strong> A draft model checks several tokens in one read, so it can beat this ceiling. Several chats at once also raise the total. Our measured runs are on the <a href="/">leaderboard</a>, with their settings.</p>
+      <p><strong>When a model spills.</strong> We assume the same share of the weights and the cache moves to system RAM, and add the two read times together.</p>
+    </section>
+    <section class="card">
+      <h2>The numbers behind the menus</h2>
+      <div class="tw"><table><thead><tr><th>Hardware</th><th>Published bandwidth</th><th>Memory we count on</th></tr></thead><tbody><tr><td>RTX 3090, 24 GB</td><td>936 GB/s</td><td>22.5 GiB</td></tr><tr><td>RTX 4090, 24 GB</td><td>1,008 GB/s</td><td>22.5 GiB</td></tr><tr><td>RTX 5090, 32 GB</td><td>1,792 GB/s</td><td>30.5 GiB</td></tr><tr><td>Mac M4 Pro, 48 GB</td><td>273 GB/s</td><td>36.0 GiB</td></tr><tr><td>Mac M4 Max, 128 GB</td><td>546 GB/s</td><td>96.0 GiB</td></tr><tr><td>Mac Studio M3 Ultra, 256 GB</td><td>819 GB/s</td><td>192.0 GiB</td></tr><tr><td>1x DGX Spark, 128 GB</td><td>273 GB/s</td><td>113.7 GiB</td></tr><tr><td>2x DGX Spark, 256 GB</td><td>273 GB/s each</td><td>227.4 GiB</td></tr></tbody></table></div>
+      <div class="tw" style="margin-top: 18px"><table><thead><tr><th>Format</th><th>Average bits per weight</th><th>70B model</th></tr></thead><tbody><tr><td>FP16</td><td>16</td><td>141.1 GB</td></tr><tr><td>FP8</td><td>8</td><td>70.6 GB</td></tr><tr><td>Q8_0</td><td>8.5</td><td>75.0 GB</td></tr><tr><td>Q6_K</td><td>6.56</td><td>57.9 GB</td></tr><tr><td>Q4_K_M</td><td>4.85</td><td>42.8 GB</td></tr><tr><td>EXL3 3.5 bpw</td><td>3.8</td><td>33.5 GB</td></tr><tr><td>Q3_K_M</td><td>4</td><td>35.3 GB</td></tr></tbody></table></div>
+      <p class="note">Checked on December 29, 2026. Real files vary by a few percent, because makers keep different layers at higher precision. Memory is in GiB; one GiB is 1.074 GB. Independent of NVIDIA, Apple and the model makers.</p>
+    </section>
+    <section class="card">
+      <h2>Read the guide: quantization and decode speed</h2>
+      <p>Why active parameters matter more than total ones, why a file half the size is not twice as fast, and what quantizing the cache buys. <a href="/guides/local-llm-quantization-speed-guide/">Read the guide &rarr;</a></p>
+      <p>For 11 models with real file sizes where we have them, use the <a href="/tools/vram-calculator/">memory calculator</a>. To see whether the hardware pays for itself, use the <a href="/tools/local-vs-api-breakeven.html">break-even calculator</a>, and to see what it costs to leave on, the <a href="/tools/ai-server-power-cost-calculator/">power cost calculator</a>. To see how many chats or agents fit at once, use the <a href="/tools/kv-cache-concurrent-users-calculator/">concurrent users calculator</a>. Training needs far more memory than running: check it with the <a href="/tools/fine-tune-lora-vram-time-calculator/">fine-tuning calculator</a>.</p>
+    </section>
+
+    <footer>
+      <span><strong>Spark OS</strong> Lab</span>
+      <a href="https://x.com/sparkoslab">@sparkoslab on X</a>
+    </footer>
+    <noscript><p class="msg warn">This calculator needs JavaScript. The tables on this page work without it.</p></noscript>
+  <script>
+/* Local LLM quantization, memory and token-speed math. Pure functions, no page access: the tests run this same code in Node.
+   Speeds are bandwidth-bound estimates, not benchmarks. Hardware numbers are the makers' published memory bandwidth, read Dec 29, 2026. */
+var SPEED = (function () {
+  var GIB = 1073741824;
+  /* n = devices. mem = GiB the system reports per device. bw = GB/s per device. keep = GiB left free per device, our starting guess.
+     ram = GiB of separate system RAM a model can spill into (0 = unified memory, nothing to spill into). rambw = its GB/s. */
+  var HARDWARE = [
+    { id: "rtx3090", name: "RTX 3090, 24 GB", n: 1, mem: 24, bw: 936, keep: 1.5, ram: 48, rambw: 89.6 },
+    { id: "rtx4090", name: "RTX 4090, 24 GB", n: 1, mem: 24, bw: 1008, keep: 1.5, ram: 48, rambw: 89.6 },
+    { id: "rtx5090", name: "RTX 5090, 32 GB", n: 1, mem: 32, bw: 1792, keep: 1.5, ram: 48, rambw: 89.6 },
+    { id: "m4pro", name: "Mac M4 Pro, 48 GB", n: 1, mem: 48, bw: 273, keep: 12, ram: 0, rambw: 0 },
+    { id: "m4max", name: "Mac M4 Max, 128 GB", n: 1, mem: 128, bw: 546, keep: 32, ram: 0, rambw: 0, note: "546 GB/s is the 40-core GPU chip. The 32-core one is 410." },
+    { id: "m3ultra", name: "Mac Studio M3 Ultra, 256 GB", n: 1, mem: 256, bw: 819, keep: 64, ram: 0, rambw: 0 },
+    { id: "dgx1", name: "1x DGX Spark, 128 GB", n: 1, mem: 121.7, bw: 273, keep: 8, ram: 0, rambw: 0, note: "The system reports 121.7 GiB of the 128 GB." },
+    { id: "dgx2", name: "2x DGX Spark, 256 GB", n: 2, mem: 121.7, bw: 273, keep: 8, ram: 0, rambw: 0, note: "Memory and bandwidth below are for each Spark." },
+    { id: "custom", name: "Custom hardware", n: 1, mem: 48, bw: 500, keep: 1.5, ram: 48, rambw: 89.6, note: "Placeholders. Open Hardware details and type your own." }
+  ];
+  /* total and active in billions of parameters. layers = layers with a growing cache. width = KV heads x head size. From each model's public card and config. */
+  var MODELS = [
+    { id: "8b", name: "8B dense (Qwen3-8B)", total: 8.19, active: 8.19, layers: 36, width: 1024, ctx: 40960 },
+    { id: "32b", name: "32B dense (Qwen2.5-32B)", total: 32.76, active: 32.76, layers: 64, width: 1024, ctx: 131072 },
+    { id: "35b", name: "35B MoE, 3B active (Qwen3.6-35B-A3B)", total: 35.95, active: 3, layers: 10, width: 512, ctx: 262144, note: "Only 10 of its 40 layers keep a growing cache." },
+    { id: "70b", name: "70B dense (Llama 3.3 70B)", total: 70.55, active: 70.55, layers: 80, width: 1024, ctx: 131072 },
+    { id: "95b", name: "95B MoE, 6.7B active (NemoChonk-Nano)", total: 95.2, active: 6.7, layers: 8, width: 512, ctx: 1048576, note: "Only 8 of its attention layers keep a growing cache, built for FP8." },
+    { id: "422b", name: "422B MoE, 24.1B active (NemoChonk-Flash)", total: 422.1, active: 24.1, layers: 12, width: 768, ctx: 1048576, note: "Only 12 of its attention layers keep a growing cache, built for FP8." },
+    { id: "custom", name: "Custom model", total: 120, active: 12, layers: 48, width: 1024, ctx: 1048576, note: "Placeholders. Open Model details and type your own." }
+  ];
+  /* bits = average bits per weight in real files, not the label */
+  var QUANTS = [
+    { id: "fp16", name: "FP16", bits: 16 }, { id: "fp8", name: "FP8", bits: 8 }, { id: "q8_0", name: "Q8_0", bits: 8.5 }, { id: "q6_k", name: "Q6_K", bits: 6.56 },
+    { id: "q4_k_m", name: "Q4_K_M", bits: 4.85 }, { id: "exl3-3.5", name: "EXL3 3.5 bpw", bits: 3.8 }, { id: "q3_k_m", name: "Q3_K_M", bits: 4 }
+  ];
+  var KVQ = [{ id: "fp16", name: "FP16", bits: 16 }, { id: "fp8", name: "FP8", bits: 8 }, { id: "q8_0", name: "Q8_0", bits: 8.5 }, { id: "q4_0", name: "Q4_0", bits: 4.5 }];
+  var CTX = [4096, 8192, 16384, 32768, 65536, 131072, 262144, 524288, 1048576];
+  var LOW = 0.70, HIGH = 0.85;               /* the share of the ceiling we plan around: an assumption, not a measurement */
+  var DEFAULTS = { hw: "dgx1", model: "70b", quant: "q4_k_m", kv: "fp16", ctx: 32768, split: "tensor" };
+  var BIG = 1e12, TINY = 1e-6;               /* only keep the arithmetic inside what a JavaScript number can hold */
+
+  function find(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
+  /* a blank, negative or unreadable box falls back to the preset, so there is always an answer */
+  function num(v, back, zeroOk) {
+    if (v === "" || v === null || v === undefined) return back;
+    v = Number(v);
+    return v !== v || v < 0 || (v === 0 && !zeroOk) ? back : v === 0 ? 0 : Math.max(TINY, Math.min(v, BIG));
+  }
+  function inputs(o) {
+    var h = find(HARDWARE, o.hw) || find(HARDWARE, DEFAULTS.hw), m = find(MODELS, o.model) || find(MODELS, DEFAULTS.model), total = num(o.total, m.total);
+    return { hw: h, model: m, quant: find(QUANTS, o.quant) || find(QUANTS, DEFAULTS.quant), kv: find(KVQ, o.kv) || find(KVQ, DEFAULTS.kv), ctx: num(o.ctx, DEFAULTS.ctx),
+             split: o.split === "layer" ? "layer" : "tensor", mem: num(o.mem, h.mem), bw: num(o.bw, h.bw), keep: num(o.keep, h.keep, true), ram: num(o.ram, h.ram, true),
+             rambw: num(o.rambw, h.rambw || 89.6), total: total, active: Math.min(total, num(o.active, m.active)), layers: num(o.layers, m.layers), width: num(o.width, m.width) };
+  }
+  function plan(o) {
+    var x = inputs(o), n = x.hw.n, bytes = x.quant.bits / 8 * 1e9;
+    var weights = x.total * bytes, read = x.active * bytes, kv = 2 * x.layers * x.width * x.ctx * x.kv.bits / 8;
+    var usable = Math.max(0, x.mem - x.keep) * GIB * n, need = weights + kv, left = usable - need, ram = x.ram * GIB;
+    var state = left >= 0 ? "fits" : -left <= ram ? "offload" : "no", off = state === "offload" ? -left / need : 0;
+    var bw = x.bw * 1e9 * (n > 1 && x.split === "tensor" ? n : 1);
+    /* tokens a second when each token has to read b bytes, with the spilled share read from system RAM */
+    function ceiling(b) { return 1 / (b * (1 - off) / bw + b * off / (x.rambw * 1e9)); }
+    var start = state === "no" ? null : ceiling(read), full = state === "no" ? null : ceiling(read + kv);
+    return { x: x, n: n, weights: weights, read: read, kv: kv, need: need, usable: usable, left: left, state: state, tight: state === "fits" && left < usable * 0.1, off: off, bw: bw,
+             start: start, full: full, overCtx: x.ctx > x.model.ctx,
+             startLow: start === null ? null : start * LOW, startHigh: start === null ? null : start * HIGH, fullLow: full === null ? null : full * LOW, fullHigh: full === null ? null : full * HIGH };
+  }
+  function withQuant(o, id) { var c = {}; for (var k in o) c[k] = o[k]; c.quant = id; return c; }
+  function table(o) { return QUANTS.map(function (q) { return plan(withQuant(o, q.id)); }); }
+  /* what would make it fit: the most precise format that does, and the longest context at the chosen format */
+  function advice(o) {
+    var p = plan(o), best = null;
+    table(o).forEach(function (r) { if (r.state === "fits" && (!best || r.x.quant.bits > best.x.quant.bits)) best = r; });
+    return { quant: best ? best.x.quant : null, ctx: Math.max(0, Math.floor((p.usable - p.weights) / (p.kv / p.x.ctx))) };
+  }
+  /* shareable link: the six choices, plus any box that was changed from its preset */
+  var PICK = ["hw", "model", "quant", "kv", "ctx", "split"], HWBOX = ["mem", "bw", "keep", "ram", "rambw"], MBOX = ["total", "active", "layers", "width"];
+  function encode(o) {
+    var x = inputs(o), out = ["hw=" + x.hw.id, "model=" + x.model.id, "quant=" + x.quant.id, "kv=" + x.kv.id, "ctx=" + x.ctx];
+    if (x.hw.n > 1) out.push("split=" + x.split);
+    HWBOX.forEach(function (k) { if (x[k] !== (k === "rambw" ? x.hw.rambw || 89.6 : x.hw[k])) out.push(k + "=" + x[k]); });
+    MBOX.forEach(function (k) { if (x[k] !== x.model[k]) out.push(k + "=" + x[k]); });
+    return out.join("&");
+  }
+  function decode(s) {
+    var o = {};
+    String(s || "").replace(/^[#?]/, "").split("&").forEach(function (p) {
+      var i = p.indexOf("="), k = p.slice(0, i), v = p.slice(i + 1);
+      if (i > 0 && (PICK.indexOf(k) >= 0 || HWBOX.indexOf(k) >= 0 || MBOX.indexOf(k) >= 0)) o[k] = v;
+    });
+    return inputs(o);
+  }
+  return { GIB: GIB, HARDWARE: HARDWARE, MODELS: MODELS, QUANTS: QUANTS, KVQ: KVQ, CTX: CTX, LOW: LOW, HIGH: HIGH, DEFAULTS: DEFAULTS, HWBOX: HWBOX, MBOX: MBOX,
+           find: find, inputs: inputs, plan: plan, table: table, advice: advice, encode: encode, decode: decode };
+})();
+if (typeof module !== "undefined") module.exports = SPEED;
+  </script>
+  <script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function big(v, d) { return v >= 1e9 ? v.toExponential(1) : v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  function gib(b) { var v = b / SPEED.GIB; return big(v, v < 10 ? 2 : 1) + " GiB"; }
+  function gb(b) { var v = b / 1e9; return big(v, v < 10 ? 2 : 1) + " GB"; }
+  function tps(v) { return v < 0.01 ? "under 0.01" : big(v, v < 1 ? 2 : v < 100 ? 1 : 0); }
+  function range(a, b) { return tps(a) === tps(b) ? tps(a) : tps(a) + " to " + tps(b); }
+  function tokens(n) { return n >= 1048576 ? big(Math.floor(n / 1048576 * 100) / 100, n % 1048576 ? 2 : 0) + "M" : n >= 1024 ? Math.floor(n / 1024) + "K" : String(Math.floor(n)); }
+  function stat(label, value, small) { return '<div class="stat"><span>' + label + "</span><b>" + value + "</b><span>" + small + "</span></div>"; }
+  var WORD = { fits: "Fits", offload: "Offload needed", no: "Won't fit" }, TINT = { fits: "yes", offload: "tight", no: "no" };
+  var PICKS = ["hw", "model", "quant", "kv", "ctx", "split"], BOXES = SPEED.HWBOX.concat(SPEED.MBOX);
+  [["hw", SPEED.HARDWARE], ["model", SPEED.MODELS], ["quant", SPEED.QUANTS], ["kv", SPEED.KVQ]].forEach(function (p) { p[1].forEach(function (x) { $(p[0]).add(new Option(x.name, x.id)); }); });
+  SPEED.CTX.forEach(function (c) { $("ctx").add(new Option(tokens(c), c)); });
+
+  function put(x) {                          /* a full setup onto the form, from the start values or a shared link */
+    if (![].some.call($("ctx").options, function (o) { return Number(o.value) === x.ctx; })) $("ctx").add(new Option(tokens(x.ctx), x.ctx));
+    ["hw", "model", "quant", "kv"].forEach(function (k) { $(k).value = x[k].id; });
+    $("ctx").value = x.ctx; $("split").value = x.split;
+    BOXES.forEach(function (k) { $(k).value = x[k]; });
+  }
+  function read() { var o = {}; PICKS.concat(BOXES).forEach(function (k) { o[k] = $(k).value; }); return o; }
+  function preset(list, id, boxes) { var p = SPEED.find(list, id); boxes.forEach(function (k) { $(k).value = k === "rambw" ? p[k] || 89.6 : p[k]; }); }
+
+  function run() {
+    var o = read(), p = SPEED.plan(o), x = p.x, over = p.left < 0, bar = Math.max(p.usable, p.need), words, kind = "good";
+    function part(b) { return (100 * b / bar).toFixed(3) + "%"; }
+    $("hwnote").textContent = x.hw.note || ""; $("modelnote").textContent = x.model.note || ""; $("splitbox").hidden = p.n < 2;
+    if (p.state === "fits") {
+      words = p.tight ? "<strong>Fits, but tight.</strong> Only " + gib(p.left) + " to spare." : "<strong>Fits</strong> with " + gib(p.left) + " to spare."; if (p.tight) kind = "warn";
+    } else {
+      var a = SPEED.advice(o); kind = p.state === "no" ? "bad" : "warn";
+      words = (p.state === "no" ? "<strong>Won't fit.</strong> It is " + gib(-p.left) + " over." : "<strong>Offload needed.</strong> " + gib(-p.left) + " (" + Math.max(1, Math.round(p.off * 100)) + "%) spills into system RAM, which sets the speed.") +
+        (a.quant ? " " + a.quant.name + " fits at this context." : a.ctx < 1024 ? " No format here fits at this context." : "") + (a.ctx >= 1024 ? " " + x.quant.name + " fits up to " + tokens(a.ctx) + " tokens." : "");
+    }
+    if (p.overCtx && x.model.id !== "custom") words += " This model was built for up to " + tokens(x.model.ctx) + " tokens.";
+    $("out").innerHTML = '<div class="msg ' + kind + '">' + words + "</div>" +
+      '<div class="stats">' + (p.start === null ? stat("Speed, short chat", "None", "it has to fit first") + stat("Speed, context full", "None", "it has to fit first")
+        : stat("Speed, short chat", range(p.startLow, p.startHigh), "tok/s, estimate") + stat("Speed, context full", range(p.fullLow, p.fullHigh), "tok/s, estimate")) +
+      stat("Memory needed", gib(p.need), "of " + gib(p.usable) + " usable") + "</div>" +
+      '<div class="bar" role="img" aria-label="Weights ' + gib(p.weights) + ", KV cache " + gib(p.kv) + ", usable memory " + gib(p.usable) + '">' +
+      (over ? '<i class="w" style="width:' + part(Math.min(p.weights, p.usable)) + '"></i><i class="k" style="width:' + part(Math.max(0, p.usable - p.weights)) + '"></i><i class="o" style="width:' + part(-p.left) + '"></i>'
+            : '<i class="w" style="width:' + part(p.weights) + '"></i><i class="k" style="width:' + part(p.kv) + '"></i>') + "</div>" +
+      '<div class="legend"><span><i style="background:#62c8ff"></i>Weights ' + gib(p.weights) + '</span><span><i style="background:#edf6ff"></i>KV cache ' + gib(p.kv) + "</span>" +
+      (over ? '<span><i style="background:#ff6a5a"></i>Over by ' + gib(-p.left) + "</span>" : '<span><i style="background:rgba(206,220,244,.3)"></i>Free ' + gib(p.left) + "</span>") + "</div>" +
+      '<p class="note" id="why">' + (p.start === null ? "" : "Short chat: " + big(p.bw / 1e9, 0) + " GB/s / " + gb(p.read) + " read per token" + (p.off ? ", with the spilled share read at " + big(x.rambw, 1) + " GB/s," : "") + " = a ceiling of " + tps(p.start) +
+        " tok/s. We show 70 to 85% of it. ") + "Bandwidth-bound estimate, not a benchmark. No draft model.</p>";
+    $("all").innerHTML = "<table><thead><tr><th>Format</th><th>Result</th><th>tok/s, short chat</th><th>tok/s, context full</th><th>Weights</th><th>With cache</th></tr></thead><tbody>" + SPEED.table(o).map(function (r) {
+      return "<tr" + (r.x.quant.id === x.quant.id ? ' class="on"' : "") + "><td>" + r.x.quant.name + '</td><td class="' + TINT[r.state] + '">' + WORD[r.state] + "</td><td>" +
+        (r.start === null ? "none" : range(r.startLow, r.startHigh)) + "</td><td>" + (r.full === null ? "none" : range(r.fullLow, r.fullHigh)) + "</td><td>" + gb(r.weights) + "</td><td>" + gib(r.need) + "</td></tr>";
+    }).join("") + "</tbody></table>";
+  }
+  function link() { return location.href.split("#")[0] + "#" + SPEED.encode(read()); }
+  $("hw").addEventListener("input", function () { preset(SPEED.HARDWARE, $("hw").value, SPEED.HWBOX); if ($("hw").value === "custom") $("hwmore").open = true; });
+  $("model").addEventListener("input", function () { preset(SPEED.MODELS, $("model").value, SPEED.MBOX); if ($("model").value === "custom") $("modelmore").open = true; });
+  $("f").addEventListener("input", function () { run(); $("linkbox").hidden = true; $("copy").textContent = "Copy link to this setup"; try { history.replaceState(null, "", "#" + SPEED.encode(read())); } catch (e) { /* opened as a local file */ } });
+  $("f").addEventListener("submit", function (e) { e.preventDefault(); });
+  $("copy").addEventListener("click", function () {
+    function show() { $("linkbox").hidden = false; $("link").value = link(); $("link").focus(); $("link").select(); }
+    if (!navigator.clipboard) return show();
+    navigator.clipboard.writeText(link()).then(function () { $("copy").textContent = "Link copied"; }, show);
+  });
+  function load() { put(SPEED.decode(location.hash)); run(); }
+  window.addEventListener("hashchange", load);
+  load();
+})();
+  </script>
+  </main>
+  <script src="/kits/kits-config.js"></script>
+  <script>
+    /* When a kit's checkout link is filled in kits-config.js, its button here goes straight to checkout. Until then it opens the kit's card. */
+    (function () {
+      var cfg = window.SPARK_KITS || {};
+      document.querySelectorAll("[data-checkout-slot]").forEach(function (a) {
+        var url = String(cfg[a.getAttribute("data-checkout-slot")] || "").trim();
+        if (!/^https:\/\/\S+$/.test(url)) return;          // empty or malformed: keep the link to the kit's card
+        a.href = url; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = a.textContent.replace(/^See the /, "Buy the ");
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>KDP Spine Width, Cover Size &amp; Royalty Calculator | Spark OS Lab</title>
+  <meta name="description" content="Free KDP paperback calculator: spine width, full wrap cover size in inches and pixels, a scale drawing, US print cost and the 50% or 60% royalty at any price." />
+<!-- seo -->
+<link rel="canonical" href="https://sparkoslab.github.io/tools/kdp-calculator/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Spark OS Lab" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://sparkoslab.github.io/tools/kdp-calculator/" />
+<meta property="og:title" content="KDP Spine Width, Cover Size &amp; Royalty Calculator | Spark OS Lab" />
+<meta property="og:description" content="Free KDP paperback calculator: spine width, full wrap cover size in inches and pixels, a scale drawing, US print cost and the 50% or 60% royalty at any price." />
+<meta property="og:image" content="https://sparkoslab.github.io/tools/assets/kdp-calculator.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="720" />
+<meta property="og:image:alt" content="The KDP calculator with a scale drawing of a wrap cover" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@sparkoslab" />
+<meta name="twitter:title" content="KDP Spine Width, Cover Size &amp; Royalty Calculator | Spark OS Lab" />
+<meta name="twitter:description" content="Free KDP paperback calculator: spine width, full wrap cover size in inches and pixels, a scale drawing, US print cost and the 50% or 60% royalty at any price." />
+<meta name="twitter:image" content="https://sparkoslab.github.io/tools/assets/kdp-calculator.jpg" />
+<meta name="twitter:image:alt" content="The KDP calculator with a scale drawing of a wrap cover" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://sparkoslab.github.io/#org",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/",
+   "logo": "https://sparkoslab.github.io/assets/orb.png",
+   "sameAs": [
+    "https://github.com/sparkoslab",
+    "https://x.com/sparkoslab",
+    "https://www.youtube.com/@SparkOSLab",
+    "https://www.instagram.com/sparkoslab/",
+    "https://www.tiktok.com/@sparkoslab",
+    "https://www.facebook.com/SparkOSLab"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://sparkoslab.github.io/#site",
+   "url": "https://sparkoslab.github.io/",
+   "name": "Spark OS Lab",
+   "inLanguage": "en-US",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "@id": "https://sparkoslab.github.io/tools/kdp-calculator/#app",
+   "url": "https://sparkoslab.github.io/tools/kdp-calculator/",
+   "name": "KDP Spine, Cover Size and Royalty Calculator",
+   "description": "Free KDP paperback calculator: spine width, full wrap cover size in inches and pixels, a scale drawing, US print cost and the 50% or 60% royalty at any price.",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Requires JavaScript.",
+   "inLanguage": "en-US",
+   "image": "https://sparkoslab.github.io/tools/assets/kdp-calculator.jpg",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "isRelatedTo": {
+    "@id": "https://sparkoslab.github.io/kits/#kdp-studio"
+   }
+  }
+ ]
+}
+</script>
+<!-- /seo -->
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="/assets/orb.png" type="image/png" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --p3-r: 20px;
+      --p3-r2: 14px;
+      --p3-spring: cubic-bezier(.22, 1, .36, 1);
+      --p3-ice: #50d7ff;
+      --p3-opal: #edf6ff;
+      --p3-txt: #f3f6fb;
+      --p3-dim: rgba(214, 224, 240, .68);
+      --p3-faint: rgba(214, 224, 240, .48);
+      --so-ok: #7dffc0;
+      --so-bad: #ff6a5a;
+      --so-line: rgba(206, 220, 244, .1);
+      --so-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Figtree", system-ui, sans-serif;
+      --so-mono: "SF Mono", ui-monospace, Menlo, monospace;
+
+      /* Spark OS Clear Liquid Glass v5 (pure black canvas + whisper-clear frosted glass, zero purple) */
+      --p3-panel: linear-gradient(180deg, rgba(228, 246, 255, .062), transparent min(20%, 24px)), rgba(205, 238, 255, .028);
+      --p3-sub: linear-gradient(180deg, rgba(228, 246, 255, .11), transparent min(20%, 10px)), rgba(205, 238, 255, .045);
+      --p3-on: linear-gradient(180deg, rgba(228, 246, 255, .17), transparent min(20%, 14px)), rgba(40, 155, 255, .20);
+      --p3-edge: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14), 0 12px 28px rgba(0, 0, 0, .55);
+      --p3-edge-sub: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14);
+      --p3-lit: inset 0 0 0 1px rgba(150, 226, 255, .44), inset 0 1px .5px rgba(255, 255, 255, .68), inset 0 -1px .5px rgba(100, 215, 255, .40), 0 0 22px -6px rgba(80, 205, 255, .45);
+      --p3-pearl: radial-gradient(circle at 34% 26%, #fff, #f2f5fb 42%, #cdd5e4 78%, #b4bed2);
+      --p3-bar: linear-gradient(90deg, rgba(20, 120, 205, .62), #62c8ff 58%, #edf6ff);
+      --p3-track: rgba(206, 220, 244, .11);
+      --p3-tip: 0 0 6px rgba(237, 246, 255, .82), 0 0 16px rgba(98, 200, 255, .56);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #000000 !important;
+      color: var(--p3-txt);
+      font-family: var(--so-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    ::selection { background: rgba(80, 215, 255, .28); color: #fff; }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 20px 68px;
+    }
+
+    /* Top Status Capsule */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge);
+      margin-bottom: 22px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--p3-dim);
+      font-variant-numeric: tabular-nums;
+    }
+    .topbar-left strong { color: var(--p3-txt); font-weight: 600; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex: none;
+    }
+    .dot.ok { background: var(--so-ok); box-shadow: 0 0 9px var(--so-ok); }
+    .dot.ice { background: var(--p3-ice); box-shadow: 0 0 9px var(--p3-ice); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--p3-opal);
+      background: var(--p3-sub);
+      box-shadow: var(--p3-edge-sub);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      transition: box-shadow .22s ease, transform .28s var(--p3-spring), background .22s ease;
+    }
+    .pill.ok { color: var(--so-ok); }
+    .pill.ice { color: var(--p3-ice); }
+    a.pill:hover { box-shadow: var(--p3-lit); transform: translateY(-1px); }
+
+    footer {
+      margin-top: 16px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge-sub);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--p3-faint);
+    }
+    footer a { color: var(--p3-opal); }
+
+    
+    .topbar-left a { display: inline-flex; align-items: center; gap: 10px; }
+    .topbar-left img { width: 26px; height: 26px; border-radius: 50%; }
+    .pill[aria-current] { background: var(--p3-on); box-shadow: var(--p3-lit); color: #fff; }
+    .lead { padding: 22px 4px 20px; max-width: 780px; }
+    .lead h1 { font-size: clamp(28px, 4.6vw, 42px); line-height: 1.1; letter-spacing: -.03em; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .lead p { font-size: 16px; line-height: 1.55; color: var(--p3-dim); }
+    .card { border-radius: var(--p3-r); background: var(--p3-panel); box-shadow: var(--p3-edge); padding: 22px 24px; margin-bottom: 18px; min-width: 0; }
+    .card h2 { font-size: 18px; letter-spacing: -.01em; color: #fff; margin-bottom: 12px; }
+    .card p, .card li { font-size: 14.5px; line-height: 1.6; color: var(--p3-dim); }
+    .card p + p { margin-top: 10px; }
+    .card strong { color: var(--p3-txt); font-weight: 600; }
+    .card p a, .card li a, .card td a { color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px; }
+    .tool { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 18px; align-items: start; }
+    .form { display: grid; gap: 14px; }
+    .form label { display: grid; gap: 6px; font-size: 13px; font-weight: 500; color: var(--p3-dim); }
+    .form small { font-size: 12px; line-height: 1.4; color: var(--p3-dim); font-weight: 400; }
+    .form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
+    input, select { width: 100%; min-height: 46px; padding: 0 14px; border: 0; border-radius: var(--p3-r2); font: inherit; font-size: 16px; color: #fff; background: var(--p3-sub); box-shadow: var(--p3-edge-sub); font-variant-numeric: tabular-nums; }
+    select { appearance: none; -webkit-appearance: none; padding-right: 34px; background: var(--p3-sub), #0b1116; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2350d7ff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; text-overflow: ellipsis; }
+    option { background: #0b1116; color: #fff; }
+    input[type=range] { padding: 0; background: none; box-shadow: none; accent-color: #50d7ff; min-height: 34px; }
+    input:focus-visible, select:focus-visible, a:focus-visible, .tw:focus-visible { outline: 2px solid var(--p3-ice); outline-offset: 2px; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stats.size { grid-template-columns: 1fr 1.35fr 1.1fr; }
+    .stat { border-radius: var(--p3-r2); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); padding: 12px 14px; min-width: 0; }
+    .stat span { display: block; font-size: 12px; color: var(--p3-dim); }
+    .stat b { display: block; font-size: 21px; line-height: 1.25; font-weight: 650; letter-spacing: -.02em; color: #fff; font-variant-numeric: tabular-nums; margin: 3px 0 2px; overflow-wrap: anywhere; }
+    .msg { border-radius: var(--p3-r2); padding: 13px 16px; font-size: 14.5px; line-height: 1.5; color: var(--p3-txt); background: var(--p3-on); box-shadow: var(--p3-edge-sub); margin-bottom: 14px; }
+    .msg.good { box-shadow: inset 3px 0 0 var(--so-ok), var(--p3-edge-sub); }
+    .msg.warn { box-shadow: inset 3px 0 0 #ffd27a, var(--p3-edge-sub); }
+    .msg.bad { box-shadow: inset 3px 0 0 var(--so-bad), var(--p3-edge-sub); }
+    .tw { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+    th { text-align: left; font-weight: 500; color: var(--p3-dim); padding: 7px 14px 7px 0; vertical-align: bottom; }
+    td { padding: 9px 14px 9px 0; border-top: 1px solid var(--so-line); color: var(--p3-opal); vertical-align: top; }
+    tr.on td { color: #fff; font-weight: 600; background: rgba(80, 215, 255, .09); }
+    .yes { color: var(--so-ok); } .no { color: #ff8d80; } .tight { color: #ffd27a; }
+    .note { font-size: 12.5px !important; line-height: 1.5; color: var(--p3-dim); margin-top: 10px; }
+    .draw svg { display: block; width: 100%; height: auto; max-height: 460px; }
+    .bar { display: flex; height: 30px; border-radius: 999px; overflow: hidden; background: var(--p3-track); margin: 4px 0 10px; }
+    .bar i { display: block; height: 100%; min-width: 0; }
+    .bar .w { background: #62c8ff; } .bar .k { background: #edf6ff; } .bar .o { background: var(--so-bad); }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--p3-dim); margin-bottom: 14px; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; }
+    .cta { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: center; background: var(--p3-on); box-shadow: var(--p3-lit); }
+    .cta .go { display: grid; gap: 10px; }
+    .buy, .demo { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 46px; padding: 6px 18px; border-radius: 999px; font-size: 14.5px; font-weight: 600; }
+    .buy { color: #04121c; background: var(--p3-pearl); }
+    .demo { color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); }
+    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .pick { display: flex; flex-direction: column; padding: 0; overflow: hidden; margin: 0; transition: box-shadow .22s ease; }
+    .pick:hover { box-shadow: var(--p3-lit); }
+    .pick img { display: block; width: 100%; height: auto; }
+    .pick div { padding: 18px 20px 20px; }
+    .pick h2 { margin-bottom: 6px; }
+    .pick span { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--p3-ice); }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 860px) { .tool, .cta, .grid3 { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 760px) {
+      .card { padding: 18px 16px; }
+      .pick { padding: 0; }
+      .stats, .stats.size { grid-template-columns: 1fr 1fr; }
+      .stats.size .stat:nth-child(2) { grid-column: 1 / -1; order: -1; }
+      .topbar { border-radius: var(--p3-r); }
+      .topbar .pill, .topbar-left a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
+      footer { border-radius: var(--p3-r2); }
+      .matrix table { min-width: 860px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="topbar" aria-label="Main">
+      <div class="topbar-left"><a href="/"><img src="/assets/orb.png" alt="" width="26" height="26" /><strong>Spark OS Lab</strong></a></div>
+      <div class="topbar-right">
+        <a class="pill" href="/">Leaderboard</a>
+        <a class="pill" href="/tools/">Tools</a>
+        <a class="pill" href="/kits/">Kits</a>
+      </div>
+    </nav>
+
+    <header class="lead">
+      <h1>KDP Spine, Cover Size and Royalty Calculator</h1>
+      <p>Enter your trim size, paper and page count. You get the spine width, the full wrap cover size, the print cost and what each copy pays you. Free, no sign-up, and nothing you type leaves this page.</p>
+    </header>
+    <div class="tool">
+      <form class="card form" id="f" autocomplete="off">
+        <label>Trim size <select id="trim"></select></label>
+        <label>Ink and paper <select id="paper"></select></label>
+        <label>Page count <input id="pages" type="number" inputmode="numeric" min="24" max="828" step="1" value="200" /><small id="range"></small></label>
+        <label>List price on Amazon.com, USD <input id="price" type="number" inputmode="decimal" min="1" max="250" step="0.01" value="8.99" /></label>
+        <p class="note">Paperback only. KDP does not publish a hardcover spine formula, so check hardcovers in KDP's own cover calculator.</p>
+      </form>
+      <div>
+        <section class="card" aria-label="Cover size">
+          <h2>Your cover file</h2>
+          <div id="size" aria-live="polite"></div>
+          <div class="draw" id="draw"></div>
+          <p class="note" id="sizenote"></p>
+        </section>
+        <section class="card" aria-label="Royalty">
+          <h2>What a copy pays you</h2>
+          <div id="pay" aria-live="polite"></div>
+          <div class="tw" id="prices"></div>
+          <p class="note">Amazon.com sales, before tax. KDP may round a cent differently.</p>
+        </section>
+      </div>
+    </div>
+    <section class="card cta">
+      <div><h2>The size is right. Is the file?</h2><p>The KDP Print &amp; Ebook Preflight Studio opens your real cover, interior and EPUB on your own computer and runs 40 checks: spine, bleed, barcode area, margins, fonts and picture resolution. It builds wrap covers and EPUBs too.</p></div>
+      <div class="go"><a class="buy" data-checkout-slot="gumroad-product-5" data-price="$39" href="/kits/#kdp-studio">See the Preflight Studio, $39</a><a class="demo" data-checkout-slot="gumroad-all6-bundle" data-price="$99" href="/kits/#all6-bundle">All 6 kits, $99</a></div>
+    </section>
+    <section class="card">
+      <h2>How the numbers work</h2>
+      <p><strong>Spine width</strong> is the page count times the thickness of one page.</p>
+      <div class="tw"><table><thead><tr><th>Paper</th><th>Inches per page</th><th>Spine at 200 pages</th></tr></thead><tbody><tr><td>Black ink, white paper</td><td>0.002252</td><td>0.4504 in (11.4 mm)</td></tr><tr><td>Black ink, cream paper</td><td>0.0025</td><td>0.5000 in (12.7 mm)</td></tr><tr><td>Black ink, groundwood paper</td><td>0.00235</td><td>0.4700 in (11.9 mm)</td></tr><tr><td>Standard color, white paper</td><td>0.002252</td><td>0.4504 in (11.4 mm)</td></tr><tr><td>Premium color, white paper</td><td>0.002347</td><td>0.4694 in (11.9 mm)</td></tr></tbody></table></div>
+      <p class="note">Full cover width = two trim widths + the spine + 0.125 in of bleed on each side. Height = the trim height + 0.25 in.</p>
+    </section>
+    <section class="card">
+      <h2>Why $9.99 matters</h2>
+      <p>KDP pays 60% of the list price from $9.99 up, and 50% at $9.98 or less. The print cost comes out of your share. At $9.99 your share before printing is $5.99. At $8.99 it is $4.50. So <strong>no price under $9.99 pays you more per copy than $9.99 does</strong>. A lower price can still make sense if it sells enough extra copies.</p>
+      <p>Example: an 8.5 x 11 in black ink book of 60 pages costs $2.84 to print. At $8.99 it pays $1.66 a copy. At $9.99 it pays $3.15.</p>
+    </section>
+    <section class="card">
+      <h2>US print cost</h2>
+      <div class="tw"><table><thead><tr><th>Ink and paper</th><th>Pages</th><th>Regular trim</th><th>Large trim</th></tr></thead><tbody>
+        <tr><td>Black ink, white or cream</td><td>24 to 110</td><td>$2.30</td><td>$2.84</td></tr>
+        <tr><td></td><td>112 to 828</td><td>$1.00 + $0.012 a page</td><td>$1.00 + $0.017 a page</td></tr>
+        <tr><td>Black ink, groundwood</td><td>24 to 112</td><td>$2.23</td><td>$2.75</td></tr>
+        <tr><td></td><td>114 to 828</td><td>$1.00 + $0.0114 a page</td><td>$1.00 + $0.0162 a page</td></tr>
+        <tr><td>Standard color</td><td>72 to 600</td><td>$1.00 + $0.0255 a page</td><td>$1.00 + $0.0402 a page</td></tr>
+        <tr><td>Premium color</td><td>24 to 40</td><td>$3.60</td><td>$4.20</td></tr>
+        <tr><td></td><td>42 to 828</td><td>$1.00 + $0.065 a page</td><td>$1.00 + $0.08 a page</td></tr>
+      </tbody></table></div>
+      <p class="note">Large trim means wider than 6.12 in or taller than 9 in. An odd page count is priced here as the next even number. Read from KDP's <a href="https://kdp.amazon.com/en_US/help/topic/G201834340" target="_blank" rel="noopener">print cost</a>, <a href="https://kdp.amazon.com/en_US/help/topic/G201834330" target="_blank" rel="noopener">royalty</a> and <a href="https://kdp.amazon.com/en_US/help/topic/G201953020" target="_blank" rel="noopener">cover</a> pages on December 29, 2026. Prices change, so confirm in KDP before you order. Independent of Amazon.</p>
+    </section>
+    <section class="card">
+      <h2>Read the guide: trim, bleed, spine and preflight</h2>
+      <p>The companion guide to this calculator: every KDP number in inches, margins by page count, PDF and image specs, and the five preflight checks that catch real rejections. <a href="/guides/kdp-trim-size-bleed-spine-preflight-guide.html">Read the guide &rarr;</a></p>
+    </section>
+
+    <footer>
+      <span><strong>Spark OS</strong> Lab</span>
+      <a href="https://x.com/sparkoslab">@sparkoslab on X</a>
+    </footer>
+    <noscript><p class="msg warn">This calculator needs JavaScript. The tables on this page work without it.</p></noscript>
+  <script>
+/* KDP paperback math. Pure functions, no page access: the tests run this same code in Node.
+   Sizes: KDP help topics GVBQ3CMEQW3W2VL6, G201834180, G201953020, G201857950. Print cost and royalty: G201834340, G201834330. Read Dec 29, 2026. */
+var KDP = (function () {
+  var BLEED = 0.125, SAFE = 0.25, SPINE_CLEAR = 0.0625, BAR_W = 2, BAR_H = 1.2, BAR_GAP = 0.25, DPI = 300;
+  var ORDER = ["white", "cream", "groundwood", "standard-color", "premium-color"];
+  var PAPERS = {
+    "white": { label: "Black ink, white paper", perPage: 0.002252 },
+    "cream": { label: "Black ink, cream paper", perPage: 0.0025 },
+    "groundwood": { label: "Black ink, groundwood paper", perPage: 0.00235 },
+    "standard-color": { label: "Standard color, white paper", perPage: 0.002252 },
+    "premium-color": { label: "Premium color, white paper", perPage: 0.002347 }
+  };
+  var FULL = [[24, 828], [24, 776], [24, 812], [72, 600], [24, 828]], MID = [[24, 800], [24, 750], [24, 784], [72, 600], [24, 800]],
+      LARGE = [[24, 590], [24, 550], [24, 578], [72, 600], [24, 590]], A4 = [[24, 780], [24, 730], [24, 764], null, [24, 590]];
+  var TRIMS = {
+    "5x8": FULL, "5.06x7.81": FULL, "5.25x8": FULL, "5.5x8.5": FULL, "6x9": FULL, "6.14x9.21": FULL, "6.69x9.61": FULL, "7x10": FULL,
+    "7.44x9.69": FULL, "7.5x9.25": FULL, "8x10": FULL, "8.25x6": MID, "8.25x8.25": MID, "8.5x8.5": LARGE, "8.5x11": LARGE, "8.27x11.69": A4
+  };
+  /* US print cost in 1/10000 dollars, so the sums stay whole numbers: [last page of the flat band, flat cost, fixed, per page] */
+  var COST = {
+    "white": { regular: [110, 23000, 10000, 120], large: [110, 28400, 10000, 170] },
+    "groundwood": { regular: [112, 22300, 10000, 114], large: [112, 27500, 10000, 162] },
+    "standard-color": { regular: [0, 0, 10000, 255], large: [0, 0, 10000, 402] },
+    "premium-color": { regular: [40, 36000, 10000, 650], large: [40, 42000, 10000, 800] }
+  };
+  COST.cream = COST.white;
+
+  function size(trim) { return trim.split("x").map(Number); }
+  function isLarge(trim) { var s = size(trim); return s[0] > 6.12 || s[1] > 9; }
+  function even(n) { return n + n % 2; }
+  function limits(trim, paper) { return TRIMS[trim][ORDER.indexOf(paper)]; }
+  function check(trim, paper, pages) {
+    if (!TRIMS[trim] || !PAPERS[paper]) return "Pick a trim size and a paper.";
+    if (!isFinite(pages) || pages !== Math.floor(pages) || pages < 1) return "Enter the page count as a whole number.";
+    var l = limits(trim, paper);
+    if (!l) return "KDP does not offer this trim size on this paper.";
+    if (even(pages) < l[0] || even(pages) > l[1]) return "KDP prints " + l[0] + " to " + l[1] + " pages for this trim size and paper.";
+    return "";
+  }
+  function box(x, y, w, h) { return { x: x, y: y, w: w, h: h }; }
+  function cover(trim, paper, pages) {
+    var err = check(trim, paper, pages);
+    if (err) return { error: err };
+    var s = size(trim), tw = s[0], th = s[1], sp = pages * PAPERS[paper].perPage;
+    var W = 2 * BLEED + 2 * tw + sp, H = 2 * BLEED + th;
+    var back = box(BLEED, BLEED, tw, th), front = box(BLEED + tw + sp, BLEED, tw, th);
+    return {
+      error: "", trimW: tw, trimH: th, pages: pages, printed: even(pages), spine: sp, width: W, height: H,
+      px: [Math.ceil(W * DPI - 1e-6), Math.ceil(H * DPI - 1e-6)],
+      back: back, front: front, spineBox: box(BLEED + tw, BLEED, sp, th),
+      backSafe: box(back.x + SAFE, back.y + SAFE, tw - 2 * SAFE, th - 2 * SAFE), frontSafe: box(front.x + SAFE, front.y + SAFE, tw - 2 * SAFE, th - 2 * SAFE),
+      barcode: box(back.x + tw - BAR_GAP - BAR_W, back.y + th - BAR_GAP - BAR_H, BAR_W, BAR_H),
+      spineText: pages >= 80, spineTextWidth: Math.max(0, sp - 2 * SPINE_CLEAR),
+      gutter: pages <= 150 ? 0.375 : pages <= 300 ? 0.5 : pages <= 500 ? 0.625 : pages <= 700 ? 0.75 : 0.875,
+      interiorBleed: [tw + BLEED, th + 2 * BLEED]
+    };
+  }
+  /* All money below is in 1/10000 dollars */
+  function printCost(trim, paper, pages) {
+    var c = COST[paper][isLarge(trim) ? "large" : "regular"], n = even(pages);
+    return n <= c[0] ? c[1] : c[2] + c[3] * n;
+  }
+  function rate(cents) { return cents >= 999 ? 60 : 50; }
+  function royalty(cents, cost, pct) { return cents * (pct || rate(cents)) - cost; }
+  function minPrice(cost) { var a = Math.ceil(cost / 50); return a <= 998 ? a : Math.max(999, Math.ceil(cost / 60)); }
+  function money(v) { var c = Math.round(Math.abs(v) / 100); return (v < 0 && c ? "-$" : "$") + Math.floor(c / 100) + "." + ("0" + c % 100).slice(-2); }
+  return { PAPERS: PAPERS, ORDER: ORDER, TRIMS: TRIMS, MAX_CENTS: 25000, size: size, isLarge: isLarge, limits: limits, check: check, cover: cover,
+           printCost: printCost, rate: rate, royalty: royalty, minPrice: minPrice, money: money };
+})();
+if (typeof module !== "undefined") module.exports = KDP;
+  </script>
+  <script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function inch(v, d) { return v.toFixed(d == null ? 4 : d); }
+  function mm(v) { return (v * 25.4).toFixed(1) + " mm"; }
+  function stat(label, big, small) { return '<div class="stat"><span>' + label + "</span><b>" + big + "</b><span>" + small + "</span></div>"; }
+  Object.keys(KDP.TRIMS).forEach(function (t) {
+    var s = KDP.size(t), o = new Option(s[0] + " x " + s[1] + " in (" + (s[0] * 25.4).toFixed(0) + " x " + (s[1] * 25.4).toFixed(0) + " mm)", t);
+    $("trim").add(o);
+  });
+  KDP.ORDER.forEach(function (p) { $("paper").add(new Option(KDP.PAPERS[p].label, p)); });
+  $("trim").value = "6x9";
+
+  function drawing(c) {
+    var u = Math.max(c.width, c.height) / 100, f = 2.5 * u, x = c.spineBox.x, mid = c.height / 2;
+    function rect(b, extra) { return '<rect x="' + b.x + '" y="' + b.y + '" width="' + b.w + '" height="' + b.h + '" ' + extra + "/>"; }
+    function word(tx, ty, s, extra) { return '<text x="' + tx + '" y="' + ty + '" font-size="' + f + '" text-anchor="middle" fill="#edf6ff" ' + (extra || "") + ">" + s + "</text>"; }
+    var line = 'fill="none" stroke-width="' + 0.25 * u + '" ', dash = 'stroke-dasharray="' + u + " " + 0.7 * u + '" ';
+    return '<svg viewBox="' + [-u, -u, c.width + 2 * u, c.height + 2 * u].join(" ") + '" role="img" aria-label="Scale drawing of the full wrap cover: back cover, spine, front cover, bleed, safe area and barcode area" font-family="inherit">' +
+      '<rect width="' + c.width + '" height="' + c.height + '" fill="rgba(255,106,90,.28)"/>' +
+      rect(c.back, 'fill="#0d1a22"') + rect(c.front, 'fill="#0d1a22"') + rect(c.spineBox, 'fill="#1d5f86"') +
+      rect(c.back, line + 'stroke="#50d7ff"') + rect(c.front, line + 'stroke="#50d7ff"') +
+      rect(c.backSafe, line + dash + 'stroke="#7dffc0"') + rect(c.frontSafe, line + dash + 'stroke="#7dffc0"') +
+      rect(c.barcode, 'fill="#fff"') +
+      '<text x="' + (c.barcode.x + c.barcode.w / 2) + '" y="' + (c.barcode.y + c.barcode.h / 2 + f / 3) + '" font-size="' + Math.min(f, 0.34) + '" text-anchor="middle" fill="#04121c">Barcode</text>' +
+      word(c.back.x + c.back.w / 2, mid, "Back cover") + word(c.front.x + c.front.w / 2, mid, "Front cover") +
+      (c.spine > f * 1.3 ? word(0, 0, "Spine", 'transform="translate(' + (x + c.spine / 2 + f / 3) + " " + mid + ') rotate(-90)"') : "") + "</svg>" +
+      '<div class="legend" style="margin:12px 0 0"><span><i style="background:rgba(255,106,90,.6)"></i>Bleed, trimmed off</span><span><i style="background:#50d7ff"></i>Trim line</span><span><i style="background:#1d5f86"></i>Spine</span><span><i style="background:#7dffc0"></i>Keep words inside</span><span><i style="background:#fff"></i>Barcode, 2 x 1.2 in</span></div>';
+  }
+
+  function run() {
+    var trim = $("trim").value, paper = $("paper").value, pages = $("pages").value === "" ? NaN : Number($("pages").value), l = KDP.limits(trim, paper);
+    $("range").textContent = l ? "KDP prints " + l[0] + " to " + l[1] + " pages in this size and paper." : "KDP does not offer this size on this paper.";
+    var c = KDP.cover(trim, paper, pages);
+    if (c.error) {
+      $("size").innerHTML = '<div class="msg bad">' + c.error + "</div>";
+      $("draw").innerHTML = $("prices").innerHTML = $("sizenote").textContent = "";
+      $("pay").innerHTML = '<div class="msg">Fix the size, paper or page count to see the money.</div>';
+      return;
+    }
+    $("size").innerHTML = '<div class="stats size">' + stat("Spine width", inch(c.spine) + " in", mm(c.spine)) +
+      stat("Full cover", inch(c.width) + " x " + inch(c.height, 2) + " in", mm(c.width) + " x " + mm(c.height)) +
+      stat("Image at 300 DPI", c.px[0] + " x " + c.px[1], "pixels") + "</div>";
+    $("draw").innerHTML = drawing(c);
+    $("sizenote").textContent = (c.spineText ? "Spine words fit in " + inch(c.spineTextWidth, 3) + " in (" + mm(c.spineTextWidth) + "). " : "Under 80 pages, leave the spine blank: KDP will not print words on it. ") +
+      "Inside margin: at least " + c.gutter + " in (" + mm(c.gutter) + "). Interior pages with bleed: " + c.interiorBleed[0].toFixed(3) + " x " + c.interiorBleed[1].toFixed(2) + " in." +
+      (c.printed !== c.pages ? " KDP adds a blank page and prints " + c.printed + "." : "");
+
+    var cost = KDP.printCost(trim, paper, pages), low = KDP.minPrice(cost), typed = Number($("price").value), cents = Math.round(typed * 100);
+    if ($("price").value === "" || !isFinite(typed) || cents < 1 || cents > KDP.MAX_CENTS) {
+      $("pay").innerHTML = '<div class="msg bad">Enter a list price from $0.01 to $250.</div>'; $("prices").innerHTML = ""; return;
+    }
+    var now = KDP.royalty(cents, cost), at999 = KDP.royalty(999, cost), m = KDP.money, kind, words;
+    if (cents < low) { kind = "bad"; words = "Too low. KDP's lowest price for this book is <strong>" + m(low * 100) + "</strong>, where your share just covers the printing."; }
+    else if (cents < 999) { kind = "warn"; words = "<strong>50% price.</strong> At " + m(cents * 100) + " a copy pays " + m(now) + ". At $9.99 it pays <strong>" + m(at999) + "</strong>, which is " + m(Math.round(at999 / 100) * 100 - Math.round(now / 100) * 100) + " more."; }
+    else { kind = "good"; words = "<strong>60% price.</strong> You are at or above $9.99, so KDP pays the higher rate."; }
+    $("pay").innerHTML = '<div class="stats">' + stat("Royalty per copy", m(now), KDP.rate(cents) + "% rate") + stat("Print cost", m(cost), KDP.isLarge(trim) ? "large trim" : "regular trim") + stat("Lowest price allowed", m(low * 100), "for this book") + "</div>" +
+      '<div class="msg ' + kind + '">' + words + "</div>";
+    var list = [799, 899, 998, 999, 1099, 1299, 1499, 1999].filter(function (p) { return p >= low; });
+    if (cents >= low && list.indexOf(cents) < 0) list.push(cents);
+    list.sort(function (a, b) { return a - b; });
+    $("prices").innerHTML = "<table><thead><tr><th>List price</th><th>Rate</th><th>You earn</th><th>Expanded Distribution (40%)</th></tr></thead><tbody>" + list.map(function (p) {
+      var x = KDP.royalty(p, cost, 40);
+      return '<tr' + (p === cents ? ' class="on"' : "") + "><td>" + m(p * 100) + "</td><td>" + KDP.rate(p) + "%</td><td>" + m(KDP.royalty(p, cost)) + "</td><td>" + (x < 0 ? "Below print cost" : m(x)) + "</td></tr>";
+    }).join("") + "</tbody></table>";
+  }
+  $("f").addEventListener("input", run); $("f").addEventListener("submit", function (e) { e.preventDefault(); });
+  run();
+})();
+  </script>
+  </main>
+  <script src="/kits/kits-config.js"></script>
+  <script>
+    /* When a kit's checkout link is filled in kits-config.js, its button here goes straight to checkout. Until then it opens the kit's card. */
+    (function () {
+      var cfg = window.SPARK_KITS || {};
+      document.querySelectorAll("[data-checkout-slot]").forEach(function (a) {
+        var url = String(cfg[a.getAttribute("data-checkout-slot")] || "").trim();
+        if (!/^https:\/\/\S+$/.test(url)) return;          // empty or malformed: keep the link to the kit's card
+        a.href = url; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = a.textContent.replace(/^See the /, "Buy the ");
+      });
+    })();
+  </script>
+</body>
+</html>

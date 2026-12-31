@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Local-First AI at Home: One Local AI Harness Guide | Spark OS Lab</title>
+  <meta name="description" content="How one local AI harness replaces paid cloud plans at home: local voice, smart home, private memory and custom tools, with costs and honest catches." />
+<!-- seo -->
+<link rel="canonical" href="https://sparkoslab.github.io/guides/local-first-ai-harness-guide/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Spark OS Lab" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://sparkoslab.github.io/guides/local-first-ai-harness-guide/" />
+<meta property="og:title" content="Local-First AI at Home: One Local AI Harness Guide | Spark OS Lab" />
+<meta property="og:description" content="How one local AI harness replaces paid cloud plans at home: local voice, smart home, private memory and custom tools, with costs and honest catches." />
+<meta property="og:image" content="https://sparkoslab.github.io/tools/assets/local-first-savings.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="720" />
+<meta property="og:image:alt" content="The savings calculator this guide explains, with subscriptions replaced and cash kept after one and three years" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@sparkoslab" />
+<meta name="twitter:title" content="Local-First AI at Home: One Local AI Harness Guide | Spark OS Lab" />
+<meta name="twitter:description" content="How one local AI harness replaces paid cloud plans at home: local voice, smart home, private memory and custom tools, with costs and honest catches." />
+<meta name="twitter:image" content="https://sparkoslab.github.io/tools/assets/local-first-savings.jpg" />
+<meta name="twitter:image:alt" content="The savings calculator this guide explains, with subscriptions replaced and cash kept after one and three years" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://sparkoslab.github.io/#org",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/",
+   "logo": "https://sparkoslab.github.io/assets/orb.png",
+   "sameAs": [
+    "https://github.com/sparkoslab",
+    "https://x.com/sparkoslab",
+    "https://www.youtube.com/@SparkOSLab",
+    "https://www.instagram.com/sparkoslab/",
+    "https://www.tiktok.com/@sparkoslab",
+    "https://www.facebook.com/SparkOSLab"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://sparkoslab.github.io/#site",
+   "url": "https://sparkoslab.github.io/",
+   "name": "Spark OS Lab",
+   "inLanguage": "en-US",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://sparkoslab.github.io/guides/local-first-ai-harness-guide/#page",
+   "url": "https://sparkoslab.github.io/guides/local-first-ai-harness-guide/",
+   "name": "Local-First AI at Home: One Local AI Harness Guide | Spark OS Lab",
+   "description": "How one local AI harness replaces paid cloud plans at home: local voice, smart home, private memory and custom tools, with costs and honest catches.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://sparkoslab.github.io/#site"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "primaryImageOfPage": "https://sparkoslab.github.io/tools/assets/local-first-savings.jpg",
+   "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Spark OS Lab",
+      "item": "https://sparkoslab.github.io/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://sparkoslab.github.io/guides/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Local-first AI at home: replacing paid cloud subscriptions with one local AI harness"
+     }
+    ]
+   }
+  },
+  {
+   "@type": "TechArticle",
+   "@id": "https://sparkoslab.github.io/guides/local-first-ai-harness-guide/#article",
+   "url": "https://sparkoslab.github.io/guides/local-first-ai-harness-guide/",
+   "mainEntityOfPage": {
+    "@id": "https://sparkoslab.github.io/guides/local-first-ai-harness-guide/#page"
+   },
+   "headline": "Local-first AI at home: replacing paid cloud subscriptions with one local AI harness",
+   "name": "Local-First AI at Home: One Local AI Harness Guide | Spark OS Lab",
+   "description": "How one local AI harness replaces paid cloud plans at home: local voice, smart home, private memory and custom tools, with costs and honest catches.",
+   "image": "https://sparkoslab.github.io/tools/assets/local-first-savings.jpg",
+   "inLanguage": "en-US",
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Local-first software"
+    },
+    {
+     "@type": "Thing",
+     "name": "Home automation"
+    },
+    {
+     "@type": "Thing",
+     "name": "Voice assistant"
+    },
+    {
+     "@type": "Thing",
+     "name": "Model Context Protocol"
+    },
+    {
+     "@type": "Thing",
+     "name": "Total cost of ownership"
+    }
+   ],
+   "proficiencyLevel": "Expert",
+   "isAccessibleForFree": true,
+   "author": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "mentions": [
+    {
+     "@id": "https://sparkoslab.github.io/tools/local-first-savings/#app"
+    },
+    {
+     "@id": "https://sparkoslab.github.io/kits/#mcp-kit"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://sparkoslab.github.io/guides/local-first-ai-harness-guide/#faq",
+   "url": "https://sparkoslab.github.io/guides/local-first-ai-harness-guide/",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://sparkoslab.github.io/guides/local-first-ai-harness-guide/#page"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is a local AI harness?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It is the layer between you and the models and tools running on your own machine: one app, a voice, a memory kept as your own files, and a short list of tools the assistant may use. The model can be swapped. The harness stays."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can a local setup really replace my AI subscription?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sometimes. A local model is not the same model as the plan you cancel. Our rule of thumb is a 128 GB machine, and even then you should run the local model beside the paid plan on your real work before you cancel."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What hardware do I need to start?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A computer you already own that can stay on. The smart home, take-turns voice, camera recordings and file storage need no large model. Buy a bigger machine only after a local model has proved it can do your AI work."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does replacing cloud subscriptions save?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "At our calculator's starting values, a computer you already own replaces $48.48 a month of plans and keeps $1,707 after three years. A new $599 Mac mini pays for itself in 12.6 months. A DGX Spark only pays if it truly replaces a $200 AI plan."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does a local smart home work when the internet is down?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Devices that are controlled inside your home keep working. Anything that depends on its maker's cloud does not, so check that before you buy a device."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is local voice as good as a cloud assistant?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Take-turns local voice is practical today on modest hardware. A voice you can interrupt is newer: the open model we measured worked on a DGX Spark but ran slower than real time in our setup."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is Spark OS Lab affiliated with any company named here?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The goal is the calm of one ecosystem, built from open parts you own. We are independent of every company and project named here."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- /seo -->
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="/assets/orb.png" type="image/png" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --p3-r: 20px;
+      --p3-r2: 14px;
+      --p3-spring: cubic-bezier(.22, 1, .36, 1);
+      --p3-ice: #50d7ff;
+      --p3-opal: #edf6ff;
+      --p3-txt: #f3f6fb;
+      --p3-dim: rgba(214, 224, 240, .68);
+      --p3-faint: rgba(214, 224, 240, .48);
+      --so-ok: #7dffc0;
+      --so-bad: #ff6a5a;
+      --so-line: rgba(206, 220, 244, .1);
+      --so-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Figtree", system-ui, sans-serif;
+      --so-mono: "SF Mono", ui-monospace, Menlo, monospace;
+
+      /* Spark OS Clear Liquid Glass v5 (pure black canvas + whisper-clear frosted glass, zero purple) */
+      --p3-panel: linear-gradient(180deg, rgba(228, 246, 255, .062), transparent min(20%, 24px)), rgba(205, 238, 255, .028);
+      --p3-sub: linear-gradient(180deg, rgba(228, 246, 255, .11), transparent min(20%, 10px)), rgba(205, 238, 255, .045);
+      --p3-on: linear-gradient(180deg, rgba(228, 246, 255, .17), transparent min(20%, 14px)), rgba(40, 155, 255, .20);
+      --p3-edge: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14), 0 12px 28px rgba(0, 0, 0, .55);
+      --p3-edge-sub: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14);
+      --p3-lit: inset 0 0 0 1px rgba(150, 226, 255, .44), inset 0 1px .5px rgba(255, 255, 255, .68), inset 0 -1px .5px rgba(100, 215, 255, .40), 0 0 22px -6px rgba(80, 205, 255, .45);
+      --p3-pearl: radial-gradient(circle at 34% 26%, #fff, #f2f5fb 42%, #cdd5e4 78%, #b4bed2);
+      --p3-bar: linear-gradient(90deg, rgba(20, 120, 205, .62), #62c8ff 58%, #edf6ff);
+      --p3-track: rgba(206, 220, 244, .11);
+      --p3-tip: 0 0 6px rgba(237, 246, 255, .82), 0 0 16px rgba(98, 200, 255, .56);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #000000 !important;
+      color: var(--p3-txt);
+      font-family: var(--so-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    ::selection { background: rgba(80, 215, 255, .28); color: #fff; }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 20px 68px;
+    }
+
+    /* Top Status Capsule */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge);
+      margin-bottom: 22px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--p3-dim);
+      font-variant-numeric: tabular-nums;
+    }
+    .topbar-left strong { color: var(--p3-txt); font-weight: 600; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex: none;
+    }
+    .dot.ok { background: var(--so-ok); box-shadow: 0 0 9px var(--so-ok); }
+    .dot.ice { background: var(--p3-ice); box-shadow: 0 0 9px var(--p3-ice); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--p3-opal);
+      background: var(--p3-sub);
+      box-shadow: var(--p3-edge-sub);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      transition: box-shadow .22s ease, transform .28s var(--p3-spring), background .22s ease;
+    }
+    .pill.ok { color: var(--so-ok); }
+    .pill.ice { color: var(--p3-ice); }
+    a.pill:hover { box-shadow: var(--p3-lit); transform: translateY(-1px); }
+
+    footer {
+      margin-top: 16px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge-sub);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--p3-faint);
+    }
+    footer a { color: var(--p3-opal); }
+
+    
+    .topbar-left a { display: inline-flex; align-items: center; gap: 10px; }
+    .topbar-left img { width: 26px; height: 26px; border-radius: 50%; }
+    .pill[aria-current] { background: var(--p3-on); box-shadow: var(--p3-lit); color: #fff; }
+    .lead { padding: 22px 4px 20px; max-width: 780px; }
+    .lead h1 { font-size: clamp(28px, 4.6vw, 42px); line-height: 1.1; letter-spacing: -.03em; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .lead p { font-size: 16px; line-height: 1.55; color: var(--p3-dim); }
+    .card { border-radius: var(--p3-r); background: var(--p3-panel); box-shadow: var(--p3-edge); padding: 22px 24px; margin-bottom: 18px; min-width: 0; }
+    .card h2 { font-size: 18px; letter-spacing: -.01em; color: #fff; margin-bottom: 12px; }
+    .card p, .card li { font-size: 14.5px; line-height: 1.6; color: var(--p3-dim); }
+    .card p + p { margin-top: 10px; }
+    .card strong { color: var(--p3-txt); font-weight: 600; }
+    .card p a, .card li a, .card td a { color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px; }
+    .tool { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 18px; align-items: start; }
+    .form { display: grid; gap: 14px; }
+    .form label { display: grid; gap: 6px; font-size: 13px; font-weight: 500; color: var(--p3-dim); }
+    .form small { font-size: 12px; line-height: 1.4; color: var(--p3-dim); font-weight: 400; }
+    .form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
+    input, select { width: 100%; min-height: 46px; padding: 0 14px; border: 0; border-radius: var(--p3-r2); font: inherit; font-size: 16px; color: #fff; background: var(--p3-sub); box-shadow: var(--p3-edge-sub); font-variant-numeric: tabular-nums; }
+    select { appearance: none; -webkit-appearance: none; padding-right: 34px; background: var(--p3-sub), #0b1116; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2350d7ff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; text-overflow: ellipsis; }
+    option { background: #0b1116; color: #fff; }
+    input[type=range] { padding: 0; background: none; box-shadow: none; accent-color: #50d7ff; min-height: 34px; }
+    input:focus-visible, select:focus-visible, a:focus-visible, .tw:focus-visible { outline: 2px solid var(--p3-ice); outline-offset: 2px; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stats.size { grid-template-columns: 1fr 1.35fr 1.1fr; }
+    .stat { border-radius: var(--p3-r2); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); padding: 12px 14px; min-width: 0; }
+    .stat span { display: block; font-size: 12px; color: var(--p3-dim); }
+    .stat b { display: block; font-size: 21px; line-height: 1.25; font-weight: 650; letter-spacing: -.02em; color: #fff; font-variant-numeric: tabular-nums; margin: 3px 0 2px; overflow-wrap: anywhere; }
+    .msg { border-radius: var(--p3-r2); padding: 13px 16px; font-size: 14.5px; line-height: 1.5; color: var(--p3-txt); background: var(--p3-on); box-shadow: var(--p3-edge-sub); margin-bottom: 14px; }
+    .msg.good { box-shadow: inset 3px 0 0 var(--so-ok), var(--p3-edge-sub); }
+    .msg.warn { box-shadow: inset 3px 0 0 #ffd27a, var(--p3-edge-sub); }
+    .msg.bad { box-shadow: inset 3px 0 0 var(--so-bad), var(--p3-edge-sub); }
+    .tw { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+    th { text-align: left; font-weight: 500; color: var(--p3-dim); padding: 7px 14px 7px 0; vertical-align: bottom; }
+    td { padding: 9px 14px 9px 0; border-top: 1px solid var(--so-line); color: var(--p3-opal); vertical-align: top; }
+    tr.on td { color: #fff; font-weight: 600; background: rgba(80, 215, 255, .09); }
+    .yes { color: var(--so-ok); } .no { color: #ff8d80; } .tight { color: #ffd27a; }
+    .note { font-size: 12.5px !important; line-height: 1.5; color: var(--p3-dim); margin-top: 10px; }
+    .draw svg { display: block; width: 100%; height: auto; max-height: 460px; }
+    .bar { display: flex; height: 30px; border-radius: 999px; overflow: hidden; background: var(--p3-track); margin: 4px 0 10px; }
+    .bar i { display: block; height: 100%; min-width: 0; }
+    .bar .w { background: #62c8ff; } .bar .k { background: #edf6ff; } .bar .o { background: var(--so-bad); }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--p3-dim); margin-bottom: 14px; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; }
+    .cta { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: center; background: var(--p3-on); box-shadow: var(--p3-lit); }
+    .cta .go { display: grid; gap: 10px; }
+    .buy, .demo { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 46px; padding: 6px 18px; border-radius: 999px; font-size: 14.5px; font-weight: 600; }
+    .buy { color: #04121c; background: var(--p3-pearl); }
+    .demo { color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); }
+    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .pick { display: flex; flex-direction: column; padding: 0; overflow: hidden; margin: 0; transition: box-shadow .22s ease; }
+    .pick:hover { box-shadow: var(--p3-lit); }
+    .pick img { display: block; width: 100%; height: auto; }
+    .pick div { padding: 18px 20px 20px; }
+    .pick h2 { margin-bottom: 6px; }
+    .pick span { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--p3-ice); }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 860px) { .tool, .cta, .grid3 { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 760px) {
+      .card { padding: 18px 16px; }
+      .pick { padding: 0; }
+      .stats, .stats.size { grid-template-columns: 1fr 1fr; }
+      .stats.size .stat:nth-child(2) { grid-column: 1 / -1; order: -1; }
+      .topbar { border-radius: var(--p3-r); }
+      .topbar .pill, .topbar-left a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
+      footer { border-radius: var(--p3-r2); }
+      .matrix table { min-width: 860px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    /* Guide pages: long-form reading on top of the same Clear Liquid Glass tokens. */
+    .card h3 { font-size: 15.5px; color: #fff; letter-spacing: -.01em; margin: 16px 0 8px; }
+    .card h3:first-child { margin-top: 0; }
+    .card ul, .card ol { margin: 8px 0 0 20px; display: grid; gap: 6px; }
+    .card li::marker { color: var(--p3-ice); }
+    .card p + h3, .card table + h3, .card .tw + h3, .card ul + h3, .card ol + h3 { margin-top: 18px; }
+    .formula { display: block; font-family: var(--so-mono); font-size: 13.5px; line-height: 1.6; color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); border-radius: var(--p3-r2); padding: 13px 16px; margin: 10px 0; overflow-x: auto; white-space: pre; }
+    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .toc a { font-size: 13px; }
+    .faq dt { font-size: 14.5px; font-weight: 600; color: #fff; margin-top: 14px; }
+    .faq dt:first-child { margin-top: 0; }
+    .faq dd { font-size: 14.5px; line-height: 1.6; color: var(--p3-dim); margin: 6px 0 0; }
+    .byline { font-size: 13px; color: var(--p3-faint); margin-top: 10px; }
+    .next { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    @media (max-width: 860px) { .next { grid-template-columns: minmax(0, 1fr); } }
+    /* Guide: label pills, commands and file names inside running text and lists. */
+    .card .tw + p:not(.note), .card ul + p, .card ol + p, .card ul + .tw, .card p + .tw { margin-top: 14px; }
+    .tag { display: inline-block; font-size: 12px; font-weight: 600; line-height: 1.3; padding: 3px 8px; border-radius: 8px; box-shadow: inset 0 0 0 1px currentColor; }
+    .tag.measured { color: #7fe3b0; } .tag.published { color: #9ed8ff; } .tag.estimated { color: #ffd38a; } .tag.none { color: #a9b6c6; }
+    .card code { font-family: var(--so-mono); font-size: .92em; color: var(--p3-opal); overflow-wrap: anywhere; }
+    .card ul, .card ol { grid-template-columns: minmax(0, 1fr); }      /* a long command line scrolls inside its own box instead of widening the list */
+    .card li { min-width: 0; }
+    .card li .formula { margin: 8px 0; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="topbar" aria-label="Main">
+      <div class="topbar-left"><a href="/"><img src="/assets/orb.png" alt="" width="26" height="26" /><strong>Spark OS Lab</strong></a></div>
+      <div class="topbar-right">
+        <a class="pill" href="/">Leaderboard</a>
+        <a class="pill" href="/tools/">Tools</a>
+        <a class="pill" href="/guides/">Guides</a>
+        <a class="pill" href="/kits/">Kits</a>
+      </div>
+    </nav>
+
+    <header class="lead">
+      <h1>Local-First AI at Home: Replacing Paid Cloud Subscriptions with One Local AI Harness</h1>
+      <p>Many homes now pay several monthly plans for jobs a small computer on a shelf can do: a voice assistant, camera recordings, smart home access, file storage and an AI chat plan. This guide walks through one local setup that takes over those jobs, the open-source projects that do the work, what it costs, and where the paid version is still the better choice. We are building ours in public and it is not finished. Take what is useful and skip the rest.</p>
+      <p class="byline">Spark OS Lab &middot; prices read on December 30, 2026 &middot; one measured voice run, the rest is how we build and what the community has already made &middot; independent of every company named here</p>
+    </header>
+
+    <nav class="toc" aria-label="On this page">
+      <a class="pill" href="#idea">The idea</a>
+      <a class="pill" href="#map">What replaces what</a>
+      <a class="pill" href="#voice">Local voice</a>
+      <a class="pill" href="#home">Smart home</a>
+      <a class="pill" href="#memory">Private memory</a>
+      <a class="pill" href="#tools">Your own tools</a>
+      <a class="pill" href="#money">The money</a>
+      <a class="pill" href="#start">Where to start</a>
+      <a class="pill" href="#catches">What you take on</a>
+      <a class="pill" href="#honest">What is measured</a>
+      <a class="pill" href="#faq">FAQ</a>
+      <a class="pill" href="#sources">Sources</a>
+    </nav>
+
+    <section class="card" id="idea">
+      <h2>What we mean by a local-first harness</h2>
+      <p>The best thing about a closed ecosystem is that everything works together behind one clean face. You pay for that in monthly plans, in features that stop the month you stop paying, and in your recordings and notes living in someone else's building.</p>
+      <p>The open version aims for the same calm, built from parts you can read, swap and keep. We call the piece that ties it together a <strong>harness</strong>: the thin layer between you and the models and tools. The model is a part you can change next month. The harness is what you actually live in.</p>
+      <p>A home harness has four jobs:</p>
+      <ul>
+        <li><strong>One front door.</strong> One app or page for everything, instead of one app for each brand.</li>
+        <li><strong>Ears and a voice.</strong> Speech in and speech out that run on your own machine.</li>
+        <li><strong>A memory you own.</strong> Notes and facts kept as files on your drive.</li>
+        <li><strong>Hands.</strong> A short list of small tools the assistant is allowed to use: lights, lists, cameras, the printer.</li>
+      </ul>
+      <p>None of this needs a new invention. The community has already built very good open projects for each job. The work is in fitting them together so that the person using it never has to think about the parts.</p>
+    </section>
+
+    <section class="card" id="map">
+      <h2>What replaces what</h2>
+      <p>These are the five plans our <a href="/tools/local-first-savings/">savings calculator</a> starts with. Together they come to $248.48 a month.</p>
+      <div class="tw"><table><thead><tr><th>Job</th><th>Paid plan, a month</th><th>Local, open replacement</th><th>Machine it needs</th><th>The honest catch</th></tr></thead><tbody>
+        <tr><td>AI chat</td><td>$200</td><td>An open model served by llama.cpp, Ollama or vLLM, with a chat page such as Open WebUI</td><td>A 128 GB machine, by our rule of thumb</td><td>A local model is not the same model. Keep the plan until the local one does your real work</td></tr>
+        <tr><td>Cloud voice and text to speech</td><td>$22</td><td>Whisper or whisper.cpp to listen, a local voice such as Piper to speak</td><td>Any always-on computer</td><td>Fewer voices to pick from, and a cloned voice takes more care to get right</td></tr>
+        <tr><td>Camera recordings</td><td>$9.99</td><td>A local recorder such as Frigate, with cameras that can stream on your own network</td><td>Any always-on computer and a drive</td><td>Some cameras only work through their maker's cloud. Check before you buy</td></tr>
+        <tr><td>Smart home access</td><td>$6.50</td><td>Home Assistant running at home</td><td>Any always-on computer</td><td>Reaching it from outside your home becomes your job. The paid plan also funds the project</td></tr>
+        <tr><td>Cloud storage, 2 TB</td><td>$9.99</td><td>Your own drives with Syncthing, Nextcloud or Immich for photos</td><td>Any always-on computer and drives</td><td>There is no copy outside your home unless you make one</td></tr>
+      </tbody></table></div>
+      <p>Four of the five need no large model at all. A small, quiet computer that stays on can take over $48.48 of that $248.48. The AI plan is the other 80% of the bill, and it is the hardest one to replace honestly.</p>
+    </section>
+
+    <section class="card" id="voice">
+      <h2>Local voice: start with taking turns</h2>
+      <p>A voice assistant is a chain of four small steps. Each one has a good open project behind it.</p>
+      <ol>
+        <li><strong>A wake word,</strong> so nothing is sent anywhere until you say it. openWakeWord is a common choice.</li>
+        <li><strong>Speech to text.</strong> Whisper, or whisper.cpp on small machines.</li>
+        <li><strong>The model,</strong> which reads the text, decides what to do and calls a tool if it needs one.</li>
+        <li><strong>Text to speech.</strong> A local voice such as Piper.</li>
+      </ol>
+      <p>Home Assistant already ships this chain as its Assist voice feature, so you can try it before you build anything. Speech models are small. In our <a href="/guides/local-voice-audio-video-ai-hardware-guide/">voice and media hardware guide</a>, a voice model fit in under 8 GiB.</p>
+      <h3>What about a voice you can interrupt?</h3>
+      <p>Models that listen, watch and talk at the same time now exist as open downloads. We measured one, MiniCPM-o 5.5, on a DGX Spark. It worked, including tool calls in the middle of a conversation. In plain <code>transformers</code> it held 74.1 GiB of memory and took about 1.58 seconds to process each second of sound. In llama.cpp-omni, the 4-bit GGUF build peaked at 24.9 GiB and took 214.2 ms, which keeps up with real time. The numbers are in our <a href="/guides/minicpm-o-5-5-dgx-spark-full-duplex-voice-vision-guide/">measured MiniCPM-o 5.5 guide</a>.</p>
+      <p>So our advice today is plain: build the take-turns voice first. It runs on modest hardware and it is useful right away. Watch full duplex, and move to it when it keeps up on a machine you own.</p>
+    </section>
+
+    <section class="card" id="home">
+      <h2>A smart home that does not need a cloud hub</h2>
+      <p>Home Assistant is the center of most local smart homes, with a large community behind it. It runs on almost any always-on computer and talks to devices directly.</p>
+      <ul>
+        <li><strong>Buy devices that work locally.</strong> Matter, Zigbee and Thread devices are controlled inside your home. Zigbee and Thread need a small USB radio on the computer. Before buying, check that a device works without its maker's account.</li>
+        <li><strong>Local means it keeps working.</strong> Devices controlled inside your home still answer when your internet connection is down. Anything that depends on its maker's cloud does not.</li>
+        <li><strong>Give the assistant a short list, not the whole house.</strong> Lights, scenes and the thermostat are fine to hand over. Locks, doors and the garage should ask you first.</li>
+        <li><strong>Keep the wall switch working.</strong> Every automation should have a plain manual way to do the same thing.</li>
+      </ul>
+      <p>Paying for Home Assistant Cloud is a reasonable choice too. It handles access from outside your home for you, and it pays the people who build the project. Replacing it saves $6.50 a month and costs you some setup.</p>
+    </section>
+
+    <section class="card" id="memory">
+      <h2>Private memory you can read</h2>
+      <p>The memory of a cloud assistant lives on its maker's servers, and you see only what its app shows you. A local memory can be much simpler, and simple is the point.</p>
+      <ul>
+        <li><strong>Plain files.</strong> One fact or note in each file, with a date in it, in ordinary folders. You can open, fix or remove any of them with a text editor.</li>
+        <li><strong>A local search index.</strong> A small embedding model and a keyword index let the assistant find the right note by meaning or by exact words. Both run on a modest machine.</li>
+        <li><strong>Newest wins, old is kept.</strong> When a fact changes, write a new note that says what it replaces. Do not edit history away.</li>
+        <li><strong>The assistant proposes, you decide.</strong> Let it suggest what to remember. Keep the power to say no.</li>
+        <li><strong>Back it up.</strong> A memory with one copy is one drive failure from gone.</li>
+      </ul>
+      <p>Ours is exactly this: text files and a local search index. It is not clever. It has survived several changes of model, which a memory locked inside one vendor's app would not have.</p>
+    </section>
+
+    <section class="card" id="tools">
+      <h2>Your own everyday tools: small, boring and safe</h2>
+      <p>The useful part of a home assistant is rarely the chat. It is the short list of things it can do for you: add to the grocery list, read the calendar, tell you if the garage is open, start a print, check a camera.</p>
+      <p>The Model Context Protocol, MCP, is an open standard for this. Each tool is a small program with a name, a one-line description and typed inputs. Any model that speaks MCP can use it, so your tools outlive the model you start with.</p>
+      <h3>Rules we would not skip</h3>
+      <ul>
+        <li><strong>No open command line.</strong> A tool does one named thing. It never runs whatever text the model sends.</li>
+        <li><strong>Read-only first.</strong> Start with tools that only look. Add tools that change things one at a time.</li>
+        <li><strong>Ask before anything that spends money, unlocks a door or deletes a file.</strong></li>
+        <li><strong>Write down every call.</strong> A plain log of what was asked and what was done is how you find out what went wrong.</li>
+        <li><strong>Give it a tool for any fact that matters.</strong> In our measured voice run, the model answered a question about a specification from memory and got a different figure than the reference. With a lookup tool it asked the tool instead.</li>
+      </ul>
+      <p>Our <a href="https://github.com/sparkoslab/spark-recipes/tree/main/harness-ux" rel="noopener">harness recipes</a> and the <a href="https://github.com/sparkoslab/spark-recipes/tree/main/build-your-own-spark-os" rel="noopener">Build Your Own Spark OS</a> recipe are free and show how we lay this out.</p>
+    </section>
+
+    <section class="card" id="money">
+      <h2>The money, with the catch</h2>
+      <p>These figures come straight from the <a href="/tools/local-first-savings/">savings calculator</a> at its starting values: 2 busy hours a day and $0.16 per kWh. Change them there to match your home.</p>
+      <div class="tw"><table><thead><tr><th>Machine</th><th>Price</th><th>Plans it replaces</th><th>Power, a month</th><th>Pays for itself in</th><th>Kept after 1 year</th><th>Kept after 3 years</th></tr></thead><tbody>
+        <tr><td>A computer you already own</td><td>$0</td><td>$48.48 a month</td><td>$1.06</td><td>Right away</td><td>$569</td><td>$1,707</td></tr>
+        <tr><td>Mac mini M4, 16 GB</td><td>$599</td><td>$48.48 a month</td><td>$1.06</td><td>12.6 months</td><td>-$30</td><td>$1,108</td></tr>
+        <tr><td>1x DGX Spark, 128 GB</td><td>$6,950</td><td>$248.48 a month</td><td>$4.23</td><td>28.5 months</td><td>-$4,019</td><td>$1,843</td></tr>
+        <tr><td>2x DGX Spark, 256 GB</td><td>$13,900</td><td>$248.48 a month</td><td>$11.04</td><td>58.5 months</td><td>-$11,051</td><td>-$5,352</td></tr>
+      </tbody></table></div>
+      <ul>
+        <li><strong>The cheapest machine is the one you have.</strong> An old laptop or desktop that can stay on replaces the four small plans for the price of its power.</li>
+        <li><strong>A small new machine pays back in about a year.</strong> It does not replace the AI plan, and the calculator does not pretend it does.</li>
+        <li><strong>A big machine only pays if it truly replaces the AI plan.</strong> That depends on whether a local model does your work, which no calculator can tell you. Try it next to the paid plan first.</li>
+        <li><strong>More hardware is not more savings.</strong> Two Sparks replace the same plans as one and end three years behind.</li>
+      </ul>
+      <p>Left out of every figure: your setup time, drives, cameras, repairs, and a backup kept outside your home. Annual plans also cost less per month than the prices used here.</p>
+    </section>
+
+    <section class="card" id="start">
+      <h2>Where to start, in order</h2>
+      <ol>
+        <li><strong>Use a computer you already own.</strong> Anything that can stay on. Spend nothing yet.</li>
+        <li><strong>Move one job.</strong> The smart home is a good first one, because Home Assistant shows results in an afternoon.</li>
+        <li><strong>Add take-turns voice.</strong> Wake word, speech to text, a small model, text to speech.</li>
+        <li><strong>Start the memory.</strong> A folder of dated notes and a search index. Keep it boring.</li>
+        <li><strong>Add tools one at a time.</strong> Read-only first. Log every call.</li>
+        <li><strong>Move files and camera recordings</strong> once you have drives and a second copy somewhere else.</li>
+        <li><strong>Only then look at a bigger machine,</strong> and only if a local model has already shown it can do the work your AI plan does.</li>
+      </ol>
+      <p>Cancel a plan after its local replacement has run for a month without you noticing it. Not before.</p>
+    </section>
+
+    <section class="card" id="catches">
+      <h2>What you take on</h2>
+      <p>No monthly plan means nobody else is on call. That is the trade, and it is better to see it clearly.</p>
+      <ul>
+        <li><strong>You are the administrator.</strong> Updates, a full disk and a dead drive are yours to handle.</li>
+        <li><strong>Backups are not optional.</strong> Keep at least one copy of anything you cannot replace outside your home.</li>
+        <li><strong>Power cuts happen.</strong> Decide what should come back on by itself, and test it once.</li>
+        <li><strong>Access from outside takes care.</strong> Do it properly or not at all. Never leave a home service open to the whole internet.</li>
+        <li><strong>The people you live with are the real test.</strong> If the local version is not easier than the app it replaces, nobody at home will use it.</li>
+      </ul>
+      <h3>When the cloud is the better choice</h3>
+      <ul>
+        <li>You need the strongest model for your work, today.</li>
+        <li>You have no place for a machine that stays on.</li>
+        <li>You do not want to maintain anything, which is a fair thing to want.</li>
+      </ul>
+      <p>Mixing is fine. Many good setups keep one paid AI plan and run everything else at home.</p>
+    </section>
+
+    <section class="card" id="honest">
+      <h2>What is measured, published and opinion</h2>
+      <div class="tw"><table><thead><tr><th>Claim</th><th>Label</th><th>Where it comes from</th></tr></thead><tbody>
+        <tr><td>Full-duplex voice: 24.9 GiB of memory and 214.2 ms for each second of sound in llama.cpp-omni, 74.1 GiB and 1.58 seconds in transformers</td><td><span class="tag measured">Measured on 1&times; DGX Spark (2026-12-30)</span></td><td>Our own run, written up in the MiniCPM-o 5.5 guide</td></tr>
+        <tr><td>Subscription prices</td><td><span class="tag published">Published Spec</span></td><td>List prices read on December 30, 2026. Links are on the savings calculator</td></tr>
+        <tr><td>Machine prices and watts</td><td><span class="tag published">Published Spec</span></td><td>The sources in our power cost guide</td></tr>
+        <tr><td>Savings, payback and cash kept</td><td><span class="tag estimated">Estimated</span></td><td>The savings calculator's arithmetic at its starting values</td></tr>
+        <tr><td>A 128 GB machine to replace an AI plan</td><td><span class="tag estimated">Our rule of thumb</span></td><td>The class of machine we ran a 95B model on. Your work may need less or more</td></tr>
+        <tr><td>Which projects to use, and the order to build in</td><td><span class="tag none">Our practice</span></td><td>How we build. We have not benchmarked these projects against each other</td></tr>
+      </tbody></table></div>
+      <p>We name projects because they are well known and open, not because we tested every one against its rivals. Each has its own community that knows it far better than we do.</p>
+    </section>
+
+    <section class="card faq" id="faq">
+      <h2>Frequently asked</h2>
+      <dl>
+        <dt>What is a local AI harness?</dt>
+        <dd>It is the layer between you and the models and tools running on your own machine: one app, a voice, a memory kept as your own files, and a short list of tools the assistant may use. The model can be swapped. The harness stays.</dd>
+        <dt>Can a local setup really replace my AI subscription?</dt>
+        <dd>Sometimes. A local model is not the same model as the plan you cancel. Our rule of thumb is a 128 GB machine, and even then you should run the local model beside the paid plan on your real work before you cancel.</dd>
+        <dt>What hardware do I need to start?</dt>
+        <dd>A computer you already own that can stay on. The smart home, take-turns voice, camera recordings and file storage need no large model. Buy a bigger machine only after a local model has proved it can do your AI work.</dd>
+        <dt>How much does replacing cloud subscriptions save?</dt>
+        <dd>At our calculator's starting values, a computer you already own replaces $48.48 a month of plans and keeps $1,707 after three years. A new $599 Mac mini pays for itself in 12.6 months. A DGX Spark only pays if it truly replaces a $200 AI plan.</dd>
+        <dt>Does a local smart home work when the internet is down?</dt>
+        <dd>Devices that are controlled inside your home keep working. Anything that depends on its maker's cloud does not, so check that before you buy a device.</dd>
+        <dt>Is local voice as good as a cloud assistant?</dt>
+        <dd>Take-turns local voice is practical today on modest hardware. A voice you can interrupt is newer: the open model we measured worked on a DGX Spark but ran slower than real time in our setup.</dd>
+        <dt>Is Spark OS Lab affiliated with any company named here?</dt>
+        <dd>No. The goal is the calm of one ecosystem, built from open parts you own. We are independent of every company and project named here.</dd>
+      </dl>
+    </section>
+
+    <section class="card cta">
+      <div><h2>Want a head start on the local side?</h2><p>The MCP Server Kit gives a local model a memory and safe tools in plain Python. The Field Guide has what to run on one or two DGX Sparks. The Homelab Ops Kit puts your machines' health on one page.</p></div>
+      <div class="go"><a class="buy" data-checkout-slot="gumroad-product-4" data-price="$29" href="/kits/#mcp-kit">See the MCP Server Kit, $29</a><a class="demo" data-checkout-slot="gumroad-product-1" data-price="$19" href="/kits/#field-guide">See the DGX Spark Field Guide, $19</a><a class="demo" data-checkout-slot="gumroad-product-2" data-price="$15" href="/kits/#glass-ops">See the Homelab Ops Kit, $15</a><a class="demo" data-checkout-slot="gumroad-all6-bundle" data-price="$99" href="/kits/#all6-bundle">All 6 kits, $99</a></div>
+    </section>
+
+    <section class="card" id="sources">
+      <h2>Sources and the projects named here</h2>
+      <ul>
+        <li><strong>Smart home and voice:</strong> <a href="https://www.home-assistant.io/" rel="noopener">Home Assistant</a> and its <a href="https://www.home-assistant.io/voice_control/" rel="noopener">Assist voice feature</a>, <a href="https://github.com/dscripka/openWakeWord" rel="noopener">openWakeWord</a>, <a href="https://github.com/openai/whisper" rel="noopener">Whisper</a>, <a href="https://github.com/ggml-org/whisper.cpp" rel="noopener">whisper.cpp</a> and <a href="https://github.com/rhasspy/piper" rel="noopener">Piper</a>.</li>
+        <li><strong>Models and chat:</strong> <a href="https://github.com/ggml-org/llama.cpp" rel="noopener">llama.cpp</a>, <a href="https://ollama.com/" rel="noopener">Ollama</a>, <a href="https://github.com/vllm-project/vllm" rel="noopener">vLLM</a> and <a href="https://github.com/open-webui/open-webui" rel="noopener">Open WebUI</a>.</li>
+        <li><strong>Cameras and files:</strong> <a href="https://frigate.video/" rel="noopener">Frigate</a>, <a href="https://syncthing.net/" rel="noopener">Syncthing</a>, <a href="https://nextcloud.com/" rel="noopener">Nextcloud</a> and <a href="https://immich.app/" rel="noopener">Immich</a>.</li>
+        <li><strong>Tools:</strong> the <a href="https://modelcontextprotocol.io/" rel="noopener">Model Context Protocol</a>.</li>
+        <li><strong>Prices, watts and the arithmetic:</strong> the source lists on our <a href="/tools/local-first-savings/#sources">savings calculator</a> and in our <a href="/guides/home-ai-server-power-cost-guide/#sources">power cost guide</a>.</li>
+        <li><strong>The measured voice run:</strong> our <a href="/guides/minicpm-o-5-5-dgx-spark-full-duplex-voice-vision-guide/">MiniCPM-o 5.5 guide</a>.</li>
+      </ul>
+      <p class="note">Read on December 30, 2026. Independent of Apple, NVIDIA and every company and project named here. No affiliate links. Thank you to the people who build and maintain these projects.</p>
+    </section>
+
+    <div class="next">
+      <a class="card pick" href="/tools/local-first-savings/"><div><h2>Run your own numbers</h2><p>Tick the plans you would cancel, pick a machine, and see the cash kept after one and three years.</p><span>Open the savings calculator</span></div></a>
+      <a class="card pick" href="/guides/minicpm-o-5-5-dgx-spark-full-duplex-voice-vision-guide/"><div><h2>Next guide: live voice, measured</h2><p>What a live voice really took on one DGX Spark in two runtimes: memory, step times and the gotchas.</p><span>Read the measured MiniCPM-o guide</span></div></a>
+    </div>
+
+    <footer>
+      <span><strong>Spark OS</strong> Lab</span>
+      <a href="https://x.com/sparkoslab">@sparkoslab on X</a>
+    </footer>
+  </main>
+  <script src="/kits/kits-config.js"></script>
+  <script>
+    /* When a kit's checkout link is filled in kits-config.js, its button here goes straight to checkout. Until then it opens the kit's card. */
+    (function () {
+      var cfg = window.SPARK_KITS || {};
+      document.querySelectorAll("[data-checkout-slot]").forEach(function (a) {
+        var url = String(cfg[a.getAttribute("data-checkout-slot")] || "").trim();
+        if (!/^https:\/\/\S+$/.test(url)) return;          // empty or malformed: keep the link to the kit's card
+        a.href = url; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = a.textContent.replace(/^See the /, "Buy the ");
+      });
+    })();
+  </script>
+</body>
+</html>

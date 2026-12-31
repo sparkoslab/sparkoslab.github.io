@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Real-Time Voice &amp; Vision AI Hardware Calculator | Spark OS Lab</title>
+  <meta name="description" content="Free calculator: will a full-duplex voice and vision model like MiniCPM-o 5.5 fit your Mac or DGX Spark? Memory headroom, power cost and cloud payback." />
+<!-- seo -->
+<link rel="canonical" href="https://sparkoslab.github.io/tools/omni-voice-vision-calculator/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Spark OS Lab" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://sparkoslab.github.io/tools/omni-voice-vision-calculator/" />
+<meta property="og:title" content="Real-Time Voice &amp; Vision AI Hardware Calculator | Spark OS Lab" />
+<meta property="og:description" content="Free calculator: will a full-duplex voice and vision model like MiniCPM-o 5.5 fit your Mac or DGX Spark? Memory headroom, power cost and cloud payback." />
+<meta property="og:image" content="https://sparkoslab.github.io/tools/assets/omni-voice-vision-calculator.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="720" />
+<meta property="og:image:alt" content="The voice and vision calculator with memory headroom, a speed estimate, the power bill and cloud payback" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@sparkoslab" />
+<meta name="twitter:title" content="Real-Time Voice &amp; Vision AI Hardware Calculator | Spark OS Lab" />
+<meta name="twitter:description" content="Free calculator: will a full-duplex voice and vision model like MiniCPM-o 5.5 fit your Mac or DGX Spark? Memory headroom, power cost and cloud payback." />
+<meta name="twitter:image" content="https://sparkoslab.github.io/tools/assets/omni-voice-vision-calculator.jpg" />
+<meta name="twitter:image:alt" content="The voice and vision calculator with memory headroom, a speed estimate, the power bill and cloud payback" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://sparkoslab.github.io/#org",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/",
+   "logo": "https://sparkoslab.github.io/assets/orb.png",
+   "sameAs": [
+    "https://github.com/sparkoslab",
+    "https://x.com/sparkoslab",
+    "https://www.youtube.com/@SparkOSLab",
+    "https://www.instagram.com/sparkoslab/",
+    "https://www.tiktok.com/@sparkoslab",
+    "https://www.facebook.com/SparkOSLab"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://sparkoslab.github.io/#site",
+   "url": "https://sparkoslab.github.io/",
+   "name": "Spark OS Lab",
+   "inLanguage": "en-US",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "@id": "https://sparkoslab.github.io/tools/omni-voice-vision-calculator/#app",
+   "url": "https://sparkoslab.github.io/tools/omni-voice-vision-calculator/",
+   "name": "Real-Time Full-Duplex Voice and Vision Hardware Calculator",
+   "description": "Free calculator: will a full-duplex voice and vision model like MiniCPM-o 5.5 fit your Mac or DGX Spark? Memory headroom, power cost and cloud payback.",
+   "applicationCategory": "MultimediaApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Requires JavaScript.",
+   "inLanguage": "en-US",
+   "image": "https://sparkoslab.github.io/tools/assets/omni-voice-vision-calculator.jpg",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "isRelatedTo": {
+    "@id": "https://sparkoslab.github.io/kits/#field-guide"
+   }
+  }
+ ]
+}
+</script>
+<!-- /seo -->
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="/assets/orb.png" type="image/png" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --p3-r: 20px;
+      --p3-r2: 14px;
+      --p3-spring: cubic-bezier(.22, 1, .36, 1);
+      --p3-ice: #50d7ff;
+      --p3-opal: #edf6ff;
+      --p3-txt: #f3f6fb;
+      --p3-dim: rgba(214, 224, 240, .68);
+      --p3-faint: rgba(214, 224, 240, .48);
+      --so-ok: #7dffc0;
+      --so-bad: #ff6a5a;
+      --so-line: rgba(206, 220, 244, .1);
+      --so-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Figtree", system-ui, sans-serif;
+      --so-mono: "SF Mono", ui-monospace, Menlo, monospace;
+
+      /* Spark OS Clear Liquid Glass v5 (pure black canvas + whisper-clear frosted glass, zero purple) */
+      --p3-panel: linear-gradient(180deg, rgba(228, 246, 255, .062), transparent min(20%, 24px)), rgba(205, 238, 255, .028);
+      --p3-sub: linear-gradient(180deg, rgba(228, 246, 255, .11), transparent min(20%, 10px)), rgba(205, 238, 255, .045);
+      --p3-on: linear-gradient(180deg, rgba(228, 246, 255, .17), transparent min(20%, 14px)), rgba(40, 155, 255, .20);
+      --p3-edge: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14), 0 12px 28px rgba(0, 0, 0, .55);
+      --p3-edge-sub: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14);
+      --p3-lit: inset 0 0 0 1px rgba(150, 226, 255, .44), inset 0 1px .5px rgba(255, 255, 255, .68), inset 0 -1px .5px rgba(100, 215, 255, .40), 0 0 22px -6px rgba(80, 205, 255, .45);
+      --p3-pearl: radial-gradient(circle at 34% 26%, #fff, #f2f5fb 42%, #cdd5e4 78%, #b4bed2);
+      --p3-bar: linear-gradient(90deg, rgba(20, 120, 205, .62), #62c8ff 58%, #edf6ff);
+      --p3-track: rgba(206, 220, 244, .11);
+      --p3-tip: 0 0 6px rgba(237, 246, 255, .82), 0 0 16px rgba(98, 200, 255, .56);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #000000 !important;
+      color: var(--p3-txt);
+      font-family: var(--so-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    ::selection { background: rgba(80, 215, 255, .28); color: #fff; }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 20px 68px;
+    }
+
+    /* Top Status Capsule */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge);
+      margin-bottom: 22px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--p3-dim);
+      font-variant-numeric: tabular-nums;
+    }
+    .topbar-left strong { color: var(--p3-txt); font-weight: 600; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex: none;
+    }
+    .dot.ok { background: var(--so-ok); box-shadow: 0 0 9px var(--so-ok); }
+    .dot.ice { background: var(--p3-ice); box-shadow: 0 0 9px var(--p3-ice); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--p3-opal);
+      background: var(--p3-sub);
+      box-shadow: var(--p3-edge-sub);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      transition: box-shadow .22s ease, transform .28s var(--p3-spring), background .22s ease;
+    }
+    .pill.ok { color: var(--so-ok); }
+    .pill.ice { color: var(--p3-ice); }
+    a.pill:hover { box-shadow: var(--p3-lit); transform: translateY(-1px); }
+
+    footer {
+      margin-top: 16px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge-sub);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--p3-faint);
+    }
+    footer a { color: var(--p3-opal); }
+
+    
+    .topbar-left a { display: inline-flex; align-items: center; gap: 10px; }
+    .topbar-left img { width: 26px; height: 26px; border-radius: 50%; }
+    .pill[aria-current] { background: var(--p3-on); box-shadow: var(--p3-lit); color: #fff; }
+    .lead { padding: 22px 4px 20px; max-width: 780px; }
+    .lead h1 { font-size: clamp(28px, 4.6vw, 42px); line-height: 1.1; letter-spacing: -.03em; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .lead p { font-size: 16px; line-height: 1.55; color: var(--p3-dim); }
+    .card { border-radius: var(--p3-r); background: var(--p3-panel); box-shadow: var(--p3-edge); padding: 22px 24px; margin-bottom: 18px; min-width: 0; }
+    .card h2 { font-size: 18px; letter-spacing: -.01em; color: #fff; margin-bottom: 12px; }
+    .card p, .card li { font-size: 14.5px; line-height: 1.6; color: var(--p3-dim); }
+    .card p + p { margin-top: 10px; }
+    .card strong { color: var(--p3-txt); font-weight: 600; }
+    .card p a, .card li a, .card td a { color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px; }
+    .tool { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 18px; align-items: start; }
+    .form { display: grid; gap: 14px; }
+    .form label { display: grid; gap: 6px; font-size: 13px; font-weight: 500; color: var(--p3-dim); }
+    .form small { font-size: 12px; line-height: 1.4; color: var(--p3-dim); font-weight: 400; }
+    .form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
+    input, select { width: 100%; min-height: 46px; padding: 0 14px; border: 0; border-radius: var(--p3-r2); font: inherit; font-size: 16px; color: #fff; background: var(--p3-sub); box-shadow: var(--p3-edge-sub); font-variant-numeric: tabular-nums; }
+    select { appearance: none; -webkit-appearance: none; padding-right: 34px; background: var(--p3-sub), #0b1116; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2350d7ff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; text-overflow: ellipsis; }
+    option { background: #0b1116; color: #fff; }
+    input[type=range] { padding: 0; background: none; box-shadow: none; accent-color: #50d7ff; min-height: 34px; }
+    input:focus-visible, select:focus-visible, a:focus-visible, .tw:focus-visible { outline: 2px solid var(--p3-ice); outline-offset: 2px; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stats.size { grid-template-columns: 1fr 1.35fr 1.1fr; }
+    .stat { border-radius: var(--p3-r2); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); padding: 12px 14px; min-width: 0; }
+    .stat span { display: block; font-size: 12px; color: var(--p3-dim); }
+    .stat b { display: block; font-size: 21px; line-height: 1.25; font-weight: 650; letter-spacing: -.02em; color: #fff; font-variant-numeric: tabular-nums; margin: 3px 0 2px; overflow-wrap: anywhere; }
+    .msg { border-radius: var(--p3-r2); padding: 13px 16px; font-size: 14.5px; line-height: 1.5; color: var(--p3-txt); background: var(--p3-on); box-shadow: var(--p3-edge-sub); margin-bottom: 14px; }
+    .msg.good { box-shadow: inset 3px 0 0 var(--so-ok), var(--p3-edge-sub); }
+    .msg.warn { box-shadow: inset 3px 0 0 #ffd27a, var(--p3-edge-sub); }
+    .msg.bad { box-shadow: inset 3px 0 0 var(--so-bad), var(--p3-edge-sub); }
+    .tw { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+    th { text-align: left; font-weight: 500; color: var(--p3-dim); padding: 7px 14px 7px 0; vertical-align: bottom; }
+    td { padding: 9px 14px 9px 0; border-top: 1px solid var(--so-line); color: var(--p3-opal); vertical-align: top; }
+    tr.on td { color: #fff; font-weight: 600; background: rgba(80, 215, 255, .09); }
+    .yes { color: var(--so-ok); } .no { color: #ff8d80; } .tight { color: #ffd27a; }
+    .note { font-size: 12.5px !important; line-height: 1.5; color: var(--p3-dim); margin-top: 10px; }
+    .draw svg { display: block; width: 100%; height: auto; max-height: 460px; }
+    .bar { display: flex; height: 30px; border-radius: 999px; overflow: hidden; background: var(--p3-track); margin: 4px 0 10px; }
+    .bar i { display: block; height: 100%; min-width: 0; }
+    .bar .w { background: #62c8ff; } .bar .k { background: #edf6ff; } .bar .o { background: var(--so-bad); }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--p3-dim); margin-bottom: 14px; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; }
+    .cta { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: center; background: var(--p3-on); box-shadow: var(--p3-lit); }
+    .cta .go { display: grid; gap: 10px; }
+    .buy, .demo { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 46px; padding: 6px 18px; border-radius: 999px; font-size: 14.5px; font-weight: 600; }
+    .buy { color: #04121c; background: var(--p3-pearl); }
+    .demo { color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); }
+    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .pick { display: flex; flex-direction: column; padding: 0; overflow: hidden; margin: 0; transition: box-shadow .22s ease; }
+    .pick:hover { box-shadow: var(--p3-lit); }
+    .pick img { display: block; width: 100%; height: auto; }
+    .pick div { padding: 18px 20px 20px; }
+    .pick h2 { margin-bottom: 6px; }
+    .pick span { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--p3-ice); }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 860px) { .tool, .cta, .grid3 { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 760px) {
+      .card { padding: 18px 16px; }
+      .pick { padding: 0; }
+      .stats, .stats.size { grid-template-columns: 1fr 1fr; }
+      .stats.size .stat:nth-child(2) { grid-column: 1 / -1; order: -1; }
+      .topbar { border-radius: var(--p3-r); }
+      .topbar .pill, .topbar-left a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
+      footer { border-radius: var(--p3-r2); }
+      .matrix table { min-width: 860px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    .form fieldset { border: 0; display: grid; gap: 14px; min-width: 0; padding-bottom: 8px; }
+    .form [hidden], [hidden].card { display: none; }
+    .form details { border-top: 1px solid var(--so-line); padding-top: 4px; }
+    .form summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--p3-ice); list-style: none; }
+    .form summary::-webkit-details-marker { display: none; }
+    .form summary::after { content: "+"; margin-left: auto; font-size: 18px; } .form details[open] summary::after { content: "\2212"; }
+    .form summary:focus-visible, button:focus-visible { outline: 2px solid var(--p3-ice); outline-offset: 2px; }
+    .form small:empty { display: none; }
+    button.demo { width: 100%; border: 0; font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; }
+    .formula { display: block; font-family: var(--so-mono); font-size: 13.5px; line-height: 1.6; color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); border-radius: var(--p3-r2); padding: 13px 16px; margin: 10px 0; overflow-x: auto; white-space: pre; }
+    #all td { white-space: nowrap; }
+    .tag { display: inline-block; font-size: 11.5px; font-weight: 600; letter-spacing: .02em; padding: 2px 9px; border-radius: 999px; color: #04121c; background: #ffd27a; white-space: nowrap; }
+    .tag.pub, .tag.meas { background: #9be7b4; }
+    .card .tw + p:not(.note) { margin-top: 14px; }
+    td code, p code { font-family: var(--so-mono); font-size: .92em; color: var(--p3-opal); overflow-wrap: anywhere; }
+    .wide table { min-width: 680px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="topbar" aria-label="Main">
+      <div class="topbar-left"><a href="/"><img src="/assets/orb.png" alt="" width="26" height="26" /><strong>Spark OS Lab</strong></a></div>
+      <div class="topbar-right">
+        <a class="pill" href="/">Leaderboard</a>
+        <a class="pill" href="/tools/">Tools</a>
+        <a class="pill" href="/kits/">Kits</a>
+      </div>
+    </nav>
+
+    <header class="lead">
+      <h1>Real-Time Full-Duplex Voice &amp; Vision Hardware Calculator</h1>
+      <p>Can your own machine run an AI that listens, watches a camera and talks at the same time? Pick your hardware and how many hours a day you use it. You get the memory headroom, the power bill, what the same hours cost on a cloud voice service, and the month the hardware pays for itself. Two builds now carry our own measured runs on a DGX Spark, one of them in real time, and every other speed is marked as a spec estimate. Free, no sign-up, and it runs in this page.</p>
+    </header>
+    <div class="tool">
+      <form class="card form" id="f" autocomplete="off">
+        <label>Hardware <select id="hw"></select><small id="hwnote"></small></label>
+        <label>MiniCPM-o 5.5 build <select id="build"></select><small>Sizes are the whole download: the language model plus its voice and camera parts. GGUF builds run on Macs and NVIDIA. AWQ and BF16 are for NVIDIA servers.</small></label>
+        <div class="two"><label>Live hours a day <input id="hours" type="number" inputmode="decimal" min="0" max="24" step="any" /></label><label>Camera <select id="cam"><option value="on">On</option><option value="off">Off</option></select></label></div>
+        <label>Cloud service it replaces <select id="cloud"></select><small id="cloudnote"></small></label>
+        <div class="two"><label>Cloud price, $ a minute <input id="per" type="number" inputmode="decimal" min="0" step="any" /></label><label>Electricity, $ per kWh <input id="rate" type="number" inputmode="decimal" min="0" step="any" /></label></div>
+        <small>The machine is counted as on all day: under load for your live hours and idle for the rest.</small>
+        <details id="more">
+          <summary>Hardware details and working memory</summary>
+          <fieldset>
+            <div class="two"><label>Memory, GiB <input id="mem" type="number" inputmode="decimal" min="0" step="any" /></label><label>Left for the system, GiB <input id="keep" type="number" inputmode="decimal" min="0" step="any" /></label></div>
+            <div class="two"><label>Working memory, GB <input id="work" type="number" inputmode="decimal" min="0" step="any" /></label><label>Extra voice models, GB <input id="extra" type="number" inputmode="decimal" min="0" step="any" /></label></div>
+            <small>Working memory is our guess of 4 GB for the conversation so far and the camera frames. The model's own speech in and speech out are already in the file size. Add extra only if you also run a separate voice clone or transcriber.</small>
+            <div class="two"><label>Hardware price, $ <input id="price" type="number" inputmode="decimal" min="0" step="any" /></label><label>Memory bandwidth, GB/s <input id="bw" type="number" inputmode="decimal" min="0" step="any" /></label></div>
+            <div class="two"><label>Idle, watts <input id="idle" type="number" inputmode="decimal" min="0" step="any" /></label><label>Under load, watts <input id="load" type="number" inputmode="decimal" min="0" step="any" /></label></div>
+            <small>Already own the machine? Set the price to 0.</small>
+          </fieldset>
+        </details>
+        <button class="demo" type="button" id="copy">Copy link to this setup</button>
+        <label id="linkbox" hidden>Link to this setup <input id="link" type="text" readonly /></label>
+      </form>
+      <div>
+        <section class="card" aria-label="Result">
+          <h2>Will it fit, and what does it save?</h2>
+          <div id="out" aria-live="polite"></div>
+        </section>
+        <section class="card" aria-label="Every machine">
+          <h2>Every machine at your hours and prices</h2>
+          <div class="tw" id="all" tabindex="0" role="region" aria-label="Comparison of seven machines"></div>
+          <p class="note">Same build, hours, electricity rate and cloud price for all. On Macs the largest build is the largest GGUF. A speed is a spec estimate unless it says measured, which is the Q4_K_M and AWQ builds on a DGX Spark. Payback past 36 months is shown in yellow.</p>
+        </section>
+      </div>
+    </div>
+    <section class="card" id="measured">
+      <h2>Measured on 1&times; DGX Spark (2026-12-30)</h2>
+      <p>We ran MiniCPM-o 5.5 twice on the same DGX Spark on the same day (CUDA 13, <code>aarch64</code>). The AWQ build in plain <code>transformers</code> worked from end to end and ran behind real time. The GGUF Q4_K_M build in <code>llama.cpp-omni</code> kept up: all 18 one-second steps of the clip finished in under 1 second, speech and tool calls included, on about a third of the memory.</p>
+      <div class="tw wide"><table><thead><tr><th>Side by side</th><th>AWQ in transformers</th><th>GGUF Q4_K_M in llama.cpp-omni</th></tr></thead><tbody><tr><td>Download</td><td>26.7 GB</td><td>24.7 GB</td></tr><tr><td>From start to a loaded model</td><td>131 to 276 seconds</td><td>About 3 seconds, files already cached</td></tr><tr><td>Peak GPU memory in a full-duplex session</td><td>74.1 GiB</td><td>24.9 GiB</td></tr><tr><td>One listening step</td><td>1,575 ms typical</td><td>214.2 ms mean</td></tr><tr><td>A whole step while speaking</td><td>2,153 to 8,682 ms</td><td>310.1 to 724.1 ms</td></tr><tr><td>Reading the input in a listening step</td><td>1,178 to 1,239 ms</td><td>52.2 to 59.0 ms</td></tr><tr><td>Decode speed</td><td>15.8 to 16.0 tok/s</td><td>57.0 to 64.0 tok/s</td></tr><tr><td>Steps finished inside 1 second</td><td>None of 13</td><td>18 of 18</td></tr></tbody></table></div>
+      <p class="note">One session and one short clip for each run. Two things changed at once, the runtime and the file format, so this shows what each whole setup did, not which change did the most. We did not grade the answers or the voice in either run.</p>
+      <p><strong>Not measured yet:</strong> any Mac, the 3-bit and Q8_0 GGUF builds, vLLM-Omni, SGLang-Omni, the two optional speed kernels for <code>transformers</code>, a take-turns session through the llama.cpp-omni server, and a live microphone session with interruptions. Those rows stay marked as spec estimates until we run them. The full write-up is in the <a href="/guides/minicpm-o-5-5-dgx-spark-full-duplex-voice-vision-guide/">measured MiniCPM-o 5.5 guide</a>.</p>
+    </section>
+    <section class="card" id="measured-gguf">
+      <h2>Run 2: GGUF Q4_K_M in llama.cpp-omni, in real time</h2>
+      <p>The runtime is <a href="https://github.com/tc-mb/llama.cpp-omni" rel="noopener">tc-mb/llama.cpp-omni</a>, serving <code>MiniCPM-o-5_5-Q4_K_M.gguf</code> through <code>llama-omni-server</code> in full duplex with tool calling on. The clip was 8 seconds of a spoken question about a photo, then 10 quiet seconds, fed one second at a time.</p>
+      <div class="tw wide"><table><thead><tr><th>What we measured</th><th>Result</th><th>Notes</th></tr></thead><tbody><tr><td>Download</td><td>24.7 GB, 23.0 GiB on disk</td><td>The Q4_K_M language model plus its voice and camera parts, as published by OpenBMB</td></tr><tr><td>Runtime</td><td>llama.cpp-omni at commit <code>93d0246</code></td><td>Compiled on the Spark for CUDA 13 on <code>aarch64</code> in 2 minutes 20 seconds</td></tr><tr><td>From starting the server to a loaded model</td><td>About 3 seconds</td><td>With the files already in the system's file cache. A first read from disk takes longer, and we did not time one</td></tr><tr><td>Peak GPU memory in a full-duplex session</td><td>24.9 GiB</td><td>25,487 MiB, 49.2 GiB (66.4%) less than the AWQ run. The server process held 3.0 GiB more outside the GPU</td></tr><tr><td>Memory still available at that peak</td><td>82.28 GiB</td><td>Of the 121.7 GiB the system reports</td></tr><tr><td>One listening step: 1 second of sound and 1 camera frame</td><td>214.2 ms mean, 201.0 to 254.4</td><td>0.21 times real time, and 7.35 times faster than the AWQ run's 1,575 ms</td></tr><tr><td>A whole step while speaking</td><td>474.4 ms mean, 310.1 to 724.1</td><td>11 steps with 24 kHz speech out, three of them with a tool call. The AWQ run took 2,153 to 8,682 ms</td></tr><tr><td>Speaking steps once warm</td><td>310.1 to 377.0 ms</td><td>The last six steps. The first five speaking steps took 410.7 to 724.1 ms</td></tr><tr><td>All 18 steps</td><td>373.2 ms mean, 723.5 ms at the 95th percentile</td><td>18 of 18 finished in under 1,000 ms. The slowest took 724.1 ms</td></tr><tr><td>Reading the input in a step</td><td>52.2 to 59.0 ms while listening</td><td>52.2 to 75.4 ms across every step. The AWQ run took 1,178 to 1,239 ms</td></tr><tr><td>Camera and sound encoders, side by side</td><td>37.9 to 51.1 ms</td><td>After 85.0 and 54.0 ms on the first two steps</td></tr><tr><td>Making 1 second of 24 kHz speech</td><td>63.2 to 327.2 ms</td><td>The step that turns speech tokens into sound</td></tr><tr><td>Decode speed</td><td>57.0 to 64.0 tok/s</td><td>Two timed bursts of 10 and 28 tokens. The 28-token bursts of the 18-step pass ran at 60.9 to 67.7. The paper estimate for this build is 117 tok/s</td></tr><tr><td>Tool calls during live sound and video</td><td>Worked</td><td>3 calls, each in the same step as speech. The spoken answer then used the value the lookup returned</td></tr></tbody></table></div>
+      <p><strong>The one setting a DGX Spark needs.</strong> Without it the server stopped while loading the sound encoder, with <code>GGML_ASSERT(*cur_backend_id != -1)</code>. The Spark's GB10 chip shares one pool of memory between the CPU and the GPU, and this build's CUDA backend lists it as an integrated GPU. The sound encoder then set itself up on the CPU while its weights were already on the GPU. Setting <code>MTMD_BACKEND_DEVICE=CUDA0</code> puts the encoder on the GPU. No code change is needed.</p>
+      <span class="formula">MTMD_BACKEND_DEVICE=CUDA0 ./build/bin/llama-omni-server \
+  -m MiniCPM-o-5_5-Q4_K_M.gguf -ngl 99 -c 16384 -fa on</span>
+      <p>The build steps and the full launch command are in the <a href="/guides/minicpm-o-5-5-dgx-spark-full-duplex-voice-vision-guide/#fix">measured MiniCPM-o 5.5 guide</a>.</p>
+      <p><strong>How the calculator sizes this build.</strong> It still adds the 24.7 GB of files to 4 GB of working memory, which comes to 26.7 GiB. The run peaked at 24.9 GiB on the GPU with 3.0 GiB more in the server process, so the two are within 1.3 GiB of each other and we left the math alone.</p>
+      <p><strong>Read these with care.</strong> It is one clip in one session. The start time is with the files already in the system's file cache. The server accepted the voice reference clip we sent and then spoke in its own built-in voice. Each tool call arrived once, and we did not test what happens when you talk over the model.</p>
+    </section>
+    <section class="card" id="measured-awq">
+      <h2>Run 1: AWQ in transformers, behind real time</h2>
+      <p>The AWQ build, <code>openbmb/MiniCPM-o-5_5-AWQ</code>, in plain <code>transformers==5.27.1</code>. It worked from end to end: photo questions, tool calls, speech in, speech out and full duplex. In this setup it did not keep up with real time.</p>
+      <div class="tw wide"><table><thead><tr><th>What we measured</th><th>Result</th><th>Notes</th></tr></thead><tbody><tr><td>Download</td><td>26.7 GB, 24.9 GiB on disk</td><td>The AWQ 4-bit files, as published by OpenBMB</td></tr><tr><td>Memory after loading</td><td>70.2 GiB</td><td>transformers 5.27.1 held the weights at full BF16 size, 2.8 times the download</td></tr><tr><td>Peak memory in a full-duplex session</td><td>74.1 GiB</td><td>Memory the system had available fell from 109.15 to 33.65 GiB</td></tr><tr><td>Loading from disk</td><td>131 to 276 seconds</td><td>Two runs, speech decoder included</td></tr><tr><td>Turning on CUDA Graphs (<code>enable_accel</code>)</td><td>0.45 to 0.50 seconds</td><td>Language model and speech graphs captured</td></tr><tr><td>First token, question about a photo</td><td>2.3 to 2.8 seconds</td><td>A typed question with one photo</td></tr><tr><td>Decode speed, question about a photo</td><td>15.8 to 16.0 tok/s</td><td>Without the optional <code>causal-conv1d</code> and <code>flash-linear-attention</code> kernels. The paper estimate for this build is 102 tok/s</td></tr><tr><td>One listening step: 1 second of sound and 1 camera frame</td><td>1,575 ms typical, 1,560 to 1,620</td><td>1.58 times real time. Reading the input took 1,178 to 1,239 ms of it</td></tr><tr><td>Speaking part of a step, warmed up</td><td>699 to 730 ms</td><td>With CUDA Graphs on. The first three speaking steps took 4,155 to 5,562 ms</td></tr><tr><td>A whole step while speaking</td><td>2,153 to 8,682 ms</td><td>Warmed up: 2,153 to 2,525 ms. Mean of every step after the first: 3,552 ms</td></tr><tr><td>Spoken reply to a spoken question about a photo</td><td>10.56 seconds of speech in 10.33 seconds</td><td>24 kHz speech, turn by turn rather than full duplex</td></tr><tr><td>Tool calls during live sound and video</td><td>Worked</td><td>Three calls in one short conversation, two of them in the same steps as speech</td></tr></tbody></table></div>
+      <p><strong>The catch every Spark and Linux builder will hit.</strong> The AWQ download is 26.7 GB, but in <code>transformers</code> it held 70.2 GiB after loading and 74.1 GiB at its peak. That is the size of the full BF16 model. Plan memory by what loads, not by what downloads. The calculator above sizes the AWQ build at the measured figure.</p>
+      <p><strong>Why it ran behind real time.</strong> A live session feeds the model 1 second of sound and one camera frame at a time, so each step has to finish inside 1 second. Our listening steps took about 1,575 ms. The two optional speed kernels the maker lists, <code>causal-conv1d</code> and <code>flash-linear-attention</code>, were not installed, so part of the model ran on slower fallback code. Once warm, the speaking part of a step took 699 to 730 ms.</p>
+    </section>
+    <section class="card cta">
+      <div><h2>Running your own voice and vision stack?</h2><p>The Field Guide has what to run on one or two DGX Sparks, and 8 launch scripts. The Glass UI and Homelab Ops kit puts your machines' health on one page. The Benchmark Kit shows whether a local model finishes the job.</p></div>
+      <div class="go"><a class="buy" data-checkout-slot="gumroad-product-1" data-price="$19" href="/kits/#field-guide">See the DGX Spark Field Guide, $19</a><a class="demo" data-checkout-slot="gumroad-product-2" data-price="$15" href="/kits/#glass-ops">See the Homelab Ops Kit, $15</a><a class="demo" data-checkout-slot="gumroad-product-3" data-price="$25" href="/kits/#agent-eval">See the Agent Benchmark Kit, $25</a><a class="demo" data-checkout-slot="gumroad-all6-bundle" data-price="$99" href="/kits/#all6-bundle">All 6 kits, $99</a></div>
+    </section>
+    <section class="card">
+      <h2>How the numbers work</h2>
+      <span class="formula">usable memory = (memory - left for the system) GiB
+needed        = model files + working memory + extra voice models
+headroom      = usable memory - needed
+speed, paper  = memory bandwidth / (language model bytes x 3 / 35) x 77.5%
+cloud bill    = live hours x 60 x 365 / 12 x price per minute
+power bill    = (load watts x live hours + idle watts x other hours) / 1,000
+                x 365 / 12 x price per kWh
+payback       = hardware price / (cloud bill - power bill)</span>
+      <p><strong>What full duplex means.</strong> The model keeps listening and watching while it speaks, so you can talk over it. MiniCPM-o 5.5 is an open model built for this. Its maker describes it as 35 billion weights with about 3 billion active for each token.</p>
+      <p><strong>Most speeds here are spec estimates, not benchmarks.</strong> We have measured two builds on one DGX Spark, Q4_K_M in llama.cpp-omni and AWQ in transformers, and no Mac. The estimate divides published memory bandwidth by the bytes one token has to read, then takes 77.5% of that ceiling, the same rule as our <a href="/tools/llm-quant-speed-estimator/">speed estimator</a>. The AWQ run reached 15.8 to 16.0 tok/s where this rule says 102, about 16% of the paper figure, in a setup that fell back to slower code for part of the model. The Q4_K_M run reached 57.0 to 64.0 tok/s where the rule says 117, about 55%. So read an estimate as a ceiling, not a forecast. The maker's realtime server works in 1-second steps and lets the model speak up to 24 tokens in each, so a live session needs the estimate to clear 24 tokens a second with room left to read each second of sound and one camera frame. Each time we measure another build or machine, the measured figure replaces its estimate.</p>
+      <p id="small"><strong>Small machines.</strong> No build you can download today fits a 16 GB or 24 GB Mac by this math. The maker reports a much smaller footprint, 7.58 GiB, for its own on-device setup on an M4 iPad. We could not match that figure to a published file, so this page sizes the files anyone can download. For voice models that do fit a small machine, use the <a href="/tools/local-audio-video-hardware-calculator/">media hardware calculator</a>.</p>
+      <p><strong>Left out:</strong> resale value, sales tax, your setup time, cloud standby charges, and how good each service sounds. A cloud service is not the same model, so compare the work before the price.</p>
+      <p>Blank, negative or unreadable boxes go back to their starting value, so you always get an answer.</p>
+    </section>
+    <section class="card">
+      <h2>MiniCPM-o 5.5 builds</h2>
+      <div class="tw wide"><table><thead><tr><th>Build</th><th>Download</th><th>In memory</th><th>Runs with</th><th>DGX Spark</th><th>Mac mini M4</th></tr></thead><tbody><tr><td>GGUF mixed 3-bit</td><td>19.0 GB</td><td>17.7 GiB</td><td>llama.cpp-omni, Mac or NVIDIA</td><td>159 tok/s <span class="tag est">Spec estimate</span></td><td>70 tok/s <span class="tag est">Spec estimate</span></td></tr><tr><td>GGUF Q4_K_M</td><td>24.7 GB</td><td>24.9 GiB <span class="tag meas">Measured</span></td><td>llama.cpp-omni, Mac or NVIDIA</td><td>57.0 to 64.0 tok/s <span class="tag meas">Measured</span></td><td>51 tok/s <span class="tag est">Spec estimate</span></td></tr><tr><td>AWQ 4-bit</td><td>26.7 GB</td><td>70.2 GiB <span class="tag meas">Measured</span></td><td>transformers, vLLM-Omni or SGLang-Omni, NVIDIA</td><td>15.8 to 16.0 tok/s <span class="tag meas">Measured</span></td><td>NVIDIA build</td></tr><tr><td>GGUF Q8_0</td><td>40.4 GB</td><td>37.6 GiB</td><td>llama.cpp-omni, Mac or NVIDIA</td><td>67 tok/s <span class="tag est">Spec estimate</span></td><td>29 tok/s <span class="tag est">Spec estimate</span></td></tr><tr><td>BF16 full size</td><td>73.2 GB</td><td>68.2 GiB</td><td>transformers, vLLM-Omni or SGLang-Omni, NVIDIA</td><td>36 tok/s <span class="tag est">Spec estimate</span></td><td>NVIDIA build</td></tr></tbody></table></div>
+      <p class="note">File sizes read from the maker's Hugging Face pages on December 30, 2026. A GGUF download is the language model plus 3.5 GB of voice and camera parts. In memory is the download in GiB, except for the two builds we ran: what the AWQ build held after loading, and the GPU peak of the Q4_K_M build. Spec estimates are for the language model alone. A build still has to fit: see the calculator.</p>
+    </section>
+    <section class="card">
+      <h2>Starting numbers for each machine</h2>
+      <div class="tw wide"><table><thead><tr><th>Machine</th><th>Usable memory</th><th>Bandwidth</th><th>Idle</th><th>Load</th><th>Price</th><th>Price is</th></tr></thead><tbody><tr><td>Mac, 16 GB (Mac mini M4)</td><td>12.0 GiB</td><td>120 GB/s</td><td>4 W</td><td>65 W</td><td>$599</td><td><span class="tag pub">Published</span></td></tr><tr><td>Mac mini, 24 GB (M4 Pro)</td><td>18.0 GiB</td><td>273 GB/s</td><td>5 W</td><td>140 W</td><td>$1,399</td><td><span class="tag pub">Published</span></td></tr><tr><td>Mac, 32 GB (Mac mini M4)</td><td>24.0 GiB</td><td>120 GB/s</td><td>4 W</td><td>65 W</td><td>$999</td><td><span class="tag">Placeholder</span></td></tr><tr><td>Mac, 48 GB (Mac mini M4 Pro)</td><td>36.0 GiB</td><td>273 GB/s</td><td>5 W</td><td>140 W</td><td>$1,799</td><td><span class="tag">Placeholder</span></td></tr><tr><td>Mac, 64 GB (Mac mini M4 Pro)</td><td>48.0 GiB</td><td>273 GB/s</td><td>5 W</td><td>140 W</td><td>$1,999</td><td><span class="tag">Placeholder</span></td></tr><tr><td>1x DGX Spark, 128 GB</td><td>113.7 GiB</td><td>273 GB/s</td><td>25 W</td><td>160 W</td><td>$6,950</td><td><span class="tag pub">Published</span></td></tr><tr><td>2x DGX Spark, 256 GB</td><td>113.7 GiB each</td><td>273 GB/s</td><td>74 W</td><td>320 W</td><td>$13,900</td><td><span class="tag pub">Published</span></td></tr></tbody></table></div>
+      <p class="note">Every figure is a starting point you can change. Watts and published prices come from the sources in our <a href="/guides/home-ai-server-power-cost-guide/#sources">power cost guide</a>. Mac prices are 2024 launch prices and newer Macs have replaced them. Placeholder prices are ours to make the math run: type what you paid.</p>
+    </section>
+    <section class="card">
+      <h2>Cloud voice and vision prices</h2>
+      <div class="tw wide"><table><thead><tr><th>Service</th><th>Voice only</th><th>Voice and camera</th><th>1 hour a day</th><th>2 hours a day</th><th>4 hours a day</th></tr></thead><tbody><tr><td>OpenAI GPT-Live 1.2</td><td>$0.050 a minute</td><td>$0.070 a minute</td><td>$127.75 a month</td><td>$255.50 a month</td><td>$511.00 a month</td></tr><tr><td>Google Gemini Live Duplex 1</td><td>$0.090 a minute</td><td>$0.105 a minute</td><td>$191.63 a month</td><td>$383.25 a month</td><td>$766.50 a month</td></tr><tr><td>Google Gemini 4 Live, by the token</td><td>$0.023 a minute</td><td>$0.025 a minute</td><td>$45.63 a month</td><td>$91.25 a month</td><td>$182.50 a month</td></tr></tbody></table></div>
+      <p class="note">List prices read on December 30, 2026. Monthly columns are voice and camera, 30.4 days. Prices change often, so check the provider's page.</p>
+    </section>
+    <section class="card" id="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><strong>Measured numbers:</strong> our own two runs on one DGX Spark on December 30, 2026, written up in the <a href="/guides/minicpm-o-5-5-dgx-spark-full-duplex-voice-vision-guide/">measured MiniCPM-o 5.5 guide</a>.</li>
+        <li><strong>The real-time runtime:</strong> <a href="https://github.com/tc-mb/llama.cpp-omni" rel="noopener">tc-mb/llama.cpp-omni</a>, built on <a href="https://github.com/ggml-org/llama.cpp" rel="noopener">llama.cpp</a>.</li>
+        <li><strong>Model and file sizes:</strong> OpenBMB, <a href="https://huggingface.co/openbmb/MiniCPM-o-5_5" rel="noopener">MiniCPM-o 5.5</a>, its <a href="https://huggingface.co/openbmb/MiniCPM-o-5_5-gguf" rel="noopener">GGUF files</a> and its <a href="https://huggingface.co/openbmb/MiniCPM-o-5_5-AWQ" rel="noopener">AWQ files</a>.</li>
+        <li><strong>Cloud prices:</strong> <a href="https://platform.openai.com/docs/pricing" rel="noopener">OpenAI</a> and <a href="https://ai.google.dev/gemini-api/docs/pricing" rel="noopener">Google Gemini API</a>.</li>
+        <li><strong>Watts, hardware prices and electricity:</strong> the list in our <a href="/guides/home-ai-server-power-cost-guide/#sources">power cost guide</a>.</li>
+      </ul>
+      <p class="note">Read on December 30, 2026. Independent of NVIDIA, Apple, OpenBMB, OpenAI and Google. No affiliate links.</p>
+    </section>
+    <section class="card">
+      <h2>Guides that go with this calculator</h2>
+      <p>The <a href="/guides/minicpm-o-5-5-dgx-spark-full-duplex-voice-vision-guide/">measured MiniCPM-o 5.5 guide</a> has both runs: setup, memory, every step time, the one setting a Spark needs, and the gotchas. The <a href="/guides/local-first-ai-harness-guide/">local-first AI at home guide</a> shows where a live voice fits in one local setup that replaces paid cloud plans.</p>
+    </section>
+    <section class="card">
+      <h2>More calculators</h2>
+      <p>To add up every subscription a local setup can replace, use the <a href="/tools/local-first-savings/">home and agent savings calculator</a>. For the cost of leaving a machine on all day, use the <a href="/tools/ai-server-power-cost-calculator/">power cost calculator</a>. For chat models, the <a href="/tools/vram-calculator/">memory calculator</a> and the <a href="/tools/kv-cache-concurrent-users-calculator/">concurrent users calculator</a> size weights and context.</p>
+    </section>
+
+    <footer>
+      <span><strong>Spark OS</strong> Lab</span>
+      <a href="https://x.com/sparkoslab">@sparkoslab on X</a>
+    </footer>
+    <noscript><p class="msg warn">This calculator needs JavaScript. The tables on this page work without it.</p></noscript>
+  <script>
+/* Real-time full-duplex voice and vision on your own hardware: does the model fit, what does it cost to run, and when does it beat a cloud voice service?
+   Pure functions, no page access: the tests run this same code in Node.
+   File sizes are the maker's published files, read Dec 30, 2026. Two builds have our own measured runs on one DGX Spark (MEASURED and MEASURED_GGUF below).
+   Every other speed is a spec estimate that nobody here has measured. Every number can be changed on the page. */
+var OMNI = (function () {
+  var GIB = 1073741824, DAYS = 365 / 12;
+  /* Speech in, speech out and the camera encoder ship as separate files beside the GGUF language model. Bytes, from the maker's GGUF page:
+     vision 1,106,898,496 + audio 630,791,392 + speech 837,197,888 + projector 4,331,808 + the five voice decoder files 917,944,256 */
+  var PARTS = 3497163840;
+  /* Our own run, Dec 30, 2026: the AWQ build in plain transformers 5.27.1 on one DGX Spark (CUDA 13, aarch64), without the two optional speed kernels.
+     GiB are what the GPU held. Times in ms are for one 1-second step of sound plus one camera frame, unless marked as seconds. */
+  var MEASURED = {
+    date: "2026-12-30", hw: ["dgx1", "dgx2"], build: "awq",
+    loaded: 70.23, peak: 74.11,                 /* GiB after loading, and at the peak of a full-duplex session */
+    availBefore: 109.15, availPeak: 33.65,      /* GiB the system had available before loading, and at that peak */
+    load: [130.8, 276.2],                       /* seconds to load from disk, two runs */
+    accel: [0.45, 0.50],                        /* seconds for the maker's CUDA Graphs switch, enable_accel */
+    ttft: [2.3, 2.8], tps: [15.8, 16.0],        /* a typed question about one photo: seconds to the first token, then tokens a second */
+    listen: [1560, 1620], listenTypical: 1575, prefill: [1178, 1239],      /* a step where the model only listens, and the part of it spent reading the input */
+    spokenWarm: [699, 730], spokenFirst: [4155, 5562],                    /* the speaking part of a step: the last two speaking steps, and the first three */
+    speakStep: [2153, 8682], speakWarm: [2153, 2525], meanStep: 3552,      /* whole steps in which the model spoke, and the mean of every step after the first */
+    reply: { made: 10.56, took: 10.33 }         /* seconds of 24 kHz speech made, and seconds it took, for one spoken question about a photo */
+  };
+  /* Our second run, same day and same DGX Spark: the GGUF Q4_K_M build in llama.cpp-omni (github.com/tc-mb/llama.cpp-omni, commit 93d0246), built for CUDA 13 on aarch64.
+     One 18-step clip through llama-omni-server in full duplex with tool calling on: 8 seconds of a spoken question, then 10 quiet seconds.
+     Times in ms are for one 1-second step of sound plus one camera frame, unless marked. The model files were already in the system's file cache. */
+  var MEASURED_GGUF = {
+    date: "2026-12-30", hw: ["dgx1", "dgx2"], build: "q4", commit: "93d0246",
+    peak: 24.89, peakMiB: 25487, host: 3.03, availPeak: 82.28,      /* GiB on the GPU at the peak of the session (25,487 MiB), GiB the server process held outside the GPU, GiB the system still had available */
+    start: 3, compile: 140,                                           /* seconds from starting the server to a loaded model, and seconds the build took */
+    steps: 18, under: 18,                                             /* steps in the clip, and how many finished in under 1,000 ms */
+    listen: [201.0, 254.4], listenTypical: 214.2,                     /* the 7 steps where the model only listened, and their mean */
+    speak: [310.1, 724.1], speakMean: 474.4,                          /* the 11 steps where it spoke, three of them with a tool call, and their mean */
+    speakFirst: [410.7, 724.1], speakWarm: [310.1, 377.0],            /* the first five speaking steps, and the last six */
+    meanStep: 373.2, p95: 723.5, max: 724.1,                          /* all 18 steps */
+    prefill: [52.2, 75.4], prefillListen: [52.2, 59.0],               /* reading the input in a step: every step, and the listening steps, 81 tokens each */
+    encoders: [37.9, 51.1], encodersFirst: [85.0, 54.0],              /* camera and sound encoders side by side: steps 3 to 18, and the first two */
+    voice: [63.2, 327.2],                                             /* ms to turn tokens into 1.0 second of 24 kHz speech */
+    tps: [57.0, 64.0], tpsLong: [60.9, 67.7],                         /* tokens a second: two timed bursts in a first pass (10 and 28 tokens), and the four 28-token bursts of the 18-step pass */
+    speech: 8.40, toolCalls: 3                                        /* seconds of 24 kHz speech the clip produced, and tool calls sent */
+  };
+  var RUNS = [MEASURED, MEASURED_GGUF];
+  /* files = bytes on disk for everything a live session loads. llm = bytes of the language model alone, which sets the speed estimate.
+     loaded = bytes the build held in memory in our measured run, when that is not the file size: transformers unpacked the 4-bit AWQ files to full size.
+     gguf = runs with llama.cpp-omni (Macs and NVIDIA). The others are served with vLLM-Omni or SGLang-Omni on NVIDIA hardware. */
+  var BUILDS = [
+    { id: "q3", name: "GGUF mixed 3-bit, 19.0 GB", llm: 15504013792, files: 15504013792 + PARTS, gguf: true },
+    { id: "q4", name: "GGUF Q4_K_M, 24.7 GB", llm: 21166323776, files: 21166323776 + PARTS, gguf: true },
+    { id: "awq", name: "AWQ 4-bit, 26.7 GB", llm: 24106920068, files: 26740438079, loaded: MEASURED.loaded * GIB, gguf: false },
+    { id: "q8", name: "GGUF Q8_0, 40.4 GB", llm: 36902474176, files: 36902474176 + PARTS, gguf: true },
+    { id: "bf16", name: "BF16 full size, 73.2 GB", llm: 69375388256, files: 73247188525, gguf: false }
+  ];
+  /* The maker calls the model 35B-A3B: about 3 of every 35 billion weights are read for each token */
+  var ACTIVE = 3 / 35, SHARE = 0.775;        /* 77.5% of the bandwidth ceiling, the middle of the range in our speed estimator: an assumption, not a measurement */
+  var UNIT_TOKENS = 24;                      /* the maker's realtime server works in 1-second units and caps speech at 24 tokens a unit with tool calling on (20 without) */
+  /* mem = GiB the system reports. keep = GiB left free, our starting guess. bw = published memory bandwidth, GB/s. n = machines, one live session each.
+     priced = true when the price is a launch or list price we read; false = a placeholder to type over. */
+  var HARDWARE = [
+    { id: "mac16", name: "Mac, 16 GB (Mac mini M4)", mem: 16, keep: 4, bw: 120, n: 1, price: 599, priced: true, idle: 4, load: 65, mac: true,
+      note: "Apple's watts and its 2024 launch price. We leave a quarter of the memory to macOS." },
+    { id: "mac24", name: "Mac mini, 24 GB (M4 Pro)", mem: 24, keep: 6, bw: 273, n: 1, price: 1399, priced: true, idle: 5, load: 140, mac: true,
+      note: "Apple's watts and its 2024 launch price. We leave a quarter of the memory to macOS." },
+    { id: "mac32", name: "Mac, 32 GB (Mac mini M4)", mem: 32, keep: 8, bw: 120, n: 1, price: 999, priced: false, idle: 4, load: 65, mac: true,
+      note: "The price is a placeholder: type what you paid. Apple's watts. We leave a quarter of the memory to macOS." },
+    { id: "mac48", name: "Mac, 48 GB (Mac mini M4 Pro)", mem: 48, keep: 12, bw: 273, n: 1, price: 1799, priced: false, idle: 5, load: 140, mac: true,
+      note: "The price is a placeholder: type what you paid. Apple's watts. We leave a quarter of the memory to macOS." },
+    { id: "mac64", name: "Mac, 64 GB (Mac mini M4 Pro)", mem: 64, keep: 16, bw: 273, n: 1, price: 1999, priced: false, idle: 5, load: 140, mac: true,
+      note: "The price is a placeholder: type what you paid. Apple measured its watts on this 64 GB model. We leave a quarter of the memory to macOS." },
+    { id: "dgx1", name: "1x DGX Spark, 128 GB", mem: 121.7, keep: 8, bw: 273, n: 1, price: 6950, priced: true, idle: 25, load: 160, mac: false,
+      note: "The system reports 121.7 GiB of the 128 GB. Watts are a reviewer's readings at the wall." },
+    { id: "dgx2", name: "2x DGX Spark, 256 GB", mem: 121.7, keep: 8, bw: 273, n: 2, price: 13900, priced: true, idle: 74, load: 320, mac: false,
+      note: "Memory is for each Spark. The model sits on one, so the second is free for a second live session or your chat model." },
+    { id: "custom", name: "Custom hardware", mem: 48, keep: 8, bw: 273, n: 1, price: 3000, priced: false, idle: 30, load: 200, mac: false,
+      note: "Placeholders. Open Hardware details and type your own." }
+  ];
+  /* dollars a minute of live session, read Dec 30, 2026. voice = audio only, video = audio with the camera on */
+  var CLOUD = [
+    { id: "gptlive", name: "OpenAI GPT-Live 1.2", voice: 0.05, video: 0.07, note: "Billed by the second. Standby time is billed at $0.02 a minute and is not counted here." },
+    { id: "duplex", name: "Google Gemini Live Duplex 1", voice: 0.09, video: 0.105, note: "Billed by the second, camera at 1 frame a second. Standby is $0.02 a minute and is not counted here." },
+    { id: "gem4", name: "Google Gemini 4 Live, by the token", voice: 0.023, video: 0.025, note: "Google's own per-minute figures added up: $0.005 listening, $0.018 speaking, $0.002 camera. This is the most it costs, with the model speaking the whole time." },
+    { id: "custom", name: "Another service", voice: 0.06, video: 0.08, note: "Placeholders. Type your own price per minute." }
+  ];
+  var DEFAULTS = { hw: "dgx1", build: "q4", cloud: "gptlive", cam: "on", hours: 2, rate: 0.16, work: 4, extra: 0 };
+  var HWBOX = ["mem", "keep", "bw", "price", "idle", "load"], BOX = ["hours", "rate", "work", "extra"];
+  var BIG = 1e12, TINY = 1e-6;               /* only keep the arithmetic inside what a JavaScript number can hold */
+
+  function find(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
+  /* a blank, negative or unreadable box falls back to its starting value, so there is always an answer */
+  function num(v, back, zeroOk) {
+    if (v === null || v === undefined || String(v).trim() === "") return back;
+    v = Number(v);
+    return v !== v || v < 0 || (v === 0 && !zeroOk) ? back : v === 0 ? 0 : Math.max(TINY, Math.min(v, BIG));
+  }
+  function id(v) { return v && v.id ? v.id : v; }             /* a pick may arrive as its id or as the preset itself */
+  function inputs(o) {
+    var h = find(HARDWARE, id(o.hw)) || find(HARDWARE, DEFAULTS.hw), c = find(CLOUD, id(o.cloud)) || find(CLOUD, DEFAULTS.cloud), cam = o.cam === "off" ? "off" : "on";
+    var x = { hw: h, build: find(BUILDS, id(o.build)) || find(BUILDS, DEFAULTS.build), cloud: c, cam: cam };
+    HWBOX.forEach(function (k) { x[k] = num(o[k], h[k], k !== "mem" && k !== "bw"); });
+    BOX.forEach(function (k) { x[k] = num(o[k], DEFAULTS[k], true); });
+    x.hours = Math.min(24, x.hours);         /* a day has 24 hours */
+    x.keep = Math.min(x.keep, x.mem);
+    x.per = num(o.per, cam === "on" ? c.video : c.voice, true);      /* dollars a minute */
+    return x;
+  }
+  function fit(x, b) {
+    var usable = (x.mem - x.keep) * GIB, need = (b.loaded || b.files) + (x.work + x.extra) * 1e9, left = usable - need;
+    return { usable: usable, need: need, left: left, state: left < 0 ? "no" : left < usable * 0.1 ? "tight" : "yes" };
+  }
+  /* tokens a second on paper: bandwidth divided by the bytes one token has to read, times the share we plan around */
+  function speed(x, b) { return x.bw * 1e9 / (b.llm * ACTIVE) * SHARE; }
+  /* our measured run for this machine and build, when it is a pair we ran */
+  function ran(x) { for (var i = 0; i < RUNS.length; i++) if (x.build.id === RUNS[i].build && RUNS[i].hw.indexOf(x.hw.id) >= 0) return RUNS[i]; return null; }
+  function plan(o) {
+    var x = inputs(o), f = fit(x, x.build), best = null;
+    BUILDS.forEach(function (b) { if (fit(x, b).state !== "no" && (!x.hw.mac || b.gguf)) best = b; });      /* the largest build that fits and can run there */
+    var kwh = (x.load * x.hours + x.idle * (24 - x.hours)) / 1000 * DAYS, power = kwh * x.rate;
+    var minutes = x.hours * 60 * DAYS, cloud = minutes * x.per, net = cloud - power;
+    var months = f.state === "no" ? null : net > 0 ? x.price / net : x.price === 0 && net === 0 ? 0 : null;
+    var tps = speed(x, x.build), real = ran(x);
+    return { x: x, usable: f.usable, need: f.need, left: f.left, state: f.state, best: best, wrong: x.hw.mac && !x.build.gguf,
+             files: x.build.files, held: x.build.loaded || x.build.files, other: (x.work + x.extra) * 1e9, tps: tps, ratio: tps / UNIT_TOKENS, real: real, sessions: f.state === "no" ? 0 : x.hw.n,
+             kwh: kwh, power: power, minutes: minutes, cloud: cloud, net: net, months: months, year: net * 12, pay: months === null ? "never" : months > 36 ? "late" : "yes" };
+  }
+  /* every preset with its own memory, watts and price, at the build, hours, rate and cloud price typed in */
+  function table(o) {
+    return HARDWARE.filter(function (h) { return h.id !== "custom"; }).map(function (h) {
+      var c = { hw: h.id, build: o.build, cloud: o.cloud, cam: o.cam, per: o.per }; BOX.forEach(function (k) { c[k] = o[k]; }); return plan(c);
+    });
+  }
+  function edited(x) { return x.hw.id === "custom" || HWBOX.some(function (k) { return x[k] !== x.hw[k]; }); }
+  /* shareable link: the picks, plus any box that was changed from its starting value */
+  function encode(o) {
+    var x = inputs(o), out = ["hw=" + x.hw.id, "build=" + x.build.id, "cloud=" + x.cloud.id];
+    if (x.cam === "off") out.push("cam=off");
+    HWBOX.forEach(function (k) { if (x[k] !== x.hw[k]) out.push(k + "=" + x[k]); });
+    BOX.forEach(function (k) { if (x[k] !== DEFAULTS[k]) out.push(k + "=" + x[k]); });
+    if (x.per !== (x.cam === "on" ? x.cloud.video : x.cloud.voice)) out.push("per=" + x.per);
+    return out.join("&");
+  }
+  function decode(s) {
+    var o = {}, ok = ["hw", "build", "cloud", "cam", "per"].concat(HWBOX, BOX);
+    String(s || "").replace(/^[#?]/, "").split("&").forEach(function (p) {
+      var i = p.indexOf("="), k = p.slice(0, i);
+      if (i > 0 && ok.indexOf(k) >= 0) o[k] = p.slice(i + 1);
+    });
+    return inputs(o);
+  }
+  return { GIB: GIB, DAYS: DAYS, PARTS: PARTS, MEASURED: MEASURED, MEASURED_GGUF: MEASURED_GGUF, BUILDS: BUILDS, ACTIVE: ACTIVE, SHARE: SHARE, UNIT_TOKENS: UNIT_TOKENS, HARDWARE: HARDWARE, CLOUD: CLOUD, DEFAULTS: DEFAULTS, HWBOX: HWBOX, BOX: BOX,
+           find: find, inputs: inputs, fit: fit, speed: speed, plan: plan, table: table, edited: edited, encode: encode, decode: decode };
+})();
+if (typeof module !== "undefined") module.exports = OMNI;
+  </script>
+  <script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function big(v, d) { return v >= 1e9 ? v.toExponential(1) : v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  function usd(v, d) { return "$" + big(v, d === undefined ? (v < 1000 ? 2 : 0) : d); }
+  function gb(bytes) { return big(bytes / 1e9, 1) + " GB"; }
+  function gib(bytes) { return big(Math.abs(bytes) / OMNI.GIB, 1) + " GiB"; }
+  function time(m) { return m === null ? "Never" : m === 0 ? "Right away" : m < 1 ? "Under 1 month" : m < 100 ? m.toFixed(1) + " months" : m < 1200 ? (m / 12).toFixed(0) + " years" : "100+ years"; }
+  function span(a) { return a[0].toFixed(1) + " to " + a[1].toFixed(1); }
+  var RUN = OMNI.MEASURED, LIVE = OMNI.MEASURED_GGUF, LABEL = "Measured on 1\u00d7 DGX Spark (" + RUN.date + ")";
+  function stat(label, value, small) { return '<div class="stat"><span>' + label + "</span><b>" + value + "</b><span>" + small + "</span></div>"; }
+  var KEYS = OMNI.HWBOX.concat(OMNI.BOX), FIT = { yes: "yes", tight: "tight", no: "no" }, PAY = { yes: "yes", late: "tight", never: "no" };
+  OMNI.HARDWARE.forEach(function (h) { $("hw").add(new Option(h.name, h.id)); });
+  OMNI.BUILDS.forEach(function (b) { $("build").add(new Option(b.name, b.id)); });
+  OMNI.CLOUD.forEach(function (c) { $("cloud").add(new Option(c.name, c.id)); });
+
+  function put(x) { $("hw").value = x.hw.id; $("build").value = x.build.id; $("cloud").value = x.cloud.id; $("cam").value = x.cam; $("per").value = x.per; KEYS.forEach(function (k) { $(k).value = x[k]; }); }      /* a full setup onto the form */
+  function read() { var o = { hw: $("hw").value, build: $("build").value, cloud: $("cloud").value, cam: $("cam").value, per: $("per").value }; KEYS.forEach(function (k) { o[k] = $(k).value; }); return o; }
+  function price() { var c = OMNI.find(OMNI.CLOUD, $("cloud").value); $("per").value = $("cam").value === "on" ? c.video : c.voice; }
+
+  function verdict(p) {
+    var x = p.x, s;
+    if (p.state === "no") {
+      s = "<strong>It does not fit.</strong> This build needs " + gib(p.need) + " and this machine has " + gib(p.usable) + " to give. ";
+      return ["bad", s + (p.wrong ? "This build is made for NVIDIA servers, so on a Mac pick a GGUF build. " : "") + (p.best ? "The largest build that fits here is " + p.best.name.split(",")[0] + "." : "None of the builds you can download today fits here. See the note on small machines below.")];
+    }
+    s = p.state === "tight" ? "<strong>It fits, with little room.</strong> " : "<strong>It fits.</strong> ";
+    s += gib(p.left) + " stay free after the model, its voice and camera parts, and working memory. ";
+    if (p.held !== p.files) s += "This build is sized at the " + gib(p.held) + " it held in our measured run, not at its " + gb(p.files) + " download. ";
+    if (p.real === LIVE) s += "In our measured run it peaked at " + LIVE.peak.toFixed(1) + " GiB on the GPU, with " + LIVE.host.toFixed(1) + " GiB more in the server process. ";
+    if (p.wrong) return ["warn", s + "This build is made for NVIDIA servers. On a Mac, pick a GGUF build."];
+    return [p.state === "tight" ? "warn" : "good", s + (p.sessions > 1 ? "Each Spark can hold its own live session." : "")];
+  }
+  function payback(p) {
+    var x = p.x;
+    if (p.state === "no") return "No payback to show, because the model does not fit.";
+    if (p.pay === "never") return x.per === 0 || x.hours === 0 ? "There is no cloud bill to replace at these settings." : "Power costs more than the cloud bill at these settings, so it never pays back.";
+    if (p.months === 0) return "It pays right away: there is nothing to earn back.";
+    return "Against " + usd(p.cloud, 2) + " a month of cloud minutes, the hardware pays for itself in " + time(p.months).toLowerCase() + (p.pay === "late" ? ", which is longer than three years." : ".");
+  }
+  function row(p, name, on) {
+    return "<tr" + (on ? ' class="on"' : "") + "><td>" + name + "</td><td>" + gib(p.usable) + '</td><td class="' + FIT[p.state] + '">' + (p.state === "no" ? "No, short " + gib(p.left) : (p.state === "tight" ? "Tight, " : "Yes, ") + gib(p.left) + " free") + "</td><td>" +
+      (p.best ? p.best.name.split(",")[0] : "None") + "</td><td>" + (p.real ? big(p.real.tps[1], 0) + " measured" : big(p.tps, 0) + " estimate") + "</td><td>" + usd(p.power, 2) + '</td><td class="' + (p.state === "no" ? "no" : PAY[p.pay]) + '">' + (p.state === "no" ? "n/a" : time(p.months)) + "</td></tr>";
+  }
+
+  function run() {
+    var o = read(), p = OMNI.plan(o), x = p.x, v = verdict(p), own = OMNI.edited(x), total = Math.max(p.usable, p.need) || 1;
+    function part(k) { return (100 * k / total).toFixed(3) + "%"; }
+    $("hwnote").textContent = x.hw.note; $("cloudnote").textContent = x.cloud.note;
+    $("out").innerHTML = '<div class="msg ' + v[0] + '">' + v[1] + '</div><div class="stats">' +
+      stat("Memory needed", gib(p.need), (p.held !== p.files ? gib(p.held) + " in memory, measured, + " : gb(p.files) + " of files + ") + gb(p.other) + " working") +
+      stat(p.left < 0 ? "Short by" : "Headroom", gib(p.left), "of " + gib(p.usable) + " usable") +
+      (p.real ? stat("Speed, measured", span(p.real.tps) + " tok/s", "our run, and " + big(p.real.listenTypical, 0) + " ms for each 1-second listening step")
+              : stat("Speed, spec estimate", big(p.tps, 0) + " tok/s", "not measured, " + big(p.ratio, 1) + "x the 24 a second it may speak")) +
+      stat("Cloud bill replaced", usd(p.cloud, 2), "a month, " + big(p.minutes, 0) + " minutes at " + usd(x.per, 3)) +
+      stat("Electricity", usd(p.power, 2), "a month, on all day, " + big(p.kwh, 1) + " kWh") +
+      stat("Payback", p.state === "no" ? "n/a" : time(p.months), p.state === "no" ? "does not fit" : "on " + usd(x.price, 0) + " of hardware") + "</div>" +
+      '<div class="bar" role="img" aria-label="Model in memory ' + gib(p.held) + ", working memory " + gib(p.other) + ", " + (p.left < 0 ? "short by " : "free ") + gib(p.left) + '"><i class="w" style="width:' + part(p.held) + '"></i><i class="k" style="width:' + part(p.other) + '"></i>' +
+      (p.left < 0 ? '<i class="o" style="width:' + part(-p.left) + '"></i>' : "") + "</div>" +
+      '<div class="legend"><span><i style="background:#62c8ff"></i>Model in memory ' + gib(p.held) + '</span><span><i style="background:#edf6ff"></i>Working memory ' + gib(p.other) + "</span>" +
+      (p.left < 0 ? '<span><i style="background:var(--so-bad)"></i>Over by ' + gib(p.left) + "</span>" : "<span>Free " + gib(p.left) + "</span>") + "</div>" +
+      "<p>" + payback(p) + '</p><p class="note">' + (p.real === LIVE
+        ? "<strong>" + LABEL + ".</strong> In llama.cpp-omni this build peaked at " + LIVE.peak.toFixed(1) + " GiB on the GPU. Each 1-second listening step took about " + big(LIVE.listenTypical, 0) + " ms, and all " + LIVE.steps + " steps of the clip finished in under 1 second with speech and tool calls, so this setup kept up with real time. "
+        : p.real
+        ? "<strong>" + LABEL + ".</strong> The model held " + RUN.loaded.toFixed(1) + " GiB after loading and " + RUN.peak.toFixed(1) + " GiB at its peak. A question about a photo ran at " + span(RUN.tps) + " tok/s. Each 1-second listening step took about " + big(RUN.listenTypical, 0) + " ms, so this setup ran behind real time. "
+        : "The speed is arithmetic from published memory bandwidth, and nobody here has measured it for this pair. In our two measured runs on a DGX Spark, the AWQ build reached " + RUN.tps[1].toFixed(0) + " tok/s where the same arithmetic says " + big(OMNI.speed(OMNI.find(OMNI.HARDWARE, "dgx1"), OMNI.find(OMNI.BUILDS, RUN.build)), 0) + ", and the Q4_K_M build reached " + LIVE.tps[1].toFixed(0) + " where it says " + big(OMNI.speed(OMNI.find(OMNI.HARDWARE, "dgx1"), OMNI.find(OMNI.BUILDS, LIVE.build)), 0) + ", so read every estimate as a ceiling. ") +
+      '<a href="#measured">See the measured run</a>.</p>';
+    $("all").innerHTML = "<table><thead><tr><th>Machine</th><th>Usable memory</th><th>This build fits?</th><th>Largest build that fits</th><th>Speed, tok/s</th><th>Power, a month</th><th>Payback</th></tr></thead><tbody>" +
+      (own ? row(p, "Your numbers", true) : "") + OMNI.table(o).map(function (r) { return row(r, r.x.hw.name, !own && r.x.hw.id === x.hw.id); }).join("") + "</tbody></table>";
+  }
+  function link() { return location.href.split("#")[0] + "#" + OMNI.encode(read()); }
+  $("hw").addEventListener("input", function () { var h = OMNI.find(OMNI.HARDWARE, $("hw").value); OMNI.HWBOX.forEach(function (k) { $(k).value = h[k]; }); if (h.id === "custom") $("more").open = true; });
+  $("cloud").addEventListener("input", price); $("cam").addEventListener("input", price);
+  $("f").addEventListener("input", function () { run(); $("linkbox").hidden = true; $("copy").textContent = "Copy link to this setup"; try { history.replaceState(null, "", "#" + OMNI.encode(read())); } catch (e) { /* opened as a local file */ } });
+  $("f").addEventListener("submit", function (e) { e.preventDefault(); });
+  $("copy").addEventListener("click", function () {
+    function show() { $("linkbox").hidden = false; $("link").value = link(); $("link").focus(); $("link").select(); }
+    if (!navigator.clipboard) return show();
+    navigator.clipboard.writeText(link()).then(function () { $("copy").textContent = "Link copied"; }, show);
+  });
+  function load() { put(OMNI.decode(location.hash)); run(); }
+  window.addEventListener("hashchange", load);
+  load();
+})();
+  </script>
+  </main>
+  <script src="/kits/kits-config.js"></script>
+  <script>
+    /* When a kit's checkout link is filled in kits-config.js, its button here goes straight to checkout. Until then it opens the kit's card. */
+    (function () {
+      var cfg = window.SPARK_KITS || {};
+      document.querySelectorAll("[data-checkout-slot]").forEach(function (a) {
+        var url = String(cfg[a.getAttribute("data-checkout-slot")] || "").trim();
+        if (!/^https:\/\/\S+$/.test(url)) return;          // empty or malformed: keep the link to the kit's card
+        a.href = url; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = a.textContent.replace(/^See the /, "Buy the ");
+      });
+    })();
+  </script>
+</body>
+</html>

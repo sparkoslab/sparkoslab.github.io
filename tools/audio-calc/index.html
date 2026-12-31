@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Audiobook Length, File Size &amp; Loudness Specs Calculator | Spark OS Lab</title>
+  <meta name="description" content="Free audiobook planner: finished hours from a word count, MP3 and M4B file size, chapter length, and loudness, cover and AI voice rules for 6 stores." />
+<!-- seo -->
+<link rel="canonical" href="https://sparkoslab.github.io/tools/audio-calc/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Spark OS Lab" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://sparkoslab.github.io/tools/audio-calc/" />
+<meta property="og:title" content="Audiobook Length, File Size &amp; Loudness Specs Calculator | Spark OS Lab" />
+<meta property="og:description" content="Free audiobook planner: finished hours from a word count, MP3 and M4B file size, chapter length, and loudness, cover and AI voice rules for 6 stores." />
+<meta property="og:image" content="https://sparkoslab.github.io/tools/assets/audio-calc.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="720" />
+<meta property="og:image:alt" content="The audiobook planner with finished length and file sizes" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@sparkoslab" />
+<meta name="twitter:title" content="Audiobook Length, File Size &amp; Loudness Specs Calculator | Spark OS Lab" />
+<meta name="twitter:description" content="Free audiobook planner: finished hours from a word count, MP3 and M4B file size, chapter length, and loudness, cover and AI voice rules for 6 stores." />
+<meta name="twitter:image" content="https://sparkoslab.github.io/tools/assets/audio-calc.jpg" />
+<meta name="twitter:image:alt" content="The audiobook planner with finished length and file sizes" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://sparkoslab.github.io/#org",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/",
+   "logo": "https://sparkoslab.github.io/assets/orb.png",
+   "sameAs": [
+    "https://github.com/sparkoslab",
+    "https://x.com/sparkoslab",
+    "https://www.youtube.com/@SparkOSLab",
+    "https://www.instagram.com/sparkoslab/",
+    "https://www.tiktok.com/@sparkoslab",
+    "https://www.facebook.com/SparkOSLab"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://sparkoslab.github.io/#site",
+   "url": "https://sparkoslab.github.io/",
+   "name": "Spark OS Lab",
+   "inLanguage": "en-US",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "@id": "https://sparkoslab.github.io/tools/audio-calc/#app",
+   "url": "https://sparkoslab.github.io/tools/audio-calc/",
+   "name": "Audiobook Length, File Size and Store Specs Calculator",
+   "description": "Free audiobook planner: finished hours from a word count, MP3 and M4B file size, chapter length, and loudness, cover and AI voice rules for 6 stores.",
+   "applicationCategory": "MultimediaApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Requires JavaScript.",
+   "inLanguage": "en-US",
+   "image": "https://sparkoslab.github.io/tools/assets/audio-calc.jpg",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "isRelatedTo": {
+    "@id": "https://sparkoslab.github.io/kits/#audio-studio-kit"
+   }
+  }
+ ]
+}
+</script>
+<!-- /seo -->
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="/assets/orb.png" type="image/png" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --p3-r: 20px;
+      --p3-r2: 14px;
+      --p3-spring: cubic-bezier(.22, 1, .36, 1);
+      --p3-ice: #50d7ff;
+      --p3-opal: #edf6ff;
+      --p3-txt: #f3f6fb;
+      --p3-dim: rgba(214, 224, 240, .68);
+      --p3-faint: rgba(214, 224, 240, .48);
+      --so-ok: #7dffc0;
+      --so-bad: #ff6a5a;
+      --so-line: rgba(206, 220, 244, .1);
+      --so-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Figtree", system-ui, sans-serif;
+      --so-mono: "SF Mono", ui-monospace, Menlo, monospace;
+
+      /* Spark OS Clear Liquid Glass v5 (pure black canvas + whisper-clear frosted glass, zero purple) */
+      --p3-panel: linear-gradient(180deg, rgba(228, 246, 255, .062), transparent min(20%, 24px)), rgba(205, 238, 255, .028);
+      --p3-sub: linear-gradient(180deg, rgba(228, 246, 255, .11), transparent min(20%, 10px)), rgba(205, 238, 255, .045);
+      --p3-on: linear-gradient(180deg, rgba(228, 246, 255, .17), transparent min(20%, 14px)), rgba(40, 155, 255, .20);
+      --p3-edge: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14), 0 12px 28px rgba(0, 0, 0, .55);
+      --p3-edge-sub: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14);
+      --p3-lit: inset 0 0 0 1px rgba(150, 226, 255, .44), inset 0 1px .5px rgba(255, 255, 255, .68), inset 0 -1px .5px rgba(100, 215, 255, .40), 0 0 22px -6px rgba(80, 205, 255, .45);
+      --p3-pearl: radial-gradient(circle at 34% 26%, #fff, #f2f5fb 42%, #cdd5e4 78%, #b4bed2);
+      --p3-bar: linear-gradient(90deg, rgba(20, 120, 205, .62), #62c8ff 58%, #edf6ff);
+      --p3-track: rgba(206, 220, 244, .11);
+      --p3-tip: 0 0 6px rgba(237, 246, 255, .82), 0 0 16px rgba(98, 200, 255, .56);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #000000 !important;
+      color: var(--p3-txt);
+      font-family: var(--so-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    ::selection { background: rgba(80, 215, 255, .28); color: #fff; }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 20px 68px;
+    }
+
+    /* Top Status Capsule */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge);
+      margin-bottom: 22px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--p3-dim);
+      font-variant-numeric: tabular-nums;
+    }
+    .topbar-left strong { color: var(--p3-txt); font-weight: 600; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex: none;
+    }
+    .dot.ok { background: var(--so-ok); box-shadow: 0 0 9px var(--so-ok); }
+    .dot.ice { background: var(--p3-ice); box-shadow: 0 0 9px var(--p3-ice); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--p3-opal);
+      background: var(--p3-sub);
+      box-shadow: var(--p3-edge-sub);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      transition: box-shadow .22s ease, transform .28s var(--p3-spring), background .22s ease;
+    }
+    .pill.ok { color: var(--so-ok); }
+    .pill.ice { color: var(--p3-ice); }
+    a.pill:hover { box-shadow: var(--p3-lit); transform: translateY(-1px); }
+
+    footer {
+      margin-top: 16px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge-sub);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--p3-faint);
+    }
+    footer a { color: var(--p3-opal); }
+
+    
+    .topbar-left a { display: inline-flex; align-items: center; gap: 10px; }
+    .topbar-left img { width: 26px; height: 26px; border-radius: 50%; }
+    .pill[aria-current] { background: var(--p3-on); box-shadow: var(--p3-lit); color: #fff; }
+    .lead { padding: 22px 4px 20px; max-width: 780px; }
+    .lead h1 { font-size: clamp(28px, 4.6vw, 42px); line-height: 1.1; letter-spacing: -.03em; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .lead p { font-size: 16px; line-height: 1.55; color: var(--p3-dim); }
+    .card { border-radius: var(--p3-r); background: var(--p3-panel); box-shadow: var(--p3-edge); padding: 22px 24px; margin-bottom: 18px; min-width: 0; }
+    .card h2 { font-size: 18px; letter-spacing: -.01em; color: #fff; margin-bottom: 12px; }
+    .card p, .card li { font-size: 14.5px; line-height: 1.6; color: var(--p3-dim); }
+    .card p + p { margin-top: 10px; }
+    .card strong { color: var(--p3-txt); font-weight: 600; }
+    .card p a, .card li a, .card td a { color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px; }
+    .tool { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 18px; align-items: start; }
+    .form { display: grid; gap: 14px; }
+    .form label { display: grid; gap: 6px; font-size: 13px; font-weight: 500; color: var(--p3-dim); }
+    .form small { font-size: 12px; line-height: 1.4; color: var(--p3-dim); font-weight: 400; }
+    .form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
+    input, select { width: 100%; min-height: 46px; padding: 0 14px; border: 0; border-radius: var(--p3-r2); font: inherit; font-size: 16px; color: #fff; background: var(--p3-sub); box-shadow: var(--p3-edge-sub); font-variant-numeric: tabular-nums; }
+    select { appearance: none; -webkit-appearance: none; padding-right: 34px; background: var(--p3-sub), #0b1116; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2350d7ff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; text-overflow: ellipsis; }
+    option { background: #0b1116; color: #fff; }
+    input[type=range] { padding: 0; background: none; box-shadow: none; accent-color: #50d7ff; min-height: 34px; }
+    input:focus-visible, select:focus-visible, a:focus-visible, .tw:focus-visible { outline: 2px solid var(--p3-ice); outline-offset: 2px; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stats.size { grid-template-columns: 1fr 1.35fr 1.1fr; }
+    .stat { border-radius: var(--p3-r2); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); padding: 12px 14px; min-width: 0; }
+    .stat span { display: block; font-size: 12px; color: var(--p3-dim); }
+    .stat b { display: block; font-size: 21px; line-height: 1.25; font-weight: 650; letter-spacing: -.02em; color: #fff; font-variant-numeric: tabular-nums; margin: 3px 0 2px; overflow-wrap: anywhere; }
+    .msg { border-radius: var(--p3-r2); padding: 13px 16px; font-size: 14.5px; line-height: 1.5; color: var(--p3-txt); background: var(--p3-on); box-shadow: var(--p3-edge-sub); margin-bottom: 14px; }
+    .msg.good { box-shadow: inset 3px 0 0 var(--so-ok), var(--p3-edge-sub); }
+    .msg.warn { box-shadow: inset 3px 0 0 #ffd27a, var(--p3-edge-sub); }
+    .msg.bad { box-shadow: inset 3px 0 0 var(--so-bad), var(--p3-edge-sub); }
+    .tw { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+    th { text-align: left; font-weight: 500; color: var(--p3-dim); padding: 7px 14px 7px 0; vertical-align: bottom; }
+    td { padding: 9px 14px 9px 0; border-top: 1px solid var(--so-line); color: var(--p3-opal); vertical-align: top; }
+    tr.on td { color: #fff; font-weight: 600; background: rgba(80, 215, 255, .09); }
+    .yes { color: var(--so-ok); } .no { color: #ff8d80; } .tight { color: #ffd27a; }
+    .note { font-size: 12.5px !important; line-height: 1.5; color: var(--p3-dim); margin-top: 10px; }
+    .draw svg { display: block; width: 100%; height: auto; max-height: 460px; }
+    .bar { display: flex; height: 30px; border-radius: 999px; overflow: hidden; background: var(--p3-track); margin: 4px 0 10px; }
+    .bar i { display: block; height: 100%; min-width: 0; }
+    .bar .w { background: #62c8ff; } .bar .k { background: #edf6ff; } .bar .o { background: var(--so-bad); }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--p3-dim); margin-bottom: 14px; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; }
+    .cta { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: center; background: var(--p3-on); box-shadow: var(--p3-lit); }
+    .cta .go { display: grid; gap: 10px; }
+    .buy, .demo { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 46px; padding: 6px 18px; border-radius: 999px; font-size: 14.5px; font-weight: 600; }
+    .buy { color: #04121c; background: var(--p3-pearl); }
+    .demo { color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); }
+    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .pick { display: flex; flex-direction: column; padding: 0; overflow: hidden; margin: 0; transition: box-shadow .22s ease; }
+    .pick:hover { box-shadow: var(--p3-lit); }
+    .pick img { display: block; width: 100%; height: auto; }
+    .pick div { padding: 18px 20px 20px; }
+    .pick h2 { margin-bottom: 6px; }
+    .pick span { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--p3-ice); }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 860px) { .tool, .cta, .grid3 { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 760px) {
+      .card { padding: 18px 16px; }
+      .pick { padding: 0; }
+      .stats, .stats.size { grid-template-columns: 1fr 1fr; }
+      .stats.size .stat:nth-child(2) { grid-column: 1 / -1; order: -1; }
+      .topbar { border-radius: var(--p3-r); }
+      .topbar .pill, .topbar-left a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
+      footer { border-radius: var(--p3-r2); }
+      .matrix table { min-width: 860px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="topbar" aria-label="Main">
+      <div class="topbar-left"><a href="/"><img src="/assets/orb.png" alt="" width="26" height="26" /><strong>Spark OS Lab</strong></a></div>
+      <div class="topbar-right">
+        <a class="pill" href="/">Leaderboard</a>
+        <a class="pill" href="/tools/">Tools</a>
+        <a class="pill" href="/kits/">Kits</a>
+      </div>
+    </nav>
+
+    <header class="lead">
+      <h1>Audiobook Length, File Size and Store Specs</h1>
+      <p>Turn a word count into finished hours, file sizes and chapter lengths, then see what each store asks for: loudness, peak, cover size and the rule on AI voices. Free, no sign-up, and nothing you type leaves this page.</p>
+    </header>
+    <div class="tool">
+      <form class="card form" id="f" autocomplete="off">
+        <label>Word count <input id="words" type="number" inputmode="numeric" min="1" step="100" value="50000" /></label>
+        <label><span>Reading speed: <strong id="wpmv">155</strong> words a minute</span><input id="wpm" type="range" min="140" max="170" step="1" value="155" /></label>
+        <label>Chapters or episodes <input id="chapters" type="number" inputmode="numeric" min="1" step="1" value="20" /></label>
+        <label>Extra time for music, pauses and effects, % <input id="extra" type="number" inputmode="decimal" min="0" max="200" step="1" value="0" /><small>0 suits a plain audiobook. An audio drama needs more.</small></label>
+        <div class="two"><label>MP3, kbps <select id="mp3"><option>128</option><option selected>192</option><option>256</option><option>320</option></select></label><label>M4B, kbps <select id="m4b"><option>64</option><option>96</option><option selected>128</option></select></label></div>
+      </form>
+      <div>
+        <section class="card" aria-label="Plan">
+          <h2>Your finished audio</h2>
+          <div id="out" aria-live="polite"></div>
+        </section>
+        <section class="card" aria-label="Store limits">
+          <h2>Will your chapters pass the store limits?</h2>
+          <div class="tw" id="fits"></div>
+          <p class="note">Uses your average chapter at the MP3 bit rate you picked. Check your longest chapter by itself. Google wants 256 kbps for stereo.</p>
+        </section>
+      </div>
+    </div>
+    <section class="card cta">
+      <div><h2>Know the specs. Now hit them.</h2><p>The Audiobook &amp; Audio Drama Broadcast Studio turns a script and your own voice engine into mastered chapters, finds pops, gaps and clipped words, and checks every file against these store rules before you upload. Tested on macOS.</p></div>
+      <div class="go"><a class="buy" data-checkout-slot="gumroad-product-6" data-price="$29" href="/kits/#audio-studio-kit">See the Broadcast Studio, $29</a><a class="demo" data-checkout-slot="gumroad-all6-bundle" data-price="$99" href="/kits/#all6-bundle">All 6 kits, $99</a></div>
+    </section>
+    <section class="card matrix">
+      <h2>What each store asks for</h2>
+      <div class="tw" tabindex="0" role="region" aria-label="Store specs table, scrolls sideways"><table><thead><tr><th>Store</th><th>Loudness</th><th>Peak</th><th>Files</th><th>Cover</th><th>AI voice</th></tr></thead><tbody>
+        <tr><td><strong>Apple Podcasts</strong></td><td>-16 LUFS, plus or minus 1</td><td>-1 dBTP or lower</td><td>Feeds take MP3 or AAC</td><td>Square, 1400 to 3000 px, 3000 best</td><td>Allowed. Must be prominently disclosed in the content and the metadata. <a href="https://podcasters.apple.com/support/891-content-and-subscription-guidelines" target="_blank" rel="noopener">Rule 1.11</a></td></tr>
+        <tr><td><strong>Spotify for Authors</strong> (audiobooks)</td><td>-24 to -14 dB RMS</td><td>None listed</td><td>MP3 192 kbps or higher, WAV or FLAC, 120 min each</td><td>Square, 3000 px recommended</td><td>Allowed. Tick "This audiobook uses digital voice narration". <a href="https://support.spotify.com/us/authors/article/digital-voice-narration/" target="_blank" rel="noopener">Rule</a></td></tr>
+        <tr><td><strong>Google Play Books</strong></td><td>None listed</td><td>None listed</td><td>MP3 128 kbps mono or 256 kbps stereo, 5 min to 100 h in total</td><td>1024 to 7200 px, square recommended</td><td>Allowed. Set the narrator to "Synthesized voice". <a href="https://support.google.com/books/partner/answer/9261664" target="_blank" rel="noopener">Rule</a></td></tr>
+        <tr><td><strong>Kobo Writing Life</strong></td><td>None listed</td><td>None listed</td><td>MP3, 200 MB each, 2 GB in total</td><td>Square, 600 px or more, under 5 MB</td><td>Allowed. Name the narrator "Synthesised voice - male", "- female" or "- unspecified". <a href="https://kobowritinglife.zendesk.com/hc/en-us/articles/10563450280475" target="_blank" rel="noopener">Rule</a></td></tr>
+        <tr><td><strong>Author's Republic</strong></td><td>-23 to -18 dB RMS</td><td>-3 dB or lower</td><td>MP3 192 kbps constant, 119 min and 170 MB each</td><td>Square JPG, 2400 x 2400 px</td><td>Allowed. Must be marked as AI narration, voice clones too. <a href="https://www.authorsrepublic.com/learn/faqs" target="_blank" rel="noopener">Rule</a></td></tr>
+        <tr><td><strong>ACX / Audible</strong></td><td>-23 to -18 dB RMS</td><td>-3 dB or lower</td><td>MP3 192 kbps constant, 120 min each*</td><td>Check ACX's page*</td><td><strong>Not accepted.</strong> "ACX currently accepts human narration only." <a href="https://www.acx.com/mp/blog/all-ears-a-comprehensive-guide-to-reviewing-your-audio" target="_blank" rel="noopener">Source</a></td></tr>
+      </tbody></table></div>
+      <p class="note">LUFS and RMS are different meters. Audiobook stores ask for RMS, and podcast apps use LUFS, so measure with the one your store names. Spotify, Author's Republic and ACX also want a noise floor of -60 dB or lower. "None listed" means we found no number on the store's page. Read December 29, 2026. *ACX's own requirements page would not load for us, so its file limits come from long-standing practice. Confirm them there. Independent of all these stores.</p>
+    </section>
+    <section class="card">
+      <h2>How the numbers work</h2>
+      <p><strong>Length</strong> = words / words a minute. Most narration runs 140 to 170 words a minute, so 50,000 words is about 4 h 54 min to 5 h 57 min.</p>
+      <p><strong>File size</strong> = seconds x kbps / 8000, in MB. One hour is 86.4 MB at 192 kbps and 57.6 MB at 128 kbps. Cover art adds a little.</p>
+    </section>
+    <section class="card">
+      <h2>Read the guide: &minus;16 LUFS and the ACX window</h2>
+      <p>The companion guide to this planner: podcast mastering at &minus;16 LUFS next to ACX's &minus;23 to &minus;18 dB RMS window, and the ffmpeg commands that measure each. <a href="/guides/broadcast-audiobook-lufs-acx-mastering-guide.html">Read the guide &rarr;</a></p>
+      <p>Making the narration with a local voice model? The <a href="/tools/local-audio-video-hardware-calculator/">media hardware calculator</a> shows what fits and how many hours it takes.</p>
+    </section>
+
+    <footer>
+      <span><strong>Spark OS</strong> Lab</span>
+      <a href="https://x.com/sparkoslab">@sparkoslab on X</a>
+    </footer>
+    <noscript><p class="msg warn">This calculator needs JavaScript. The tables on this page work without it.</p></noscript>
+  <script>
+/* Audiobook and audio drama planning math. Pure functions, no page access: the tests run this same code in Node.
+   Per-file limits are the stores' own, read Dec 29, 2026. */
+var AUDIO = (function () {
+  var LIMITS = [
+    { id: "spotify", name: "Spotify for Authors", minutes: 120, kbps: 192 }, { id: "google", name: "Google Play Books", totalMin: 5, totalMax: 6000, kbps: 128 },
+    { id: "kobo", name: "Kobo Writing Life", mb: 200, totalMb: 2000 }, { id: "ar", name: "Author's Republic", minutes: 119, mb: 170, kbps: 192 }, { id: "acx", name: "ACX / Audible", minutes: 120, kbps: 192, human: true }
+  ];
+  function seconds(words, wpm, extraPct) { return words / wpm * 60 * (1 + extraPct / 100); }
+  function megabytes(sec, kbps) { return sec * kbps / 8000; }
+  function plan(o) {
+    var s = seconds(o.words, o.wpm, o.extra), per = s / o.chapters;
+    return { seconds: s, kbps: o.mp3, slow: seconds(o.words, 140, o.extra), fast: seconds(o.words, 170, o.extra), mp3: megabytes(s, o.mp3), m4b: megabytes(s, o.m4b),
+             perChapter: per, wordsPerChapter: o.words / o.chapters, chapterMb: megabytes(per, o.mp3), minChapters: Math.max(1, Math.ceil(s / (119 * 60))) };
+  }
+  /* An average chapter against each store's written limits. Returns "" when it is inside them. */
+  function problem(limit, p) {
+    if (limit.kbps && p.kbps < limit.kbps) return "Needs MP3 at " + limit.kbps + " kbps or higher";
+    if (limit.minutes && p.perChapter > limit.minutes * 60) return "Average chapter is over " + limit.minutes + " minutes";
+    if (limit.mb && p.chapterMb > limit.mb) return "Average chapter is over " + limit.mb + " MB";
+    if (limit.totalMb && p.mp3 > limit.totalMb) return "Whole book is over " + limit.totalMb / 1000 + " GB";
+    if (limit.totalMin && p.seconds < limit.totalMin * 60) return "Whole book is under " + limit.totalMin + " minutes";
+    if (limit.totalMax && p.seconds > limit.totalMax * 60) return "Whole book is over " + limit.totalMax / 60 + " hours";
+    return "";
+  }
+  function clock(sec) {
+    var t = Math.round(sec), h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60;
+    return h ? h + " h " + ("0" + m).slice(-2) + " min" : m + " min " + ("0" + s).slice(-2) + " s";
+  }
+  return { LIMITS: LIMITS, seconds: seconds, megabytes: megabytes, plan: plan, problem: problem, clock: clock };
+})();
+if (typeof module !== "undefined") module.exports = AUDIO;
+  </script>
+  <script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function stat(label, big, small) { return '<div class="stat"><span>' + label + "</span><b>" + big + "</b><span>" + small + "</span></div>"; }
+  function mb(v) { return v >= 1000 ? (v / 1000).toFixed(2) + " GB" : v.toFixed(v < 10 ? 1 : 0) + " MB"; }
+  function num(id) { return $(id).value === "" ? NaN : Number($(id).value); }
+  function run() {
+    var o = { words: num("words"), wpm: num("wpm"), chapters: Math.floor(num("chapters")), extra: num("extra"), mp3: num("mp3"), m4b: num("m4b") };
+    $("wpmv").textContent = o.wpm;
+    if (!(o.words >= 1 && o.words <= 1e8 && o.chapters >= 1 && o.extra >= 0 && o.extra <= 1000)) {
+      $("out").innerHTML = '<div class="msg bad">Enter a word count, at least 1 chapter, and extra time of 0% or more.</div>'; $("fits").innerHTML = ""; return;
+    }
+    var p = AUDIO.plan(o), c = AUDIO.clock;
+    $("out").innerHTML = '<div class="stats">' + stat("Finished length", c(p.seconds), "at " + o.wpm + " words a minute") + stat("MP3 total", mb(p.mp3), o.mp3 + " kbps") + stat("M4B total", mb(p.m4b), o.m4b + " kbps") +
+      stat("Average chapter", c(p.perChapter), Math.round(p.wordsPerChapter).toLocaleString("en-US") + " words") + stat("Chapter MP3", mb(p.chapterMb), o.mp3 + " kbps") + stat("Fewest files", p.minChapters, "to stay under 119 min each") + "</div>" +
+      '<div class="msg">Range: <strong>' + c(p.fast) + "</strong> for a quick reader at 170 words a minute, up to <strong>" + c(p.slow) + "</strong> at 140.</div>";
+    $("fits").innerHTML = "<table><thead><tr><th>Store</th><th>Result</th></tr></thead><tbody>" + AUDIO.LIMITS.map(function (l) {
+      var bad = AUDIO.problem(l, p); return "<tr><td>" + l.name + '</td><td class="' + (bad ? "no" : "yes") + '">' + (bad || (l.human ? "Inside the limits, human narration only" : "Inside the limits")) + "</td></tr>";
+    }).join("") + "</tbody></table>";
+  }
+  $("f").addEventListener("input", run); $("f").addEventListener("submit", function (e) { e.preventDefault(); });
+  run();
+})();
+  </script>
+  </main>
+  <script src="/kits/kits-config.js"></script>
+  <script>
+    /* When a kit's checkout link is filled in kits-config.js, its button here goes straight to checkout. Until then it opens the kit's card. */
+    (function () {
+      var cfg = window.SPARK_KITS || {};
+      document.querySelectorAll("[data-checkout-slot]").forEach(function (a) {
+        var url = String(cfg[a.getAttribute("data-checkout-slot")] || "").trim();
+        if (!/^https:\/\/\S+$/.test(url)) return;          // empty or malformed: keep the link to the kit's card
+        a.href = url; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = a.textContent.replace(/^See the /, "Buy the ");
+      });
+    })();
+  </script>
+</body>
+</html>

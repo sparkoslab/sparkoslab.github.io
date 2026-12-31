@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>LoRA &amp; QLoRA Fine-Tuning VRAM, Time &amp; Cost Calculator | Spark OS Lab</title>
+  <meta name="description" content="Free calculator: will your LoRA or QLoRA run fit? VRAM line by line, training hours, power bill and H100 or A100 rent for 7B to 95B models." />
+<!-- seo -->
+<link rel="canonical" href="https://sparkoslab.github.io/tools/fine-tune-lora-vram-time-calculator/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Spark OS Lab" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://sparkoslab.github.io/tools/fine-tune-lora-vram-time-calculator/" />
+<meta property="og:title" content="LoRA &amp; QLoRA Fine-Tuning VRAM, Time &amp; Cost Calculator | Spark OS Lab" />
+<meta property="og:description" content="Free calculator: will your LoRA or QLoRA run fit? VRAM line by line, training hours, power bill and H100 or A100 rent for 7B to 95B models." />
+<meta property="og:image" content="https://sparkoslab.github.io/tools/assets/fine-tune-lora-vram-time-calculator.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="720" />
+<meta property="og:image:alt" content="The fine-tuning calculator with memory needed, training time, electricity and cloud rent" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@sparkoslab" />
+<meta name="twitter:title" content="LoRA &amp; QLoRA Fine-Tuning VRAM, Time &amp; Cost Calculator | Spark OS Lab" />
+<meta name="twitter:description" content="Free calculator: will your LoRA or QLoRA run fit? VRAM line by line, training hours, power bill and H100 or A100 rent for 7B to 95B models." />
+<meta name="twitter:image" content="https://sparkoslab.github.io/tools/assets/fine-tune-lora-vram-time-calculator.jpg" />
+<meta name="twitter:image:alt" content="The fine-tuning calculator with memory needed, training time, electricity and cloud rent" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://sparkoslab.github.io/#org",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/",
+   "logo": "https://sparkoslab.github.io/assets/orb.png",
+   "sameAs": [
+    "https://github.com/sparkoslab",
+    "https://x.com/sparkoslab",
+    "https://www.youtube.com/@SparkOSLab",
+    "https://www.instagram.com/sparkoslab/",
+    "https://www.tiktok.com/@sparkoslab",
+    "https://www.facebook.com/SparkOSLab"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://sparkoslab.github.io/#site",
+   "url": "https://sparkoslab.github.io/",
+   "name": "Spark OS Lab",
+   "inLanguage": "en-US",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "@id": "https://sparkoslab.github.io/tools/fine-tune-lora-vram-time-calculator/#app",
+   "url": "https://sparkoslab.github.io/tools/fine-tune-lora-vram-time-calculator/",
+   "name": "LoRA and QLoRA Fine-Tuning Memory, Time and Cost Calculator",
+   "description": "Free calculator: will your LoRA or QLoRA run fit? VRAM line by line, training hours, power bill and H100 or A100 rent for 7B to 95B models.",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Requires JavaScript.",
+   "inLanguage": "en-US",
+   "image": "https://sparkoslab.github.io/tools/assets/fine-tune-lora-vram-time-calculator.jpg",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "isRelatedTo": {
+    "@id": "https://sparkoslab.github.io/kits/#agent-eval"
+   }
+  }
+ ]
+}
+</script>
+<!-- /seo -->
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="/assets/orb.png" type="image/png" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --p3-r: 20px;
+      --p3-r2: 14px;
+      --p3-spring: cubic-bezier(.22, 1, .36, 1);
+      --p3-ice: #50d7ff;
+      --p3-opal: #edf6ff;
+      --p3-txt: #f3f6fb;
+      --p3-dim: rgba(214, 224, 240, .68);
+      --p3-faint: rgba(214, 224, 240, .48);
+      --so-ok: #7dffc0;
+      --so-bad: #ff6a5a;
+      --so-line: rgba(206, 220, 244, .1);
+      --so-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Figtree", system-ui, sans-serif;
+      --so-mono: "SF Mono", ui-monospace, Menlo, monospace;
+
+      /* Spark OS Clear Liquid Glass v5 (pure black canvas + whisper-clear frosted glass, zero purple) */
+      --p3-panel: linear-gradient(180deg, rgba(228, 246, 255, .062), transparent min(20%, 24px)), rgba(205, 238, 255, .028);
+      --p3-sub: linear-gradient(180deg, rgba(228, 246, 255, .11), transparent min(20%, 10px)), rgba(205, 238, 255, .045);
+      --p3-on: linear-gradient(180deg, rgba(228, 246, 255, .17), transparent min(20%, 14px)), rgba(40, 155, 255, .20);
+      --p3-edge: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14), 0 12px 28px rgba(0, 0, 0, .55);
+      --p3-edge-sub: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14);
+      --p3-lit: inset 0 0 0 1px rgba(150, 226, 255, .44), inset 0 1px .5px rgba(255, 255, 255, .68), inset 0 -1px .5px rgba(100, 215, 255, .40), 0 0 22px -6px rgba(80, 205, 255, .45);
+      --p3-pearl: radial-gradient(circle at 34% 26%, #fff, #f2f5fb 42%, #cdd5e4 78%, #b4bed2);
+      --p3-bar: linear-gradient(90deg, rgba(20, 120, 205, .62), #62c8ff 58%, #edf6ff);
+      --p3-track: rgba(206, 220, 244, .11);
+      --p3-tip: 0 0 6px rgba(237, 246, 255, .82), 0 0 16px rgba(98, 200, 255, .56);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #000000 !important;
+      color: var(--p3-txt);
+      font-family: var(--so-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    ::selection { background: rgba(80, 215, 255, .28); color: #fff; }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 20px 68px;
+    }
+
+    /* Top Status Capsule */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge);
+      margin-bottom: 22px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--p3-dim);
+      font-variant-numeric: tabular-nums;
+    }
+    .topbar-left strong { color: var(--p3-txt); font-weight: 600; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex: none;
+    }
+    .dot.ok { background: var(--so-ok); box-shadow: 0 0 9px var(--so-ok); }
+    .dot.ice { background: var(--p3-ice); box-shadow: 0 0 9px var(--p3-ice); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--p3-opal);
+      background: var(--p3-sub);
+      box-shadow: var(--p3-edge-sub);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      transition: box-shadow .22s ease, transform .28s var(--p3-spring), background .22s ease;
+    }
+    .pill.ok { color: var(--so-ok); }
+    .pill.ice { color: var(--p3-ice); }
+    a.pill:hover { box-shadow: var(--p3-lit); transform: translateY(-1px); }
+
+    footer {
+      margin-top: 16px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge-sub);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--p3-faint);
+    }
+    footer a { color: var(--p3-opal); }
+
+    
+    .topbar-left a { display: inline-flex; align-items: center; gap: 10px; }
+    .topbar-left img { width: 26px; height: 26px; border-radius: 50%; }
+    .pill[aria-current] { background: var(--p3-on); box-shadow: var(--p3-lit); color: #fff; }
+    .lead { padding: 22px 4px 20px; max-width: 780px; }
+    .lead h1 { font-size: clamp(28px, 4.6vw, 42px); line-height: 1.1; letter-spacing: -.03em; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .lead p { font-size: 16px; line-height: 1.55; color: var(--p3-dim); }
+    .card { border-radius: var(--p3-r); background: var(--p3-panel); box-shadow: var(--p3-edge); padding: 22px 24px; margin-bottom: 18px; min-width: 0; }
+    .card h2 { font-size: 18px; letter-spacing: -.01em; color: #fff; margin-bottom: 12px; }
+    .card p, .card li { font-size: 14.5px; line-height: 1.6; color: var(--p3-dim); }
+    .card p + p { margin-top: 10px; }
+    .card strong { color: var(--p3-txt); font-weight: 600; }
+    .card p a, .card li a, .card td a { color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px; }
+    .tool { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 18px; align-items: start; }
+    .form { display: grid; gap: 14px; }
+    .form label { display: grid; gap: 6px; font-size: 13px; font-weight: 500; color: var(--p3-dim); }
+    .form small { font-size: 12px; line-height: 1.4; color: var(--p3-dim); font-weight: 400; }
+    .form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
+    input, select { width: 100%; min-height: 46px; padding: 0 14px; border: 0; border-radius: var(--p3-r2); font: inherit; font-size: 16px; color: #fff; background: var(--p3-sub); box-shadow: var(--p3-edge-sub); font-variant-numeric: tabular-nums; }
+    select { appearance: none; -webkit-appearance: none; padding-right: 34px; background: var(--p3-sub), #0b1116; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2350d7ff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; text-overflow: ellipsis; }
+    option { background: #0b1116; color: #fff; }
+    input[type=range] { padding: 0; background: none; box-shadow: none; accent-color: #50d7ff; min-height: 34px; }
+    input:focus-visible, select:focus-visible, a:focus-visible, .tw:focus-visible { outline: 2px solid var(--p3-ice); outline-offset: 2px; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stats.size { grid-template-columns: 1fr 1.35fr 1.1fr; }
+    .stat { border-radius: var(--p3-r2); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); padding: 12px 14px; min-width: 0; }
+    .stat span { display: block; font-size: 12px; color: var(--p3-dim); }
+    .stat b { display: block; font-size: 21px; line-height: 1.25; font-weight: 650; letter-spacing: -.02em; color: #fff; font-variant-numeric: tabular-nums; margin: 3px 0 2px; overflow-wrap: anywhere; }
+    .msg { border-radius: var(--p3-r2); padding: 13px 16px; font-size: 14.5px; line-height: 1.5; color: var(--p3-txt); background: var(--p3-on); box-shadow: var(--p3-edge-sub); margin-bottom: 14px; }
+    .msg.good { box-shadow: inset 3px 0 0 var(--so-ok), var(--p3-edge-sub); }
+    .msg.warn { box-shadow: inset 3px 0 0 #ffd27a, var(--p3-edge-sub); }
+    .msg.bad { box-shadow: inset 3px 0 0 var(--so-bad), var(--p3-edge-sub); }
+    .tw { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+    th { text-align: left; font-weight: 500; color: var(--p3-dim); padding: 7px 14px 7px 0; vertical-align: bottom; }
+    td { padding: 9px 14px 9px 0; border-top: 1px solid var(--so-line); color: var(--p3-opal); vertical-align: top; }
+    tr.on td { color: #fff; font-weight: 600; background: rgba(80, 215, 255, .09); }
+    .yes { color: var(--so-ok); } .no { color: #ff8d80; } .tight { color: #ffd27a; }
+    .note { font-size: 12.5px !important; line-height: 1.5; color: var(--p3-dim); margin-top: 10px; }
+    .draw svg { display: block; width: 100%; height: auto; max-height: 460px; }
+    .bar { display: flex; height: 30px; border-radius: 999px; overflow: hidden; background: var(--p3-track); margin: 4px 0 10px; }
+    .bar i { display: block; height: 100%; min-width: 0; }
+    .bar .w { background: #62c8ff; } .bar .k { background: #edf6ff; } .bar .o { background: var(--so-bad); }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--p3-dim); margin-bottom: 14px; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; }
+    .cta { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: center; background: var(--p3-on); box-shadow: var(--p3-lit); }
+    .cta .go { display: grid; gap: 10px; }
+    .buy, .demo { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 46px; padding: 6px 18px; border-radius: 999px; font-size: 14.5px; font-weight: 600; }
+    .buy { color: #04121c; background: var(--p3-pearl); }
+    .demo { color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); }
+    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .pick { display: flex; flex-direction: column; padding: 0; overflow: hidden; margin: 0; transition: box-shadow .22s ease; }
+    .pick:hover { box-shadow: var(--p3-lit); }
+    .pick img { display: block; width: 100%; height: auto; }
+    .pick div { padding: 18px 20px 20px; }
+    .pick h2 { margin-bottom: 6px; }
+    .pick span { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--p3-ice); }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 860px) { .tool, .cta, .grid3 { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 760px) {
+      .card { padding: 18px 16px; }
+      .pick { padding: 0; }
+      .stats, .stats.size { grid-template-columns: 1fr 1fr; }
+      .stats.size .stat:nth-child(2) { grid-column: 1 / -1; order: -1; }
+      .topbar { border-radius: var(--p3-r); }
+      .topbar .pill, .topbar-left a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
+      footer { border-radius: var(--p3-r2); }
+      .matrix table { min-width: 860px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    .form fieldset { border: 0; display: grid; gap: 14px; min-width: 0; padding-bottom: 8px; }
+    .form [hidden], [hidden].card { display: none; }
+    .form details { border-top: 1px solid var(--so-line); padding-top: 4px; }
+    .form summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--p3-ice); list-style: none; }
+    .form summary::-webkit-details-marker { display: none; }
+    .form summary::after { content: "+"; margin-left: auto; font-size: 18px; } .form details[open] summary::after { content: "\2212"; }
+    .form summary:focus-visible, button:focus-visible { outline: 2px solid var(--p3-ice); outline-offset: 2px; }
+    .form small:empty { display: none; }
+    button.demo { width: 100%; border: 0; font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; }
+    .formula { display: block; font-family: var(--so-mono); font-size: 13.5px; line-height: 1.6; color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); border-radius: var(--p3-r2); padding: 13px 16px; margin: 10px 0; overflow-x: auto; white-space: pre; }
+    #all td { white-space: nowrap; } #all th, #all td { padding-right: 10px; }
+    #parts { margin: 4px 0 14px; } #parts td:last-child, #parts th:last-child { text-align: right; padding-right: 0; } #parts tr:last-child td { color: #fff; font-weight: 600; }
+    .dot-c { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 8px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="topbar" aria-label="Main">
+      <div class="topbar-left"><a href="/"><img src="/assets/orb.png" alt="" width="26" height="26" /><strong>Spark OS Lab</strong></a></div>
+      <div class="topbar-right">
+        <a class="pill" href="/">Leaderboard</a>
+        <a class="pill" href="/tools/">Tools</a>
+        <a class="pill" href="/kits/">Kits</a>
+      </div>
+    </nav>
+
+    <header class="lead">
+      <h1>LoRA &amp; QLoRA Fine-Tuning VRAM, Time &amp; Cloud Cost Calculator</h1>
+      <p>Will the training run fit on your machine, and how long will it take? Pick your hardware, a model and a method. You get the memory line by line, the estimated hours, the power bill, and what the same job costs on a rented H100 or A100. Free, no sign-up, and it runs in this page.</p>
+    </header>
+    <div class="tool">
+      <form class="card form" id="f" autocomplete="off">
+        <label>Hardware <select id="hw"></select><small id="hwnote"></small></label>
+        <label>Model <select id="model"></select><small id="modelnote"></small></label>
+        <fieldset id="modelbox" hidden>
+          <div class="two"><label>Parameters, billions <input id="total" type="number" inputmode="decimal" min="0" step="any" /></label><label>Active, billions <input id="active" type="number" inputmode="decimal" min="0" step="any" /></label></div>
+          <div class="two"><label>Layers <input id="layers" type="number" inputmode="numeric" min="1" step="any" /></label><label>Hidden size <input id="hidden" type="number" inputmode="decimal" min="0" step="any" /></label></div>
+          <label>MLP size <input id="mlp" type="number" inputmode="decimal" min="0" step="any" /><small>Called intermediate_size in config.json. Active is the same as total unless it is a mixture of experts.</small></label>
+        </fieldset>
+        <label>Method <select id="method"></select></label>
+        <div class="two"><label>LoRA rank, r <select id="rank"></select></label><label>Sequence length <select id="seq"></select></label></div>
+        <label>Gradient checkpointing <select id="ck"><option value="1">On: less memory, slower</option><option value="0">Off: faster, more memory</option></select></label>
+        <label>Optimizer <select id="opt"></select></label>
+        <div class="two"><label>Training examples <input id="examples" type="number" inputmode="decimal" min="0" step="any" /></label><label>Tokens in each <input id="avg" type="number" inputmode="decimal" min="0" step="any" /></label></div>
+        <div class="two"><label>Epochs <input id="epochs" type="number" inputmode="decimal" min="0" step="any" /></label><label>Micro-batch size <input id="batch" type="number" inputmode="numeric" min="1" step="any" /></label></div>
+        <small>An epoch is one pass over the data. Tokens past the sequence length are cut off. We assume short examples are packed together.</small>
+        <details id="more">
+          <summary>Speed, memory and prices</summary>
+          <fieldset>
+            <label>MFU, % of peak speed <input id="mfu" type="number" inputmode="decimal" min="0" max="100" step="any" /><small>How much of the chip's peak the run really uses. 35% is our assumption, not a measurement, and it moves the hours the most.</small></label>
+            <div class="two"><label>Peak BF16 TFLOPS <input id="tf" type="number" inputmode="decimal" min="0" step="any" /></label><label>Watts under load <input id="watts" type="number" inputmode="decimal" min="0" step="any" /></label></div>
+            <div class="two"><label>Memory, GiB <input id="mem" type="number" inputmode="decimal" min="0" step="any" /></label><label>Overhead, GiB <input id="keep" type="number" inputmode="decimal" min="0" step="any" /></label></div>
+            <small>Overhead is the driver, CUDA, framework and desktop. It is our guess. On two Sparks these numbers are for each one.</small>
+            <label>Electricity, $ per kWh <input id="rate" type="number" inputmode="decimal" min="0" step="any" /></label>
+            <div class="two"><label>H100, $ an hour <input id="h100" type="number" inputmode="decimal" min="0" step="any" /></label><label>A100, $ an hour <input id="a100" type="number" inputmode="decimal" min="0" step="any" /></label></div>
+          </fieldset>
+        </details>
+        <button class="demo" type="button" id="copy">Copy link to this setup</button>
+        <label id="linkbox" hidden>Link to this setup <input id="link" type="text" readonly /></label>
+      </form>
+      <div>
+        <section class="card" aria-label="Result">
+          <h2>Does it fit, and how long does it take?</h2>
+          <div id="out" aria-live="polite"></div>
+        </section>
+        <section class="card" aria-label="All four methods">
+          <h2>All four methods on this setup</h2>
+          <div class="tw" id="all" tabindex="0" role="region" aria-label="Comparison of four fine-tuning methods"></div>
+          <p class="note" id="allnote"></p>
+        </section>
+      </div>
+    </div>
+    <section class="card cta">
+      <div><h2>Trained it? Now check that it got better.</h2><p>The Agent Benchmark Kit scores your model before and after, on real tasks. The Field Guide has our setups and launch scripts for one and two DGX Sparks. The Homelab Ops kit shows a long run's machine health on one page.</p></div>
+      <div class="go"><a class="buy" data-checkout-slot="gumroad-product-3" data-price="$25" href="/kits/#agent-eval">See the Agent Benchmark Kit, $25</a><a class="demo" data-checkout-slot="gumroad-product-1" data-price="$19" href="/kits/#field-guide">See the DGX Spark Field Guide, $19</a><a class="demo" data-checkout-slot="gumroad-product-2" data-price="$15" href="/kits/#glass-ops">See the Homelab Ops Kit, $15</a><a class="demo" data-checkout-slot="gumroad-all6-bundle" data-price="$99" href="/kits/#all6-bundle">All 6 kits, $99</a></div>
+    </section>
+    <section class="card">
+      <h2>How the numbers work</h2>
+      <span class="formula">base weights = linear weights x bits / 8 + embedding and output weights x 4 bytes (2 in BF16)
+LoRA weights = rank x (inputs + outputs) of every linear layer x 4 bytes
+gradients    = trained weights x 4 bytes (2 in a full BF16 tune)
+optimizer    = trained weights x 8 bytes for FP32 AdamW, 2 bytes for 8-bit
+activations  = what the backward pass keeps for each token, plus the loss
+hours        = 2 x passes x active weights x tokens / (peak FLOPS x MFU) / 3,600</span>
+      <p><strong>Memory is counted, not guessed.</strong> Weights, adapters, gradients and optimizer states are exact byte counts from each model's public config. Activations are a count of the tensors PyTorch keeps with SDPA attention. We compared that part with PyTorch's own allocations on 7B, 8B, 14B and 70B layouts, and it came within 6%, on the low side. Fragmentation, other trainers and other attention code will differ.</p>
+      <p><strong>Time is a theoretical estimate, not a benchmark.</strong> A LoRA run with checkpointing on makes three passes, which is the usual 6 x N x tokens. Checkpointing off makes it 4. A full tune is 6 without checkpointing and 8 with it. Then it all hangs on MFU, so time a short run and type in what you see.</p>
+      <p><strong>Left out:</strong> loading, evaluation, saving, padding, network time between rented cards, storage, and the price of your hardware. QLoRA usually runs slower than this in practice, because every layer is unpacked from 4-bit as it is used.</p>
+      <p>Blank, negative or unreadable boxes go back to their starting value, so you always get an answer.</p>
+    </section>
+    <section class="card">
+      <h2>Starting numbers for each machine</h2>
+      <div class="tw"><table><thead><tr><th>Machine</th><th>Memory, GiB</th><th>Overhead, guess</th><th>Peak BF16 TFLOPS</th><th>TFLOPS source</th><th>Watts</th></tr></thead><tbody><tr><td>RTX 3090, 24 GB</td><td>24</td><td>1.5</td><td>71.2</td><td>NVIDIA</td><td>475 W</td></tr><tr><td>RTX 4090, 24 GB</td><td>24</td><td>1.5</td><td>165.2</td><td>NVIDIA</td><td>575 W</td></tr><tr><td>RTX 5090, 32 GB</td><td>32</td><td>1.5</td><td>209.5</td><td>NVIDIA</td><td>700 W</td></tr><tr><td>Mac Studio M4 Max, 128 GB</td><td>128</td><td>32</td><td>16.2</td><td>Unofficial</td><td>145 W</td></tr><tr><td>Mac Studio M3 Ultra, 256 GB</td><td>256</td><td>64</td><td>28.4</td><td>Unofficial</td><td>270 W</td></tr><tr><td>1x DGX Spark, 128 GB</td><td>121.7</td><td>8</td><td>125</td><td>Derived</td><td>160 W</td></tr><tr><td>2x DGX Spark, 256 GB</td><td>121.7</td><td>8</td><td>125</td><td>Derived</td><td>320 W</td></tr><tr><td>Cloud A100, 80 GB</td><td>80</td><td>1.5</td><td>312</td><td>NVIDIA</td><td>rented</td></tr><tr><td>Cloud H100, 80 GB</td><td>80</td><td>1.5</td><td>989.5</td><td>NVIDIA</td><td>rented</td></tr></tbody></table></div>
+      <p class="note">Read on December 30, 2026. Two Sparks are listed per machine, with watts for the pair. PC watts are the card's rating plus our guess of 125 W. Rent is Runpod's Secure Cloud price for one SXM card: $4.39 an hour for an H100 and $2.19 for an A100. Sources are in <a href="/guides/local-lora-fine-tuning-vram-time-guide/#sources">the guide</a>. Independent of NVIDIA, Apple and Runpod.</p>
+    </section>
+    <section class="card">
+      <h2>Read the guide: fine-tuning a local model</h2>
+      <p>Where the memory goes, what checkpointing really trades, and why a 70B model fits on a desk but not on a gaming card. <a href="/guides/local-lora-fine-tuning-vram-time-guide/">Read the guide &rarr;</a></p>
+      <p>To run the model after training, use the <a href="/tools/llm-quant-speed-estimator/">speed estimator</a> for tokens per second and the <a href="/tools/ai-server-power-cost-calculator/">power cost calculator</a> for what the machine costs to leave on. To serve it to several people at once, check the <a href="/tools/kv-cache-concurrent-users-calculator/">concurrent users calculator</a>.</p>
+    </section>
+
+    <footer>
+      <span><strong>Spark OS</strong> Lab</span>
+      <a href="https://x.com/sparkoslab">@sparkoslab on X</a>
+    </footer>
+    <noscript><p class="msg warn">This calculator needs JavaScript. The tables on this page work without it.</p></noscript>
+  <script>
+/* LoRA and QLoRA fine-tuning: memory, time and cost. Pure functions, no page access: the tests run this same code in Node.
+   Memory is counted in bytes, tensor by tensor. Time is a theoretical estimate, not a benchmark. Specs and prices read on Dec 30, 2026. Every one can be changed on the page. */
+var TUNE = (function () {
+  var GIB = 1073741824, LINK = 25e9;         /* LINK = bytes a second over the 200 Gb/s cable between two DGX Sparks */
+  /* n = devices. mem and keep = GiB per device: what the system reports, and what the driver, framework and desktop take (our guess). tf = peak BF16 TFLOPS per device, dense.
+     watts = the whole setup under load. spill = a paged optimizer has separate system RAM to move into */
+  var HARDWARE = [
+    { id: "rtx3090", name: "RTX 3090, 24 GB", n: 1, mem: 24, keep: 1.5, tf: 71.2, watts: 475, spill: true, basis: "NVIDIA", note: "Watts are the 350 W card plus our guess of 125 W for the rest of the PC." },
+    { id: "rtx4090", name: "RTX 4090, 24 GB", n: 1, mem: 24, keep: 1.5, tf: 165.2, watts: 575, spill: true, basis: "NVIDIA", note: "The often quoted 330 TFLOPS is FP16. BF16 is half that. Watts are the 450 W card plus our guess of 125 W." },
+    { id: "rtx5090", name: "RTX 5090, 32 GB", n: 1, mem: 32, keep: 1.5, tf: 209.5, watts: 700, spill: true, basis: "NVIDIA", note: "The often quoted 419 TFLOPS is FP16. BF16 is half that. Watts are the 575 W card plus our guess of 125 W." },
+    { id: "m4max", name: "Mac Studio M4 Max, 128 GB", n: 1, mem: 128, keep: 32, tf: 16.2, watts: 145, basis: "Unofficial", mac: true },
+    { id: "m3ultra", name: "Mac Studio M3 Ultra, 256 GB", n: 1, mem: 256, keep: 64, tf: 28.4, watts: 270, basis: "Unofficial", mac: true },
+    { id: "dgx1", name: "1x DGX Spark, 128 GB", n: 1, mem: 121.7, keep: 8, tf: 125, watts: 160, basis: "Derived", note: "The system reports 121.7 GiB. 125 TFLOPS is worked out from NVIDIA's 1 petaFLOP at FP4 with sparsity. Reviewers measured about 100." },
+    { id: "dgx2", name: "2x DGX Spark, 256 GB", n: 2, mem: 121.7, keep: 8, tf: 125, watts: 320, basis: "Derived", note: "Each Spark holds half the weights and runs its own micro-batch (FSDP). Memory and TFLOPS are for each one." },
+    { id: "a100", name: "Cloud A100, 80 GB", n: 1, mem: 80, keep: 1.5, tf: 312, watts: 0, spill: true, cloud: true, basis: "NVIDIA", note: "Rented by the hour, so there is no power bill." },
+    { id: "h100", name: "Cloud H100, 80 GB", n: 1, mem: 80, keep: 1.5, tf: 989.5, watts: 0, spill: true, cloud: true, basis: "NVIDIA", note: "The SXM card. NVIDIA prints 1,979 TFLOPS with sparsity, so half of that. Rented by the hour, so there is no power bill." },
+    { id: "custom", name: "Custom hardware", n: 1, mem: 48, keep: 1.5, tf: 150, watts: 400, spill: true, basis: "Placeholder", note: "Placeholders. Type your own numbers below." }
+  ];
+  HARDWARE.forEach(function (h) { if (h.mac) h.note = "Apple publishes no TFLOPS. This is an unofficial figure from hardware comparison sites that we could not confirm, so Mac hours are the roughest here. Paged and 8-bit optimizers here come from bitsandbytes and need NVIDIA. On a Mac, use MLX with plain AdamW."; });
+  /* From each model's public config. total and active in billions. heads = width of all query heads, kv = of all key or value heads, qk = it also normalizes queries and keys */
+  var MODELS = [
+    { id: "7b", name: "7B (Qwen2.5-7B)", total: 7.615616512, active: 7.615616512, layers: 28, hidden: 3584, mlp: 18944, heads: 3584, kv: 512, vocab: 152064 },
+    { id: "8b", name: "8B (Qwen3-8B)", total: 8.19073536, active: 8.19073536, layers: 36, hidden: 4096, mlp: 12288, heads: 4096, kv: 1024, vocab: 151936, qk: true },
+    { id: "14b", name: "14B (Qwen2.5-14B)", total: 14.770033664, active: 14.770033664, layers: 48, hidden: 5120, mlp: 13824, heads: 5120, kv: 1024, vocab: 152064 },
+    { id: "32b", name: "32B (Qwen2.5-32B)", total: 32.763876352, active: 32.763876352, layers: 64, hidden: 5120, mlp: 27648, heads: 5120, kv: 1024, vocab: 152064 },
+    { id: "70b", name: "70B (Llama 3.3 70B)", total: 70.553706496, active: 70.553706496, layers: 80, hidden: 8192, mlp: 28672, heads: 8192, kv: 1024, vocab: 128256 },
+    /* a hybrid: the LoRA width is summed from the shapes in its published files, without the 512 routed experts. acts and stream = bytes a token, a rougher count */
+    { id: "95b", name: "95B MoE, 6.7B active (NemoChonk-Nano)", total: 95.192439439, active: 6.7, layers: 72, hidden: 3072, mlp: 12288, vocab: 262144, pairs: 2037760, acts: 9605120, stream: 18432,
+      note: "LoRA goes on every linear layer except the 512 routed experts. The activation count is rougher here, and not every trainer supports this design yet, so check yours." },
+    { id: "custom", name: "Custom model", total: 24, active: 24, layers: 40, hidden: 5120, mlp: 32768, vocab: 128000, note: "Placeholders. Copy yours from the model's config.json." }
+  ];
+  /* bits = per weight in the linear layers. rest = bytes per weight for the embedding and output layers, which are not quantized and which PEFT turns into 32-bit */
+  var METHODS = [
+    { id: "qlora", name: "QLoRA 4-bit", bits: 4.127, rest: 4 }, { id: "lora8", name: "LoRA 8-bit", bits: 8, rest: 4 },
+    { id: "lora16", name: "LoRA BF16", bits: 16, rest: 2 }, { id: "full", name: "Full BF16", bits: 16, rest: 2, full: true }
+  ];
+  /* bytes of optimizer state for each trained weight: two running averages, 1 byte each or 4 bytes each */
+  var OPTS = [{ id: "paged8", name: "Paged AdamW 8-bit", bytes: 2, paged: true }, { id: "adamw8", name: "AdamW 8-bit", bytes: 2 }, { id: "adamw", name: "AdamW FP32", bytes: 8 }];
+  var RANKS = [8, 16, 32, 64, 128], SEQS = [512, 1024, 2048, 4096, 8192, 16384, 32768];
+  var LOGITS = 14;                           /* peak bytes per vocabulary entry per token in the loss: BF16 scores, then log-probabilities and two gradients in FP32 */
+  var DEFAULTS = { hw: "dgx1", model: "70b", method: "qlora", opt: "paged8", rank: 16, seq: 2048, batch: 1, ck: 1, examples: 1000, avg: 500, epochs: 3, mfu: 35, rate: 0.16, a100: 2.19, h100: 4.39 };
+  var PICK = ["hw", "model", "method", "opt"], BOX = ["rank", "seq", "batch", "examples", "avg", "epochs", "mfu", "rate", "a100", "h100"];
+  var HWBOX = ["mem", "keep", "tf", "watts"], MBOX = ["total", "active", "layers", "hidden", "mlp"], ZERO = { keep: 1, watts: 1, rate: 1, a100: 1, h100: 1 }, WHOLE = { rank: 1, seq: 1, batch: 1, layers: 1 };
+  var BIG = 1e12, TINY = 1e-6;               /* only keep the arithmetic inside what a JavaScript number can hold */
+
+  function find(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
+  /* a blank, negative or unreadable box falls back to its starting value, so there is always an answer */
+  function num(v, back, k) {
+    if (v === null || v === undefined || String(v).trim() === "") return back;
+    v = Number(v);
+    if (v !== v || v < 0 || (v === 0 && !ZERO[k])) return back;
+    v = v === 0 ? 0 : Math.max(TINY, Math.min(v, BIG));
+    return WHOLE[k] ? Math.max(1, Math.round(v)) : v;
+  }
+  function inputs(o) {
+    var x = { hw: find(HARDWARE, o.hw) || find(HARDWARE, DEFAULTS.hw), model: find(MODELS, o.model) || find(MODELS, DEFAULTS.model), method: find(METHODS, o.method) || METHODS[0], opt: find(OPTS, o.opt) || OPTS[0] };
+    x.ck = o.ck === undefined || o.ck === null || o.ck === "" ? DEFAULTS.ck : o.ck === false || String(o.ck) === "0" ? 0 : 1;
+    BOX.forEach(function (k) { x[k] = num(o[k], DEFAULTS[k], k); });
+    HWBOX.forEach(function (k) { x[k] = num(o[k], x.hw[k], k); });
+    MBOX.forEach(function (k) { x[k] = x.model.id === "custom" ? num(o[k], x.model[k], k) : x.model[k]; });
+    x.active = Math.min(x.active, x.total); x.mfu = Math.min(100, x.mfu);
+    return x;
+  }
+  /* what the model's shape decides: LoRA width, unquantized weights, and bytes the backward pass keeps for each token */
+  function shape(x) {
+    var m = x.model, h = x.hidden, heads = m.heads || h, kv = m.kv || h / 4, total = x.total * 1e9;
+    return { total: total, rest: Math.min(total, 2 * m.vocab * h), vocab: m.vocab, stream: x.layers * (m.stream || 2 * h),
+             pairs: m.pairs || x.layers * (2 * (h + heads) + 2 * (h + kv) + 3 * (h + x.mlp)),
+             acts: m.acts || x.layers * (20 * h + 8 * heads + 8 * x.mlp + (m.qk ? 4 * (heads + kv) : 0)) };
+  }
+  function plan(o) {
+    var x = inputs(o), s = shape(x), n = x.hw.n, full = !!x.method.full, t = x.batch * x.seq;
+    var trained = full ? s.total : s.pairs * x.rank;
+    var weights = (s.total - s.rest) * x.method.bits / 8 + s.rest * x.method.rest, adapters = full ? 0 : trained * 4, grads = trained * (full ? 2 : 4), states = trained * x.opt.bytes;
+    var logits = t * s.vocab * LOGITS, acts = x.ck ? t * s.stream + Math.max(t * s.acts / x.layers, logits) : t * s.acts + logits;
+    var over = x.keep * GIB, have = x.mem * GIB, part = { weights: weights / n, adapters: adapters / n, states: states / n, grads: grads / n, acts: acts, over: over };
+    var fixed = part.weights + part.adapters + part.states + part.grads, need = fixed + acts + over, left = have - need;
+    var spill = left < 0 && !!x.opt.paged && !!x.hw.spill && left + part.states >= 0;
+    var state = left >= 0 ? (left < have * 0.1 ? "tight" : "fits") : spill ? "tight" : "oom", room = have - acts - over;
+    /* time: 2 operations per active weight per token for each pass. Forward and back = 2 passes, weight gradients in a full tune = 1 more, checkpointing re-runs the forward = 1 more */
+    var passes = 2 + (full ? 1 : 0) + (x.ck ? 1 : 0), tokens = x.examples * Math.min(x.avg, x.seq) * x.epochs, steps = Math.max(1, Math.ceil(tokens / (t * n)));
+    var flops = 2 * passes * x.active * 1e9 * tokens, busy = flops / (x.tf * 1e12 * x.mfu / 100 * n);
+    var sync = n > 1 ? steps * (full ? 3 : 2) * weights * (n - 1) / n / LINK : 0, hours = (busy + sync) / 3600;
+    var kwh = hours * x.watts / 1000, rent = x.hw.cloud ? hours * x[x.hw.id] : null;
+    return { x: x, n: n, trained: trained, part: part, need: need, have: have, left: left, state: state, spill: spill, cards: left >= 0 || spill ? 1 : room > 0 ? Math.max(1, Math.ceil(fixed * n / room)) : null,
+             passes: passes, tokens: tokens, steps: steps, flops: flops, busy: busy, sync: sync, hours: hours, kwh: kwh, power: kwh * x.rate, rent: rent, cost: rent === null ? kwh * x.rate : rent };
+  }
+  function swap(o, more) { var c = {}, k; for (k in o) c[k] = o[k]; for (k in more) c[k] = more[k]; return c; }
+  /* the same job on rented cards. More cards split the weights and the hours, so the card-hours and the bill stay the same */
+  function cloud(o, id) {
+    var h = find(HARDWARE, id), p = plan(swap(o, { hw: id, mem: h.mem, keep: h.keep, tf: h.tf, watts: h.watts }));
+    return { name: h.name, cards: p.cards, hours: p.cards === null ? null : p.hours / p.cards, cost: p.cards === null ? null : p.rent };
+  }
+  function table(o) { return METHODS.map(function (m) { var c = swap(o, { method: m.id }), p = plan(c); p.h100 = cloud(c, "h100"); p.a100 = cloud(c, "a100"); return p; }); }
+  /* the shortest list of changes, cheapest first, that makes it fit */
+  function advice(o) {
+    var x = inputs(o), c = o, did = [], i;
+    function step(more, words) { c = swap(c, more); did.push(words); return plan(c).left >= 0; }
+    if (plan(c).left >= 0) return { did: [], ok: true };
+    if (!x.ck && step({ ck: 1 }, "turn on gradient checkpointing")) return { did: did, ok: true };
+    if (x.batch > 1 && step({ batch: 1 }, "use a micro-batch of 1")) return { did: did, ok: true };
+    for (i = METHODS.indexOf(x.method) - 1; i >= 0; i--) { c = swap(c, { method: METHODS[i].id }); if (plan(c).left >= 0 || i === 0) { did.push("use " + METHODS[i].name); break; } }
+    if (plan(c).left >= 0) return { did: did, ok: true };
+    for (i = SEQS.length - 1; i >= 0; i--) if (SEQS[i] < x.seq) { c = swap(c, { seq: SEQS[i] }); if (plan(c).left >= 0) { did.push("cut the sequence length to " + SEQS[i].toLocaleString("en-US")); return { did: did, ok: true }; } }
+    return { did: [], ok: false };
+  }
+  /* shareable link: the machine, model and method, plus anything changed from its starting value */
+  function encode(o) {
+    var x = inputs(o), out = ["hw=" + x.hw.id, "model=" + x.model.id, "method=" + x.method.id];
+    if (x.opt.id !== DEFAULTS.opt) out.push("opt=" + x.opt.id);
+    if (x.ck !== DEFAULTS.ck) out.push("ck=" + x.ck);
+    BOX.forEach(function (k) { if (x[k] !== DEFAULTS[k]) out.push(k + "=" + x[k]); });
+    HWBOX.forEach(function (k) { if (x[k] !== x.hw[k]) out.push(k + "=" + x[k]); });
+    if (x.model.id === "custom") MBOX.forEach(function (k) { if (x[k] !== x.model[k]) out.push(k + "=" + x[k]); });
+    return out.join("&");
+  }
+  function decode(s) {
+    var o = {}, ok = PICK.concat(["ck"], BOX, HWBOX, MBOX);
+    String(s || "").replace(/^[#?]/, "").split("&").forEach(function (p) { var i = p.indexOf("="), k = p.slice(0, i); if (i > 0 && ok.indexOf(k) >= 0) o[k] = p.slice(i + 1); });
+    return inputs(o);
+  }
+  return { GIB: GIB, HARDWARE: HARDWARE, MODELS: MODELS, METHODS: METHODS, OPTS: OPTS, RANKS: RANKS, SEQS: SEQS, DEFAULTS: DEFAULTS, PICK: PICK, BOX: BOX, HWBOX: HWBOX, MBOX: MBOX,
+           find: find, inputs: inputs, shape: shape, plan: plan, cloud: cloud, table: table, advice: advice, encode: encode, decode: decode };
+})();
+if (typeof module !== "undefined") module.exports = TUNE;
+  </script>
+  <script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function big(v, d) { return v >= 1e9 ? v.toExponential(1) : v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  function gib(b) { var v = b / TUNE.GIB; return v > 0 && v < 0.01 ? "under 0.01 GiB" : big(v, v < 10 ? 2 : 1) + " GiB"; }
+  function usd(v) { return v > 0 && v < 0.01 ? "under $0.01" : "$" + big(v, v < 1000 ? 2 : 0); }
+  function count(v) { return v >= 1e15 ? v.toExponential(1) : v >= 1e9 ? big(v / 1e9, 1) + "B" : v >= 1e6 ? big(v / 1e6, 1) + "M" : big(v, 0); }
+  function time(h) { return h * 60 < 1 ? "under 1 min" : h < 1 ? big(h * 60, 0) + " min" : h < 100 ? big(h, 1) + " hours" : h < 8760 ? big(h / 24, 0) + " days" : big(h / 8760, h < 87600 ? 1 : 0) + " years"; }
+  function stat(label, value, small) { return '<div class="stat"><span>' + label + "</span><b>" + value + "</b><span>" + small + "</span></div>"; }
+  var WORD = { fits: "Fits Cleanly", tight: "Tight Fit", oom: "OOM" }, TINT = { fits: "yes", tight: "tight", oom: "no" }, KIND = { fits: "good", tight: "warn", oom: "bad" };
+  var PARTS = [["weights", "Base weights", "#62c8ff"], ["adapters", "LoRA adapters", "#b69cff"], ["states", "Optimizer states", "#ffd27a"], ["grads", "Gradients", "#7ee0b0"], ["acts", "Activations and loss", "#edf6ff"], ["over", "CUDA, framework and system", "#7d8ca3"]];
+  var LISTS = { rank: TUNE.RANKS, seq: TUNE.SEQS }, KEYS = TUNE.PICK.concat(["ck"], TUNE.BOX, TUNE.HWBOX, TUNE.MBOX);
+  [["hw", TUNE.HARDWARE], ["model", TUNE.MODELS], ["method", TUNE.METHODS], ["opt", TUNE.OPTS]].forEach(function (p) { p[1].forEach(function (x) { $(p[0]).add(new Option(x.name, x.id)); }); });
+  Object.keys(LISTS).forEach(function (k) { LISTS[k].forEach(function (v) { $(k).add(new Option(v.toLocaleString("en-US"), v)); }); });
+
+  function put(x) {                          /* a full setup onto the form, from the start values or a shared link */
+    Object.keys(LISTS).forEach(function (k) { if (![].some.call($(k).options, function (o) { return Number(o.value) === x[k]; })) $(k).add(new Option(big(x[k], 0), x[k])); });
+    KEYS.forEach(function (k) { $(k).value = x[k] && x[k].id ? x[k].id : x[k]; });
+  }
+  function read() { var o = {}; KEYS.forEach(function (k) { o[k] = $(k).value; }); return o; }
+
+  function verdict(p, o) {
+    var each = p.n > 1 ? " on each Spark" : "";
+    if (p.spill) return "Only because the paged optimizer can move " + gib(-p.left) + " into system RAM, which slows the run down.";
+    if (p.state === "fits") return gib(p.left) + " to spare" + each + ".";
+    if (p.state === "tight") return "Only " + gib(p.left) + " to spare" + each + ". Close other programs, or shorten the sequence.";
+    var a = TUNE.advice(o);
+    return "It is " + gib(-p.left) + " over" + each + ". " + (a.ok ? "To make it fit: " + a.did.join(", then ") + "." : "No setting here makes it fit. Pick a smaller model or more memory.");
+  }
+  function run() {
+    var o = read(), p = TUNE.plan(o), x = p.x, cloudHw = !!x.hw.cloud, h = TUNE.cloud(o, "h100"), a = TUNE.cloud(o, "a100"), bar = Math.max(p.have, p.need), full = !!x.method.full;
+    function rent(c) { return c.cards === null ? "It does not fit at this sequence length" : time(c.hours) + " on " + big(c.cards, 0) + (c.cards === 1 ? " card" : " cards"); }
+    $("hwnote").textContent = x.hw.note || ""; $("modelnote").textContent = x.model.note || ""; $("modelbox").hidden = x.model.id !== "custom"; $("rank").disabled = full;
+    $("out").innerHTML = '<div class="msg ' + KIND[p.state] + '"><strong>' + WORD[p.state] + ".</strong> " + verdict(p, o) + '</div><div class="stats">' +
+      stat("Memory needed", gib(p.need), "of " + gib(p.have) + (p.n > 1 ? " on each Spark" : "")) +
+      stat("Training time", time(p.hours), p.state === "oom" ? "if it fit, theoretical" : "theoretical estimate") +
+      (cloudHw ? stat("Rent", usd(p.rent), "at " + usd(x[x.hw.id]) + " an hour") : stat("Electricity", usd(p.power), big(p.kwh, p.kwh < 10 ? 2 : 0) + " kWh at " + big(x.watts, 0) + " W")) +
+      stat("Same job, H100", h.cost === null ? "n/a" : usd(h.cost), rent(h)) + stat("Same job, A100", a.cost === null ? "n/a" : usd(a.cost), rent(a)) +
+      stat("Weights trained", count(p.trained), big(p.trained / (x.total * 1e9) * 100, p.trained / (x.total * 1e9) < 0.1 ? 2 : 0) + "% of the model's size") + "</div>" +
+      '<div class="bar" role="img" aria-label="' + PARTS.map(function (q) { return q[1] + " " + gib(p.part[q[0]]); }).join(", ") + '">' + PARTS.map(function (q) { return '<i style="background:' + q[2] + ";width:" + (100 * p.part[q[0]] / bar).toFixed(3) + '%"></i>'; }).join("") + "</div>" +
+      '<table id="parts"><thead><tr><th>Where the memory goes' + (p.n > 1 ? ", each Spark" : "") + "</th><th>GiB</th></tr></thead><tbody>" + PARTS.map(function (q) { var v = p.part[q[0]] / TUNE.GIB; return '<tr><td><i class="dot-c" style="background:' + q[2] + '"></i>' + q[1] + "</td><td>" + big(v, 2) + "</td></tr>"; }).join("") +
+      "<tr><td>Total</td><td>" + big(p.need / TUNE.GIB, 2) + "</td></tr></tbody></table>" +
+      '<p class="note">' + count(p.tokens) + " tokens in " + big(p.steps, 0) + (p.steps === 1 ? " step" : " steps") + ". " + 2 * p.passes + " x " + count(x.active * 1e9) + " active weights x tokens = " + p.flops.toExponential(2) + " operations, at " + big(x.mfu, x.mfu % 1 ? 1 : 0) + "% of " + big(x.tf * p.n, x.tf * p.n % 1 ? 1 : 0) + " TFLOPS" +
+      (p.sync > 0 ? ", plus " + time(p.sync / 3600) + " to send weights over the 200 Gb/s cable" : "") + ". Not a benchmark.</p>";
+    $("all").innerHTML = "<table><thead><tr><th>Method</th><th>Result</th><th>Memory</th><th>Time</th><th>" + (cloudHw ? "Rent" : "Power") + "</th><th>H100 rent</th><th>A100 rent</th></tr></thead><tbody>" + TUNE.table(o).map(function (r) {
+      return "<tr" + (r.x.method.id === x.method.id ? ' class="on"' : "") + "><td>" + r.x.method.name + '</td><td class="' + TINT[r.state] + '">' + WORD[r.state] + "</td><td>" + gib(r.need) + "</td><td>" + time(r.hours) + "</td><td>" + usd(r.cost) + "</td><td>" +
+        [r.h100, r.a100].map(function (c) { return c.cost === null ? "n/a" : usd(c.cost) + (c.cards > 1 ? " (" + big(c.cards, 0) + " cards)" : ""); }).join("</td><td>") + "</td></tr>";
+    }).join("") + "</tbody></table>";
+    $("allnote").textContent = "Same data, sequence, batch and optimizer for all four. Time for a method that does not fit is what it would take with enough memory. All three LoRA rows get the same hours because the formula counts the same math. In practice, 4-bit and 8-bit run slower than BF16.";
+  }
+  function link() { return location.href.split("#")[0] + "#" + TUNE.encode(read()); }
+  function preset(list, id, boxes) { var p = TUNE.find(list, id); boxes.forEach(function (k) { $(k).value = p[k]; }); }
+  $("hw").addEventListener("input", function () { preset(TUNE.HARDWARE, $("hw").value, TUNE.HWBOX); if ($("hw").value === "custom") $("more").open = true; });
+  $("model").addEventListener("input", function () { preset(TUNE.MODELS, $("model").value, TUNE.MBOX); });
+  $("f").addEventListener("input", function () { run(); $("linkbox").hidden = true; $("copy").textContent = "Copy link to this setup"; try { history.replaceState(null, "", "#" + TUNE.encode(read())); } catch (e) { /* opened as a local file */ } });
+  $("f").addEventListener("submit", function (e) { e.preventDefault(); });
+  $("copy").addEventListener("click", function () {
+    function show() { $("linkbox").hidden = false; $("link").value = link(); $("link").focus(); $("link").select(); }
+    if (!navigator.clipboard) return show();
+    navigator.clipboard.writeText(link()).then(function () { $("copy").textContent = "Link copied"; }, show);
+  });
+  function load() { put(TUNE.decode(location.hash)); run(); }
+  window.addEventListener("hashchange", load);
+  load();
+})();
+  </script>
+  </main>
+  <script src="/kits/kits-config.js"></script>
+  <script>
+    /* When a kit's checkout link is filled in kits-config.js, its button here goes straight to checkout. Until then it opens the kit's card. */
+    (function () {
+      var cfg = window.SPARK_KITS || {};
+      document.querySelectorAll("[data-checkout-slot]").forEach(function (a) {
+        var url = String(cfg[a.getAttribute("data-checkout-slot")] || "").trim();
+        if (!/^https:\/\/\S+$/.test(url)) return;          // empty or malformed: keep the link to the kit's card
+        a.href = url; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = a.textContent.replace(/^See the /, "Buy the ");
+      });
+    })();
+  </script>
+</body>
+</html>

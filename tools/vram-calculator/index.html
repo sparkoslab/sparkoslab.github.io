@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Local LLM VRAM &amp; KV Cache Calculator | Spark OS Lab</title>
+  <meta name="description" content="Free calculator for local LLM memory: weights, KV cache and headroom for 7B to 753B models on DGX Spark, Mac Studio, RTX 4090 and RTX 5090." />
+<!-- seo -->
+<link rel="canonical" href="https://sparkoslab.github.io/tools/vram-calculator/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Spark OS Lab" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://sparkoslab.github.io/tools/vram-calculator/" />
+<meta property="og:title" content="Local LLM VRAM &amp; KV Cache Calculator | Spark OS Lab" />
+<meta property="og:description" content="Free calculator for local LLM memory: weights, KV cache and headroom for 7B to 753B models on DGX Spark, Mac Studio, RTX 4090 and RTX 5090." />
+<meta property="og:image" content="https://sparkoslab.github.io/tools/assets/vram-calculator.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="720" />
+<meta property="og:image:alt" content="The memory calculator with weights and KV cache against usable memory" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@sparkoslab" />
+<meta name="twitter:title" content="Local LLM VRAM &amp; KV Cache Calculator | Spark OS Lab" />
+<meta name="twitter:description" content="Free calculator for local LLM memory: weights, KV cache and headroom for 7B to 753B models on DGX Spark, Mac Studio, RTX 4090 and RTX 5090." />
+<meta name="twitter:image" content="https://sparkoslab.github.io/tools/assets/vram-calculator.jpg" />
+<meta name="twitter:image:alt" content="The memory calculator with weights and KV cache against usable memory" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://sparkoslab.github.io/#org",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/",
+   "logo": "https://sparkoslab.github.io/assets/orb.png",
+   "sameAs": [
+    "https://github.com/sparkoslab",
+    "https://x.com/sparkoslab",
+    "https://www.youtube.com/@SparkOSLab",
+    "https://www.instagram.com/sparkoslab/",
+    "https://www.tiktok.com/@sparkoslab",
+    "https://www.facebook.com/SparkOSLab"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://sparkoslab.github.io/#site",
+   "url": "https://sparkoslab.github.io/",
+   "name": "Spark OS Lab",
+   "inLanguage": "en-US",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "@id": "https://sparkoslab.github.io/tools/vram-calculator/#app",
+   "url": "https://sparkoslab.github.io/tools/vram-calculator/",
+   "name": "Local LLM Memory and KV Cache Calculator",
+   "description": "Free calculator for local LLM memory: weights, KV cache and headroom for 7B to 753B models on DGX Spark, Mac Studio, RTX 4090 and RTX 5090.",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Requires JavaScript.",
+   "inLanguage": "en-US",
+   "image": "https://sparkoslab.github.io/tools/assets/vram-calculator.jpg",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "isRelatedTo": {
+    "@id": "https://sparkoslab.github.io/kits/#field-guide"
+   }
+  }
+ ]
+}
+</script>
+<!-- /seo -->
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="/assets/orb.png" type="image/png" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --p3-r: 20px;
+      --p3-r2: 14px;
+      --p3-spring: cubic-bezier(.22, 1, .36, 1);
+      --p3-ice: #50d7ff;
+      --p3-opal: #edf6ff;
+      --p3-txt: #f3f6fb;
+      --p3-dim: rgba(214, 224, 240, .68);
+      --p3-faint: rgba(214, 224, 240, .48);
+      --so-ok: #7dffc0;
+      --so-bad: #ff6a5a;
+      --so-line: rgba(206, 220, 244, .1);
+      --so-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Figtree", system-ui, sans-serif;
+      --so-mono: "SF Mono", ui-monospace, Menlo, monospace;
+
+      /* Spark OS Clear Liquid Glass v5 (pure black canvas + whisper-clear frosted glass, zero purple) */
+      --p3-panel: linear-gradient(180deg, rgba(228, 246, 255, .062), transparent min(20%, 24px)), rgba(205, 238, 255, .028);
+      --p3-sub: linear-gradient(180deg, rgba(228, 246, 255, .11), transparent min(20%, 10px)), rgba(205, 238, 255, .045);
+      --p3-on: linear-gradient(180deg, rgba(228, 246, 255, .17), transparent min(20%, 14px)), rgba(40, 155, 255, .20);
+      --p3-edge: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14), 0 12px 28px rgba(0, 0, 0, .55);
+      --p3-edge-sub: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14);
+      --p3-lit: inset 0 0 0 1px rgba(150, 226, 255, .44), inset 0 1px .5px rgba(255, 255, 255, .68), inset 0 -1px .5px rgba(100, 215, 255, .40), 0 0 22px -6px rgba(80, 205, 255, .45);
+      --p3-pearl: radial-gradient(circle at 34% 26%, #fff, #f2f5fb 42%, #cdd5e4 78%, #b4bed2);
+      --p3-bar: linear-gradient(90deg, rgba(20, 120, 205, .62), #62c8ff 58%, #edf6ff);
+      --p3-track: rgba(206, 220, 244, .11);
+      --p3-tip: 0 0 6px rgba(237, 246, 255, .82), 0 0 16px rgba(98, 200, 255, .56);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #000000 !important;
+      color: var(--p3-txt);
+      font-family: var(--so-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    ::selection { background: rgba(80, 215, 255, .28); color: #fff; }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 20px 68px;
+    }
+
+    /* Top Status Capsule */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge);
+      margin-bottom: 22px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--p3-dim);
+      font-variant-numeric: tabular-nums;
+    }
+    .topbar-left strong { color: var(--p3-txt); font-weight: 600; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex: none;
+    }
+    .dot.ok { background: var(--so-ok); box-shadow: 0 0 9px var(--so-ok); }
+    .dot.ice { background: var(--p3-ice); box-shadow: 0 0 9px var(--p3-ice); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--p3-opal);
+      background: var(--p3-sub);
+      box-shadow: var(--p3-edge-sub);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      transition: box-shadow .22s ease, transform .28s var(--p3-spring), background .22s ease;
+    }
+    .pill.ok { color: var(--so-ok); }
+    .pill.ice { color: var(--p3-ice); }
+    a.pill:hover { box-shadow: var(--p3-lit); transform: translateY(-1px); }
+
+    footer {
+      margin-top: 16px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge-sub);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--p3-faint);
+    }
+    footer a { color: var(--p3-opal); }
+
+    
+    .topbar-left a { display: inline-flex; align-items: center; gap: 10px; }
+    .topbar-left img { width: 26px; height: 26px; border-radius: 50%; }
+    .pill[aria-current] { background: var(--p3-on); box-shadow: var(--p3-lit); color: #fff; }
+    .lead { padding: 22px 4px 20px; max-width: 780px; }
+    .lead h1 { font-size: clamp(28px, 4.6vw, 42px); line-height: 1.1; letter-spacing: -.03em; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .lead p { font-size: 16px; line-height: 1.55; color: var(--p3-dim); }
+    .card { border-radius: var(--p3-r); background: var(--p3-panel); box-shadow: var(--p3-edge); padding: 22px 24px; margin-bottom: 18px; min-width: 0; }
+    .card h2 { font-size: 18px; letter-spacing: -.01em; color: #fff; margin-bottom: 12px; }
+    .card p, .card li { font-size: 14.5px; line-height: 1.6; color: var(--p3-dim); }
+    .card p + p { margin-top: 10px; }
+    .card strong { color: var(--p3-txt); font-weight: 600; }
+    .card p a, .card li a, .card td a { color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px; }
+    .tool { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 18px; align-items: start; }
+    .form { display: grid; gap: 14px; }
+    .form label { display: grid; gap: 6px; font-size: 13px; font-weight: 500; color: var(--p3-dim); }
+    .form small { font-size: 12px; line-height: 1.4; color: var(--p3-dim); font-weight: 400; }
+    .form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
+    input, select { width: 100%; min-height: 46px; padding: 0 14px; border: 0; border-radius: var(--p3-r2); font: inherit; font-size: 16px; color: #fff; background: var(--p3-sub); box-shadow: var(--p3-edge-sub); font-variant-numeric: tabular-nums; }
+    select { appearance: none; -webkit-appearance: none; padding-right: 34px; background: var(--p3-sub), #0b1116; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2350d7ff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; text-overflow: ellipsis; }
+    option { background: #0b1116; color: #fff; }
+    input[type=range] { padding: 0; background: none; box-shadow: none; accent-color: #50d7ff; min-height: 34px; }
+    input:focus-visible, select:focus-visible, a:focus-visible, .tw:focus-visible { outline: 2px solid var(--p3-ice); outline-offset: 2px; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stats.size { grid-template-columns: 1fr 1.35fr 1.1fr; }
+    .stat { border-radius: var(--p3-r2); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); padding: 12px 14px; min-width: 0; }
+    .stat span { display: block; font-size: 12px; color: var(--p3-dim); }
+    .stat b { display: block; font-size: 21px; line-height: 1.25; font-weight: 650; letter-spacing: -.02em; color: #fff; font-variant-numeric: tabular-nums; margin: 3px 0 2px; overflow-wrap: anywhere; }
+    .msg { border-radius: var(--p3-r2); padding: 13px 16px; font-size: 14.5px; line-height: 1.5; color: var(--p3-txt); background: var(--p3-on); box-shadow: var(--p3-edge-sub); margin-bottom: 14px; }
+    .msg.good { box-shadow: inset 3px 0 0 var(--so-ok), var(--p3-edge-sub); }
+    .msg.warn { box-shadow: inset 3px 0 0 #ffd27a, var(--p3-edge-sub); }
+    .msg.bad { box-shadow: inset 3px 0 0 var(--so-bad), var(--p3-edge-sub); }
+    .tw { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+    th { text-align: left; font-weight: 500; color: var(--p3-dim); padding: 7px 14px 7px 0; vertical-align: bottom; }
+    td { padding: 9px 14px 9px 0; border-top: 1px solid var(--so-line); color: var(--p3-opal); vertical-align: top; }
+    tr.on td { color: #fff; font-weight: 600; background: rgba(80, 215, 255, .09); }
+    .yes { color: var(--so-ok); } .no { color: #ff8d80; } .tight { color: #ffd27a; }
+    .note { font-size: 12.5px !important; line-height: 1.5; color: var(--p3-dim); margin-top: 10px; }
+    .draw svg { display: block; width: 100%; height: auto; max-height: 460px; }
+    .bar { display: flex; height: 30px; border-radius: 999px; overflow: hidden; background: var(--p3-track); margin: 4px 0 10px; }
+    .bar i { display: block; height: 100%; min-width: 0; }
+    .bar .w { background: #62c8ff; } .bar .k { background: #edf6ff; } .bar .o { background: var(--so-bad); }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--p3-dim); margin-bottom: 14px; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; }
+    .cta { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: center; background: var(--p3-on); box-shadow: var(--p3-lit); }
+    .cta .go { display: grid; gap: 10px; }
+    .buy, .demo { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 46px; padding: 6px 18px; border-radius: 999px; font-size: 14.5px; font-weight: 600; }
+    .buy { color: #04121c; background: var(--p3-pearl); }
+    .demo { color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); }
+    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .pick { display: flex; flex-direction: column; padding: 0; overflow: hidden; margin: 0; transition: box-shadow .22s ease; }
+    .pick:hover { box-shadow: var(--p3-lit); }
+    .pick img { display: block; width: 100%; height: auto; }
+    .pick div { padding: 18px 20px 20px; }
+    .pick h2 { margin-bottom: 6px; }
+    .pick span { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--p3-ice); }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 860px) { .tool, .cta, .grid3 { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 760px) {
+      .card { padding: 18px 16px; }
+      .pick { padding: 0; }
+      .stats, .stats.size { grid-template-columns: 1fr 1fr; }
+      .stats.size .stat:nth-child(2) { grid-column: 1 / -1; order: -1; }
+      .topbar { border-radius: var(--p3-r); }
+      .topbar .pill, .topbar-left a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
+      footer { border-radius: var(--p3-r2); }
+      .matrix table { min-width: 860px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="topbar" aria-label="Main">
+      <div class="topbar-left"><a href="/"><img src="/assets/orb.png" alt="" width="26" height="26" /><strong>Spark OS Lab</strong></a></div>
+      <div class="topbar-right">
+        <a class="pill" href="/">Leaderboard</a>
+        <a class="pill" href="/tools/">Tools</a>
+        <a class="pill" href="/kits/">Kits</a>
+      </div>
+    </nav>
+
+    <header class="lead">
+      <h1>Local LLM Memory Calculator</h1>
+      <p>Will it fit? Pick a model, a quantization, a context length and your hardware. You get the memory for the weights and the KV cache, what is left over, and the longest context that fits. Free, no sign-up, and it runs in this page.</p>
+    </header>
+    <div class="tool">
+      <form class="card form" id="f" autocomplete="off">
+        <label>Model <select id="model"></select><small id="modelnote"></small></label>
+        <label>Weights <select id="quant"></select></label>
+        <label>Context per chat <select id="ctx"></select></label>
+        <div class="two"><label>KV cache <select id="kv"></select></label><label>Chats at once <input id="chats" type="number" inputmode="numeric" min="1" max="256" step="1" value="1" /></label></div>
+        <label>Hardware <select id="hw"></select></label>
+        <label>Kept free on each device, GiB <input id="keep" type="number" inputmode="decimal" min="0" step="0.5" /><small>For the system and the engine's own buffers. Our starting guess, so change it to match yours.</small></label>
+      </form>
+      <div>
+        <section class="card" aria-label="Result">
+          <h2>Does it fit?</h2>
+          <div id="out" aria-live="polite"></div>
+        </section>
+        <section class="card" aria-label="Every quantization">
+          <h2>Every quantization on this hardware</h2>
+          <div class="tw" id="all"></div>
+          <p class="note">Same context, chats and KV cache as above. Sizes marked with a dot are real published files. The rest are estimates, usually within a few percent and up to about 12% off.</p>
+        </section>
+      </div>
+    </div>
+    <section class="card cta">
+      <div><h2>It fits. Now make it run well.</h2><p>Our kits pick up where the math stops: launch scripts for one and two DGX Sparks built from the settings we ran, a benchmark that tells you whether a quantized model still finishes the job, and an MCP server that gives it tools.</p></div>
+      <div class="go"><a class="buy" data-checkout-slot="gumroad-product-1" data-price="$19" href="/kits/#field-guide">DGX Spark Field Guide, $19</a><a class="demo" data-checkout-slot="gumroad-product-3" data-price="$25" href="/kits/#agent-eval">Agent Benchmark Kit, $25</a><a class="demo" data-checkout-slot="gumroad-product-4" data-price="$29" href="/kits/#mcp-kit">MCP Server Kit, $29</a><a class="demo" data-checkout-slot="gumroad-all6-bundle" data-price="$99" href="/kits/#all6-bundle">All 6 kits, $99</a></div>
+    </section>
+    <section class="card">
+      <h2>How the numbers work</h2>
+      <p><strong>Weights</strong> = parameters x bits per weight / 8. Real files run a little over the name on the label: Q4_K_M averages about 4.85 bits, Q8_0 is 8.5, and EXL3 files land about 0.3 bit above their bpw.</p>
+      <p><strong>KV cache</strong> = 2 x layers x KV heads x head size x context x chats x bytes per number. FP16 is 2 bytes, FP8 is 1, and Q4 is 0.5625 with its scale factors. Models with compressed or mixed attention store far less, and this page uses each model's own layout.</p>
+      <p><strong>Checked on real hardware:</strong> our two-Spark setup of NemoChonk-Flash-422B holds 1,638,400 tokens of FP8 cache in 13.1 GiB per Spark. This page's formula says 14.1, so it errs on the safe side.</p>
+    </section>
+    <section class="card">
+      <h2>Two or more machines</h2>
+      <p>With two DGX Sparks, each one holds about half of the weights and half of the cache, linked by a 200 Gb/s cable. The engine has to support splitting a model across machines, and the split is never perfectly even, so leave extra room. Two Sparks let you run a bigger model. They do not double the speed of a small one.</p>
+    </section>
+    <section class="card">
+      <h2>Model data used here</h2>
+      <div class="tw"><table><thead><tr><th>Model</th><th>Parameters</th><th>KV cache per 1,000 tokens, FP16</th><th>Longest context</th></tr></thead><tbody><tr><td>Qwen2.5-7B</td><td>7.6B</td><td>57.3 MB</td><td>128k</td></tr><tr><td>Qwen2.5-14B</td><td>14.8B</td><td>196.6 MB</td><td>128k</td></tr><tr><td>Qwen2.5-32B</td><td>32.8B</td><td>262.1 MB</td><td>128k</td></tr><tr><td>Qwen3.6-35B-A3B</td><td>36.0B</td><td>20.5 MB</td><td>256k</td></tr><tr><td>Llama 3.3 70B</td><td>70.6B</td><td>327.7 MB</td><td>128k</td></tr><tr><td>NemoChonk-Nano-95B-A7B</td><td>95.2B</td><td>16.4 MB</td><td>1M</td></tr><tr><td>gpt-oss-120b</td><td>116.8B</td><td>36.9 MB</td><td>128k</td></tr><tr><td>Llama 3.1 405B (dense)</td><td>405.9B</td><td>516.1 MB</td><td>128k</td></tr><tr><td>NemoChonk-Flash-422B-A24B</td><td>422.2B</td><td>36.9 MB</td><td>1M</td></tr><tr><td>DeepSeek-V3.1</td><td>684.5B</td><td>70.3 MB</td><td>160k</td></tr><tr><td>GLM-5.2</td><td>753.3B</td><td>95.2 MB</td><td>1M</td></tr></tbody></table></div>
+      <p class="note">Read from each model's public files on December 29, 2026. Memory is in GiB, the unit nvidia-smi and free use. One GiB is 1.074 GB. Download sizes are in GB. The math leaves out the small fixed state some models keep, image encoders you load separately, and draft models. Independent of NVIDIA, Apple and the model makers.</p>
+    </section>
+    <section class="card">
+      <h2>Read the guide: VRAM, KV cache and NVFP4 sizing</h2>
+      <p>The companion guide to this calculator: how weights, KV cache and runtime overhead divide 128 GB, what each quantization really costs, and why memory bandwidth sets tokens per second. <a href="/guides/dgx-spark-local-llm-vram-kv-cache.html">Read the guide &rarr;</a></p>
+      <p>It fits, but how fast? The <a href="/tools/llm-quant-speed-estimator/">speed estimator</a> turns memory bandwidth into tokens per second for seven formats.</p>
+      <p>Serving several people or agents? The <a href="/tools/kv-cache-concurrent-users-calculator/">concurrent users calculator</a> shows how many sessions fit at once, and what to change if they do not.</p>
+      <p>Running voice, music, image or video models instead of chat? Use the <a href="/tools/local-audio-video-hardware-calculator/">media hardware calculator</a>.</p>
+      <p>It fits, but is it worth buying? The <a href="/tools/local-vs-api-breakeven.html">break-even calculator</a> compares the hardware and power bill with paying for the cloud.</p>
+    </section>
+
+    <footer>
+      <span><strong>Spark OS</strong> Lab</span>
+      <a href="https://x.com/sparkoslab">@sparkoslab on X</a>
+    </footer>
+    <noscript><p class="msg warn">This calculator needs JavaScript. The tables on this page work without it.</p></noscript>
+  <script>
+/* Local LLM memory math. Pure functions, no page access: the tests run this same code in Node.
+   params, attention layout and file sizes come from each model's public Hugging Face repo, read Dec 29, 2026.
+   kv = numbers stored per token of context, over all layers. win = layers that only ever keep a short window. files = real download sizes in GB. */
+var VRAM = (function () {
+  var GIB = 1073741824;
+  var MODELS = [
+    { id: "qwen2.5-7b", size: "7B", name: "Qwen2.5-7B", params: 7615616512, kv: 2 * 28 * 4 * 128, ctx: 131072, files: { fp16: 15.23, q8: 8.10, q4km: 4.68 } },
+    { id: "qwen2.5-14b", size: "14B", name: "Qwen2.5-14B", params: 14770033664, kv: 2 * 48 * 8 * 128, ctx: 131072, files: { fp16: 29.54, q8: 15.70, q4km: 8.99 } },
+    { id: "qwen2.5-32b", size: "32B", name: "Qwen2.5-32B", params: 32763876352, kv: 2 * 64 * 8 * 128, ctx: 131072, files: { fp16: 65.53, q8: 34.82, q4km: 19.85 } },
+    { id: "qwen3.6-35b", size: "35B MoE", name: "Qwen3.6-35B-A3B", params: 35951822704, kv: 2 * 10 * 2 * 256, ctx: 262144, files: { fp16: 71.90, q8: 36.90, q4km: 22.13, nvfp4: 23.42 },
+      note: "Only 10 of its 40 layers keep a growing cache, so long context is cheap." },
+    { id: "llama-3.3-70b", size: "70B", name: "Llama 3.3 70B", params: 70553706496, kv: 2 * 80 * 8 * 128, ctx: 131072, files: { fp16: 141.11, q8: 74.98, q4km: 42.52, nvfp4: 42.71 } },
+    { id: "nemochonk-nano-95b", size: "95B MoE", name: "NemoChonk-Nano-95B-A7B", params: 95192439439, kv: 8 * (2 * 256 + 4 * 128), ctx: 1048576, files: { nvfp4: 65.6 },
+      note: "Only 8 of its attention layers keep a growing cache, and the model is built to store it in FP8." },
+    { id: "gpt-oss-120b", size: "120B MoE", name: "gpt-oss-120b", params: 116829156672, kv: 18 * 2 * 8 * 64, win: { kv: 18 * 2 * 8 * 64, tokens: 128 }, ctx: 131072, files: {},
+      note: "Released in 4-bit MXFP4 as a 65.2 GB download, so real 8-bit and FP16 files hold no extra detail." },
+    { id: "llama-3.1-405b", size: "405B", name: "Llama 3.1 405B (dense)", params: 405853388800, kv: 2 * 126 * 8 * 128, ctx: 131072, files: { fp16: 811.71, nvfp4: 234.34 } },
+    { id: "nemochonk-flash-422b", size: "422B MoE", name: "NemoChonk-Flash-422B-A24B", params: 422234747987, kv: 12 * (2 * 256 + 8 * 128), ctx: 1048576, files: { nvfp4: 269.9, "exl3-3.0": 175.4 },
+      note: "Only 12 of its attention layers keep a growing cache, and the model is built to store it in FP8." },
+    { id: "deepseek-v3.1", size: "671B MoE", name: "DeepSeek-V3.1", params: 684489845504, kv: 61 * (512 + 64), ctx: 163840, files: { q8: 713.29, q4km: 404.43, nvfp4: 413.33 },
+      note: "The files hold 684B weights: the 671B model plus its draft layer. Its compressed attention keeps the cache small." },
+    { id: "glm-5.2", size: "753B MoE", name: "GLM-5.2", params: 753329940480, kv: 78 * (512 + 64) + 21 * 128, ctx: 1048576, files: { fp16: 1506.67, q8: 801.36, q4km: 465.83, nvfp4: 464.82 },
+      note: "Often rounded to 754B. Its compressed attention keeps the cache small." }
+  ];
+  /* bits = average bits per weight in real files, not the label. EXL3 keeps a few layers at higher precision, about 0.3 bit on average. */
+  var QUANTS = [
+    { id: "fp16", name: "FP16", bits: 16 }, { id: "q8", name: "Q8 (GGUF Q8_0)", bits: 8.5 }, { id: "nvfp4", name: "NVFP4", bits: 4.85 }, { id: "q4km", name: "Q4_K_M (GGUF)", bits: 4.85 },
+    { id: "exl3-4.0", name: "EXL3 4.0 bpw", bits: 4.3 }, { id: "exl3-3.5", name: "EXL3 3.5 bpw", bits: 3.8 }, { id: "exl3-3.0", name: "EXL3 3.0 bpw", bits: 3.3 },
+    { id: "exl3-2.5", name: "EXL3 2.5 bpw", bits: 2.8 }, { id: "exl3-2.25", name: "EXL3 2.25 bpw", bits: 2.55 }
+  ];
+  var KVQ = [{ id: "fp16", name: "FP16", bits: 16 }, { id: "fp8", name: "FP8", bits: 8 }, { id: "q4", name: "Q4", bits: 4.5 }];
+  var CTX = [8192, 16384, 32768, 65536, 131072, 262144, 524288, 1048576];
+  /* bytes the system really has per device, and a starting point for what to leave free on each one */
+  var HARDWARE = [
+    { id: "dgx1", name: "1x DGX Spark, 128 GB", n: 1, bytes: 130663165952, keep: 8 }, { id: "dgx2", name: "2x DGX Spark, 256 GB", n: 2, bytes: 130663165952, keep: 8 },
+    { id: "mac128", name: "Mac Studio, 128 GB", n: 1, bytes: 128 * GIB, keep: 32 }, { id: "mac192", name: "Mac Studio, 192 GB", n: 1, bytes: 192 * GIB, keep: 48 },
+    { id: "mac512", name: "Mac Studio, 512 GB", n: 1, bytes: 512 * GIB, keep: 128 },
+    { id: "rtx4090", name: "RTX 4090, 24 GB", n: 1, bytes: 24 * GIB, keep: 1.5 }, { id: "rtx5090", name: "RTX 5090, 32 GB", n: 1, bytes: 32 * GIB, keep: 1.5 }
+  ];
+  function find(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
+  function weights(m, q) { var gb = m.files[q.id]; return gb ? { bytes: gb * 1e9, real: true } : { bytes: m.params * q.bits / 8, real: false }; }
+  function kvBytes(m, kvq, tokens, chats) {
+    var n = m.kv * tokens + (m.win ? m.win.kv * Math.min(tokens, m.win.tokens) : 0);
+    return n * chats * kvq.bits / 8;
+  }
+  function plan(o) {
+    var m = find(MODELS, o.model), q = find(QUANTS, o.quant), k = find(KVQ, o.kv), h = find(HARDWARE, o.hw);
+    var keep = isFinite(o.keep) && o.keep >= 0 ? o.keep : h.keep, chats = Math.max(1, Math.floor(o.chats) || 1);
+    var w = weights(m, q), kv = kvBytes(m, k, o.ctx, chats), usable = Math.max(0, h.bytes - keep * GIB) * h.n, need = w.bytes + kv, left = usable - need;
+    var per = kvBytes(m, k, 1048576, 1) / 1048576, room = usable - w.bytes, most = room > 0 ? Math.floor(room / (per * chats)) : 0;
+    return { model: m, quant: q, kvq: k, hw: h, keep: keep, chats: chats, weights: w.bytes, real: w.real, kv: kv, need: need, usable: usable, left: left, total: h.bytes * h.n,
+             perDevice: need / h.n, state: left < 0 ? "no" : left < usable * 0.1 ? "tight" : "yes", maxCtx: Math.min(most, m.ctx), capped: most >= m.ctx, overCtx: o.ctx > m.ctx };
+  }
+  return { GIB: GIB, MODELS: MODELS, QUANTS: QUANTS, KVQ: KVQ, CTX: CTX, HARDWARE: HARDWARE, find: find, weights: weights, kvBytes: kvBytes, plan: plan };
+})();
+if (typeof module !== "undefined") module.exports = VRAM;
+  </script>
+  <script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function gib(b) { var v = b / VRAM.GIB; return (v < 10 ? v.toFixed(2) : v.toFixed(1)) + " GiB"; }
+  function tokens(n) { return n >= 1048576 ? n / 1048576 + "M" : Math.floor(n / 1024) + "k"; }
+  function stat(label, big, small) { return '<div class="stat"><span>' + label + "</span><b>" + big + "</b><span>" + small + "</span></div>"; }
+  var WORD = { yes: "Fits", tight: "Tight", no: "Does not fit" };
+  VRAM.MODELS.forEach(function (m) { $("model").add(new Option(m.size + ": " + m.name, m.id)); });
+  VRAM.QUANTS.forEach(function (q) { $("quant").add(new Option(q.name, q.id)); });
+  VRAM.KVQ.forEach(function (k) { $("kv").add(new Option(k.name, k.id)); });
+  VRAM.CTX.forEach(function (c) { $("ctx").add(new Option(tokens(c) + " tokens", c)); });
+  VRAM.HARDWARE.forEach(function (h) { $("hw").add(new Option(h.name, h.id)); });
+  $("model").value = "llama-3.3-70b"; $("quant").value = "q4km"; $("ctx").value = "32768";
+  function keep() { $("keep").value = VRAM.find(VRAM.HARDWARE, $("hw").value).keep; }
+  keep();
+
+  function run() {
+    var typed = $("keep").value === "" ? NaN : Number($("keep").value);
+    var o = { model: $("model").value, quant: $("quant").value, kv: $("kv").value, hw: $("hw").value, ctx: Number($("ctx").value), chats: Number($("chats").value), keep: typed };
+    var p = VRAM.plan(o), n = p.hw.n, full = Math.max(p.usable, p.need) || 1;
+    function part(b) { return (100 * b / full).toFixed(3) + "%"; }
+    $("modelnote").textContent = p.model.note || "";
+    var over = p.left < 0, words = p.state === "yes" ? "<strong>Fits</strong> with " + gib(p.left) + " to spare." : p.state === "tight" ? "<strong>Tight.</strong> Only " + gib(p.left) + " to spare. Close other apps, or pick a smaller quantization." : "<strong>Does not fit.</strong> It is " + gib(-p.left) + " over.";
+    if (p.overCtx) words += " This model was built for up to " + tokens(p.model.ctx) + " tokens, so a longer context is not useful.";
+    var best = p.maxCtx < 1024 ? "None" : tokens(p.maxCtx);
+    $("out").innerHTML = '<div class="msg ' + (over ? "bad" : p.state === "tight" || p.overCtx ? "warn" : "good") + '">' + words + "</div>" +
+      '<div class="bar" role="img" aria-label="Weights ' + gib(p.weights) + ", KV cache " + gib(p.kv) + ", usable memory " + gib(p.usable) + '">' +
+      (over ? '<i class="w" style="width:' + part(Math.min(p.weights, p.usable)) + '"></i><i class="k" style="width:' + part(Math.max(0, p.usable - p.weights)) + '"></i><i class="o" style="width:' + part(p.need - p.usable) + '"></i>'
+            : '<i class="w" style="width:' + part(p.weights) + '"></i><i class="k" style="width:' + part(p.kv) + '"></i>') + "</div>" +
+      '<div class="legend"><span><i style="background:#62c8ff"></i>Weights ' + gib(p.weights) + '</span><span><i style="background:#edf6ff"></i>KV cache ' + gib(p.kv) + "</span>" +
+      (over ? '<span><i style="background:#ff6a5a"></i>Over by ' + gib(-p.left) + "</span>" : '<span><i style="background:rgba(206,220,244,.3)"></i>Free ' + gib(p.left) + "</span>") + "</div>" +
+      '<div class="stats">' + stat("Needed", gib(p.need), n > 1 ? gib(p.perDevice) + " on each" : "weights + cache") + stat("Usable", gib(p.usable), "of " + gib(p.total)) +
+      stat("Longest context", best, p.maxCtx < 1024 ? "weights fill the memory" : p.capped ? "the model's own limit" : "tokens per chat") + "</div>" +
+      (n > 1 ? '<p class="note">Split across ' + n + " machines. The engine must support it, and each one needs its half to fit.</p>" : "");
+    $("all").innerHTML = "<table><thead><tr><th>Weights</th><th>Download</th><th>Needed</th><th>Left over</th><th>Result</th></tr></thead><tbody>" + VRAM.QUANTS.map(function (q) {
+      var r = VRAM.plan({ model: o.model, quant: q.id, kv: o.kv, hw: o.hw, ctx: o.ctx, chats: o.chats, keep: o.keep });
+      return "<tr" + (q.id === o.quant ? ' class="on"' : "") + "><td>" + q.name + "</td><td>" + (r.weights / 1e9).toFixed(1) + " GB" + (r.real ? " &bull;" : "") + "</td><td>" + gib(r.need) + "</td><td>" + (r.left < 0 ? "-" : "") + gib(Math.abs(r.left)) + '</td><td class="' + r.state + '">' + WORD[r.state] + "</td></tr>";
+    }).join("") + "</tbody></table>";
+  }
+  $("hw").addEventListener("input", keep);
+  $("f").addEventListener("input", run); $("f").addEventListener("submit", function (e) { e.preventDefault(); });
+  run();
+})();
+  </script>
+  </main>
+  <script src="/kits/kits-config.js"></script>
+  <script>
+    /* When a kit's checkout link is filled in kits-config.js, its button here goes straight to checkout. Until then it opens the kit's card. */
+    (function () {
+      var cfg = window.SPARK_KITS || {};
+      document.querySelectorAll("[data-checkout-slot]").forEach(function (a) {
+        var url = String(cfg[a.getAttribute("data-checkout-slot")] || "").trim();
+        if (!/^https:\/\/\S+$/.test(url)) return;          // empty or malformed: keep the link to the kit's card
+        a.href = url; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = a.textContent.replace(/^See the /, "Buy the ");
+      });
+    })();
+  </script>
+</body>
+</html>

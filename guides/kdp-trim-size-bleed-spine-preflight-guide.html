@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>KDP Trim Size, Bleed, Spine Width &amp; Preflight | Spark OS Lab</title>
+  <meta name="description" content="KDP paperback specs in inches: 6x9, 8.5x8.5 and 8.5x11 trim sizes, 0.125 in bleed, spine width per paper, margins by page count and preflight." />
+<!-- seo -->
+<link rel="canonical" href="https://sparkoslab.github.io/guides/kdp-trim-size-bleed-spine-preflight-guide.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Spark OS Lab" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://sparkoslab.github.io/guides/kdp-trim-size-bleed-spine-preflight-guide.html" />
+<meta property="og:title" content="KDP Trim Size, Bleed, Spine Width &amp; Preflight | Spark OS Lab" />
+<meta property="og:description" content="KDP paperback specs in inches: 6x9, 8.5x8.5 and 8.5x11 trim sizes, 0.125 in bleed, spine width per paper, margins by page count and preflight." />
+<meta property="og:image" content="https://sparkoslab.github.io/tools/assets/kdp-calculator.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="720" />
+<meta property="og:image:alt" content="The KDP calculator this guide explains, with a scale wrap-cover drawing" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@sparkoslab" />
+<meta name="twitter:title" content="KDP Trim Size, Bleed, Spine Width &amp; Preflight | Spark OS Lab" />
+<meta name="twitter:description" content="KDP paperback specs in inches: 6x9, 8.5x8.5 and 8.5x11 trim sizes, 0.125 in bleed, spine width per paper, margins by page count and preflight." />
+<meta name="twitter:image" content="https://sparkoslab.github.io/tools/assets/kdp-calculator.jpg" />
+<meta name="twitter:image:alt" content="The KDP calculator this guide explains, with a scale wrap-cover drawing" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://sparkoslab.github.io/#org",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/",
+   "logo": "https://sparkoslab.github.io/assets/orb.png",
+   "sameAs": [
+    "https://github.com/sparkoslab",
+    "https://x.com/sparkoslab",
+    "https://www.youtube.com/@SparkOSLab",
+    "https://www.instagram.com/sparkoslab/",
+    "https://www.tiktok.com/@sparkoslab",
+    "https://www.facebook.com/SparkOSLab"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://sparkoslab.github.io/#site",
+   "url": "https://sparkoslab.github.io/",
+   "name": "Spark OS Lab",
+   "inLanguage": "en-US",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://sparkoslab.github.io/guides/kdp-trim-size-bleed-spine-preflight-guide.html#page",
+   "url": "https://sparkoslab.github.io/guides/kdp-trim-size-bleed-spine-preflight-guide.html",
+   "name": "KDP Trim Size, Bleed, Spine Width & Preflight | Spark OS Lab",
+   "description": "KDP paperback specs in inches: 6x9, 8.5x8.5 and 8.5x11 trim sizes, 0.125 in bleed, spine width per paper, margins by page count and preflight.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://sparkoslab.github.io/#site"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "primaryImageOfPage": "https://sparkoslab.github.io/tools/assets/kdp-calculator.jpg",
+   "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Spark OS Lab",
+      "item": "https://sparkoslab.github.io/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://sparkoslab.github.io/guides/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "KDP trim size, bleed, spine and preflight: the US-inches reference"
+     }
+    ]
+   }
+  },
+  {
+   "@type": "TechArticle",
+   "@id": "https://sparkoslab.github.io/guides/kdp-trim-size-bleed-spine-preflight-guide.html#article",
+   "url": "https://sparkoslab.github.io/guides/kdp-trim-size-bleed-spine-preflight-guide.html",
+   "mainEntityOfPage": {
+    "@id": "https://sparkoslab.github.io/guides/kdp-trim-size-bleed-spine-preflight-guide.html#page"
+   },
+   "headline": "KDP trim size, bleed, spine and preflight: the US-inches reference",
+   "name": "KDP Trim Size, Bleed, Spine Width & Preflight | Spark OS Lab",
+   "description": "KDP paperback specs in inches: 6x9, 8.5x8.5 and 8.5x11 trim sizes, 0.125 in bleed, spine width per paper, margins by page count and preflight.",
+   "image": "https://sparkoslab.github.io/tools/assets/kdp-calculator.jpg",
+   "inLanguage": "en-US",
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Print on demand"
+    },
+    {
+     "@type": "Thing",
+     "name": "Amazon KDP"
+    },
+    {
+     "@type": "Thing",
+     "name": "Book cover design"
+    },
+    {
+     "@type": "Thing",
+     "name": "Prepress and preflight"
+    },
+    {
+     "@type": "Thing",
+     "name": "Self-publishing"
+    }
+   ],
+   "proficiencyLevel": "Expert",
+   "isAccessibleForFree": true,
+   "author": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "mentions": [
+    {
+     "@id": "https://sparkoslab.github.io/tools/kdp-calculator/#app"
+    },
+    {
+     "@id": "https://sparkoslab.github.io/kits/#kdp-studio"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://sparkoslab.github.io/guides/kdp-trim-size-bleed-spine-preflight-guide.html#faq",
+   "url": "https://sparkoslab.github.io/guides/kdp-trim-size-bleed-spine-preflight-guide.html",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://sparkoslab.github.io/guides/kdp-trim-size-bleed-spine-preflight-guide.html#page"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is the bleed size for KDP?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "0.125 in (3.2 mm) on the top, bottom and outside edge. For interiors that makes the page 0.125 in wider and 0.25 in taller than the trim; for a wrap cover it adds 0.25 in to both the total width and the height, since the cover has two outside edges."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I calculate KDP spine width?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Multiply the interior page count by the paper's per-page thickness: 0.002252 in for black ink on white, 0.0025 in for cream, 0.00235 in for groundwood and 0.002347 in for premium color. 300 pages on white paper is 0.6756 in."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What size should my full cover PDF be?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Width = 0.25 in + two trim widths + spine width. Height = 0.25 in + trim height. For a 300-page 6 × 9 on white paper: 12.9256 × 9.25 in, which is 3878 × 2775 px at 300 DPI."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is 6 × 9 or 8.5 × 11 cheaper to print?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "6 × 9 is regular trim and 8.5 × 11 is large trim, which carries a higher fixed and per-page cost. At the same page count and list price the large-trim book earns less per copy, so price it accordingly rather than discovering it at payout. Remember the US rate itself steps from 50% to 60% at a $9.99 list price."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why was my cover rejected when the preview looked fine?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "In our experience it is almost always one of four things: a cover built for an old page count, art that stops exactly at the trim line instead of bleeding past it, a font that was not embedded, or live transparency that flattened differently in KDP's renderer."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need bleed if my interior is only text?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. A text-only interior should be submitted at the trim size with no bleed, with the standard margins. Bleed is only for pages where ink must reach the cut edge."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- /seo -->
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="/assets/orb.png" type="image/png" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --p3-r: 20px;
+      --p3-r2: 14px;
+      --p3-spring: cubic-bezier(.22, 1, .36, 1);
+      --p3-ice: #50d7ff;
+      --p3-opal: #edf6ff;
+      --p3-txt: #f3f6fb;
+      --p3-dim: rgba(214, 224, 240, .68);
+      --p3-faint: rgba(214, 224, 240, .48);
+      --so-ok: #7dffc0;
+      --so-bad: #ff6a5a;
+      --so-line: rgba(206, 220, 244, .1);
+      --so-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Figtree", system-ui, sans-serif;
+      --so-mono: "SF Mono", ui-monospace, Menlo, monospace;
+
+      /* Spark OS Clear Liquid Glass v5 (pure black canvas + whisper-clear frosted glass, zero purple) */
+      --p3-panel: linear-gradient(180deg, rgba(228, 246, 255, .062), transparent min(20%, 24px)), rgba(205, 238, 255, .028);
+      --p3-sub: linear-gradient(180deg, rgba(228, 246, 255, .11), transparent min(20%, 10px)), rgba(205, 238, 255, .045);
+      --p3-on: linear-gradient(180deg, rgba(228, 246, 255, .17), transparent min(20%, 14px)), rgba(40, 155, 255, .20);
+      --p3-edge: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14), 0 12px 28px rgba(0, 0, 0, .55);
+      --p3-edge-sub: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14);
+      --p3-lit: inset 0 0 0 1px rgba(150, 226, 255, .44), inset 0 1px .5px rgba(255, 255, 255, .68), inset 0 -1px .5px rgba(100, 215, 255, .40), 0 0 22px -6px rgba(80, 205, 255, .45);
+      --p3-pearl: radial-gradient(circle at 34% 26%, #fff, #f2f5fb 42%, #cdd5e4 78%, #b4bed2);
+      --p3-bar: linear-gradient(90deg, rgba(20, 120, 205, .62), #62c8ff 58%, #edf6ff);
+      --p3-track: rgba(206, 220, 244, .11);
+      --p3-tip: 0 0 6px rgba(237, 246, 255, .82), 0 0 16px rgba(98, 200, 255, .56);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #000000 !important;
+      color: var(--p3-txt);
+      font-family: var(--so-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    ::selection { background: rgba(80, 215, 255, .28); color: #fff; }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 20px 68px;
+    }
+
+    /* Top Status Capsule */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge);
+      margin-bottom: 22px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--p3-dim);
+      font-variant-numeric: tabular-nums;
+    }
+    .topbar-left strong { color: var(--p3-txt); font-weight: 600; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex: none;
+    }
+    .dot.ok { background: var(--so-ok); box-shadow: 0 0 9px var(--so-ok); }
+    .dot.ice { background: var(--p3-ice); box-shadow: 0 0 9px var(--p3-ice); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--p3-opal);
+      background: var(--p3-sub);
+      box-shadow: var(--p3-edge-sub);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      transition: box-shadow .22s ease, transform .28s var(--p3-spring), background .22s ease;
+    }
+    .pill.ok { color: var(--so-ok); }
+    .pill.ice { color: var(--p3-ice); }
+    a.pill:hover { box-shadow: var(--p3-lit); transform: translateY(-1px); }
+
+    footer {
+      margin-top: 16px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge-sub);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--p3-faint);
+    }
+    footer a { color: var(--p3-opal); }
+
+    
+    .topbar-left a { display: inline-flex; align-items: center; gap: 10px; }
+    .topbar-left img { width: 26px; height: 26px; border-radius: 50%; }
+    .pill[aria-current] { background: var(--p3-on); box-shadow: var(--p3-lit); color: #fff; }
+    .lead { padding: 22px 4px 20px; max-width: 780px; }
+    .lead h1 { font-size: clamp(28px, 4.6vw, 42px); line-height: 1.1; letter-spacing: -.03em; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .lead p { font-size: 16px; line-height: 1.55; color: var(--p3-dim); }
+    .card { border-radius: var(--p3-r); background: var(--p3-panel); box-shadow: var(--p3-edge); padding: 22px 24px; margin-bottom: 18px; min-width: 0; }
+    .card h2 { font-size: 18px; letter-spacing: -.01em; color: #fff; margin-bottom: 12px; }
+    .card p, .card li { font-size: 14.5px; line-height: 1.6; color: var(--p3-dim); }
+    .card p + p { margin-top: 10px; }
+    .card strong { color: var(--p3-txt); font-weight: 600; }
+    .card p a, .card li a, .card td a { color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px; }
+    .tool { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 18px; align-items: start; }
+    .form { display: grid; gap: 14px; }
+    .form label { display: grid; gap: 6px; font-size: 13px; font-weight: 500; color: var(--p3-dim); }
+    .form small { font-size: 12px; line-height: 1.4; color: var(--p3-dim); font-weight: 400; }
+    .form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
+    input, select { width: 100%; min-height: 46px; padding: 0 14px; border: 0; border-radius: var(--p3-r2); font: inherit; font-size: 16px; color: #fff; background: var(--p3-sub); box-shadow: var(--p3-edge-sub); font-variant-numeric: tabular-nums; }
+    select { appearance: none; -webkit-appearance: none; padding-right: 34px; background: var(--p3-sub), #0b1116; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2350d7ff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; text-overflow: ellipsis; }
+    option { background: #0b1116; color: #fff; }
+    input[type=range] { padding: 0; background: none; box-shadow: none; accent-color: #50d7ff; min-height: 34px; }
+    input:focus-visible, select:focus-visible, a:focus-visible, .tw:focus-visible { outline: 2px solid var(--p3-ice); outline-offset: 2px; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stats.size { grid-template-columns: 1fr 1.35fr 1.1fr; }
+    .stat { border-radius: var(--p3-r2); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); padding: 12px 14px; min-width: 0; }
+    .stat span { display: block; font-size: 12px; color: var(--p3-dim); }
+    .stat b { display: block; font-size: 21px; line-height: 1.25; font-weight: 650; letter-spacing: -.02em; color: #fff; font-variant-numeric: tabular-nums; margin: 3px 0 2px; overflow-wrap: anywhere; }
+    .msg { border-radius: var(--p3-r2); padding: 13px 16px; font-size: 14.5px; line-height: 1.5; color: var(--p3-txt); background: var(--p3-on); box-shadow: var(--p3-edge-sub); margin-bottom: 14px; }
+    .msg.good { box-shadow: inset 3px 0 0 var(--so-ok), var(--p3-edge-sub); }
+    .msg.warn { box-shadow: inset 3px 0 0 #ffd27a, var(--p3-edge-sub); }
+    .msg.bad { box-shadow: inset 3px 0 0 var(--so-bad), var(--p3-edge-sub); }
+    .tw { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+    th { text-align: left; font-weight: 500; color: var(--p3-dim); padding: 7px 14px 7px 0; vertical-align: bottom; }
+    td { padding: 9px 14px 9px 0; border-top: 1px solid var(--so-line); color: var(--p3-opal); vertical-align: top; }
+    tr.on td { color: #fff; font-weight: 600; background: rgba(80, 215, 255, .09); }
+    .yes { color: var(--so-ok); } .no { color: #ff8d80; } .tight { color: #ffd27a; }
+    .note { font-size: 12.5px !important; line-height: 1.5; color: var(--p3-dim); margin-top: 10px; }
+    .draw svg { display: block; width: 100%; height: auto; max-height: 460px; }
+    .bar { display: flex; height: 30px; border-radius: 999px; overflow: hidden; background: var(--p3-track); margin: 4px 0 10px; }
+    .bar i { display: block; height: 100%; min-width: 0; }
+    .bar .w { background: #62c8ff; } .bar .k { background: #edf6ff; } .bar .o { background: var(--so-bad); }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--p3-dim); margin-bottom: 14px; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; }
+    .cta { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: center; background: var(--p3-on); box-shadow: var(--p3-lit); }
+    .cta .go { display: grid; gap: 10px; }
+    .buy, .demo { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 46px; padding: 6px 18px; border-radius: 999px; font-size: 14.5px; font-weight: 600; }
+    .buy { color: #04121c; background: var(--p3-pearl); }
+    .demo { color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); }
+    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .pick { display: flex; flex-direction: column; padding: 0; overflow: hidden; margin: 0; transition: box-shadow .22s ease; }
+    .pick:hover { box-shadow: var(--p3-lit); }
+    .pick img { display: block; width: 100%; height: auto; }
+    .pick div { padding: 18px 20px 20px; }
+    .pick h2 { margin-bottom: 6px; }
+    .pick span { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--p3-ice); }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 860px) { .tool, .cta, .grid3 { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 760px) {
+      .card { padding: 18px 16px; }
+      .pick { padding: 0; }
+      .stats, .stats.size { grid-template-columns: 1fr 1fr; }
+      .stats.size .stat:nth-child(2) { grid-column: 1 / -1; order: -1; }
+      .topbar { border-radius: var(--p3-r); }
+      .topbar .pill, .topbar-left a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
+      footer { border-radius: var(--p3-r2); }
+      .matrix table { min-width: 860px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    /* Guide pages: long-form reading on top of the same Clear Liquid Glass tokens. */
+    .card h3 { font-size: 15.5px; color: #fff; letter-spacing: -.01em; margin: 16px 0 8px; }
+    .card h3:first-child { margin-top: 0; }
+    .card ul, .card ol { margin: 8px 0 0 20px; display: grid; gap: 6px; }
+    .card li::marker { color: var(--p3-ice); }
+    .card p + h3, .card table + h3, .card .tw + h3, .card ul + h3, .card ol + h3 { margin-top: 18px; }
+    .formula { display: block; font-family: var(--so-mono); font-size: 13.5px; line-height: 1.6; color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); border-radius: var(--p3-r2); padding: 13px 16px; margin: 10px 0; overflow-x: auto; white-space: pre; }
+    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .toc a { font-size: 13px; }
+    .faq dt { font-size: 14.5px; font-weight: 600; color: #fff; margin-top: 14px; }
+    .faq dt:first-child { margin-top: 0; }
+    .faq dd { font-size: 14.5px; line-height: 1.6; color: var(--p3-dim); margin: 6px 0 0; }
+    .byline { font-size: 13px; color: var(--p3-faint); margin-top: 10px; }
+    .next { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    @media (max-width: 860px) { .next { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="topbar" aria-label="Main">
+      <div class="topbar-left"><a href="/"><img src="/assets/orb.png" alt="" width="26" height="26" /><strong>Spark OS Lab</strong></a></div>
+      <div class="topbar-right">
+        <a class="pill" href="/">Leaderboard</a>
+        <a class="pill" href="/tools/">Tools</a>
+        <a class="pill" href="/guides/">Guides</a>
+        <a class="pill" href="/kits/">Kits</a>
+      </div>
+    </nav>
+
+    <header class="lead">
+      <h1>KDP trim size, bleed, spine and preflight: the US-inches reference</h1>
+      <p>Every number you need to build a paperback cover and interior that KDP accepts the first time: trim sizes, the 0.125 in bleed, spine width per paper type, margins by page count, and the preflight pass that catches the five rejections people actually get.</p>
+      <p class="byline">Spark OS Lab &middot; the math our own books ship with &middot; last reviewed December 2026</p>
+    </header>
+
+    <nav class="toc" aria-label="On this page">
+      <a class="pill" href="#trim">Trim sizes</a>
+      <a class="pill" href="#bleed">Bleed and cover size</a>
+      <a class="pill" href="#spine">Spine math</a>
+      <a class="pill" href="#margins">Interior margins</a>
+      <a class="pill" href="#pdf">PDF and image specs</a>
+      <a class="pill" href="#preflight">Preflight checklist</a>
+      <a class="pill" href="#faq">FAQ</a>
+    </nav>
+
+    <section class="card" id="trim">
+      <h2>Pick the trim size first, because it sets everything else</h2>
+      <p>Trim size is the finished page. It decides your print cost band, your spine length, your margin minimums and whether KDP will print the page count you need at all.</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Trim</th><th>Typical use</th><th>Cost band</th><th>Page range (black ink, white paper)</th></tr></thead>
+          <tbody>
+            <tr><td>5 &times; 8 in</td><td>Pocket fiction, poetry</td><td>Regular</td><td>24 - 828</td></tr>
+            <tr><td><strong>6 &times; 9 in</strong></td><td>The default for novels and non-fiction</td><td>Regular</td><td>24 - 828</td></tr>
+            <tr><td>7 &times; 10 in</td><td>Workbooks, technical</td><td>Regular</td><td>24 - 828</td></tr>
+            <tr><td><strong>8.5 &times; 8.5 in</strong></td><td>Square picture books</td><td>Large</td><td>24 - 590</td></tr>
+            <tr><td><strong>8.5 &times; 11 in</strong></td><td>Manuals, journals, activity books</td><td>Large</td><td>24 - 590</td></tr>
+            <tr><td>8.27 &times; 11.69 in (A4)</td><td>Non-US formats</td><td>Large</td><td>24 - 780</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>The cost band matters more than most people expect.</strong> Anything wider than 6.12 in or taller than 9 in prints on KDP's large-trim price list, which carries a higher fixed cost and a higher per-page cost. A square children's book is a large-trim book. Our <a href="/tools/kdp-calculator/">free KDP calculator</a> prints the exact US print cost and the royalty at any list price, including the $9.99 line where the US paperback rate steps from 50% to 60%.</p>
+      <p class="note">Page ranges differ per paper: cream and groundwood print fewer pages than white at the same trim, and premium color is capped lower still. The calculator refuses a page count the paper cannot print, which is the fastest way to find out.</p>
+    </section>
+
+    <section class="card" id="bleed">
+      <h2>Bleed: 0.125 in, and only on three sides of each page</h2>
+      <p>Bleed exists because industrial cutting has tolerance. Anything that must reach the cut edge has to be drawn past it, then trimmed off.</p>
+      <h3>The interior</h3>
+      <span class="formula">interior page with bleed = (trim width + 0.125 in) x (trim height + 0.25 in)
+
+6 x 9 in  ->  6.125 x 9.25 in
+8.5 x 8.5 ->  8.625 x 8.75 in
+8.5 x 11  ->  8.625 x 11.25 in</span>
+      <p>Bleed is added to the top, the bottom and the <em>outside</em> edge only. The spine edge gets none, which is why interior bleed adds 0.125 in to the width and 0.25 in to the height. Submit interior pages at the bleed size with no crop marks, and keep every element that must not be cut at least 0.25 in inside the trim.</p>
+      <h3>The full wrap cover</h3>
+      <span class="formula">cover width  = 0.25 in + (2 x trim width) + spine width
+cover height = 0.25 in + trim height
+
+6 x 9 in, 300 pages, white paper:
+  spine  = 300 x 0.002252 = 0.6756 in
+  width  = 0.25 + 12 + 0.6756 = 12.9256 in
+  height = 0.25 + 9 = 9.25 in
+  at 300 DPI = 3878 x 2775 pixels</span>
+      <p>The 0.25 in is 0.125 in of bleed on each of the four outer edges. A wrap cover is one single PDF page containing back cover, spine and front cover in that order, left to right. No crop marks, no separate files, no spreads.</p>
+      <h3>The safe areas nobody reads about until a rejection</h3>
+      <ul>
+        <li><strong>0.25 in safe margin</strong> inside the trim on every outer edge: keep text and faces out of it.</li>
+        <li><strong>0.0625 in spine clearance</strong> on each side of the spine: spine text and art must stay inside that, because the fold wanders.</li>
+        <li><strong>2 &times; 1.2 in barcode area</strong>, placed 0.25 in up from the bottom and 0.25 in in from the outside edge of the <em>back</em> cover. KDP prints a barcode there; put nothing under it that you need read.</li>
+      </ul>
+      <p>The calculator draws all of this to scale for your exact book, so you can see the spine box, the safe rectangle and the barcode footprint before you open an image editor.</p>
+    </section>
+
+    <section class="card" id="spine">
+      <h2>Spine width: page count times a per-page multiplier</h2>
+      <span class="formula">spine width (in) = interior page count x per-page thickness</span>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Paper</th><th>Inches per page</th><th>Spine at 200 pages</th><th>Spine at 400 pages</th></tr></thead>
+          <tbody>
+            <tr><td>Black ink, white paper</td><td>0.002252</td><td>0.4504 in (11.4 mm)</td><td>0.9008 in (22.9 mm)</td></tr>
+            <tr><td>Black ink, cream paper</td><td>0.0025</td><td>0.5000 in (12.7 mm)</td><td>1.0000 in (25.4 mm)</td></tr>
+            <tr><td>Black ink, groundwood</td><td>0.00235</td><td>0.4700 in (11.9 mm)</td><td>0.9400 in (23.9 mm)</td></tr>
+            <tr><td>Standard color, white</td><td>0.002252</td><td>0.4504 in (11.4 mm)</td><td>0.9008 in (22.9 mm)</td></tr>
+            <tr><td>Premium color, white</td><td>0.002347</td><td>0.4694 in (11.9 mm)</td><td>0.9388 in (23.8 mm)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Four rules that cause most spine problems</h3>
+      <ul>
+        <li><strong>Count the real page count, not the manuscript.</strong> Every sheet is two pages. Blanks, the title page and the copyright page all count, and KDP rounds odd counts up to even.</li>
+        <li><strong>Spine text needs page count.</strong> Thin books get a blank spine: KDP's rule is that a book of 79 pages or fewer cannot carry spine text, and even at 100 pages the printable spine is under a quarter inch.</li>
+        <li><strong>Re-export the cover whenever the interior changes.</strong> Adding one chapter changes the page count, which changes the spine, which changes the whole cover width. This is the single most common reupload we do.</li>
+        <li><strong>Do not design the spine to the millimetre.</strong> Center spine text and leave the 0.0625 in clearance; the fold can move by that much on a print run.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="margins">
+      <h2>Interior margins by page count</h2>
+      <p>The inside (gutter) margin grows with page count because a thick book will not open flat.</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Page count</th><th>Inside margin</th><th>Outside margin, no bleed</th><th>Outside margin, with bleed</th></tr></thead>
+          <tbody>
+            <tr><td>24 - 150</td><td>0.375 in</td><td>0.25 in</td><td>0.375 in</td></tr>
+            <tr><td>151 - 300</td><td>0.5 in</td><td>0.25 in</td><td>0.375 in</td></tr>
+            <tr><td>301 - 500</td><td>0.625 in</td><td>0.25 in</td><td>0.375 in</td></tr>
+            <tr><td>501 - 700</td><td>0.75 in</td><td>0.25 in</td><td>0.375 in</td></tr>
+            <tr><td>701 - 828</td><td>0.875 in</td><td>0.25 in</td><td>0.375 in</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>These are minimums, not targets. For a readable 6 &times; 9 novel we set the gutter one step above the minimum and keep the outside at 0.5 in or more; the text block looks deliberate instead of crowded, and nothing lands near the cut.</p>
+      <p class="note">Picture books and workbooks are the exception: full-bleed art needs the bleed size, the 0.25 in safe area and art that genuinely extends past the trim on all three outer edges. Art that merely touches the trim line will show a white hairline on some copies.</p>
+    </section>
+
+    <section class="card" id="pdf">
+      <h2>File specs: PDF, images, fonts</h2>
+      <ul>
+        <li><strong>Format:</strong> one PDF for the interior, one PDF for the wrap cover. No crop marks, no printer marks, no spreads.</li>
+        <li><strong>Page size:</strong> every interior page the same size - trim size exactly, or the bleed size exactly. Mixed sizes are a rejection.</li>
+        <li><strong>Resolution:</strong> 300 DPI at final print size for every raster image. A 6 in wide photo needs 1800 px across. Upscaling does not add detail; it only hides the warning.</li>
+        <li><strong>Fonts:</strong> fully embedded, with no subsetting errors. Check the PDF's font list; "not embedded" on any row is a rejection waiting to happen.</li>
+        <li><strong>Color:</strong> covers as RGB or CMYK consistently, never mixed. Spot colors and overprint flags should be removed. Black text should be 100% K, not a four-color mix.</li>
+        <li><strong>Transparency:</strong> flatten it. Live transparency and layer effects are the most common cause of a cover that previews fine and prints wrong.</li>
+        <li><strong>Size on disk:</strong> keep the interior under 650 MB. Big picture books hit this; downsampling to a true 300 DPI usually fixes it in one pass.</li>
+      </ul>
+      <p class="note">KDP changes help-page details from time to time. Treat the numbers here as the current published rules and the arithmetic as permanent: multipliers and margins change rarely, but check KDP's own cover-calculator page before a big run.</p>
+    </section>
+
+    <section class="card" id="preflight">
+      <h2>The preflight pass: five checks that catch real rejections</h2>
+      <ol>
+        <li><strong>Page count parity.</strong> Even page count, matching what the spine was built from. Re-derive the spine from the exported PDF, not from the manuscript.</li>
+        <li><strong>Page geometry.</strong> Every page identical in size, matching either trim or bleed, in points: 6 &times; 9 in is 432 &times; 648 pt, and 6.125 &times; 9.25 in is 441 &times; 666 pt.</li>
+        <li><strong>Image resolution.</strong> Every placed image's effective DPI at its scaled size, not its native size.</li>
+        <li><strong>Fonts and transparency.</strong> All fonts embedded; no live transparency; no overprint.</li>
+        <li><strong>Cover geometry.</strong> One page, width equal to 0.25 in + 2 trims + the computed spine, height equal to 0.25 in + trim height, with the barcode zone clear.</li>
+      </ol>
+      <p>Done by hand this is twenty minutes per book and easy to get wrong at 2 a.m. the night before a launch. Our <strong>KDP Print &amp; Ebook Preflight Studio</strong> runs all five against your actual PDFs and tells you the page where it failed.</p>
+    </section>
+
+    <section class="card faq" id="faq">
+      <h2>Frequently asked</h2>
+      <dl>
+        <dt>What is the bleed size for KDP?</dt>
+        <dd>0.125 in (3.2 mm) on the top, bottom and outside edge. For interiors that makes the page 0.125 in wider and 0.25 in taller than the trim; for a wrap cover it adds 0.25 in to both the total width and the height, since the cover has two outside edges.</dd>
+        <dt>How do I calculate KDP spine width?</dt>
+        <dd>Multiply the interior page count by the paper's per-page thickness: 0.002252 in for black ink on white, 0.0025 in for cream, 0.00235 in for groundwood and 0.002347 in for premium color. 300 pages on white paper is 0.6756 in.</dd>
+        <dt>What size should my full cover PDF be?</dt>
+        <dd>Width = 0.25 in + two trim widths + spine width. Height = 0.25 in + trim height. For a 300-page 6 &times; 9 on white paper: 12.9256 &times; 9.25 in, which is 3878 &times; 2775 px at 300 DPI.</dd>
+        <dt>Is 6 &times; 9 or 8.5 &times; 11 cheaper to print?</dt>
+        <dd>6 &times; 9 is regular trim and 8.5 &times; 11 is large trim, which carries a higher fixed and per-page cost. At the same page count and list price the large-trim book earns less per copy, so price it accordingly rather than discovering it at payout. Remember the US rate itself steps from 50% to 60% at a $9.99 list price.</dd>
+        <dt>Why was my cover rejected when the preview looked fine?</dt>
+        <dd>In our experience it is almost always one of four things: a cover built for an old page count, art that stops exactly at the trim line instead of bleeding past it, a font that was not embedded, or live transparency that flattened differently in KDP's renderer.</dd>
+        <dt>Do I need bleed if my interior is only text?</dt>
+        <dd>No. A text-only interior should be submitted at the trim size with no bleed, with the standard margins. Bleed is only for pages where ink must reach the cut edge.</dd>
+      </dl>
+    </section>
+
+    <section class="card cta">
+      <div><h2>Stop finding this out at upload time</h2><p>The calculator is free and stays free. The Preflight Studio checks your real PDFs against every rule on this page - page geometry, effective DPI, embedded fonts, transparency, spine and cover size - and names the page that fails.</p></div>
+      <div class="go"><a class="buy" data-checkout-slot="gumroad-product-5" data-price="$39" href="/kits/#kdp-studio">See the Preflight Studio, $39</a><a class="demo" href="/tools/kdp-calculator/">Open the free calculator</a></div>
+    </section>
+
+    <div class="next">
+      <a class="card pick" href="/guides/broadcast-audiobook-lufs-acx-mastering-guide.html"><div><h2>Next guide: audio specs</h2><p>&minus;16 LUFS podcast masters, ACX's &minus;23 to &minus;18 dB RMS window, and how to measure both with ffmpeg.</p><span>Read the audio guide</span></div></a>
+      <a class="card pick" href="/guides/dgx-spark-local-llm-vram-kv-cache.html"><div><h2>Next guide: local AI memory</h2><p>Weights, KV cache and NVFP4 sizing on single and dual DGX Spark, with the arithmetic.</p><span>Read the VRAM guide</span></div></a>
+    </div>
+
+    <footer>
+      <span><strong>Spark OS</strong> Lab</span>
+      <a href="https://x.com/sparkoslab">@sparkoslab on X</a>
+    </footer>
+  </main>
+  <script src="/kits/kits-config.js"></script>
+  <script>
+    /* When a kit's checkout link is filled in kits-config.js, its button here goes straight to checkout. Until then it opens the kit's card. */
+    (function () {
+      var cfg = window.SPARK_KITS || {};
+      document.querySelectorAll("[data-checkout-slot]").forEach(function (a) {
+        var url = String(cfg[a.getAttribute("data-checkout-slot")] || "").trim();
+        if (!/^https:\/\/\S+$/.test(url)) return;          // empty or malformed: keep the link to the kit's card
+        a.href = url; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = a.textContent.replace(/^See the /, "Buy the ");
+      });
+    })();
+  </script>
+</body>
+</html>

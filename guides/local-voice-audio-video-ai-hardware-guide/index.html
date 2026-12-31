@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Local Voice, Audio &amp; Video AI Hardware Guide | Spark OS Lab</title>
+  <meta name="description" content="What hardware runs local voice cloning, stem splitting, image and video AI: memory, measured DGX Spark times, and power cost vs subscriptions." />
+<!-- seo -->
+<link rel="canonical" href="https://sparkoslab.github.io/guides/local-voice-audio-video-ai-hardware-guide/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Spark OS Lab" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://sparkoslab.github.io/guides/local-voice-audio-video-ai-hardware-guide/" />
+<meta property="og:title" content="Local Voice, Audio &amp; Video AI Hardware Guide | Spark OS Lab" />
+<meta property="og:description" content="What hardware runs local voice cloning, stem splitting, image and video AI: memory, measured DGX Spark times, and power cost vs subscriptions." />
+<meta property="og:image" content="https://sparkoslab.github.io/tools/assets/local-audio-video-hardware-calculator.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="720" />
+<meta property="og:image:alt" content="The media hardware calculator this guide explains, with fit, time and savings" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@sparkoslab" />
+<meta name="twitter:title" content="Local Voice, Audio &amp; Video AI Hardware Guide | Spark OS Lab" />
+<meta name="twitter:description" content="What hardware runs local voice cloning, stem splitting, image and video AI: memory, measured DGX Spark times, and power cost vs subscriptions." />
+<meta name="twitter:image" content="https://sparkoslab.github.io/tools/assets/local-audio-video-hardware-calculator.jpg" />
+<meta name="twitter:image:alt" content="The media hardware calculator this guide explains, with fit, time and savings" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://sparkoslab.github.io/#org",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/",
+   "logo": "https://sparkoslab.github.io/assets/orb.png",
+   "sameAs": [
+    "https://github.com/sparkoslab",
+    "https://x.com/sparkoslab",
+    "https://www.youtube.com/@SparkOSLab",
+    "https://www.instagram.com/sparkoslab/",
+    "https://www.tiktok.com/@sparkoslab",
+    "https://www.facebook.com/SparkOSLab"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://sparkoslab.github.io/#site",
+   "url": "https://sparkoslab.github.io/",
+   "name": "Spark OS Lab",
+   "inLanguage": "en-US",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://sparkoslab.github.io/guides/local-voice-audio-video-ai-hardware-guide/#page",
+   "url": "https://sparkoslab.github.io/guides/local-voice-audio-video-ai-hardware-guide/",
+   "name": "Local Voice, Audio & Video AI Hardware Guide | Spark OS Lab",
+   "description": "What hardware runs local voice cloning, stem splitting, image and video AI: memory, measured DGX Spark times, and power cost vs subscriptions.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://sparkoslab.github.io/#site"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "primaryImageOfPage": "https://sparkoslab.github.io/tools/assets/local-audio-video-hardware-calculator.jpg",
+   "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Spark OS Lab",
+      "item": "https://sparkoslab.github.io/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://sparkoslab.github.io/guides/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "What hardware do you need for local voice, audio, image and video AI?"
+     }
+    ]
+   }
+  },
+  {
+   "@type": "TechArticle",
+   "@id": "https://sparkoslab.github.io/guides/local-voice-audio-video-ai-hardware-guide/#article",
+   "url": "https://sparkoslab.github.io/guides/local-voice-audio-video-ai-hardware-guide/",
+   "mainEntityOfPage": {
+    "@id": "https://sparkoslab.github.io/guides/local-voice-audio-video-ai-hardware-guide/#page"
+   },
+   "headline": "What hardware do you need for local voice, audio, image and video AI?",
+   "name": "Local Voice, Audio & Video AI Hardware Guide | Spark OS Lab",
+   "description": "What hardware runs local voice cloning, stem splitting, image and video AI: memory, measured DGX Spark times, and power cost vs subscriptions.",
+   "image": "https://sparkoslab.github.io/tools/assets/local-audio-video-hardware-calculator.jpg",
+   "inLanguage": "en-US",
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Local text to speech"
+    },
+    {
+     "@type": "Thing",
+     "name": "Voice cloning"
+    },
+    {
+     "@type": "Thing",
+     "name": "Music source separation"
+    },
+    {
+     "@type": "Thing",
+     "name": "Local image and video generation"
+    },
+    {
+     "@type": "Thing",
+     "name": "GPU memory sizing"
+    }
+   ],
+   "proficiencyLevel": "Expert",
+   "isAccessibleForFree": true,
+   "author": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "mentions": [
+    {
+     "@id": "https://sparkoslab.github.io/tools/local-audio-video-hardware-calculator/#app"
+    },
+    {
+     "@id": "https://sparkoslab.github.io/kits/#field-guide"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://sparkoslab.github.io/guides/local-voice-audio-video-ai-hardware-guide/#faq",
+   "url": "https://sparkoslab.github.io/guides/local-voice-audio-video-ai-hardware-guide/",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://sparkoslab.github.io/guides/local-voice-audio-video-ai-hardware-guide/#page"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How much VRAM do I need for local voice cloning?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "About 8 GB. VoxCPM2 set aside 6.8 GB on our DGX Spark, and its maker says about 8 GB. A 12 GB card leaves room for the rest of your system."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can an RTX 4090 run Wan 2.2 14B?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, at FP8 and 480p. One tester measured 5.9 min for a 5-second clip with a 21.0 GB peak. It works because only one of Wan's two models has to be in memory at a time."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I run MAGI-2 on two DGX Sparks?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It needs about 1,453 GiB, and two Sparks have about 227 GiB you can use. Even a 4-bit version would be too big by our estimate. The maker asks for 8 GPUs with about 240 GB each."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is a DGX Spark good for image and video generation?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It is roomy, not quick. It holds large models at full precision, but an RTX 4090 was about 4 times faster on FLUX.1-dev in published tests. Choose it for memory."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is local text to speech cheaper than ElevenLabs?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "If you already own the hardware, yes, by a wide margin. Ten hours of speech costs about $0.30 in power on a Spark, against $48.00 at $0.08 a minute. If you have to buy a Spark first, you need about 2,429 minutes a month to repay it in 3 years."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do two DGX Sparks make one clip twice as fast?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. These tools run on one machine, so each clip takes the same time. Two Sparks finish a queue of clips in half the time."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- /seo -->
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="/assets/orb.png" type="image/png" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --p3-r: 20px;
+      --p3-r2: 14px;
+      --p3-spring: cubic-bezier(.22, 1, .36, 1);
+      --p3-ice: #50d7ff;
+      --p3-opal: #edf6ff;
+      --p3-txt: #f3f6fb;
+      --p3-dim: rgba(214, 224, 240, .68);
+      --p3-faint: rgba(214, 224, 240, .48);
+      --so-ok: #7dffc0;
+      --so-bad: #ff6a5a;
+      --so-line: rgba(206, 220, 244, .1);
+      --so-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Figtree", system-ui, sans-serif;
+      --so-mono: "SF Mono", ui-monospace, Menlo, monospace;
+
+      /* Spark OS Clear Liquid Glass v5 (pure black canvas + whisper-clear frosted glass, zero purple) */
+      --p3-panel: linear-gradient(180deg, rgba(228, 246, 255, .062), transparent min(20%, 24px)), rgba(205, 238, 255, .028);
+      --p3-sub: linear-gradient(180deg, rgba(228, 246, 255, .11), transparent min(20%, 10px)), rgba(205, 238, 255, .045);
+      --p3-on: linear-gradient(180deg, rgba(228, 246, 255, .17), transparent min(20%, 14px)), rgba(40, 155, 255, .20);
+      --p3-edge: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14), 0 12px 28px rgba(0, 0, 0, .55);
+      --p3-edge-sub: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14);
+      --p3-lit: inset 0 0 0 1px rgba(150, 226, 255, .44), inset 0 1px .5px rgba(255, 255, 255, .68), inset 0 -1px .5px rgba(100, 215, 255, .40), 0 0 22px -6px rgba(80, 205, 255, .45);
+      --p3-pearl: radial-gradient(circle at 34% 26%, #fff, #f2f5fb 42%, #cdd5e4 78%, #b4bed2);
+      --p3-bar: linear-gradient(90deg, rgba(20, 120, 205, .62), #62c8ff 58%, #edf6ff);
+      --p3-track: rgba(206, 220, 244, .11);
+      --p3-tip: 0 0 6px rgba(237, 246, 255, .82), 0 0 16px rgba(98, 200, 255, .56);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #000000 !important;
+      color: var(--p3-txt);
+      font-family: var(--so-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    ::selection { background: rgba(80, 215, 255, .28); color: #fff; }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 20px 68px;
+    }
+
+    /* Top Status Capsule */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge);
+      margin-bottom: 22px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--p3-dim);
+      font-variant-numeric: tabular-nums;
+    }
+    .topbar-left strong { color: var(--p3-txt); font-weight: 600; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex: none;
+    }
+    .dot.ok { background: var(--so-ok); box-shadow: 0 0 9px var(--so-ok); }
+    .dot.ice { background: var(--p3-ice); box-shadow: 0 0 9px var(--p3-ice); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--p3-opal);
+      background: var(--p3-sub);
+      box-shadow: var(--p3-edge-sub);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      transition: box-shadow .22s ease, transform .28s var(--p3-spring), background .22s ease;
+    }
+    .pill.ok { color: var(--so-ok); }
+    .pill.ice { color: var(--p3-ice); }
+    a.pill:hover { box-shadow: var(--p3-lit); transform: translateY(-1px); }
+
+    footer {
+      margin-top: 16px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge-sub);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--p3-faint);
+    }
+    footer a { color: var(--p3-opal); }
+
+    
+    .topbar-left a { display: inline-flex; align-items: center; gap: 10px; }
+    .topbar-left img { width: 26px; height: 26px; border-radius: 50%; }
+    .pill[aria-current] { background: var(--p3-on); box-shadow: var(--p3-lit); color: #fff; }
+    .lead { padding: 22px 4px 20px; max-width: 780px; }
+    .lead h1 { font-size: clamp(28px, 4.6vw, 42px); line-height: 1.1; letter-spacing: -.03em; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .lead p { font-size: 16px; line-height: 1.55; color: var(--p3-dim); }
+    .card { border-radius: var(--p3-r); background: var(--p3-panel); box-shadow: var(--p3-edge); padding: 22px 24px; margin-bottom: 18px; min-width: 0; }
+    .card h2 { font-size: 18px; letter-spacing: -.01em; color: #fff; margin-bottom: 12px; }
+    .card p, .card li { font-size: 14.5px; line-height: 1.6; color: var(--p3-dim); }
+    .card p + p { margin-top: 10px; }
+    .card strong { color: var(--p3-txt); font-weight: 600; }
+    .card p a, .card li a, .card td a { color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px; }
+    .tool { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 18px; align-items: start; }
+    .form { display: grid; gap: 14px; }
+    .form label { display: grid; gap: 6px; font-size: 13px; font-weight: 500; color: var(--p3-dim); }
+    .form small { font-size: 12px; line-height: 1.4; color: var(--p3-dim); font-weight: 400; }
+    .form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
+    input, select { width: 100%; min-height: 46px; padding: 0 14px; border: 0; border-radius: var(--p3-r2); font: inherit; font-size: 16px; color: #fff; background: var(--p3-sub); box-shadow: var(--p3-edge-sub); font-variant-numeric: tabular-nums; }
+    select { appearance: none; -webkit-appearance: none; padding-right: 34px; background: var(--p3-sub), #0b1116; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2350d7ff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; text-overflow: ellipsis; }
+    option { background: #0b1116; color: #fff; }
+    input[type=range] { padding: 0; background: none; box-shadow: none; accent-color: #50d7ff; min-height: 34px; }
+    input:focus-visible, select:focus-visible, a:focus-visible, .tw:focus-visible { outline: 2px solid var(--p3-ice); outline-offset: 2px; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stats.size { grid-template-columns: 1fr 1.35fr 1.1fr; }
+    .stat { border-radius: var(--p3-r2); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); padding: 12px 14px; min-width: 0; }
+    .stat span { display: block; font-size: 12px; color: var(--p3-dim); }
+    .stat b { display: block; font-size: 21px; line-height: 1.25; font-weight: 650; letter-spacing: -.02em; color: #fff; font-variant-numeric: tabular-nums; margin: 3px 0 2px; overflow-wrap: anywhere; }
+    .msg { border-radius: var(--p3-r2); padding: 13px 16px; font-size: 14.5px; line-height: 1.5; color: var(--p3-txt); background: var(--p3-on); box-shadow: var(--p3-edge-sub); margin-bottom: 14px; }
+    .msg.good { box-shadow: inset 3px 0 0 var(--so-ok), var(--p3-edge-sub); }
+    .msg.warn { box-shadow: inset 3px 0 0 #ffd27a, var(--p3-edge-sub); }
+    .msg.bad { box-shadow: inset 3px 0 0 var(--so-bad), var(--p3-edge-sub); }
+    .tw { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+    th { text-align: left; font-weight: 500; color: var(--p3-dim); padding: 7px 14px 7px 0; vertical-align: bottom; }
+    td { padding: 9px 14px 9px 0; border-top: 1px solid var(--so-line); color: var(--p3-opal); vertical-align: top; }
+    tr.on td { color: #fff; font-weight: 600; background: rgba(80, 215, 255, .09); }
+    .yes { color: var(--so-ok); } .no { color: #ff8d80; } .tight { color: #ffd27a; }
+    .note { font-size: 12.5px !important; line-height: 1.5; color: var(--p3-dim); margin-top: 10px; }
+    .draw svg { display: block; width: 100%; height: auto; max-height: 460px; }
+    .bar { display: flex; height: 30px; border-radius: 999px; overflow: hidden; background: var(--p3-track); margin: 4px 0 10px; }
+    .bar i { display: block; height: 100%; min-width: 0; }
+    .bar .w { background: #62c8ff; } .bar .k { background: #edf6ff; } .bar .o { background: var(--so-bad); }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--p3-dim); margin-bottom: 14px; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; }
+    .cta { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: center; background: var(--p3-on); box-shadow: var(--p3-lit); }
+    .cta .go { display: grid; gap: 10px; }
+    .buy, .demo { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 46px; padding: 6px 18px; border-radius: 999px; font-size: 14.5px; font-weight: 600; }
+    .buy { color: #04121c; background: var(--p3-pearl); }
+    .demo { color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); }
+    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .pick { display: flex; flex-direction: column; padding: 0; overflow: hidden; margin: 0; transition: box-shadow .22s ease; }
+    .pick:hover { box-shadow: var(--p3-lit); }
+    .pick img { display: block; width: 100%; height: auto; }
+    .pick div { padding: 18px 20px 20px; }
+    .pick h2 { margin-bottom: 6px; }
+    .pick span { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--p3-ice); }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 860px) { .tool, .cta, .grid3 { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 760px) {
+      .card { padding: 18px 16px; }
+      .pick { padding: 0; }
+      .stats, .stats.size { grid-template-columns: 1fr 1fr; }
+      .stats.size .stat:nth-child(2) { grid-column: 1 / -1; order: -1; }
+      .topbar { border-radius: var(--p3-r); }
+      .topbar .pill, .topbar-left a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
+      footer { border-radius: var(--p3-r2); }
+      .matrix table { min-width: 860px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    /* Guide pages: long-form reading on top of the same Clear Liquid Glass tokens. */
+    .card h3 { font-size: 15.5px; color: #fff; letter-spacing: -.01em; margin: 16px 0 8px; }
+    .card h3:first-child { margin-top: 0; }
+    .card ul, .card ol { margin: 8px 0 0 20px; display: grid; gap: 6px; }
+    .card li::marker { color: var(--p3-ice); }
+    .card p + h3, .card table + h3, .card .tw + h3, .card ul + h3, .card ol + h3 { margin-top: 18px; }
+    .formula { display: block; font-family: var(--so-mono); font-size: 13.5px; line-height: 1.6; color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); border-radius: var(--p3-r2); padding: 13px 16px; margin: 10px 0; overflow-x: auto; white-space: pre; }
+    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .toc a { font-size: 13px; }
+    .faq dt { font-size: 14.5px; font-weight: 600; color: #fff; margin-top: 14px; }
+    .faq dt:first-child { margin-top: 0; }
+    .faq dd { font-size: 14.5px; line-height: 1.6; color: var(--p3-dim); margin: 6px 0 0; }
+    .byline { font-size: 13px; color: var(--p3-faint); margin-top: 10px; }
+    .next { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    @media (max-width: 860px) { .next { grid-template-columns: minmax(0, 1fr); } }
+    .card .tw + p:not(.note), .card ul + p, .card ol + p, .card ul + .tw, .card p + .tw { margin-top: 14px; }
+    .tag { display: inline-block; font-size: 12px; font-weight: 600; line-height: 1.3; padding: 3px 8px; border-radius: 8px; box-shadow: inset 0 0 0 1px currentColor; white-space: nowrap; }
+    .tag.measured { color: #7fe3b0; } .tag.published { color: #9ed8ff; } .tag.estimated { color: #ffd38a; } .tag.none { color: #a9b6c6; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="topbar" aria-label="Main">
+      <div class="topbar-left"><a href="/"><img src="/assets/orb.png" alt="" width="26" height="26" /><strong>Spark OS Lab</strong></a></div>
+      <div class="topbar-right">
+        <a class="pill" href="/">Leaderboard</a>
+        <a class="pill" href="/tools/">Tools</a>
+        <a class="pill" href="/guides/">Guides</a>
+        <a class="pill" href="/kits/">Kits</a>
+      </div>
+    </nav>
+
+    <header class="lead">
+      <h1>What hardware do you need for local voice, audio, image and video AI?</h1>
+      <p>Less than most people think for sound, more for pictures, and a lot more patience for video. A cloned voice or a stem splitter needs under 8 GiB. A good image model wants 24 GB or more. The 482B MAGI-2 video model needs a rack in a datacenter. Here are the sizes, the times and the bills.</p>
+      <p class="byline">Spark OS Lab &middot; audio runs measured on our own DGX Spark, image and video times published by others, everything else labeled as an estimate &middot; December 2026</p>
+    </header>
+
+    <nav class="toc" aria-label="On this page">
+      <a class="pill" href="#fit">What fits where</a>
+      <a class="pill" href="#audio">Voice and stems</a>
+      <a class="pill" href="#images">Images</a>
+      <a class="pill" href="#video">Video</a>
+      <a class="pill" href="#magi">MAGI-2</a>
+      <a class="pill" href="#times">Times on a Spark</a>
+      <a class="pill" href="#cost">Power vs cloud</a>
+      <a class="pill" href="#pick">What to buy</a>
+      <a class="pill" href="#honest">What is measured</a>
+      <a class="pill" href="#faq">FAQ</a>
+      <a class="pill" href="#sources">Sources</a>
+    </nav>
+
+    <section class="card" id="fit">
+      <h2>What fits on which machine</h2>
+      <p>Each box shows the highest precision that fits. <strong>Tight</strong> means it fits only by loading one part at a time, or with under 10% of memory to spare.</p>
+      <div class="tw"><table><thead><tr><th>Model</th><th>RTX 3090 or 4090, 24 GB</th><th>RTX 5090, 32 GB</th><th>DGX Spark, 128 GB</th><th>Mac M4 Max, 128 GB</th><th>Two DGX Sparks</th></tr></thead><tbody><tr><td>VoxCPM2</td><td>Fits, BF16</td><td>Fits, BF16</td><td>Fits, BF16</td><td>Fits, BF16</td><td>Fits, BF16</td></tr><tr><td>Qwen3-TTS</td><td>Fits, BF16</td><td>Fits, BF16</td><td>Fits, BF16</td><td>Fits, BF16</td><td>Fits, BF16</td></tr><tr><td>Seed-VC</td><td>Fits, BF16</td><td>Fits, BF16</td><td>Fits, BF16</td><td>Fits, BF16</td><td>Fits, BF16</td></tr><tr><td>Whisper Large-v3-Turbo</td><td>Fits, BF16</td><td>Fits, BF16</td><td>Fits, BF16</td><td>Fits, BF16</td><td>Fits, BF16</td></tr><tr><td>Stem Fission v1-Large</td><td>Fits, BF16</td><td>Fits, BF16</td><td>Fits, BF16</td><td>Fits, BF16</td><td>Fits, BF16</td></tr><tr><td>Stem Fission de-reverb v1-Large</td><td>Fits, BF16</td><td>Fits, BF16</td><td>Fits, BF16</td><td>Fits, BF16</td><td>Fits, BF16</td></tr><tr><td>Qwen-Audio-3.1-Jev-Tiny</td><td>Fits, BF16</td><td>Fits, BF16</td><td>Fits, BF16</td><td>Fits, BF16</td><td>Fits, BF16</td></tr><tr><td>Qwen-Image, 20B</td><td>Tight, FP8</td><td>Tight, FP8</td><td>Fits, BF16</td><td>Fits, BF16</td><td>Fits, BF16</td></tr><tr><td>FLUX.1-dev, 12B</td><td>Fits, FP8</td><td>Tight, BF16</td><td>Fits, BF16</td><td>Fits, BF16</td><td>Fits, BF16</td></tr><tr><td>Wan 2.2, 14B, 480p</td><td>Tight, FP8</td><td>Tight, FP8</td><td>Fits, BF16</td><td>Fits, BF16</td><td>Fits, BF16</td></tr><tr><td>LTX-Video, 2B, fast</td><td>Fits, BF16</td><td>Fits, BF16</td><td>Fits, BF16</td><td>Fits, BF16</td><td>Fits, BF16</td></tr><tr><td>Sand.ai MAGI-2, 482B MoE</td><td>Does not fit</td><td>Does not fit</td><td>Does not fit</td><td>Does not fit</td><td>Does not fit</td></tr></tbody></table></div>
+      <p>Fitting in memory is not the same as running. Some of these tools have no Mac version, so check before you buy a Mac for one.</p>
+      <p>The <a href="/tools/local-audio-video-hardware-calculator/">free hardware calculator</a> does this for your machine, your monthly volume and your power price.</p>
+    </section>
+
+    <section class="card" id="audio">
+      <h2>Voice and stem models fit on one ordinary card</h2>
+      <p>Speech models are small. VoxCPM2 has 2 billion parameters, against 12 to 20 billion for a good image model. We ran these on one DGX Spark:</p>
+      <ul>
+        <li><strong>VoxCPM2, voice cloning at 48 kHz:</strong> 6.8 GB set aside at the peak. It took 1.19 seconds to make one second of speech, so a 60-minute show takes about 71 min. Its maker reports 0.30 on an RTX 4090, which is about 18 min.</li>
+        <li><strong>Seed-VC, singing voice conversion:</strong> 0.36 seconds for each second of singing. Ten minutes takes about 3.6 min. We did not record its memory, so our 4 GiB figure is an estimate.</li>
+        <li><strong>Stem Fission v1-Large, four stems:</strong> 7.6 GB set aside at the peak. At its highest quality it took 8.2 times the length of the music, so a 4-minute song takes about 33 min.</li>
+        <li><strong>Stem Fission de-reverb:</strong> 0.63 times the length of the audio, in 7.4 GB.</li>
+      </ul>
+      <p><strong>The stem splitter has a faster setting.</strong> Meta lists medium quality as 6 times quicker than highest. That would put the same song at about 5.5 min on a Spark. We have not timed it. A smaller v1-Small model is about 40 times faster than the large one, also by Meta's count.</p>
+      <p>So for sound, memory is not the limit. An 8 GB card is borderline, a 12 GB card has room, and a 24 GB card can hold a voice model and a stem splitter together. <strong>A Spark is not the fast choice here.</strong> By VoxCPM2's own numbers an RTX 4090 is about 4 times quicker.</p>
+    </section>
+
+    <section class="card" id="images">
+      <h2>Images are where 24 GB starts to pinch</h2>
+      <p>An image model is really three models: the picture model, a text encoder that reads your prompt, and a small decoder. All three count.</p>
+      <ul>
+        <li><strong>FLUX.1-dev, 12B:</strong> 34.2 GB of files at BF16, or 17.4 GB at FP8. The FP8 set fits a 24 GB card.</li>
+        <li><strong>Qwen-Image, 20B:</strong> 57.7 GB at BF16. A Spark or a large Mac holds it whole. A 24 GB card needs FP8 loaded one part at a time, or a 4-bit version.</li>
+      </ul>
+      <p>Speed goes the other way. One tester timed FLUX.1-dev on a Spark at 111 seconds for 50 steps. Scaled to 20 steps, that is 44 sec. An RTX 4090 at FP8 was reported at 11 sec.</p>
+      <p><strong>Rule of thumb:</strong> if the model fits on the card, the card wins on speed. If it does not fit, the machine with more memory wins by finishing at all.</p>
+    </section>
+
+    <section class="card" id="video">
+      <h2>Video fits at home, but bring patience</h2>
+      <p>Wan 2.2 14B uses two 14B models in turn. One plans the motion and the other cleans up detail. All its FP8 files come to 35.6 GB, yet only one of the two has to be in memory at a time. That is how a 24 GB card runs it.</p>
+      <ul>
+        <li><strong>RTX 4090, FP8, 480p:</strong> one tester measured 5.9 min for a 5-second clip, with a 21.0 GB peak.</li>
+        <li><strong>DGX Spark, FP8:</strong> another reported 12 min per clip at a slightly larger frame. The same author got a 4-step speed-up version down to 100 seconds.</li>
+      </ul>
+      <p>Do the sum before you plan a film. One finished minute is 12 clips. That is 2.5 hours on the Spark or 71 min on the 4090, and most people throw away several takes.</p>
+      <p><strong>LTX-Video 2B</strong> is the quick one. Its maker claims 5 seconds of video in 2 seconds on an H100. Scaled down, we estimate about 47 seconds on a Spark. Nobody we found has published that test, so time it yourself.</p>
+      <p><strong>On Macs we leave Wan's time blank.</strong> The published numbers we found did not agree or did not say what they ran.</p>
+    </section>
+
+    <section class="card" id="magi">
+      <h2>Why MAGI-2 needs 8 GPUs and will not run on your desk</h2>
+      <p>Sand.ai's MAGI-2 is a 482B mixture-of-experts video model. Its files alone are 1.02 TB. The maker asks for <strong>8 GPUs with about 240 GB each</strong>. Every GPU holds about 146 GB of weights and peaks near 195 GB.</p>
+      <p>Two DGX Sparks give you about 227 GiB you can use. The model wants 1,453 GiB. Squeezing does not save it:</p>
+      <ul>
+        <li><strong>FP8:</strong> about 479 GiB for the weights alone, by our estimate.</li>
+        <li><strong>4-bit:</strong> about 271 GiB, still 44 GiB over, before any working memory.</li>
+      </ul>
+      <p>Only a fraction of a mixture-of-experts model is active at each step, but all of it has to be close by. Streaming it from a disk would turn one clip into a very long wait. <strong>No setting fixes this.</strong> For home hardware, use Wan 2.2 or LTX-Video. For that class of quality, pay for a hosted service.</p>
+    </section>
+
+    <section class="card" id="times">
+      <h2>How long one job takes on a DGX Spark</h2>
+      <div class="tw"><table><thead><tr><th>Model</th><th>Job</th><th>Time</th><th>Where it comes from</th></tr></thead><tbody><tr><td>VoxCPM2</td><td>One minute</td><td>71 sec</td><td><span class="tag measured">Measured on DGX Spark</span></td></tr><tr><td>Qwen3-TTS</td><td>One minute</td><td>32 sec</td><td><span class="tag published">Published Spec</span></td></tr><tr><td>Seed-VC</td><td>One minute</td><td>22 sec</td><td><span class="tag measured">Measured on DGX Spark</span></td></tr><tr><td>Stem Fission v1-Large, 4 stems, highest</td><td>One minute</td><td>8.2 min</td><td><span class="tag measured">Measured on DGX Spark</span></td></tr><tr><td>Stem Fission v1-Large, 4 stems, medium</td><td>One minute</td><td>82 sec</td><td><span class="tag estimated">Estimated</span></td></tr><tr><td>Stem Fission de-reverb v1-Large</td><td>One minute</td><td>38 sec</td><td><span class="tag measured">Measured on DGX Spark</span></td></tr><tr><td>Qwen-Audio-3.1-Jev-Tiny</td><td>One minute</td><td>20 sec</td><td><span class="tag measured">Measured on DGX Spark</span></td></tr><tr><td>Whisper Large-v3-Turbo</td><td>One minute</td><td>1.7 sec</td><td><span class="tag estimated">Estimated</span></td></tr><tr><td>FLUX.1-dev, 12B</td><td>One image</td><td>44 sec</td><td><span class="tag published">Published Spec</span></td></tr><tr><td>Qwen-Image, 20B</td><td>One image</td><td>3.5 min</td><td><span class="tag published">Published Spec</span></td></tr><tr><td>Wan 2.2, 14B, 480p</td><td>One 5-second clip</td><td>12 min</td><td><span class="tag published">Published Spec</span></td></tr><tr><td>LTX-Video, 2B, fast</td><td>One 5-second clip</td><td>47 sec</td><td><span class="tag estimated">Estimated</span></td></tr><tr><td>Sand.ai MAGI-2, 482B MoE</td><td>One 5-second clip</td><td>-</td><td>Does not fit</td></tr></tbody></table></div>
+      <p class="note">Images are 1024 x 1024: 20 steps for FLUX.1-dev, 50 for Qwen-Image. The Jev-Tiny run used only the processor and counts one check for each 10 seconds of audio, loading included.</p>
+      <h3>Moving a time to another machine</h3>
+      <p>We use one yardstick, seconds per step on FLUX.1-dev. Next to one Spark, an RTX 3090 is about 1.7 times as fast, a 4090 is 3.9 and a 5090 is 5.1. A Mac M4 Max is about 0.36, from one Qwen-Image test. The two voice models we could check on a 4090 came out at 4.0 and 2.3 times a Spark. So treat a scaled time as a rough guide, not a promise.</p>
+      <p><strong>Two Sparks do not finish one song faster.</strong> Each one runs its own copy, so a long queue takes half the time.</p>
+    </section>
+
+    <section class="card" id="cost">
+      <h2>Electricity against a cloud bill</h2>
+      <p>A month of steady work on one Spark, at 160 watts and $0.16 per kWh:</p>
+      <div class="tw"><table><thead><tr><th>Model</th><th>Volume a month</th><th>Machine time</th><th>Power</th><th>Cloud</th><th>Saved</th><th>To repay a $6,950 Spark in 3 years</th></tr></thead><tbody><tr><td>VoxCPM2</td><td>600 minutes</td><td>11.9 hours</td><td>$0.30</td><td>$48.00</td><td>$47.70</td><td>2,429 minutes</td></tr><tr><td>Seed-VC</td><td>600 minutes</td><td>3.6 hours</td><td>$0.09</td><td>$72.00</td><td>$71.91</td><td>1,611 minutes</td></tr><tr><td>Stem Fission v1-Large, 4 stems, medium</td><td>300 minutes</td><td>6.8 hours</td><td>$0.18</td><td>$36.00</td><td>$35.82</td><td>1,617 minutes</td></tr><tr><td>FLUX.1-dev, 12B</td><td>1,000 images</td><td>12.3 hours</td><td>$0.32</td><td>$30.00</td><td>$29.68</td><td>6,504 images</td></tr><tr><td>Wan 2.2, 14B, 480p</td><td>300 seconds</td><td>12.3 hours</td><td>$0.32</td><td>$15.00</td><td>$14.68</td><td>3,944 seconds</td></tr></tbody></table></div>
+      <p>The power column is tiny. Ten hours of speech uses 1.9 kWh, or $0.30, against $48.00 at an API price of $0.08 a minute.</p>
+      <p><strong>The hardware is the real cost.</strong> Saving $47.70 a month repays a Spark in 146 months. That is a bad deal. To repay it in 3 years you would need 2,429 minutes a month, about 81 minutes every day. Images are worse: at $0.03 each, it takes 6,504 pictures a month.</p>
+      <h3>When local still makes sense</h3>
+      <ul>
+        <li><strong>You already own the machine.</strong> Then only the power bill counts.</li>
+        <li><strong>You make a lot.</strong> An audiobook studio or a daily show can reach those volumes.</li>
+        <li><strong>Your files must stay home.</strong> Client recordings and unreleased music never leave the building.</li>
+        <li><strong>You redo things often.</strong> Most cloud services charge for bad takes too.</li>
+      </ul>
+      <p>Cloud prices here are list prices we read on December 30, 2026. Subscriptions differ: the ElevenLabs Creator plan at $22 works out to about $0.18 for each included minute. The hosted model is also not the same model, so compare quality before price. For the cost of leaving a machine on all day, see the <a href="/guides/home-ai-server-power-cost-guide/">power cost guide</a>.</p>
+    </section>
+
+    <section class="card" id="pick">
+      <h2>What we would buy for each job</h2>
+      <ul>
+        <li><strong>Voice, podcasts and stems only:</strong> any recent NVIDIA card with 12 GB or more. Spend the rest on a good microphone.</li>
+        <li><strong>Images, plus short video:</strong> a 24 GB card. A used RTX 3090 is the low-cost start, with a median asking price of $2,000 in December 2026. A 4090 is over twice as fast.</li>
+        <li><strong>Large image models at full precision, or several models loaded at once:</strong> a DGX Spark. You trade speed for room.</li>
+        <li><strong>You need a Mac anyway:</strong> it can do voice and images, more slowly. Confirm each tool supports it.</li>
+        <li><strong>A few jobs a month:</strong> buy nothing. Use a cloud service.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="honest">
+      <h2>What is measured, published and estimated</h2>
+      <div class="tw"><table><thead><tr><th>Number</th><th>Label</th><th>Where it comes from</th></tr></thead><tbody>
+        <tr><td>VoxCPM2, Stem Fission highest and de-reverb: time and memory</td><td><span class="tag measured">Measured on DGX Spark</span></td><td>Our runs on December 30, 2026. Three short voice lines and one 20-second music clip</td></tr>
+        <tr><td>Seed-VC time</td><td><span class="tag measured">Measured on DGX Spark</span></td><td>One 20-second singing clip, 35 steps</td></tr>
+        <tr><td>Jev-Tiny time and memory</td><td><span class="tag measured">Measured on DGX Spark</span></td><td>Processor only, 4 checks in one run</td></tr>
+        <tr><td>FLUX.1-dev, Qwen-Image and Wan 2.2 times</td><td><span class="tag published">Published Spec</span></td><td>Single testers, linked below. We have not repeated them</td></tr>
+        <tr><td>Whisper and Qwen3-TTS memory, MAGI-2 needs</td><td><span class="tag published">Published Spec</span></td><td>The makers or project pages</td></tr>
+        <tr><td>Stem Fission medium time</td><td><span class="tag estimated">Estimated</span></td><td>Our highest-quality time divided by Meta's 6</td></tr>
+        <tr><td>Seed-VC memory, and image and video memory</td><td><span class="tag estimated">Estimated</span></td><td>File sizes plus 2 to 5 GiB of working memory</td></tr>
+        <tr><td>LTX-Video times, and any time moved to another machine</td><td><span class="tag estimated">Estimated</span></td><td>Scaled by one image test</td></tr>
+        <tr><td>Wan 2.2 on a Mac, MAGI-2 on anything</td><td><span class="tag none">No trusted time</span></td><td>Left blank</td></tr>
+      </tbody></table></div>
+      <p>These were short clips. Loading time is left out, except for Jev-Tiny, and a long job may run at a different pace. We judged no model's sound quality here.</p>
+    </section>
+
+    <section class="card faq" id="faq">
+      <h2>Frequently asked</h2>
+      <dl>
+        <dt>How much VRAM do I need for local voice cloning?</dt>
+        <dd>About 8 GB. VoxCPM2 set aside 6.8 GB on our DGX Spark, and its maker says about 8 GB. A 12 GB card leaves room for the rest of your system.</dd>
+        <dt>Can an RTX 4090 run Wan 2.2 14B?</dt>
+        <dd>Yes, at FP8 and 480p. One tester measured 5.9 min for a 5-second clip with a 21.0 GB peak. It works because only one of Wan's two models has to be in memory at a time.</dd>
+        <dt>Can I run MAGI-2 on two DGX Sparks?</dt>
+        <dd>No. It needs about 1,453 GiB, and two Sparks have about 227 GiB you can use. Even a 4-bit version would be too big by our estimate. The maker asks for 8 GPUs with about 240 GB each.</dd>
+        <dt>Is a DGX Spark good for image and video generation?</dt>
+        <dd>It is roomy, not quick. It holds large models at full precision, but an RTX 4090 was about 4 times faster on FLUX.1-dev in published tests. Choose it for memory.</dd>
+        <dt>Is local text to speech cheaper than ElevenLabs?</dt>
+        <dd>If you already own the hardware, yes, by a wide margin. Ten hours of speech costs about $0.30 in power on a Spark, against $48.00 at $0.08 a minute. If you have to buy a Spark first, you need about 2,429 minutes a month to repay it in 3 years.</dd>
+        <dt>Do two DGX Sparks make one clip twice as fast?</dt>
+        <dd>No. These tools run on one machine, so each clip takes the same time. Two Sparks finish a queue of clips in half the time.</dd>
+      </dl>
+    </section>
+
+    <section class="card cta">
+      <div><h2>Build it once, then let it run.</h2><p>The Field Guide has our DGX Spark setup and launch scripts. The Broadcast Studio takes finished speech to store-ready loudness and files. The Homelab Ops Kit watches the machine while a long batch runs.</p></div>
+      <div class="go"><a class="buy" data-checkout-slot="gumroad-product-1" data-price="$19" href="/kits/#field-guide">See the DGX Spark Field Guide, $19</a><a class="demo" data-checkout-slot="gumroad-product-6" data-price="$29" href="/kits/#audio-studio-kit">See the Broadcast Studio, $29</a><a class="demo" data-checkout-slot="gumroad-product-2" data-price="$15" href="/kits/#glass-ops">See the Homelab Ops Kit, $15</a><a class="demo" data-checkout-slot="gumroad-all6-bundle" data-price="$99" href="/kits/#all6-bundle">All 6 kits, $99</a></div>
+    </section>
+
+    <section class="card" id="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><strong>Voice:</strong> <a href="https://github.com/OpenBMB/VoxCPM" rel="noopener">VoxCPM2</a>, <a href="https://github.com/andimarafioti/faster-qwen3-tts" rel="noopener">faster-qwen3-tts</a> with Spark and RTX 4090 timings, <a href="https://github.com/Plachtaa/seed-vc" rel="noopener">Seed-VC</a>, <a href="https://github.com/openai/whisper" rel="noopener">Whisper</a>, <a href="https://aliteq.com/how-to-run-whisper-locally" rel="noopener">aliteq's Whisper timings</a> and <a href="https://github.com/samuelfaj/lightning-mlx" rel="noopener">lightning-mlx</a> for the Mac.</li>
+        <li><strong>Music:</strong> <a href="https://github.com/facebookresearch/stem-fission" rel="noopener">Stem Fission</a>, including its quality table, and <a href="https://huggingface.co/FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny" rel="noopener">Qwen-Audio-3.1-Jev-Tiny</a>.</li>
+        <li><strong>Images:</strong> <a href="https://www.haruni.net/en/blog/dgx-spark" rel="noopener">haruni's DGX Spark timings</a>, the <a href="https://github.com/Comfy-Org/ComfyUI/discussions/9002" rel="noopener">ComfyUI FLUX.1-dev thread</a> for RTX cards (it does not state steps, so we assume the template's 20), <a href="https://vramready.com/benchmarks/" rel="noopener">vramready</a> for 4-bit against FP8, <a href="https://xialei.com/blog/flux-ai-image-model-macbook-m4-max-local" rel="noopener">FLUX</a> and <a href="https://github.com/techczech/model-data-points" rel="noopener">Qwen-Image</a> on an M4 Max.</li>
+        <li><strong>Video:</strong> <a href="https://cloudgpu.app/guides/rtx-5090-cloud-gpu-benchmark" rel="noopener">CloudGPU's RTX 4090 test</a>, <a href="https://github.com/Otooth/unbound_engine" rel="noopener">a DGX Spark Wan 2.2 setup</a>, <a href="https://github.com/Wan-Video/Wan2.2" rel="noopener">Wan 2.2</a>, <a href="https://www.runpod.io/articles/guides/best-gpu-for-ai-video" rel="noopener">Runpod</a> on cards that stream weights, the <a href="https://arxiv.org/abs/2501.00103" rel="noopener">LTX-Video paper</a> and <a href="https://github.com/SandAI-org/MAGI-2" rel="noopener">MAGI-2</a>.</li>
+        <li><strong>Prices:</strong> <a href="https://elevenlabs.io/pricing/api" rel="noopener">ElevenLabs API</a> and <a href="https://elevenlabs.io/pricing" rel="noopener">plans</a>, <a href="https://bfl.ai/pricing" rel="noopener">Black Forest Labs</a>, <a href="https://docs.dev.runwayml.com/guides/pricing/" rel="noopener">Runway</a> and <a href="https://gpudojo.com/market-notes/2026-12-09-rtx-3090-listings-nearly-double" rel="noopener">GPU Dojo</a> for used cards.</li>
+      </ul>
+      <p class="note">Read on December 30, 2026. File sizes come from each model's Hugging Face page. Independent of NVIDIA, Apple and the model makers. No affiliate links.</p>
+    </section>
+
+    <div class="next">
+      <a class="card pick" href="/tools/local-audio-video-hardware-calculator/"><div><h2>Run your own numbers</h2><p>Memory, batch time, power and savings for 13 jobs on eight machines, with a link you can share.</p><span>Open the hardware calculator</span></div></a>
+      <a class="card pick" href="/guides/broadcast-audiobook-lufs-acx-mastering-guide.html"><div><h2>Next guide: mastering</h2><p>You have the speech. Now get it to the loudness that podcast apps and audiobook stores accept.</p><span>Read the mastering guide</span></div></a>
+    </div>
+
+    <footer>
+      <span><strong>Spark OS</strong> Lab</span>
+      <a href="https://x.com/sparkoslab">@sparkoslab on X</a>
+    </footer>
+  </main>
+  <script src="/kits/kits-config.js"></script>
+  <script>
+    /* When a kit's checkout link is filled in kits-config.js, its button here goes straight to checkout. Until then it opens the kit's card. */
+    (function () {
+      var cfg = window.SPARK_KITS || {};
+      document.querySelectorAll("[data-checkout-slot]").forEach(function (a) {
+        var url = String(cfg[a.getAttribute("data-checkout-slot")] || "").trim();
+        if (!/^https:\/\/\S+$/.test(url)) return;          // empty or malformed: keep the link to the kit's card
+        a.href = url; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = a.textContent.replace(/^See the /, "Buy the ");
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>DGX Spark VRAM &amp; KV Cache Sizing: NVFP4 vs FP8 | Spark OS Lab</title>
+  <meta name="description" content="How to size local LLM memory on one or two DGX Sparks: weights by quantization, the KV cache formula, NVFP4 vs FP8, and what sets tokens per second." />
+<!-- seo -->
+<link rel="canonical" href="https://sparkoslab.github.io/guides/dgx-spark-local-llm-vram-kv-cache.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Spark OS Lab" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://sparkoslab.github.io/guides/dgx-spark-local-llm-vram-kv-cache.html" />
+<meta property="og:title" content="DGX Spark VRAM &amp; KV Cache Sizing: NVFP4 vs FP8 | Spark OS Lab" />
+<meta property="og:description" content="How to size local LLM memory on one or two DGX Sparks: weights by quantization, the KV cache formula, NVFP4 vs FP8, and what sets tokens per second." />
+<meta property="og:image" content="https://sparkoslab.github.io/tools/assets/vram-calculator.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="720" />
+<meta property="og:image:alt" content="The memory calculator this guide explains, showing weights against KV cache" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@sparkoslab" />
+<meta name="twitter:title" content="DGX Spark VRAM &amp; KV Cache Sizing: NVFP4 vs FP8 | Spark OS Lab" />
+<meta name="twitter:description" content="How to size local LLM memory on one or two DGX Sparks: weights by quantization, the KV cache formula, NVFP4 vs FP8, and what sets tokens per second." />
+<meta name="twitter:image" content="https://sparkoslab.github.io/tools/assets/vram-calculator.jpg" />
+<meta name="twitter:image:alt" content="The memory calculator this guide explains, showing weights against KV cache" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://sparkoslab.github.io/#org",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/",
+   "logo": "https://sparkoslab.github.io/assets/orb.png",
+   "sameAs": [
+    "https://github.com/sparkoslab",
+    "https://x.com/sparkoslab",
+    "https://www.youtube.com/@SparkOSLab",
+    "https://www.instagram.com/sparkoslab/",
+    "https://www.tiktok.com/@sparkoslab",
+    "https://www.facebook.com/SparkOSLab"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://sparkoslab.github.io/#site",
+   "url": "https://sparkoslab.github.io/",
+   "name": "Spark OS Lab",
+   "inLanguage": "en-US",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://sparkoslab.github.io/guides/dgx-spark-local-llm-vram-kv-cache.html#page",
+   "url": "https://sparkoslab.github.io/guides/dgx-spark-local-llm-vram-kv-cache.html",
+   "name": "DGX Spark VRAM & KV Cache Sizing: NVFP4 vs FP8 | Spark OS Lab",
+   "description": "How to size local LLM memory on one or two DGX Sparks: weights by quantization, the KV cache formula, NVFP4 vs FP8, and what sets tokens per second.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://sparkoslab.github.io/#site"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "primaryImageOfPage": "https://sparkoslab.github.io/tools/assets/vram-calculator.jpg",
+   "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Spark OS Lab",
+      "item": "https://sparkoslab.github.io/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://sparkoslab.github.io/guides/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "VRAM, KV cache and NVFP4 on a DGX Spark: the sizing guide"
+     }
+    ]
+   }
+  },
+  {
+   "@type": "TechArticle",
+   "@id": "https://sparkoslab.github.io/guides/dgx-spark-local-llm-vram-kv-cache.html#article",
+   "url": "https://sparkoslab.github.io/guides/dgx-spark-local-llm-vram-kv-cache.html",
+   "mainEntityOfPage": {
+    "@id": "https://sparkoslab.github.io/guides/dgx-spark-local-llm-vram-kv-cache.html#page"
+   },
+   "headline": "VRAM, KV cache and NVFP4 on a DGX Spark: the sizing guide",
+   "name": "DGX Spark VRAM & KV Cache Sizing: NVFP4 vs FP8 | Spark OS Lab",
+   "description": "How to size local LLM memory on one or two DGX Sparks: weights by quantization, the KV cache formula, NVFP4 vs FP8, and what sets tokens per second.",
+   "image": "https://sparkoslab.github.io/tools/assets/vram-calculator.jpg",
+   "inLanguage": "en-US",
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Local large language model inference"
+    },
+    {
+     "@type": "Thing",
+     "name": "GPU memory sizing"
+    },
+    {
+     "@type": "Thing",
+     "name": "KV cache"
+    },
+    {
+     "@type": "Thing",
+     "name": "Quantization"
+    },
+    {
+     "@type": "Thing",
+     "name": "NVIDIA DGX Spark"
+    }
+   ],
+   "proficiencyLevel": "Expert",
+   "isAccessibleForFree": true,
+   "author": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "mentions": [
+    {
+     "@id": "https://sparkoslab.github.io/tools/vram-calculator/#app"
+    },
+    {
+     "@id": "https://sparkoslab.github.io/kits/#field-guide"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://sparkoslab.github.io/guides/dgx-spark-local-llm-vram-kv-cache.html#faq",
+   "url": "https://sparkoslab.github.io/guides/dgx-spark-local-llm-vram-kv-cache.html",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://sparkoslab.github.io/guides/dgx-spark-local-llm-vram-kv-cache.html#page"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Does a DGX Spark have VRAM?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not separately. The GB10 superchip shares 128 GB of LPDDR5X between CPU and GPU, so \"VRAM\" and \"system RAM\" are the same pool. It is why a 70B model can load at all on a desktop box, and why another process eating 20 GB can break your context length."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much memory does a 70B model need?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "About 39 GB of weights at NVFP4, 70 GB at FP8 and 140 GB at BF16, plus KV cache: roughly 0.33 MB per token at BF16 KV for a typical 80-layer GQA model, so 43 GB more at 128k context. One Spark handles NVFP4 with FP8 KV; BF16 weights need two."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is NVFP4 better than MXFP4?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "They are both 4-bit floats; the difference is the scaling. NVFP4 carries an FP8 scale every 16 values plus a global FP32 scale, MXFP4 a power-of-two scale every 32. Finer, non-power-of-two scaling preserves more dynamic range, so NVFP4 generally holds quality better at the same bit width, for about 0.02 bytes per weight more."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Should I quantize the KV cache?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "When you need the context, FP8 is the first thing to try: it cuts KV memory in half. Do not assume it is free. The same model scored 9.41 with BF16 KV and 8.92 with FP8 KV on our 16-task agent suite, one run each on two engine versions, so part of that gap may be the engine. If BF16 KV fits, start there, and test your own tasks before you switch."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why is my 120 tok/s model slower than a 53 tok/s one on real work?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Because single-stream decode speed is not task throughput. Prefix caching under speculation, KV precision and tool-call accuracy decide multi-turn agent work; our December 2026 engine shootout found exactly that inversion."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do two DGX Sparks double the model size I can run?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Close to it: 256 GB pooled, minus overhead, with tensor parallelism over the 200 Gb/s link. What it does not double is single-stream speed; the second box buys capacity and concurrency, not latency."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- /seo -->
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="/assets/orb.png" type="image/png" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --p3-r: 20px;
+      --p3-r2: 14px;
+      --p3-spring: cubic-bezier(.22, 1, .36, 1);
+      --p3-ice: #50d7ff;
+      --p3-opal: #edf6ff;
+      --p3-txt: #f3f6fb;
+      --p3-dim: rgba(214, 224, 240, .68);
+      --p3-faint: rgba(214, 224, 240, .48);
+      --so-ok: #7dffc0;
+      --so-bad: #ff6a5a;
+      --so-line: rgba(206, 220, 244, .1);
+      --so-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Figtree", system-ui, sans-serif;
+      --so-mono: "SF Mono", ui-monospace, Menlo, monospace;
+
+      /* Spark OS Clear Liquid Glass v5 (pure black canvas + whisper-clear frosted glass, zero purple) */
+      --p3-panel: linear-gradient(180deg, rgba(228, 246, 255, .062), transparent min(20%, 24px)), rgba(205, 238, 255, .028);
+      --p3-sub: linear-gradient(180deg, rgba(228, 246, 255, .11), transparent min(20%, 10px)), rgba(205, 238, 255, .045);
+      --p3-on: linear-gradient(180deg, rgba(228, 246, 255, .17), transparent min(20%, 14px)), rgba(40, 155, 255, .20);
+      --p3-edge: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14), 0 12px 28px rgba(0, 0, 0, .55);
+      --p3-edge-sub: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14);
+      --p3-lit: inset 0 0 0 1px rgba(150, 226, 255, .44), inset 0 1px .5px rgba(255, 255, 255, .68), inset 0 -1px .5px rgba(100, 215, 255, .40), 0 0 22px -6px rgba(80, 205, 255, .45);
+      --p3-pearl: radial-gradient(circle at 34% 26%, #fff, #f2f5fb 42%, #cdd5e4 78%, #b4bed2);
+      --p3-bar: linear-gradient(90deg, rgba(20, 120, 205, .62), #62c8ff 58%, #edf6ff);
+      --p3-track: rgba(206, 220, 244, .11);
+      --p3-tip: 0 0 6px rgba(237, 246, 255, .82), 0 0 16px rgba(98, 200, 255, .56);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #000000 !important;
+      color: var(--p3-txt);
+      font-family: var(--so-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    ::selection { background: rgba(80, 215, 255, .28); color: #fff; }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 20px 68px;
+    }
+
+    /* Top Status Capsule */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge);
+      margin-bottom: 22px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--p3-dim);
+      font-variant-numeric: tabular-nums;
+    }
+    .topbar-left strong { color: var(--p3-txt); font-weight: 600; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex: none;
+    }
+    .dot.ok { background: var(--so-ok); box-shadow: 0 0 9px var(--so-ok); }
+    .dot.ice { background: var(--p3-ice); box-shadow: 0 0 9px var(--p3-ice); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--p3-opal);
+      background: var(--p3-sub);
+      box-shadow: var(--p3-edge-sub);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      transition: box-shadow .22s ease, transform .28s var(--p3-spring), background .22s ease;
+    }
+    .pill.ok { color: var(--so-ok); }
+    .pill.ice { color: var(--p3-ice); }
+    a.pill:hover { box-shadow: var(--p3-lit); transform: translateY(-1px); }
+
+    footer {
+      margin-top: 16px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge-sub);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--p3-faint);
+    }
+    footer a { color: var(--p3-opal); }
+
+    
+    .topbar-left a { display: inline-flex; align-items: center; gap: 10px; }
+    .topbar-left img { width: 26px; height: 26px; border-radius: 50%; }
+    .pill[aria-current] { background: var(--p3-on); box-shadow: var(--p3-lit); color: #fff; }
+    .lead { padding: 22px 4px 20px; max-width: 780px; }
+    .lead h1 { font-size: clamp(28px, 4.6vw, 42px); line-height: 1.1; letter-spacing: -.03em; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .lead p { font-size: 16px; line-height: 1.55; color: var(--p3-dim); }
+    .card { border-radius: var(--p3-r); background: var(--p3-panel); box-shadow: var(--p3-edge); padding: 22px 24px; margin-bottom: 18px; min-width: 0; }
+    .card h2 { font-size: 18px; letter-spacing: -.01em; color: #fff; margin-bottom: 12px; }
+    .card p, .card li { font-size: 14.5px; line-height: 1.6; color: var(--p3-dim); }
+    .card p + p { margin-top: 10px; }
+    .card strong { color: var(--p3-txt); font-weight: 600; }
+    .card p a, .card li a, .card td a { color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px; }
+    .tool { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 18px; align-items: start; }
+    .form { display: grid; gap: 14px; }
+    .form label { display: grid; gap: 6px; font-size: 13px; font-weight: 500; color: var(--p3-dim); }
+    .form small { font-size: 12px; line-height: 1.4; color: var(--p3-dim); font-weight: 400; }
+    .form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
+    input, select { width: 100%; min-height: 46px; padding: 0 14px; border: 0; border-radius: var(--p3-r2); font: inherit; font-size: 16px; color: #fff; background: var(--p3-sub); box-shadow: var(--p3-edge-sub); font-variant-numeric: tabular-nums; }
+    select { appearance: none; -webkit-appearance: none; padding-right: 34px; background: var(--p3-sub), #0b1116; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2350d7ff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; text-overflow: ellipsis; }
+    option { background: #0b1116; color: #fff; }
+    input[type=range] { padding: 0; background: none; box-shadow: none; accent-color: #50d7ff; min-height: 34px; }
+    input:focus-visible, select:focus-visible, a:focus-visible, .tw:focus-visible { outline: 2px solid var(--p3-ice); outline-offset: 2px; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stats.size { grid-template-columns: 1fr 1.35fr 1.1fr; }
+    .stat { border-radius: var(--p3-r2); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); padding: 12px 14px; min-width: 0; }
+    .stat span { display: block; font-size: 12px; color: var(--p3-dim); }
+    .stat b { display: block; font-size: 21px; line-height: 1.25; font-weight: 650; letter-spacing: -.02em; color: #fff; font-variant-numeric: tabular-nums; margin: 3px 0 2px; overflow-wrap: anywhere; }
+    .msg { border-radius: var(--p3-r2); padding: 13px 16px; font-size: 14.5px; line-height: 1.5; color: var(--p3-txt); background: var(--p3-on); box-shadow: var(--p3-edge-sub); margin-bottom: 14px; }
+    .msg.good { box-shadow: inset 3px 0 0 var(--so-ok), var(--p3-edge-sub); }
+    .msg.warn { box-shadow: inset 3px 0 0 #ffd27a, var(--p3-edge-sub); }
+    .msg.bad { box-shadow: inset 3px 0 0 var(--so-bad), var(--p3-edge-sub); }
+    .tw { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+    th { text-align: left; font-weight: 500; color: var(--p3-dim); padding: 7px 14px 7px 0; vertical-align: bottom; }
+    td { padding: 9px 14px 9px 0; border-top: 1px solid var(--so-line); color: var(--p3-opal); vertical-align: top; }
+    tr.on td { color: #fff; font-weight: 600; background: rgba(80, 215, 255, .09); }
+    .yes { color: var(--so-ok); } .no { color: #ff8d80; } .tight { color: #ffd27a; }
+    .note { font-size: 12.5px !important; line-height: 1.5; color: var(--p3-dim); margin-top: 10px; }
+    .draw svg { display: block; width: 100%; height: auto; max-height: 460px; }
+    .bar { display: flex; height: 30px; border-radius: 999px; overflow: hidden; background: var(--p3-track); margin: 4px 0 10px; }
+    .bar i { display: block; height: 100%; min-width: 0; }
+    .bar .w { background: #62c8ff; } .bar .k { background: #edf6ff; } .bar .o { background: var(--so-bad); }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--p3-dim); margin-bottom: 14px; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; }
+    .cta { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: center; background: var(--p3-on); box-shadow: var(--p3-lit); }
+    .cta .go { display: grid; gap: 10px; }
+    .buy, .demo { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 46px; padding: 6px 18px; border-radius: 999px; font-size: 14.5px; font-weight: 600; }
+    .buy { color: #04121c; background: var(--p3-pearl); }
+    .demo { color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); }
+    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .pick { display: flex; flex-direction: column; padding: 0; overflow: hidden; margin: 0; transition: box-shadow .22s ease; }
+    .pick:hover { box-shadow: var(--p3-lit); }
+    .pick img { display: block; width: 100%; height: auto; }
+    .pick div { padding: 18px 20px 20px; }
+    .pick h2 { margin-bottom: 6px; }
+    .pick span { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--p3-ice); }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 860px) { .tool, .cta, .grid3 { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 760px) {
+      .card { padding: 18px 16px; }
+      .pick { padding: 0; }
+      .stats, .stats.size { grid-template-columns: 1fr 1fr; }
+      .stats.size .stat:nth-child(2) { grid-column: 1 / -1; order: -1; }
+      .topbar { border-radius: var(--p3-r); }
+      .topbar .pill, .topbar-left a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
+      footer { border-radius: var(--p3-r2); }
+      .matrix table { min-width: 860px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    /* Guide pages: long-form reading on top of the same Clear Liquid Glass tokens. */
+    .card h3 { font-size: 15.5px; color: #fff; letter-spacing: -.01em; margin: 16px 0 8px; }
+    .card h3:first-child { margin-top: 0; }
+    .card ul, .card ol { margin: 8px 0 0 20px; display: grid; gap: 6px; }
+    .card li::marker { color: var(--p3-ice); }
+    .card p + h3, .card table + h3, .card .tw + h3, .card ul + h3, .card ol + h3 { margin-top: 18px; }
+    .formula { display: block; font-family: var(--so-mono); font-size: 13.5px; line-height: 1.6; color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); border-radius: var(--p3-r2); padding: 13px 16px; margin: 10px 0; overflow-x: auto; white-space: pre; }
+    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .toc a { font-size: 13px; }
+    .faq dt { font-size: 14.5px; font-weight: 600; color: #fff; margin-top: 14px; }
+    .faq dt:first-child { margin-top: 0; }
+    .faq dd { font-size: 14.5px; line-height: 1.6; color: var(--p3-dim); margin: 6px 0 0; }
+    .byline { font-size: 13px; color: var(--p3-faint); margin-top: 10px; }
+    .next { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    @media (max-width: 860px) { .next { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="topbar" aria-label="Main">
+      <div class="topbar-left"><a href="/"><img src="/assets/orb.png" alt="" width="26" height="26" /><strong>Spark OS Lab</strong></a></div>
+      <div class="topbar-right">
+        <a class="pill" href="/">Leaderboard</a>
+        <a class="pill" href="/tools/">Tools</a>
+        <a class="pill" href="/guides/">Guides</a>
+        <a class="pill" href="/kits/">Kits</a>
+      </div>
+    </nav>
+
+    <header class="lead">
+      <h1>VRAM, KV cache and NVFP4 on a DGX Spark: the sizing guide</h1>
+      <p>How to work out, before you download 80 GB of weights, whether a model fits on one DGX Spark, needs two, or will fit and then fall over the moment you ask for a long context. Plain arithmetic, the formats that matter on GB10, and the three numbers that decide everything.</p>
+      <p class="byline">Spark OS Lab &middot; measured on our own 2&times; DGX Spark testbed &middot; last reviewed December 2026</p>
+    </header>
+
+    <nav class="toc" aria-label="On this page">
+      <a class="pill" href="#three">The three consumers</a>
+      <a class="pill" href="#weights">Weights and quantization</a>
+      <a class="pill" href="#kv">KV cache math</a>
+      <a class="pill" href="#spark">What fits on a Spark</a>
+      <a class="pill" href="#speed">Why bandwidth caps speed</a>
+      <a class="pill" href="#checklist">Pre-flight checklist</a>
+      <a class="pill" href="#faq">FAQ</a>
+    </nav>
+
+    <section class="card" id="three">
+      <h2>Three things eat memory, and only one of them is the model</h2>
+      <p>Almost every "it OOMed at 40k tokens" story is the same story: the weights fit, and nothing was left for the context. Memory on a local inference box goes to three places.</p>
+      <span class="formula">total = weights + KV cache + runtime overhead
+
+weights      = parameters x bytes per parameter
+KV cache     = 2 x layers x kv_heads x head_dim x bytes x context x concurrent requests
+runtime      = engine, CUDA graphs, activations, fragmentation (budget 8-12% of the total)</span>
+      <p><strong>Weights are fixed</strong> the moment you pick a quantization. <strong>KV cache is the variable</strong>: it grows linearly with context length and linearly again with the number of requests you serve at once. <strong>Runtime overhead</strong> is the part everyone forgets, and it is why a model that "exactly fits" never does.</p>
+      <p>On a DGX Spark the pool being spent is 128 GB of LPDDR5X unified memory shared by the GB10's CPU and GPU, so the operating system, your editor and any other process are spending from the same budget. Our own single-Spark winning runs land in the 17 GB to 60 GB footprint range and keep tens of gigabytes free on purpose: see the <a href="/">verified leaderboard</a> for the exact footprints and launch flags.</p>
+    </section>
+
+    <section class="card" id="weights">
+      <h2>Weights: what each quantization actually costs</h2>
+      <p>Bytes per parameter is the whole story for weights. Multiply it by the parameter count and you have the floor of your memory bill.</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Format</th><th>Bytes per parameter</th><th>70B model</th><th>What it is</th></tr></thead>
+          <tbody>
+            <tr><td>BF16 / FP16</td><td>2.0</td><td>140 GB</td><td>Full precision for inference. Two Sparks or nothing.</td></tr>
+            <tr><td>FP8 (E4M3)</td><td>1.0</td><td>70 GB</td><td>8-bit float with a per-tensor or per-channel scale. Native on GB10 tensor cores.</td></tr>
+            <tr><td>NVFP4</td><td>~0.55</td><td>~39 GB</td><td>4-bit float (E2M1) with an FP8 scale every 16 values, plus one FP32 tensor scale. Native on Blackwell.</td></tr>
+            <tr><td>MXFP4</td><td>~0.53</td><td>~37 GB</td><td>4-bit float with a power-of-two (E8M0) scale every 32 values. Coarser scaling than NVFP4.</td></tr>
+            <tr><td>3.5 bpw (EXL3 / FITQ class)</td><td>~0.44</td><td>~31 GB</td><td>Mixed-precision quant packs that let you dial bits per weight directly.</td></tr>
+            <tr><td>2.9 bpw</td><td>~0.36</td><td>~26 GB</td><td>Aggressive. Fine on very large models, rough on small ones.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">The 4-bit rows are above a naive 0.5 bytes because the block scales are real memory too: NVFP4 adds one FP8 scale per 16 weights (+0.0625 bytes per weight) and MXFP4 one per 32 (+0.03), before any unquantized layers. Most packs leave embeddings, the LM head and some norms at higher precision, which is why a "4-bit 70B" is nearer 39-42 GB than 35 GB.</p>
+      <h3>Which format to reach for on GB10</h3>
+      <ul>
+        <li><strong>NVFP4 first</strong> on Blackwell-class hardware. It is the format the tensor cores want, and its 16-value FP8 scaling keeps far more of the model's dynamic range than older 4-bit integer schemes.</li>
+        <li><strong>FP8 when a model is small enough to afford it</strong> and you care about the last point of quality on tool-calling or code.</li>
+        <li><strong>Sub-4-bit only on big models.</strong> Quantization error is roughly a fixed fraction of each weight; a 400B model has enough redundancy to absorb it, a 7B does not.</li>
+        <li><strong>Check the pack, not the family name.</strong> Two "NVFP4" releases of the same model can differ by gigabytes depending on what they left in higher precision.</li>
+      </ul>
+      <p>Our <a href="/tools/vram-calculator/">free VRAM and KV cache calculator</a> does these multiplications for 11 models from 7B to 753B against DGX Spark, Mac Studio, RTX 4090 and RTX 5090, including the block-scale overhead above.</p>
+    </section>
+
+    <section class="card" id="kv">
+      <h2>KV cache: the number that decides your context length</h2>
+      <p>Every token you keep in context stores a key and a value vector in every attention layer. That is the KV cache, and it is the part people size wrong.</p>
+      <span class="formula">bytes per token = 2 x layers x kv_heads x head_dim x bytes_per_element
+
+KV cache = bytes per token x context length x concurrent requests</span>
+      <p>The <strong>2</strong> is K and V. <code>kv_heads</code> is the grouped-query attention number, not the attention-head count: a model with 64 query heads and 8 KV heads stores eight heads' worth, which is why GQA models can hold a million tokens and multi-head models cannot.</p>
+      <h3>Worked example: a 70B GQA model</h3>
+      <p>80 layers, 8 KV heads, head dimension 128:</p>
+      <span class="formula">bytes per token (BF16 KV) = 2 x 80 x 8 x 128 x 2 = 327,680 B = 0.33 MB
+bytes per token (FP8 KV)  = 2 x 80 x 8 x 128 x 1 = 163,840 B = 0.16 MB</span>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Context</th><th>KV at BF16</th><th>KV at FP8</th><th>With NVFP4 weights (~39 GB)</th></tr></thead>
+          <tbody>
+            <tr><td>8k</td><td>2.7 GB</td><td>1.3 GB</td><td>~42 GB total</td></tr>
+            <tr><td>32k</td><td>10.7 GB</td><td>5.4 GB</td><td>~50 GB total</td></tr>
+            <tr><td>128k</td><td>42.9 GB</td><td>21.5 GB</td><td>~82 GB at BF16 KV, ~61 GB at FP8 KV</td></tr>
+            <tr><td>1M</td><td>344 GB</td><td>172 GB</td><td>Two Sparks, FP8 KV, and a KV budget set on purpose</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Read that table twice. At 128k context the KV cache at BF16 is <em>larger than the quantized model</em>. This is the single most useful fact in local inference: past about 64k tokens you are no longer running a model, you are running a cache with a model attached.</p>
+      <h3>The four levers</h3>
+      <ul>
+        <li><strong>KV precision.</strong> FP8 KV cuts this memory in half, but it is not proven free. On our <a href="/">leaderboard</a>, the same Muse-Glimmer-1.5 weights scored 9.41 with BF16 KV (Engine Plus 1.1.8) and 8.92 with FP8 KV (1.1.11). That is one run each on two engine versions, and a later version back on BF16 (1.1.12, which also changed the slot count) scored 8.88, so we cannot say how much of the gap is the cache. Test both on your own tasks.</li>
+        <li><strong>Max context.</strong> Engines pre-allocate to the context you declare. Declaring 1M "just in case" spends the memory whether or not you use it.</li>
+        <li><strong>Concurrency.</strong> Four concurrent requests at 32k cost the same KV as one at 128k. Decide which you are buying.</li>
+        <li><strong>Prefix caching.</strong> Shared system prompts and repeated tool schemas can be cached once instead of per request, which is a throughput win on agent loops and costs nothing in quality.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="users">
+      <h2>Serving several people or agents?</h2>
+      <p>Each session needs its own KV cache. The <a href="/tools/kv-cache-concurrent-users-calculator/">concurrent users calculator</a> works out how many fit, and the <a href="/guides/local-llm-kv-cache-concurrent-users-guide/">KV cache and concurrent users guide</a> covers prefix caching and what a smaller cache costs in quality.</p>
+      <p>Voice, music, image and video models size differently. See the <a href="/guides/local-voice-audio-video-ai-hardware-guide/">media hardware guide</a>.</p>
+    </section>
+
+    <section class="card" id="spark">
+      <h2>What actually fits: one Spark, two Sparks</h2>
+      <p>NVIDIA's published spec for a DGX Spark is a GB10 Grace Blackwell superchip, 128 GB of LPDDR5X unified memory at 273 GB/s, and a ConnectX-7 NIC able to link two units at 200 Gb/s. Two linked Sparks pool to 256 GB. Those are the hard walls everything below is measured against; ours run as a 200 GbE RoCEv2 pair.</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Model class</th><th>Format</th><th>Weights</th><th>Verdict on 128 GB</th></tr></thead>
+          <tbody>
+            <tr><td>7B - 14B dense</td><td>FP8 or BF16</td><td>7 - 28 GB</td><td>Comfortable, long context, several at once.</td></tr>
+            <tr><td>30B - 35B dense or MoE</td><td>NVFP4</td><td>~17 - 20 GB</td><td>Our single-Spark sweet spot: 1M context and 40 GB+ still free.</td></tr>
+            <tr><td>70B dense</td><td>NVFP4</td><td>~39 GB</td><td>Fits with 128k FP8 KV. BF16 KV at 128k is tight.</td></tr>
+            <tr><td>95B - 120B</td><td>NVFP4 / MXFP8</td><td>~55 - 70 GB</td><td>Fits single, but context is now the budget, not the model.</td></tr>
+            <tr><td>200B+ MoE</td><td>3.5 bpw class</td><td>~90 - 110 GB</td><td>One Spark only with a short context. Two is the honest answer.</td></tr>
+            <tr><td>400B+ MoE</td><td>2.9 - 3.5 bpw</td><td>~150 - 190 GB</td><td>Two Sparks, tensor parallel across the 200 Gb/s link.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Our #1 overall run is a 2&times; Spark tensor-parallel setup at 2.92 bpw holding a 1M context with 1.5M tokens of KV budget; our fastest single-Spark run is a 35B MoE at NVFP4 at 180.3 tok/s. Both recipes, with every launch flag, are on the <a href="/">leaderboard</a>.</p>
+      <h3>Rule of thumb we use before downloading anything</h3>
+      <span class="formula">usable = 128 GB - 8 GB (OS and engine) = ~120 GB
+fits if: weights + KV(at your real context) + 10% &lt;= usable</span>
+      <p>If the answer is "fits with 2 GB to spare", it does not fit. Pick a smaller context, FP8 KV, or the other Spark.</p>
+    </section>
+
+    <section class="card" id="speed">
+      <h2>Why memory bandwidth, not FLOPS, sets your tokens per second</h2>
+      <p>Token generation reads the weights that are active for each token and does almost no arithmetic per byte read. That makes decode <em>bandwidth-bound</em>:</p>
+      <span class="formula">tokens/s (ceiling) = memory bandwidth / bytes read per token</span>
+      <p>For a dense 70B at NVFP4, roughly 39 GB is read per token, so 273 GB/s divides down to about 7 tokens/s as a hardware ceiling before any engine inefficiency. For a 35B MoE with ~3B active parameters, only the active experts are read, which is why MoE models at the same total size feel an order of magnitude faster. That is the whole reason our fastest verified single-Spark run is an MoE.</p>
+      <p>The <a href="/tools/llm-quant-speed-estimator/">speed estimator</a> does this division for your hardware, and the <a href="/guides/local-llm-quantization-speed-guide/">quantization and speed guide</a> shows where it stops being true.</p>
+      <ul>
+        <li><strong>Prefill is compute-bound, decode is bandwidth-bound.</strong> A long prompt is fast to ingest and slow to answer; optimizing the wrong half wastes a day.</li>
+        <li><strong>Speculative decoding buys real throughput</strong> because a draft model lets you verify several tokens per weight sweep. Our verified runs use draft models heavily.</li>
+        <li><strong>Batching raises total throughput, not single-stream latency.</strong> Four concurrent requests share one weight read; each still waits.</li>
+        <li><strong>Quantizing weights speeds decode</strong> as a side effect: fewer bytes read per token. That, not FLOPS, is the main reason NVFP4 feels quick.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="checklist">
+      <h2>The pre-flight checklist</h2>
+      <ol>
+        <li>Count parameters and multiply by bytes per parameter for the exact pack you are downloading, not the family.</li>
+        <li>Read <code>config.json</code> for layers, <code>num_key_value_heads</code> and <code>head_dim</code>; compute bytes per token.</li>
+        <li>Decide your real context and concurrency, then compute the KV cache. Declare that number to the engine instead of the model's maximum.</li>
+        <li>Add 10% for runtime, then compare against 120 GB (single) or 240 GB (pair).</li>
+        <li>If it does not fit, try FP8 KV before you drop to a smaller model, then re-run your own tasks to see what the lower precision costs you.</li>
+        <li>Measure decode against the bandwidth ceiling. If you are below 40% of it, the problem is the engine or the flags, not the hardware.</li>
+        <li>Write down the footprint and the flags. A recipe you cannot reproduce is not a result.</li>
+      </ol>
+      <p>Steps 1 to 4 are exactly what our <a href="/tools/vram-calculator/">free calculator</a> does in your browser, with nothing sent anywhere. If the model fits, the <a href="/tools/local-vs-api-breakeven.html">break-even calculator</a> and its <a href="/guides/local-llm-vs-cloud-api-tco-guide.html">cost guide</a> tell you whether the hardware beats paying for an API.</p>
+    </section>
+
+    <section class="card faq" id="faq">
+      <h2>Frequently asked</h2>
+      <dl>
+        <dt>Does a DGX Spark have VRAM?</dt>
+        <dd>Not separately. The GB10 superchip shares 128 GB of LPDDR5X between CPU and GPU, so "VRAM" and "system RAM" are the same pool. It is why a 70B model can load at all on a desktop box, and why another process eating 20 GB can break your context length.</dd>
+        <dt>How much memory does a 70B model need?</dt>
+        <dd>About 39 GB of weights at NVFP4, 70 GB at FP8 and 140 GB at BF16, plus KV cache: roughly 0.33 MB per token at BF16 KV for a typical 80-layer GQA model, so 43 GB more at 128k context. One Spark handles NVFP4 with FP8 KV; BF16 weights need two.</dd>
+        <dt>Is NVFP4 better than MXFP4?</dt>
+        <dd>They are both 4-bit floats; the difference is the scaling. NVFP4 carries an FP8 scale every 16 values plus a global FP32 scale, MXFP4 a power-of-two scale every 32. Finer, non-power-of-two scaling preserves more dynamic range, so NVFP4 generally holds quality better at the same bit width, for about 0.02 bytes per weight more.</dd>
+        <dt>Should I quantize the KV cache?</dt>
+        <dd>When you need the context, FP8 is the first thing to try: it cuts KV memory in half. Do not assume it is free. The same model scored 9.41 with BF16 KV and 8.92 with FP8 KV on our 16-task agent suite, one run each on two engine versions, so part of that gap may be the engine. If BF16 KV fits, start there, and test your own tasks before you switch.</dd>
+        <dt>Why is my 120 tok/s model slower than a 53 tok/s one on real work?</dt>
+        <dd>Because single-stream decode speed is not task throughput. Prefix caching under speculation, KV precision and tool-call accuracy decide multi-turn agent work; our December 2026 engine shootout found exactly that inversion.</dd>
+        <dt>Do two DGX Sparks double the model size I can run?</dt>
+        <dd>Close to it: 256 GB pooled, minus overhead, with tensor parallelism over the 200 Gb/s link. What it does not double is single-stream speed; the second box buys capacity and concurrency, not latency.</dd>
+      </dl>
+    </section>
+
+    <section class="card cta">
+      <div><h2>Want the measured version of all this?</h2><p>The calculator is free and stays free. The Field Guide is the 2&times; DGX Spark playbook we wrote for ourselves: engine flags, KV settings, quantization picks and the benchmark harness, with the receipts.</p></div>
+      <div class="go"><a class="buy" data-checkout-slot="gumroad-product-1" data-price="$19" href="/kits/#field-guide">See the Field Guide, $19</a><a class="demo" data-checkout-slot="gumroad-all6-bundle" data-price="$99" href="/kits/#all6-bundle">All 6 kits, $99</a></div>
+    </section>
+
+    <div class="next">
+      <a class="card pick" href="/kits/#agent-eval"><div><h2>Benchmark it honestly</h2><p>The Local AI Agent Benchmark &amp; Multi-GPU Ops Kit: a benchmark runner, an A/B comparator and 12 self-grading starter tasks to run on your own models. Our leaderboard uses a separate, private 16-task suite. $25.</p><span>See the benchmark kit</span></div></a>
+      <a class="card pick" href="/kits/#mcp-kit"><div><h2>Put the model to work</h2><p>The Local MCP Server &amp; Agent Automation Kit: tool servers, schemas and the automation loop that turns a local model into a worker. $29.</p><span>See the MCP kit</span></div></a>
+    </div>
+
+    <div class="next">
+      <a class="card pick" href="/guides/kdp-trim-size-bleed-spine-preflight-guide.html"><div><h2>Next guide: KDP print specs</h2><p>Trim sizes, 0.125 in bleed, spine math and a zero-rejection preflight pass, in US inches.</p><span>Read the KDP guide</span></div></a>
+      <a class="card pick" href="/guides/broadcast-audiobook-lufs-acx-mastering-guide.html"><div><h2>Next guide: loudness and ACX</h2><p>&minus;16 LUFS for podcasts, &minus;23 to &minus;18 dB RMS for ACX, and how to measure both.</p><span>Read the audio guide</span></div></a>
+    </div>
+
+    <footer>
+      <span><strong>Spark OS</strong> Lab</span>
+      <a href="https://x.com/sparkoslab">@sparkoslab on X</a>
+    </footer>
+  </main>
+  <script src="/kits/kits-config.js"></script>
+  <script>
+    /* When a kit's checkout link is filled in kits-config.js, its button here goes straight to checkout. Until then it opens the kit's card. */
+    (function () {
+      var cfg = window.SPARK_KITS || {};
+      document.querySelectorAll("[data-checkout-slot]").forEach(function (a) {
+        var url = String(cfg[a.getAttribute("data-checkout-slot")] || "").trim();
+        if (!/^https:\/\/\S+$/.test(url)) return;          // empty or malformed: keep the link to the kit's card
+        a.href = url; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = a.textContent.replace(/^See the /, "Buy the ");
+      });
+    })();
+  </script>
+</body>
+</html>

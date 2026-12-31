@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Local LLM KV Cache &amp; Concurrent Users Guide | Spark OS Lab</title>
+  <meta name="description" content="How many users or agents fit on your hardware: the exact KV cache formula, GQA and MLA, FP8 vs Q4 cache quality, prefix caching and worked examples." />
+<!-- seo -->
+<link rel="canonical" href="https://sparkoslab.github.io/guides/local-llm-kv-cache-concurrent-users-guide/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Spark OS Lab" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://sparkoslab.github.io/guides/local-llm-kv-cache-concurrent-users-guide/" />
+<meta property="og:title" content="Local LLM KV Cache &amp; Concurrent Users Guide | Spark OS Lab" />
+<meta property="og:description" content="How many users or agents fit on your hardware: the exact KV cache formula, GQA and MLA, FP8 vs Q4 cache quality, prefix caching and worked examples." />
+<meta property="og:image" content="https://sparkoslab.github.io/tools/assets/kv-cache-concurrent-users-calculator.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="720" />
+<meta property="og:image:alt" content="The concurrent users calculator this guide explains, with sessions, context and memory" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@sparkoslab" />
+<meta name="twitter:title" content="Local LLM KV Cache &amp; Concurrent Users Guide | Spark OS Lab" />
+<meta name="twitter:description" content="How many users or agents fit on your hardware: the exact KV cache formula, GQA and MLA, FP8 vs Q4 cache quality, prefix caching and worked examples." />
+<meta name="twitter:image" content="https://sparkoslab.github.io/tools/assets/kv-cache-concurrent-users-calculator.jpg" />
+<meta name="twitter:image:alt" content="The concurrent users calculator this guide explains, with sessions, context and memory" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://sparkoslab.github.io/#org",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/",
+   "logo": "https://sparkoslab.github.io/assets/orb.png",
+   "sameAs": [
+    "https://github.com/sparkoslab",
+    "https://x.com/sparkoslab",
+    "https://www.youtube.com/@SparkOSLab",
+    "https://www.instagram.com/sparkoslab/",
+    "https://www.tiktok.com/@sparkoslab",
+    "https://www.facebook.com/SparkOSLab"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://sparkoslab.github.io/#site",
+   "url": "https://sparkoslab.github.io/",
+   "name": "Spark OS Lab",
+   "inLanguage": "en-US",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://sparkoslab.github.io/guides/local-llm-kv-cache-concurrent-users-guide/#page",
+   "url": "https://sparkoslab.github.io/guides/local-llm-kv-cache-concurrent-users-guide/",
+   "name": "Local LLM KV Cache & Concurrent Users Guide | Spark OS Lab",
+   "description": "How many users or agents fit on your hardware: the exact KV cache formula, GQA and MLA, FP8 vs Q4 cache quality, prefix caching and worked examples.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://sparkoslab.github.io/#site"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "primaryImageOfPage": "https://sparkoslab.github.io/tools/assets/kv-cache-concurrent-users-calculator.jpg",
+   "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Spark OS Lab",
+      "item": "https://sparkoslab.github.io/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://sparkoslab.github.io/guides/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Local LLM KV cache: how many users and agents fit at once"
+     }
+    ]
+   }
+  },
+  {
+   "@type": "TechArticle",
+   "@id": "https://sparkoslab.github.io/guides/local-llm-kv-cache-concurrent-users-guide/#article",
+   "url": "https://sparkoslab.github.io/guides/local-llm-kv-cache-concurrent-users-guide/",
+   "mainEntityOfPage": {
+    "@id": "https://sparkoslab.github.io/guides/local-llm-kv-cache-concurrent-users-guide/#page"
+   },
+   "headline": "Local LLM KV cache: how many users and agents fit at once",
+   "name": "Local LLM KV Cache & Concurrent Users Guide | Spark OS Lab",
+   "description": "How many users or agents fit on your hardware: the exact KV cache formula, GQA and MLA, FP8 vs Q4 cache quality, prefix caching and worked examples.",
+   "image": "https://sparkoslab.github.io/tools/assets/kv-cache-concurrent-users-calculator.jpg",
+   "inLanguage": "en-US",
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "KV cache"
+    },
+    {
+     "@type": "Thing",
+     "name": "Concurrent LLM users"
+    },
+    {
+     "@type": "Thing",
+     "name": "Grouped-query attention"
+    },
+    {
+     "@type": "Thing",
+     "name": "Prefix caching"
+    },
+    {
+     "@type": "Thing",
+     "name": "GPU memory sizing"
+    }
+   ],
+   "proficiencyLevel": "Expert",
+   "isAccessibleForFree": true,
+   "author": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "mentions": [
+    {
+     "@id": "https://sparkoslab.github.io/tools/kv-cache-concurrent-users-calculator/#app"
+    },
+    {
+     "@id": "https://sparkoslab.github.io/kits/#field-guide"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://sparkoslab.github.io/guides/local-llm-kv-cache-concurrent-users-guide/#faq",
+   "url": "https://sparkoslab.github.io/guides/local-llm-kv-cache-concurrent-users-guide/",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://sparkoslab.github.io/guides/local-llm-kv-cache-concurrent-users-guide/#page"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How much memory does each concurrent user need?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "One full KV cache: 2 x layers x KV heads x head size x bytes per number x tokens. For Llama 3.3 70B at FP16 that is 10 GiB for 32K tokens. For Llama 3.1 8B it is 4 GiB. The weights are shared and counted once."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why does my model run out of memory at a long context when the weights fit?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The cache grows with every token. On a 70B model at FP16, one 128K session needs 40 GiB, about as much as the 4-bit weights. Shorten the context, or store the cache in 8-bit."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does quantizing the model shrink the KV cache?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Weight format and cache format are separate settings. A Q4_K_M model still uses an FP16 cache by default in llama.cpp."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is an FP8 or Q8_0 KV cache lossless?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not strictly. Tests on Qwen models found little or no measurable loss. The same kind of test on Gemma 4 found a clear change. Try it on your own work before you rely on it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How many agents can one DGX Spark run?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "By memory alone, a 70B model at Q4_K_M with an FP16 cache fits 7 full sessions of 32K or 3 of 64K. A hybrid like Qwen3-Coder-Next fits more than 80 at 32K. Speed will limit you long before that."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does prefix caching save memory or only time?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Both. Sessions that start with the same text can point to one stored copy, and the engine skips reading it again. It helps only when the shared text is at the start and matches exactly."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do two DGX Sparks double the number of users?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Often more than double. The weights are stored once across the pair, so nearly all of the second machine's memory goes to cache. Your engine must support splitting the model."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- /seo -->
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="/assets/orb.png" type="image/png" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --p3-r: 20px;
+      --p3-r2: 14px;
+      --p3-spring: cubic-bezier(.22, 1, .36, 1);
+      --p3-ice: #50d7ff;
+      --p3-opal: #edf6ff;
+      --p3-txt: #f3f6fb;
+      --p3-dim: rgba(214, 224, 240, .68);
+      --p3-faint: rgba(214, 224, 240, .48);
+      --so-ok: #7dffc0;
+      --so-bad: #ff6a5a;
+      --so-line: rgba(206, 220, 244, .1);
+      --so-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Figtree", system-ui, sans-serif;
+      --so-mono: "SF Mono", ui-monospace, Menlo, monospace;
+
+      /* Spark OS Clear Liquid Glass v5 (pure black canvas + whisper-clear frosted glass, zero purple) */
+      --p3-panel: linear-gradient(180deg, rgba(228, 246, 255, .062), transparent min(20%, 24px)), rgba(205, 238, 255, .028);
+      --p3-sub: linear-gradient(180deg, rgba(228, 246, 255, .11), transparent min(20%, 10px)), rgba(205, 238, 255, .045);
+      --p3-on: linear-gradient(180deg, rgba(228, 246, 255, .17), transparent min(20%, 14px)), rgba(40, 155, 255, .20);
+      --p3-edge: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14), 0 12px 28px rgba(0, 0, 0, .55);
+      --p3-edge-sub: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14);
+      --p3-lit: inset 0 0 0 1px rgba(150, 226, 255, .44), inset 0 1px .5px rgba(255, 255, 255, .68), inset 0 -1px .5px rgba(100, 215, 255, .40), 0 0 22px -6px rgba(80, 205, 255, .45);
+      --p3-pearl: radial-gradient(circle at 34% 26%, #fff, #f2f5fb 42%, #cdd5e4 78%, #b4bed2);
+      --p3-bar: linear-gradient(90deg, rgba(20, 120, 205, .62), #62c8ff 58%, #edf6ff);
+      --p3-track: rgba(206, 220, 244, .11);
+      --p3-tip: 0 0 6px rgba(237, 246, 255, .82), 0 0 16px rgba(98, 200, 255, .56);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #000000 !important;
+      color: var(--p3-txt);
+      font-family: var(--so-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    ::selection { background: rgba(80, 215, 255, .28); color: #fff; }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 20px 68px;
+    }
+
+    /* Top Status Capsule */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge);
+      margin-bottom: 22px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--p3-dim);
+      font-variant-numeric: tabular-nums;
+    }
+    .topbar-left strong { color: var(--p3-txt); font-weight: 600; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex: none;
+    }
+    .dot.ok { background: var(--so-ok); box-shadow: 0 0 9px var(--so-ok); }
+    .dot.ice { background: var(--p3-ice); box-shadow: 0 0 9px var(--p3-ice); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--p3-opal);
+      background: var(--p3-sub);
+      box-shadow: var(--p3-edge-sub);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      transition: box-shadow .22s ease, transform .28s var(--p3-spring), background .22s ease;
+    }
+    .pill.ok { color: var(--so-ok); }
+    .pill.ice { color: var(--p3-ice); }
+    a.pill:hover { box-shadow: var(--p3-lit); transform: translateY(-1px); }
+
+    footer {
+      margin-top: 16px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge-sub);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--p3-faint);
+    }
+    footer a { color: var(--p3-opal); }
+
+    
+    .topbar-left a { display: inline-flex; align-items: center; gap: 10px; }
+    .topbar-left img { width: 26px; height: 26px; border-radius: 50%; }
+    .pill[aria-current] { background: var(--p3-on); box-shadow: var(--p3-lit); color: #fff; }
+    .lead { padding: 22px 4px 20px; max-width: 780px; }
+    .lead h1 { font-size: clamp(28px, 4.6vw, 42px); line-height: 1.1; letter-spacing: -.03em; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .lead p { font-size: 16px; line-height: 1.55; color: var(--p3-dim); }
+    .card { border-radius: var(--p3-r); background: var(--p3-panel); box-shadow: var(--p3-edge); padding: 22px 24px; margin-bottom: 18px; min-width: 0; }
+    .card h2 { font-size: 18px; letter-spacing: -.01em; color: #fff; margin-bottom: 12px; }
+    .card p, .card li { font-size: 14.5px; line-height: 1.6; color: var(--p3-dim); }
+    .card p + p { margin-top: 10px; }
+    .card strong { color: var(--p3-txt); font-weight: 600; }
+    .card p a, .card li a, .card td a { color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px; }
+    .tool { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 18px; align-items: start; }
+    .form { display: grid; gap: 14px; }
+    .form label { display: grid; gap: 6px; font-size: 13px; font-weight: 500; color: var(--p3-dim); }
+    .form small { font-size: 12px; line-height: 1.4; color: var(--p3-dim); font-weight: 400; }
+    .form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
+    input, select { width: 100%; min-height: 46px; padding: 0 14px; border: 0; border-radius: var(--p3-r2); font: inherit; font-size: 16px; color: #fff; background: var(--p3-sub); box-shadow: var(--p3-edge-sub); font-variant-numeric: tabular-nums; }
+    select { appearance: none; -webkit-appearance: none; padding-right: 34px; background: var(--p3-sub), #0b1116; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2350d7ff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; text-overflow: ellipsis; }
+    option { background: #0b1116; color: #fff; }
+    input[type=range] { padding: 0; background: none; box-shadow: none; accent-color: #50d7ff; min-height: 34px; }
+    input:focus-visible, select:focus-visible, a:focus-visible, .tw:focus-visible { outline: 2px solid var(--p3-ice); outline-offset: 2px; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stats.size { grid-template-columns: 1fr 1.35fr 1.1fr; }
+    .stat { border-radius: var(--p3-r2); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); padding: 12px 14px; min-width: 0; }
+    .stat span { display: block; font-size: 12px; color: var(--p3-dim); }
+    .stat b { display: block; font-size: 21px; line-height: 1.25; font-weight: 650; letter-spacing: -.02em; color: #fff; font-variant-numeric: tabular-nums; margin: 3px 0 2px; overflow-wrap: anywhere; }
+    .msg { border-radius: var(--p3-r2); padding: 13px 16px; font-size: 14.5px; line-height: 1.5; color: var(--p3-txt); background: var(--p3-on); box-shadow: var(--p3-edge-sub); margin-bottom: 14px; }
+    .msg.good { box-shadow: inset 3px 0 0 var(--so-ok), var(--p3-edge-sub); }
+    .msg.warn { box-shadow: inset 3px 0 0 #ffd27a, var(--p3-edge-sub); }
+    .msg.bad { box-shadow: inset 3px 0 0 var(--so-bad), var(--p3-edge-sub); }
+    .tw { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+    th { text-align: left; font-weight: 500; color: var(--p3-dim); padding: 7px 14px 7px 0; vertical-align: bottom; }
+    td { padding: 9px 14px 9px 0; border-top: 1px solid var(--so-line); color: var(--p3-opal); vertical-align: top; }
+    tr.on td { color: #fff; font-weight: 600; background: rgba(80, 215, 255, .09); }
+    .yes { color: var(--so-ok); } .no { color: #ff8d80; } .tight { color: #ffd27a; }
+    .note { font-size: 12.5px !important; line-height: 1.5; color: var(--p3-dim); margin-top: 10px; }
+    .draw svg { display: block; width: 100%; height: auto; max-height: 460px; }
+    .bar { display: flex; height: 30px; border-radius: 999px; overflow: hidden; background: var(--p3-track); margin: 4px 0 10px; }
+    .bar i { display: block; height: 100%; min-width: 0; }
+    .bar .w { background: #62c8ff; } .bar .k { background: #edf6ff; } .bar .o { background: var(--so-bad); }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--p3-dim); margin-bottom: 14px; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; }
+    .cta { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: center; background: var(--p3-on); box-shadow: var(--p3-lit); }
+    .cta .go { display: grid; gap: 10px; }
+    .buy, .demo { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 46px; padding: 6px 18px; border-radius: 999px; font-size: 14.5px; font-weight: 600; }
+    .buy { color: #04121c; background: var(--p3-pearl); }
+    .demo { color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); }
+    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .pick { display: flex; flex-direction: column; padding: 0; overflow: hidden; margin: 0; transition: box-shadow .22s ease; }
+    .pick:hover { box-shadow: var(--p3-lit); }
+    .pick img { display: block; width: 100%; height: auto; }
+    .pick div { padding: 18px 20px 20px; }
+    .pick h2 { margin-bottom: 6px; }
+    .pick span { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--p3-ice); }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 860px) { .tool, .cta, .grid3 { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 760px) {
+      .card { padding: 18px 16px; }
+      .pick { padding: 0; }
+      .stats, .stats.size { grid-template-columns: 1fr 1fr; }
+      .stats.size .stat:nth-child(2) { grid-column: 1 / -1; order: -1; }
+      .topbar { border-radius: var(--p3-r); }
+      .topbar .pill, .topbar-left a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
+      footer { border-radius: var(--p3-r2); }
+      .matrix table { min-width: 860px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    /* Guide pages: long-form reading on top of the same Clear Liquid Glass tokens. */
+    .card h3 { font-size: 15.5px; color: #fff; letter-spacing: -.01em; margin: 16px 0 8px; }
+    .card h3:first-child { margin-top: 0; }
+    .card ul, .card ol { margin: 8px 0 0 20px; display: grid; gap: 6px; }
+    .card li::marker { color: var(--p3-ice); }
+    .card p + h3, .card table + h3, .card .tw + h3, .card ul + h3, .card ol + h3 { margin-top: 18px; }
+    .formula { display: block; font-family: var(--so-mono); font-size: 13.5px; line-height: 1.6; color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); border-radius: var(--p3-r2); padding: 13px 16px; margin: 10px 0; overflow-x: auto; white-space: pre; }
+    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .toc a { font-size: 13px; }
+    .faq dt { font-size: 14.5px; font-weight: 600; color: #fff; margin-top: 14px; }
+    .faq dt:first-child { margin-top: 0; }
+    .faq dd { font-size: 14.5px; line-height: 1.6; color: var(--p3-dim); margin: 6px 0 0; }
+    .byline { font-size: 13px; color: var(--p3-faint); margin-top: 10px; }
+    .next { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    @media (max-width: 860px) { .next { grid-template-columns: minmax(0, 1fr); } }
+    .card .tw + p:not(.note), .card ul + p, .card ol + p, .card ul + .tw, .card p + .tw { margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="topbar" aria-label="Main">
+      <div class="topbar-left"><a href="/"><img src="/assets/orb.png" alt="" width="26" height="26" /><strong>Spark OS Lab</strong></a></div>
+      <div class="topbar-right">
+        <a class="pill" href="/">Leaderboard</a>
+        <a class="pill" href="/tools/">Tools</a>
+        <a class="pill" href="/guides/">Guides</a>
+        <a class="pill" href="/kits/">Kits</a>
+      </div>
+    </nav>
+
+    <header class="lead">
+      <h1>Local LLM KV cache: how many users and agents fit at once</h1>
+      <p>The model loads, the first chat works, and then the fourth agent or a 64K context runs out of memory. The weights did not grow. The KV cache did. Here is the exact formula, why some models need 20 times less of it than others, and what a smaller cache costs in quality.</p>
+      <p class="byline">Spark OS Lab &middot; cache sizes are exact arithmetic, overhead is a labeled guess, test results are cited &middot; December 2026</p>
+    </header>
+
+    <nav class="toc" aria-label="On this page">
+      <a class="pill" href="#why">Why it runs out</a>
+      <a class="pill" href="#formula">The formula</a>
+      <a class="pill" href="#attention">GQA and MLA</a>
+      <a class="pill" href="#precision">8-bit vs 4-bit cache</a>
+      <a class="pill" href="#sharing">Prefix caching</a>
+      <a class="pill" href="#examples">Worked examples</a>
+      <a class="pill" href="#fix">Fix an OOM</a>
+      <a class="pill" href="#exact">Exact or estimated</a>
+      <a class="pill" href="#faq">FAQ</a>
+      <a class="pill" href="#sources">Sources</a>
+    </nav>
+
+    <section class="card" id="why">
+      <h2>The weights are paid once. The cache is paid per session.</h2>
+      <p>A model remembers a conversation by storing numbers for every token in it. That store is the KV cache. Two people chatting share one copy of the weights, but each has their own cache.</p>
+      <p>Take a 70B model on one DGX Spark. After 39.6 GiB of weights and our allowance for the system, 74.1 GiB is free. Then four agents open 64K contexts:</p>
+      <span class="formula">bytes per token = 2 x 80 x 8 x 128 x 2 = 327,680
+one session     = 327,680 x 65,536 = 20.0 GiB
+four sessions   = 80.0 GiB
+weights         = 39.6 GiB (Q4_K_M, a 42.52 GB file)
+overhead        = 8.0 GiB (our guess)
+total           = 127.6 GiB, on a machine with 121.7</span>
+      <p><strong>It is 5.9 GiB over.</strong> The same machine has room for 3 of those sessions. Store the cache in 8-bit and it holds 6 or 7, depending on the format.</p>
+      <p>The <a href="/tools/kv-cache-concurrent-users-calculator/">free concurrent users calculator</a> does this sum for your hardware, model and context.</p>
+    </section>
+
+    <section class="card" id="formula">
+      <h2>The formula, piece by piece</h2>
+      <span class="formula">KV cache = 2 x layers x KV heads x head size x bytes per number x tokens</span>
+      <ul>
+        <li><strong>2</strong> is one key and one value.</li>
+        <li><strong>Layers</strong> is <code>num_hidden_layers</code> in the model's config.json. In a hybrid model, count only the layers with full attention.</li>
+        <li><strong>KV heads</strong> is <code>num_key_value_heads</code>. It is not the number of attention heads, which is usually several times bigger.</li>
+        <li><strong>Head size</strong> is <code>head_dim</code>. If the config leaves it out, divide <code>hidden_size</code> by <code>num_attention_heads</code>.</li>
+        <li><strong>Bytes per number:</strong> FP16 is 2, FP8 is 1, Q8_0 is 1.0625 and Q4_0 is 0.5625. The last two carry a 2-byte scale for every 32 numbers.</li>
+        <li><strong>Tokens</strong> means everything in the context: system prompt, tools, history, and the reply as it is written.</li>
+      </ul>
+      <p>Then multiply by the number of sessions. Nothing in the formula depends on how you quantized the weights. <strong>A 4-bit model still has an FP16 cache</strong> unless you change that setting too.</p>
+    </section>
+
+    <section class="card" id="attention">
+      <h2>Why GQA and MLA change everything</h2>
+      <p>Older models gave every attention head its own keys and values. Newer ones share or compress them. This is the FP16 cache for each 1,024 tokens:</p>
+      <div class="tw"><table><thead><tr><th>Model</th><th>Attention</th><th>Cache per 1K tokens</th></tr></thead><tbody><tr><td>Llama 3.3 70B, if it had no grouping</td><td>Full multi-head, 64 KV heads</td><td>2,560 MiB</td></tr><tr><td>Llama 3.3 70B, as built</td><td>Grouped (GQA), 8 KV heads</td><td>320 MiB</td></tr><tr><td>DeepSeek-V3.1 671B</td><td>Compressed (MLA), 576 numbers a layer</td><td>68.6 MiB</td></tr><tr><td>Qwen3-Coder-Next 80B</td><td>Hybrid, 12 of 48 layers</td><td>24.0 MiB</td></tr><tr><td>Mistral 5 Nano 95B</td><td>Hybrid, 8 of 72 layers (our count)</td><td>16.0 MiB</td></tr></tbody></table></div>
+      <ul>
+        <li><strong>GQA (grouped-query attention)</strong> lets several heads share one set of keys and values. Llama 3.3 70B has 64 heads but only 8 KV heads, so its cache is an eighth of the size.</li>
+        <li><strong>MLA (multi-head latent attention)</strong> stores one compressed vector per layer. DeepSeek's V2 paper reports a 93.3% smaller cache next to its older 67B model.</li>
+        <li><strong>Hybrids</strong> keep a full cache in only a few layers. The rest hold a small state that does not grow. For Qwen3-Coder-Next we count that state at about 75 MiB a session.</li>
+      </ul>
+      <p><strong>So parameter count tells you little about context cost.</strong> A 95B hybrid needs a twentieth of the cache a 70B dense model does. If you want many agents on one machine, choose the model by its cache as well as its size.</p>
+    </section>
+
+    <section class="card" id="precision">
+      <h2>When is an 8-bit or 4-bit cache safe?</h2>
+      <p>An 8-bit cache is close to free on many models, but not on all of them. A 4-bit cache is a real trade. Here is what people have measured:</p>
+      <div class="tw"><table><thead><tr><th>Test</th><th>8-bit cache</th><th>4-bit cache</th></tr></thead><tbody>
+        <tr><td>llama.cpp developer, 2024. Drift from full precision (KL divergence, lower is better)</td><td>0.001</td><td>0.037. For scale, Q4_K_M weights scored 0.031</td></tr>
+        <tr><td>localbench, April 2026. KL divergence, Qwen 3.6 27B and 35B</td><td>Under 0.04</td><td>0.087 to 0.117</td></tr>
+        <tr><td>localbench, same test, Gemma 4 31B and 26B</td><td>0.108 and 0.377</td><td>1.088 on the 26B</td></tr>
+        <tr><td>Spheron, December 2026. Qwen3-14B finding facts in 128K of text</td><td>No measurable loss (FP8)</td><td>8 points lower (NVFP4), at the edge of the margin of error</td></tr>
+      </tbody></table></div>
+      <p>Our own data does not settle it. The same model scored 9.41 on our agent tests with a 16-bit cache and 8.92 with FP8. That was one run each, on two engine versions, so part of the gap may be the engine.</p>
+      <h3>What we would do</h3>
+      <ul>
+        <li><strong>FP16 fits:</strong> stay there.</li>
+        <li><strong>It does not fit:</strong> try FP8 or Q8_0 first. It doubles your sessions, or close to it. Then run your own tasks on it, above all with Gemma.</li>
+        <li><strong>Q4_0:</strong> only if 8-bit is not enough, and only after testing long documents and tool calls. That is where localbench saw most of Qwen's damage.</li>
+        <li><strong>One middle step:</strong> in llama.cpp you can set keys and values apart. In the 2024 test the keys were far more sensitive, so 8-bit keys with 4-bit values lost much less than 4-bit for both.</li>
+      </ul>
+      <p>In vLLM the setting is <code>--kv-cache-dtype fp8</code>. Its docs recommend calibrating the scales with a dataset. In llama.cpp it is <code>--cache-type-k q8_0 --cache-type-v q8_0</code>.</p>
+    </section>
+
+    <section class="card" id="sharing">
+      <h2>How prefix caching and paging multiply your agents</h2>
+      <h3>Prefix caching: store the common part once</h3>
+      <p>Agents often start with the same long text: a system prompt, tool descriptions, maybe the same files. With prefix caching the engine keeps one copy and every session points to it. vLLM's docs call it "almost a free lunch" because it does not change the output.</p>
+      <p>Eight agents at 64K on that 70B model with an FP8 cache need 80.0 GiB of cache, which is 5.9 GiB too much for one Spark. If half of each context is the same, they need 45.0 GiB and fit with 29.1 GiB left. The limit goes from 7 sessions to 13.</p>
+      <p><strong>Three catches.</strong> The matching text must be at the very start. One changed character, like a timestamp in the system prompt, ends the match there. And vLLM shares only full blocks of tokens. So put fixed text first and changing text last.</p>
+      <h3>Paged pools: pay for tokens, not for promises</h3>
+      <p>Older servers set aside the full context for every request. The paper behind vLLM measured that only 20.4% to 38.2% of that memory held real tokens. A paged pool hands out small blocks as tokens arrive, so a session using 6K of its 64K costs 6K.</p>
+      <p>That is why real servers often carry more chats than this math says. Our calculator counts every session as full, because that is the moment things break.</p>
+      <h3>What happens when the pool is full</h3>
+      <p>vLLM pauses a request, frees its cache and works it out again later. You see slow replies, not a crash. A true out-of-memory error usually comes at startup, or when another program takes the memory.</p>
+      <p><strong>A llama.cpp trap:</strong> with fixed slots, <code>--ctx-size</code> is the total, split across <code>--parallel</code>. Asking for 131,072 tokens and 4 slots gives each one 32,768. Newer versions can share one pool between slots, so check what the server prints when it starts.</p>
+    </section>
+
+    <section class="card" id="examples">
+      <h2>Worked examples</h2>
+      <h3>Llama 3.3 70B at Q4_K_M on DGX Sparks</h3>
+      <p>The most full sessions that fit:</p>
+      <div class="tw"><table><thead><tr><th>Context each</th><th>1 Spark, FP16</th><th>1 Spark, Q8_0</th><th>1 Spark, Q4_0</th><th>2 Sparks, FP16</th><th>2 Sparks, Q8_0</th><th>2 Sparks, Q4_0</th></tr></thead><tbody><tr><td>32K</td><td>7</td><td>13</td><td>26</td><td>18</td><td>35</td><td>66</td></tr><tr><td>64K</td><td>3</td><td>6</td><td>13</td><td>9</td><td>17</td><td>33</td></tr><tr><td>128K</td><td>1</td><td>3</td><td>6</td><td>4</td><td>8</td><td>16</td></tr></tbody></table></div>
+      <p>The second Spark more than doubles the sessions, because the weights are paid only once. The engine has to support splitting a model across machines.</p>
+      <h3>Other machines and models</h3>
+      <div class="tw"><table><thead><tr><th>Machine</th><th>Model and weights</th><th>32K each, FP16</th><th>32K each, Q8_0</th><th>128K each, FP16</th><th>128K each, Q8_0</th></tr></thead><tbody><tr><td>RTX 4090</td><td>Mistral Small 3.2 24B, Q4_K_M</td><td>1</td><td>3</td><td>0</td><td>0</td></tr><tr><td>RTX 5090</td><td>Llama 3.1 8B, FP8 / Q8_0</td><td>5</td><td>10</td><td>1</td><td>2</td></tr><tr><td>RTX 5090</td><td>Qwen3 32B, Q4_K_M</td><td>1</td><td>2</td><td>0</td><td>0</td></tr><tr><td>2x RTX 3090</td><td>Qwen3 32B, Q4_K_M</td><td>3</td><td>6</td><td>0</td><td>1</td></tr><tr><td>Mac M4 Max</td><td>Llama 3.3 70B, Q4_K_M</td><td>5</td><td>10</td><td>1</td><td>2</td></tr><tr><td>Mac M3 Ultra</td><td>Llama 3.3 70B, FP8 / Q8_0</td><td>12</td><td>22</td><td>3</td><td>5</td></tr><tr><td>1x DGX Spark</td><td>Qwen3-Coder-Next 80B MoE, Q4_K_M</td><td>83</td><td>145</td><td>22</td><td>41</td></tr><tr><td>1x DGX Spark</td><td>Mistral 5 Nano 95B MoE, Q4_K_M</td><td>121</td><td>219</td><td>31</td><td>58</td></tr><tr><td>2x DGX Spark</td><td>Llama 3.3 70B, FP8 / Q8_0</td><td>15</td><td>29</td><td>3</td><td>7</td></tr></tbody></table></div>
+      <ul>
+        <li><strong>RTX 5090:</strong> Qwen3 32B leaves 12.1 GiB after weights and overhead. One 32K session takes 8.0 GiB at FP16, so a second does not fit. One session alone can reach 49,549 tokens.</li>
+        <li><strong>Mac M3 Ultra, 256 GB:</strong> with Q8_0 weights, the 70B leaves 122.2 GiB for cache. A full 128K session takes 40.0 GiB at FP16, so 3 fit.</li>
+        <li><strong>Two DGX Sparks:</strong> the same Q8_0 weights leave 157.6 GiB. With an FP8 cache that is 7 sessions at the full 128K.</li>
+      </ul>
+      <p class="note">These are memory limits, not speed promises. Many sessions at once share the same memory bandwidth. Check that side with the <a href="/tools/llm-quant-speed-estimator/">speed estimator</a>.</p>
+    </section>
+
+    <section class="card" id="fix">
+      <h2>Out of memory? Try these in order</h2>
+      <ol>
+        <li><strong>Set the context you really use.</strong> Many engines default to the model's maximum. Going from 128K to 32K cuts the cache to a quarter.</li>
+        <li><strong>Turn on prefix caching</strong> and move fixed text to the front. It costs no quality.</li>
+        <li><strong>Move the cache to FP8 or Q8_0.</strong> Then test your own tasks.</li>
+        <li><strong>Limit how many run at once</strong> and let the rest wait. A short queue beats a crash.</li>
+        <li><strong>Drop the weights one step,</strong> such as Q6_K to Q4_K_M.</li>
+        <li><strong>Pick a model with a smaller cache.</strong> A hybrid or MLA model can change the answer more than new hardware.</li>
+        <li><strong>Add memory last.</strong> The <a href="/tools/local-vs-api-breakeven.html">break-even calculator</a> tells you if it pays.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="exact">
+      <h2>What is exact and what is estimated</h2>
+      <ul>
+        <li><strong>Exact:</strong> the cache formula, and the layers, KV heads and head sizes of the Llama, Qwen and Mistral Small models. They come from each model's published config.</li>
+        <li><strong>Published:</strong> weight sizes, wherever a public file exists in that format. Uploaders differ by a little.</li>
+        <li><strong>Estimated:</strong> weight sizes with no public file, and anything you enter as a custom model.</li>
+        <li><strong>Our count, not confirmed:</strong> the cache layout of Mistral 5 Nano, including its search index, and the fixed state of both hybrid models. We assume that state is stored as 32-bit numbers.</li>
+        <li><strong>Our guess:</strong> overhead. We allow 8 GiB on each Spark, 1.5 GiB on each graphics card and a quarter of a Mac's memory. This moves the answer most on small cards.</li>
+        <li><strong>Not included:</strong> draft models, image encoders, block rounding and engine buffers that grow with batch size.</li>
+      </ul>
+      <h3>Checked against real servers</h3>
+      <p>Spheron's test printed vLLM's real cache pool for Qwen3-14B on one 96 GB card: 428,544 tokens at 16-bit, 857,088 at FP8 and 1,523,712 at NVFP4. That is 2 times and 3.56 times as many. The formula predicts the same ratios. At 163,840 bytes per token, the 16-bit pool works out to 65.4 GiB.</p>
+      <p>On our own two Sparks, a 422B model held 1,638,400 tokens of FP8 cache in 13.1 GiB per Spark. The formula says 14.1, so it was a little high there. We have not load-tested the session counts on this page.</p>
+    </section>
+
+    <section class="card faq" id="faq">
+      <h2>Frequently asked</h2>
+      <dl>
+        <dt>How much memory does each concurrent user need?</dt>
+        <dd>One full KV cache: 2 x layers x KV heads x head size x bytes per number x tokens. For Llama 3.3 70B at FP16 that is 10 GiB for 32K tokens. For Llama 3.1 8B it is 4 GiB. The weights are shared and counted once.</dd>
+        <dt>Why does my model run out of memory at a long context when the weights fit?</dt>
+        <dd>The cache grows with every token. On a 70B model at FP16, one 128K session needs 40 GiB, about as much as the 4-bit weights. Shorten the context, or store the cache in 8-bit.</dd>
+        <dt>Does quantizing the model shrink the KV cache?</dt>
+        <dd>No. Weight format and cache format are separate settings. A Q4_K_M model still uses an FP16 cache by default in llama.cpp.</dd>
+        <dt>Is an FP8 or Q8_0 KV cache lossless?</dt>
+        <dd>Not strictly. Tests on Qwen models found little or no measurable loss. The same kind of test on Gemma 4 found a clear change. Try it on your own work before you rely on it.</dd>
+        <dt>How many agents can one DGX Spark run?</dt>
+        <dd>By memory alone, a 70B model at Q4_K_M with an FP16 cache fits 7 full sessions of 32K or 3 of 64K. A hybrid like Qwen3-Coder-Next fits more than 80 at 32K. Speed will limit you long before that.</dd>
+        <dt>Does prefix caching save memory or only time?</dt>
+        <dd>Both. Sessions that start with the same text can point to one stored copy, and the engine skips reading it again. It helps only when the shared text is at the start and matches exactly.</dd>
+        <dt>Do two DGX Sparks double the number of users?</dt>
+        <dd>Often more than double. The weights are stored once across the pair, so nearly all of the second machine's memory goes to cache. Your engine must support splitting the model.</dd>
+      </dl>
+    </section>
+
+    <section class="card cta">
+      <div><h2>Settings we run, and a way to test them</h2><p>The Field Guide has our launch scripts and cache settings for one and two DGX Sparks. The Benchmark Kit shows whether a smaller cache still finishes the job. The MCP Kit gives your agents tools to work with.</p></div>
+      <div class="go"><a class="buy" data-checkout-slot="gumroad-product-1" data-price="$19" href="/kits/#field-guide">See the DGX Spark Field Guide, $19</a><a class="demo" data-checkout-slot="gumroad-product-3" data-price="$25" href="/kits/#agent-eval">See the Agent Benchmark Kit, $25</a><a class="demo" data-checkout-slot="gumroad-product-4" data-price="$29" href="/kits/#mcp-kit">See the MCP Server Kit, $29</a><a class="demo" data-checkout-slot="gumroad-all6-bundle" data-price="$99" href="/kits/#all6-bundle">All 6 kits, $99</a></div>
+    </section>
+
+    <section class="card" id="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><strong>GQA:</strong> <a href="https://arxiv.org/abs/2305.13245" rel="noopener">Ainslie and others, 2023</a>. <strong>MLA:</strong> <a href="https://arxiv.org/abs/2405.04434" rel="noopener">DeepSeek-V2, 2024</a>.</li>
+        <li><strong>Paged cache, and 20.4% to 38.2% in use:</strong> <a href="https://arxiv.org/abs/2309.06180" rel="noopener">Kwon and others, 2023</a>, the vLLM paper.</li>
+        <li><strong>vLLM:</strong> its docs on <a href="https://github.com/vllm-project/vllm/blob/main/docs/design/prefix_caching.md" rel="noopener">prefix caching</a>, <a href="https://github.com/vllm-project/vllm/blob/main/docs/features/quantization/quantized_kvcache.md" rel="noopener">FP8 cache</a> and <a href="https://github.com/vllm-project/vllm/blob/main/docs/configuration/optimization.md" rel="noopener">what happens when the pool fills</a>.</li>
+        <li><strong>llama.cpp:</strong> the <a href="https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md" rel="noopener">server settings</a>, and the <a href="https://github.com/ggml-org/llama.cpp/pull/7412" rel="noopener">2024 cache quality test</a>.</li>
+        <li><strong>Cache quality in 2026:</strong> <a href="https://localbench.substack.com/p/kv-cache-quantization-benchmark" rel="noopener">localbench</a> and <a href="https://www.spheron.network/research/kv-cache-quantization-long-context/" rel="noopener">Spheron</a>.</li>
+        <li><strong>Model layouts and file sizes:</strong> <a href="https://huggingface.co/Qwen/Qwen3-14B" rel="noopener">Qwen3 14B</a>, <a href="https://huggingface.co/Qwen/Qwen3-32B" rel="noopener">Qwen3 32B</a>, <a href="https://huggingface.co/Qwen/Qwen3-Coder-Next" rel="noopener">Qwen3-Coder-Next</a>, <a href="https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506" rel="noopener">Mistral Small 3.2</a> and <a href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview" rel="noopener">Mistral 5 Nano</a>. The Llama configs were read from public copies, because Meta's own pages need an account.</li>
+      </ul>
+      <p class="note">Read on December 30, 2026. Independent of NVIDIA, Apple and the model makers. No affiliate links.</p>
+    </section>
+
+    <div class="next">
+      <a class="card pick" href="/tools/kv-cache-concurrent-users-calculator/"><div><h2>Run your own numbers</h2><p>Sessions, longest context and what to change, for seven machines and eight models, or your own, with a link you can share.</p><span>Open the concurrent users calculator</span></div></a>
+      <a class="card pick" href="/guides/local-llm-quantization-speed-guide/"><div><h2>Next guide: speed</h2><p>It fits. Now see why active parameters and memory bandwidth set your tokens per second.</p><span>Read the speed guide</span></div></a>
+    </div>
+
+    <footer>
+      <span><strong>Spark OS</strong> Lab</span>
+      <a href="https://x.com/sparkoslab">@sparkoslab on X</a>
+    </footer>
+  </main>
+  <script src="/kits/kits-config.js"></script>
+  <script>
+    /* When a kit's checkout link is filled in kits-config.js, its button here goes straight to checkout. Until then it opens the kit's card. */
+    (function () {
+      var cfg = window.SPARK_KITS || {};
+      document.querySelectorAll("[data-checkout-slot]").forEach(function (a) {
+        var url = String(cfg[a.getAttribute("data-checkout-slot")] || "").trim();
+        if (!/^https:\/\/\S+$/.test(url)) return;          // empty or malformed: keep the link to the kit's card
+        a.href = url; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = a.textContent.replace(/^See the /, "Buy the ");
+      });
+    })();
+  </script>
+</body>
+</html>

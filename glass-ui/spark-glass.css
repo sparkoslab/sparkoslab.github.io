@@ -1,0 +1,172 @@
+/*! Spark Liquid Glass UI 1.0.0 | MIT License | Spark OS Lab
+    Clear Liquid Glass v5: a pure black canvas, glass that is 3-5% clear ice-white, and light that lives on the edges.
+    One file. No build step, no JavaScript, no web fonts. Every class starts with "sg-". */
+
+/* 1. Tokens ------------------------------------------------------------------ */
+:root {
+  /* ink */
+  --sg-canvas: #000;
+  --sg-text: #f3f6fb;
+  --sg-dim: rgba(214, 224, 240, .72);
+  --sg-faint: rgba(214, 224, 240, .56);
+  --sg-line: rgba(206, 220, 244, .1);
+
+  /* color: ice means selected or live. Green and red are only for state. */
+  --sg-ice: #50d7ff;
+  --sg-opal: #edf6ff;
+  --sg-ok: #7dffc0;
+  --sg-bad: #ff6a5a;
+
+  /* glass bodies: clear, never slate. The only gradient is the highlight along the top edge. */
+  --sg-panel: linear-gradient(180deg, rgba(228, 246, 255, .06), transparent min(20%, 22px)), rgba(205, 238, 255, .028);
+  --sg-sub: linear-gradient(180deg, rgba(228, 246, 255, .11), transparent min(20%, 10px)), rgba(205, 238, 255, .042);
+  --sg-on: linear-gradient(180deg, rgba(228, 246, 255, .16), transparent min(20%, 12px)), rgba(40, 155, 255, .2);
+  --sg-float: linear-gradient(180deg, rgba(228, 246, 255, .1), transparent min(20%, 12px)), rgba(0, 0, 0, .56);
+
+  /* pearl rims: a 1px line, a bright catchlight on top, a faint ice lip below */
+  --sg-rim: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14);
+  --sg-rim-lit: inset 0 0 0 1px rgba(150, 226, 255, .42), inset 0 1px .5px rgba(255, 255, 255, .66), inset 0 -1px .5px rgba(100, 215, 255, .4), 0 0 20px -6px rgba(80, 205, 255, .45);
+  --sg-shadow: 0 12px 28px rgba(0, 0, 0, .5);
+  --sg-blur: blur(28px) saturate(180%) brightness(1.08);
+
+  /* light */
+  --sg-pearl: radial-gradient(circle at 34% 26%, #fff, #f2f8fb 42%, #cddde4 78%, #b4c8d2);
+  --sg-bar: linear-gradient(90deg, rgba(20, 120, 205, .6), #62c8ff 58%, #edf6ff);
+  --sg-track: rgba(206, 220, 244, .11);
+  --sg-tip: 0 0 6px rgba(237, 246, 255, .8), 0 0 16px rgba(98, 200, 255, .55);
+
+  /* shape and motion */
+  --sg-r-card: 20px;
+  --sg-r-tile: 14px;
+  --sg-r-pill: 999px;
+  --sg-gap: 14px;
+  --sg-spring: cubic-bezier(.22, 1, .36, 1);
+  --sg-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", Figtree, "Segoe UI", Roboto, system-ui, sans-serif;
+  --sg-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+
+/* 2. Page -------------------------------------------------------------------- */
+.sg-page {
+  color-scheme: dark;
+  margin: 0;
+  min-height: 100vh;
+  background: var(--sg-canvas);
+  color: var(--sg-text);
+  font: 400 14px/1.5 var(--sg-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+.sg-page *, .sg-page *::before, .sg-page *::after { box-sizing: border-box; }
+.sg-page ::selection { background: rgba(80, 215, 255, .3); color: #fff; }
+.sg-page :focus-visible { outline: 2px solid var(--sg-ice); outline-offset: 2px; }
+.sg-shell { width: 100%; max-width: 1180px; margin: 0 auto; padding: 20px 20px 48px; }
+.sg-grid { display: grid; gap: var(--sg-gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sg-min, 240px)), 1fr)); }
+.sg-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sg-between { justify-content: space-between; }
+
+/* 3. Type -------------------------------------------------------------------- */
+.sg-title { margin: 0; font-size: 28px; line-height: 1.12; font-weight: 650; letter-spacing: -.028em; }
+.sg-heading { margin: 0; font-size: 15px; line-height: 1.3; font-weight: 600; letter-spacing: -.01em; }
+.sg-label { margin: 0; font-size: 12px; line-height: 1.35; font-weight: 500; color: var(--sg-dim); }
+.sg-note { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--sg-faint); }
+.sg-num { font-variant-numeric: tabular-nums; }
+.sg-value { font-size: 32px; line-height: 1.1; font-weight: 600; letter-spacing: -.03em; }
+.sg-value small { margin-left: 5px; font-size: 13px; font-weight: 500; letter-spacing: 0; color: var(--sg-dim); }
+
+/* 4. Glass cards ------------------------------------------------------------- */
+.sg-card { position: relative; min-width: 0; padding: 18px; border-radius: var(--sg-r-card); background: var(--sg-panel); box-shadow: var(--sg-rim), var(--sg-shadow); }
+.sg-card.is-lit { background: var(--sg-on); box-shadow: var(--sg-rim-lit); }
+.sg-tile { min-width: 0; padding: 12px 14px; border-radius: var(--sg-r-tile); background: var(--sg-sub); box-shadow: var(--sg-rim); }
+/* for anything that sits over content: menus, sheets, tooltips */
+.sg-float { border-radius: var(--sg-r-tile); background: var(--sg-float); -webkit-backdrop-filter: var(--sg-blur); backdrop-filter: var(--sg-blur); box-shadow: var(--sg-rim), var(--sg-shadow); }
+
+/* 5. Buttons ----------------------------------------------------------------- */
+.sg-btn, .sg-icon-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; cursor: pointer;
+  color: var(--sg-text); background: var(--sg-sub); box-shadow: var(--sg-rim); font: 600 13.5px/1 var(--sg-sans); text-decoration: none;
+  transition: transform .42s var(--sg-spring), box-shadow .24s ease;
+}
+.sg-btn { min-height: 40px; padding: 0 17px; border-radius: var(--sg-r-pill); white-space: nowrap; }
+.sg-icon-btn { flex: 0 0 40px; width: 40px; height: 40px; padding: 0; border-radius: 50%; }
+.sg-icon-btn > svg { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sg-btn.is-primary { background: var(--sg-on); box-shadow: var(--sg-rim-lit); color: #fff; }
+.sg-btn.is-danger { background: rgba(255, 72, 54, .2); box-shadow: inset 0 0 0 1px rgba(255, 140, 124, .55), inset 0 1px .5px rgba(255, 255, 255, .5); color: #fff; }
+.sg-btn:active, .sg-icon-btn:active { transform: scale(.96); transition-duration: .08s; }
+.sg-btn:disabled, .sg-icon-btn:disabled { opacity: .45; cursor: not-allowed; }
+@media (hover: hover) { .sg-btn:not(:disabled):hover, .sg-icon-btn:not(:disabled):hover { box-shadow: var(--sg-rim-lit); } }
+
+/* 6. Status pills -------------------------------------------------------------
+   Always pair the dot with a word, so state never depends on color alone. */
+.sg-pill { display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 12px; border-radius: var(--sg-r-pill); background: var(--sg-sub); box-shadow: var(--sg-rim); color: var(--sg-opal); font-size: 12px; font-weight: 550; line-height: 1; white-space: nowrap; }
+.sg-pill::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--sg-faint); }
+.sg-pill.is-live::before { background: var(--sg-ice); box-shadow: 0 0 9px var(--sg-ice); animation: sg-breathe 2.4s ease-in-out infinite; }
+.sg-pill.is-ok::before { background: var(--sg-ok); box-shadow: 0 0 9px var(--sg-ok); }
+.sg-pill.is-bad::before { background: var(--sg-bad); box-shadow: 0 0 9px var(--sg-bad); }
+.sg-pill.is-plain::before { display: none; }
+@keyframes sg-breathe { 50% { opacity: .42; } }
+
+/* 7. Progress ----------------------------------------------------------------
+   <div class="sg-progress" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" aria-label="Memory" style="--value:62"><i></i></div> */
+.sg-progress { height: 6px; border-radius: var(--sg-r-pill); background: var(--sg-track); }
+.sg-progress > i { position: relative; display: block; width: calc(clamp(0, var(--value, 0), 100) * 1%); min-width: 6px; height: 100%; border-radius: inherit; background: var(--sg-bar); transition: width .7s var(--sg-spring); }
+.sg-progress > i::after { content: ""; position: absolute; top: 50%; right: 0; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: #fff; box-shadow: var(--sg-tip); }
+
+/* 8. Controls ---------------------------------------------------------------- */
+.sg-segment { display: inline-flex; gap: 2px; padding: 4px; border-radius: var(--sg-r-pill); background: var(--sg-panel); box-shadow: var(--sg-rim); }
+.sg-segment button { min-height: 34px; padding: 0 14px; border: 0; border-radius: var(--sg-r-pill); background: none; color: var(--sg-dim); font: 550 13px/1 var(--sg-sans); white-space: nowrap; cursor: pointer; transition: color .2s ease; }
+.sg-segment button:hover { color: var(--sg-text); }
+.sg-segment button[aria-pressed="true"] { background: var(--sg-on); box-shadow: var(--sg-rim-lit); color: #fff; }
+
+/* <button class="sg-switch" role="switch" aria-checked="true" aria-label="Live updates"></button> */
+.sg-switch { position: relative; flex: none; width: 50px; height: 30px; padding: 0; border: 0; border-radius: var(--sg-r-pill); background: rgba(205, 238, 255, .05); box-shadow: var(--sg-rim); cursor: pointer; transition: background-color .25s ease; }
+.sg-switch::after { content: ""; position: absolute; top: 4px; left: 4px; width: 22px; height: 22px; border-radius: 50%; background: var(--sg-pearl); box-shadow: 0 2px 6px rgba(0, 0, 0, .55); transition: transform .42s var(--sg-spring); }
+.sg-switch[aria-checked="true"] { background: linear-gradient(180deg, rgba(228, 246, 255, .3), transparent 40%), rgba(40, 165, 255, .55); box-shadow: var(--sg-rim-lit); }
+.sg-switch[aria-checked="true"]::after { transform: translateX(20px); }
+
+/* 16px text stops iPhone from zooming in when the field gets focus */
+.sg-input { width: 100%; min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--sg-r-pill); background: rgba(205, 238, 255, .045); box-shadow: var(--sg-rim); color: var(--sg-text); font: 400 16px/1.2 var(--sg-sans); }
+.sg-input::placeholder { color: var(--sg-faint); opacity: 1; }
+.sg-page .sg-input:focus { outline: 0; box-shadow: var(--sg-rim-lit); }
+
+/* 9. Tab bar: a capsule in the page on desktop, floating glass at the thumb on phones */
+.sg-tabbar { display: inline-flex; gap: 2px; padding: 4px; border-radius: var(--sg-r-pill); background: var(--sg-panel); box-shadow: var(--sg-rim); }
+.sg-tabbar button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 36px; padding: 0 15px; border: 0; border-radius: var(--sg-r-pill); background: none; color: var(--sg-dim); font: 550 13px/1 var(--sg-sans); cursor: pointer; transition: color .2s ease; }
+.sg-tabbar button:hover { color: var(--sg-text); }
+.sg-tabbar button[aria-current="page"] { background: var(--sg-on); box-shadow: var(--sg-rim-lit); color: #fff; }
+.sg-tabbar svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 760px) {
+  .sg-shell { padding: 14px 14px 116px; }
+  .sg-tabbar {
+    position: fixed; z-index: 20; left: 14px; right: 14px; bottom: max(14px, env(safe-area-inset-bottom)); display: flex; padding: 5px; border-radius: 28px;
+    background: var(--sg-float); -webkit-backdrop-filter: var(--sg-blur); backdrop-filter: var(--sg-blur); box-shadow: var(--sg-rim), 0 14px 34px rgba(0, 0, 0, .7);
+  }
+  .sg-tabbar button { flex: 1 1 0; min-width: 0; min-height: 50px; padding: 0 4px; flex-direction: column; gap: 5px; border-radius: 23px; font-size: 11px; }
+  .sg-tabbar svg { width: 19px; height: 19px; }
+}
+
+/* 10. Working beam: light travels around the rim while something is running --- */
+@property --sg-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes sg-orbit { to { --sg-angle: 360deg; } }
+.sg-beam { position: relative; }
+.sg-beam::after {
+  content: ""; position: absolute; inset: 0; padding: 1.5px; border-radius: inherit; pointer-events: none; animation: sg-orbit 3.6s linear infinite;
+  background: conic-gradient(from var(--sg-angle), transparent 0 20%, rgba(160, 220, 255, .5) 38%, #fff 49%, transparent 51% 70%, rgba(125, 211, 252, .45) 88%, #fff 99%, transparent);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
+}
+
+/* 11. Fallbacks and system settings -------------------------------------------- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .sg-page { --sg-float: #0a0d0f; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sg-page *, .sg-page *::before, .sg-page *::after { animation: none !important; transition-duration: .01ms !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .sg-tabbar, .sg-float { background: #0a0d0f; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (forced-colors: active) {
+  .sg-card, .sg-tile, .sg-float, .sg-btn, .sg-icon-btn, .sg-pill, .sg-segment, .sg-switch, .sg-input, .sg-tabbar, .sg-progress { border: 1px solid CanvasText; }
+  .sg-progress > i, .sg-switch::after, .sg-pill::before { forced-color-adjust: none; background: Highlight; }
+  .sg-segment button[aria-pressed="true"], .sg-tabbar button[aria-current="page"] { outline: 2px solid Highlight; }
+}

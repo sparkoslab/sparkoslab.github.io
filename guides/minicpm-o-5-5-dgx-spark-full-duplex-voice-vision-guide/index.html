@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>MiniCPM-o 5.5 on DGX Spark: Memory, Latency, Gotchas | Spark OS Lab</title>
+  <meta name="description" content="MiniCPM-o 5.5 full-duplex voice and vision on one DGX Spark, measured: 214 ms a step and 24.9 GiB in llama.cpp-omni, 1.58 s and 74 GiB in transformers." />
+<!-- seo -->
+<link rel="canonical" href="https://sparkoslab.github.io/guides/minicpm-o-5-5-dgx-spark-full-duplex-voice-vision-guide/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Spark OS Lab" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://sparkoslab.github.io/guides/minicpm-o-5-5-dgx-spark-full-duplex-voice-vision-guide/" />
+<meta property="og:title" content="MiniCPM-o 5.5 on DGX Spark: Memory, Latency, Gotchas | Spark OS Lab" />
+<meta property="og:description" content="MiniCPM-o 5.5 full-duplex voice and vision on one DGX Spark, measured: 214 ms a step and 24.9 GiB in llama.cpp-omni, 1.58 s and 74 GiB in transformers." />
+<meta property="og:image" content="https://sparkoslab.github.io/tools/assets/omni-voice-vision-calculator.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="720" />
+<meta property="og:image:alt" content="The voice and vision calculator this guide explains, with memory headroom, speed and cloud payback" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@sparkoslab" />
+<meta name="twitter:title" content="MiniCPM-o 5.5 on DGX Spark: Memory, Latency, Gotchas | Spark OS Lab" />
+<meta name="twitter:description" content="MiniCPM-o 5.5 full-duplex voice and vision on one DGX Spark, measured: 214 ms a step and 24.9 GiB in llama.cpp-omni, 1.58 s and 74 GiB in transformers." />
+<meta name="twitter:image" content="https://sparkoslab.github.io/tools/assets/omni-voice-vision-calculator.jpg" />
+<meta name="twitter:image:alt" content="The voice and vision calculator this guide explains, with memory headroom, speed and cloud payback" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://sparkoslab.github.io/#org",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/",
+   "logo": "https://sparkoslab.github.io/assets/orb.png",
+   "sameAs": [
+    "https://github.com/sparkoslab",
+    "https://x.com/sparkoslab",
+    "https://www.youtube.com/@SparkOSLab",
+    "https://www.instagram.com/sparkoslab/",
+    "https://www.tiktok.com/@sparkoslab",
+    "https://www.facebook.com/SparkOSLab"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://sparkoslab.github.io/#site",
+   "url": "https://sparkoslab.github.io/",
+   "name": "Spark OS Lab",
+   "inLanguage": "en-US",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://sparkoslab.github.io/guides/minicpm-o-5-5-dgx-spark-full-duplex-voice-vision-guide/#page",
+   "url": "https://sparkoslab.github.io/guides/minicpm-o-5-5-dgx-spark-full-duplex-voice-vision-guide/",
+   "name": "MiniCPM-o 5.5 on DGX Spark: Memory, Latency, Gotchas | Spark OS Lab",
+   "description": "MiniCPM-o 5.5 full-duplex voice and vision on one DGX Spark, measured: 214 ms a step and 24.9 GiB in llama.cpp-omni, 1.58 s and 74 GiB in transformers.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://sparkoslab.github.io/#site"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "primaryImageOfPage": "https://sparkoslab.github.io/tools/assets/omni-voice-vision-calculator.jpg",
+   "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Spark OS Lab",
+      "item": "https://sparkoslab.github.io/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://sparkoslab.github.io/guides/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Running full-duplex voice and vision AI locally: MiniCPM-o 5.5 on a DGX Spark"
+     }
+    ]
+   }
+  },
+  {
+   "@type": "TechArticle",
+   "@id": "https://sparkoslab.github.io/guides/minicpm-o-5-5-dgx-spark-full-duplex-voice-vision-guide/#article",
+   "url": "https://sparkoslab.github.io/guides/minicpm-o-5-5-dgx-spark-full-duplex-voice-vision-guide/",
+   "mainEntityOfPage": {
+    "@id": "https://sparkoslab.github.io/guides/minicpm-o-5-5-dgx-spark-full-duplex-voice-vision-guide/#page"
+   },
+   "headline": "Running full-duplex voice and vision AI locally: MiniCPM-o 5.5 on a DGX Spark",
+   "name": "MiniCPM-o 5.5 on DGX Spark: Memory, Latency, Gotchas | Spark OS Lab",
+   "description": "MiniCPM-o 5.5 full-duplex voice and vision on one DGX Spark, measured: 214 ms a step and 24.9 GiB in llama.cpp-omni, 1.58 s and 74 GiB in transformers.",
+   "image": "https://sparkoslab.github.io/tools/assets/omni-voice-vision-calculator.jpg",
+   "inLanguage": "en-US",
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Full-duplex speech interaction"
+    },
+    {
+     "@type": "Thing",
+     "name": "Multimodal large language model"
+    },
+    {
+     "@type": "Thing",
+     "name": "GPU memory sizing"
+    },
+    {
+     "@type": "Thing",
+     "name": "Model quantization"
+    },
+    {
+     "@type": "Thing",
+     "name": "NVIDIA DGX Spark"
+    }
+   ],
+   "proficiencyLevel": "Expert",
+   "isAccessibleForFree": true,
+   "author": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "mentions": [
+    {
+     "@id": "https://sparkoslab.github.io/tools/omni-voice-vision-calculator/#app"
+    },
+    {
+     "@id": "https://sparkoslab.github.io/kits/#field-guide"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://sparkoslab.github.io/guides/minicpm-o-5-5-dgx-spark-full-duplex-voice-vision-guide/#faq",
+   "url": "https://sparkoslab.github.io/guides/minicpm-o-5-5-dgx-spark-full-duplex-voice-vision-guide/",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://sparkoslab.github.io/guides/minicpm-o-5-5-dgx-spark-full-duplex-voice-vision-guide/#page"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can a DGX Spark run MiniCPM-o 5.5?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. On one DGX Spark the GGUF Q4_K_M build in llama.cpp-omni ran full duplex with speech out and tool calls at 214.2 ms for each second of sound. The AWQ build in plain transformers also ran, but took about 1,575 ms."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much memory does MiniCPM-o 5.5 need?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "In our runs the GGUF Q4_K_M build peaked at 24.9 GiB on the GPU in llama.cpp-omni. The AWQ build in transformers held 70.2 GiB after loading and 74.1 GiB at its peak, even though its download is 26.7 GB."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why does a 25 GB AWQ model use over 70 GB of memory?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "In transformers 5.27.1 on our Spark the 4-bit weights ended up in memory at full BF16 size, 2.8 times the download. We did not find out why. Plan for the full size unless your runtime is known to keep the weights at 4 bits."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is MiniCPM-o 5.5 real time on a DGX Spark?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes in llama.cpp-omni with the GGUF Q4_K_M build: every one of the 18 one-second steps of our clip finished in 724 ms or less, and a listening step averaged 214 ms. Not in plain transformers with the AWQ build, where a listening step took 1,560 to 1,620 ms."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can MiniCPM-o 5.5 call tools during a voice conversation?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, in both runs. In full duplex it spoke an acknowledgment, sent three tool calls and answered after the result came back. In our transformers harness each call showed up twice, so remove repeats inside each step."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I fix GGML_ASSERT(*cur_backend_id != -1) in llama.cpp-omni on a DGX Spark?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Set MTMD_BACKEND_DEVICE=CUDA0 before starting llama-omni-server. On the Spark's shared-memory GB10 chip the sound encoder otherwise sets itself up on the CPU while its weights sit on the GPU. With the setting it loaded and ran with no code change."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can a Mac run MiniCPM-o 5.5?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "We have not measured one. By file size, the 19.0 GB 3-bit GGUF build fits a 32 GB Mac and the 24.7 GB Q4_K_M build needs 48 GB by our math. Treat every Mac speed as an estimate."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I install minicpmo-utils on a DGX Spark?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Install it with --no-deps, then add its other dependencies by hand. Version 2.0.7 asks for decord 0.6.0, and we found no Linux aarch64 build of that package."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- /seo -->
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="/assets/orb.png" type="image/png" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --p3-r: 20px;
+      --p3-r2: 14px;
+      --p3-spring: cubic-bezier(.22, 1, .36, 1);
+      --p3-ice: #50d7ff;
+      --p3-opal: #edf6ff;
+      --p3-txt: #f3f6fb;
+      --p3-dim: rgba(214, 224, 240, .68);
+      --p3-faint: rgba(214, 224, 240, .48);
+      --so-ok: #7dffc0;
+      --so-bad: #ff6a5a;
+      --so-line: rgba(206, 220, 244, .1);
+      --so-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Figtree", system-ui, sans-serif;
+      --so-mono: "SF Mono", ui-monospace, Menlo, monospace;
+
+      /* Spark OS Clear Liquid Glass v5 (pure black canvas + whisper-clear frosted glass, zero purple) */
+      --p3-panel: linear-gradient(180deg, rgba(228, 246, 255, .062), transparent min(20%, 24px)), rgba(205, 238, 255, .028);
+      --p3-sub: linear-gradient(180deg, rgba(228, 246, 255, .11), transparent min(20%, 10px)), rgba(205, 238, 255, .045);
+      --p3-on: linear-gradient(180deg, rgba(228, 246, 255, .17), transparent min(20%, 14px)), rgba(40, 155, 255, .20);
+      --p3-edge: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14), 0 12px 28px rgba(0, 0, 0, .55);
+      --p3-edge-sub: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14);
+      --p3-lit: inset 0 0 0 1px rgba(150, 226, 255, .44), inset 0 1px .5px rgba(255, 255, 255, .68), inset 0 -1px .5px rgba(100, 215, 255, .40), 0 0 22px -6px rgba(80, 205, 255, .45);
+      --p3-pearl: radial-gradient(circle at 34% 26%, #fff, #f2f5fb 42%, #cdd5e4 78%, #b4bed2);
+      --p3-bar: linear-gradient(90deg, rgba(20, 120, 205, .62), #62c8ff 58%, #edf6ff);
+      --p3-track: rgba(206, 220, 244, .11);
+      --p3-tip: 0 0 6px rgba(237, 246, 255, .82), 0 0 16px rgba(98, 200, 255, .56);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #000000 !important;
+      color: var(--p3-txt);
+      font-family: var(--so-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    ::selection { background: rgba(80, 215, 255, .28); color: #fff; }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 20px 68px;
+    }
+
+    /* Top Status Capsule */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge);
+      margin-bottom: 22px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--p3-dim);
+      font-variant-numeric: tabular-nums;
+    }
+    .topbar-left strong { color: var(--p3-txt); font-weight: 600; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex: none;
+    }
+    .dot.ok { background: var(--so-ok); box-shadow: 0 0 9px var(--so-ok); }
+    .dot.ice { background: var(--p3-ice); box-shadow: 0 0 9px var(--p3-ice); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--p3-opal);
+      background: var(--p3-sub);
+      box-shadow: var(--p3-edge-sub);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      transition: box-shadow .22s ease, transform .28s var(--p3-spring), background .22s ease;
+    }
+    .pill.ok { color: var(--so-ok); }
+    .pill.ice { color: var(--p3-ice); }
+    a.pill:hover { box-shadow: var(--p3-lit); transform: translateY(-1px); }
+
+    footer {
+      margin-top: 16px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge-sub);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--p3-faint);
+    }
+    footer a { color: var(--p3-opal); }
+
+    
+    .topbar-left a { display: inline-flex; align-items: center; gap: 10px; }
+    .topbar-left img { width: 26px; height: 26px; border-radius: 50%; }
+    .pill[aria-current] { background: var(--p3-on); box-shadow: var(--p3-lit); color: #fff; }
+    .lead { padding: 22px 4px 20px; max-width: 780px; }
+    .lead h1 { font-size: clamp(28px, 4.6vw, 42px); line-height: 1.1; letter-spacing: -.03em; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .lead p { font-size: 16px; line-height: 1.55; color: var(--p3-dim); }
+    .card { border-radius: var(--p3-r); background: var(--p3-panel); box-shadow: var(--p3-edge); padding: 22px 24px; margin-bottom: 18px; min-width: 0; }
+    .card h2 { font-size: 18px; letter-spacing: -.01em; color: #fff; margin-bottom: 12px; }
+    .card p, .card li { font-size: 14.5px; line-height: 1.6; color: var(--p3-dim); }
+    .card p + p { margin-top: 10px; }
+    .card strong { color: var(--p3-txt); font-weight: 600; }
+    .card p a, .card li a, .card td a { color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px; }
+    .tool { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 18px; align-items: start; }
+    .form { display: grid; gap: 14px; }
+    .form label { display: grid; gap: 6px; font-size: 13px; font-weight: 500; color: var(--p3-dim); }
+    .form small { font-size: 12px; line-height: 1.4; color: var(--p3-dim); font-weight: 400; }
+    .form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
+    input, select { width: 100%; min-height: 46px; padding: 0 14px; border: 0; border-radius: var(--p3-r2); font: inherit; font-size: 16px; color: #fff; background: var(--p3-sub); box-shadow: var(--p3-edge-sub); font-variant-numeric: tabular-nums; }
+    select { appearance: none; -webkit-appearance: none; padding-right: 34px; background: var(--p3-sub), #0b1116; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2350d7ff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; text-overflow: ellipsis; }
+    option { background: #0b1116; color: #fff; }
+    input[type=range] { padding: 0; background: none; box-shadow: none; accent-color: #50d7ff; min-height: 34px; }
+    input:focus-visible, select:focus-visible, a:focus-visible, .tw:focus-visible { outline: 2px solid var(--p3-ice); outline-offset: 2px; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stats.size { grid-template-columns: 1fr 1.35fr 1.1fr; }
+    .stat { border-radius: var(--p3-r2); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); padding: 12px 14px; min-width: 0; }
+    .stat span { display: block; font-size: 12px; color: var(--p3-dim); }
+    .stat b { display: block; font-size: 21px; line-height: 1.25; font-weight: 650; letter-spacing: -.02em; color: #fff; font-variant-numeric: tabular-nums; margin: 3px 0 2px; overflow-wrap: anywhere; }
+    .msg { border-radius: var(--p3-r2); padding: 13px 16px; font-size: 14.5px; line-height: 1.5; color: var(--p3-txt); background: var(--p3-on); box-shadow: var(--p3-edge-sub); margin-bottom: 14px; }
+    .msg.good { box-shadow: inset 3px 0 0 var(--so-ok), var(--p3-edge-sub); }
+    .msg.warn { box-shadow: inset 3px 0 0 #ffd27a, var(--p3-edge-sub); }
+    .msg.bad { box-shadow: inset 3px 0 0 var(--so-bad), var(--p3-edge-sub); }
+    .tw { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+    th { text-align: left; font-weight: 500; color: var(--p3-dim); padding: 7px 14px 7px 0; vertical-align: bottom; }
+    td { padding: 9px 14px 9px 0; border-top: 1px solid var(--so-line); color: var(--p3-opal); vertical-align: top; }
+    tr.on td { color: #fff; font-weight: 600; background: rgba(80, 215, 255, .09); }
+    .yes { color: var(--so-ok); } .no { color: #ff8d80; } .tight { color: #ffd27a; }
+    .note { font-size: 12.5px !important; line-height: 1.5; color: var(--p3-dim); margin-top: 10px; }
+    .draw svg { display: block; width: 100%; height: auto; max-height: 460px; }
+    .bar { display: flex; height: 30px; border-radius: 999px; overflow: hidden; background: var(--p3-track); margin: 4px 0 10px; }
+    .bar i { display: block; height: 100%; min-width: 0; }
+    .bar .w { background: #62c8ff; } .bar .k { background: #edf6ff; } .bar .o { background: var(--so-bad); }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--p3-dim); margin-bottom: 14px; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; }
+    .cta { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: center; background: var(--p3-on); box-shadow: var(--p3-lit); }
+    .cta .go { display: grid; gap: 10px; }
+    .buy, .demo { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 46px; padding: 6px 18px; border-radius: 999px; font-size: 14.5px; font-weight: 600; }
+    .buy { color: #04121c; background: var(--p3-pearl); }
+    .demo { color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); }
+    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .pick { display: flex; flex-direction: column; padding: 0; overflow: hidden; margin: 0; transition: box-shadow .22s ease; }
+    .pick:hover { box-shadow: var(--p3-lit); }
+    .pick img { display: block; width: 100%; height: auto; }
+    .pick div { padding: 18px 20px 20px; }
+    .pick h2 { margin-bottom: 6px; }
+    .pick span { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--p3-ice); }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 860px) { .tool, .cta, .grid3 { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 760px) {
+      .card { padding: 18px 16px; }
+      .pick { padding: 0; }
+      .stats, .stats.size { grid-template-columns: 1fr 1fr; }
+      .stats.size .stat:nth-child(2) { grid-column: 1 / -1; order: -1; }
+      .topbar { border-radius: var(--p3-r); }
+      .topbar .pill, .topbar-left a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
+      footer { border-radius: var(--p3-r2); }
+      .matrix table { min-width: 860px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    /* Guide pages: long-form reading on top of the same Clear Liquid Glass tokens. */
+    .card h3 { font-size: 15.5px; color: #fff; letter-spacing: -.01em; margin: 16px 0 8px; }
+    .card h3:first-child { margin-top: 0; }
+    .card ul, .card ol { margin: 8px 0 0 20px; display: grid; gap: 6px; }
+    .card li::marker { color: var(--p3-ice); }
+    .card p + h3, .card table + h3, .card .tw + h3, .card ul + h3, .card ol + h3 { margin-top: 18px; }
+    .formula { display: block; font-family: var(--so-mono); font-size: 13.5px; line-height: 1.6; color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); border-radius: var(--p3-r2); padding: 13px 16px; margin: 10px 0; overflow-x: auto; white-space: pre; }
+    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .toc a { font-size: 13px; }
+    .faq dt { font-size: 14.5px; font-weight: 600; color: #fff; margin-top: 14px; }
+    .faq dt:first-child { margin-top: 0; }
+    .faq dd { font-size: 14.5px; line-height: 1.6; color: var(--p3-dim); margin: 6px 0 0; }
+    .byline { font-size: 13px; color: var(--p3-faint); margin-top: 10px; }
+    .next { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    @media (max-width: 860px) { .next { grid-template-columns: minmax(0, 1fr); } }
+    /* Guide: label pills, commands and file names inside running text and lists. */
+    .card .tw + p:not(.note), .card ul + p, .card ol + p, .card ul + .tw, .card p + .tw { margin-top: 14px; }
+    .tag { display: inline-block; font-size: 12px; font-weight: 600; line-height: 1.3; padding: 3px 8px; border-radius: 8px; box-shadow: inset 0 0 0 1px currentColor; }
+    .tag.measured { color: #7fe3b0; } .tag.published { color: #9ed8ff; } .tag.estimated { color: #ffd38a; } .tag.none { color: #a9b6c6; }
+    .card code { font-family: var(--so-mono); font-size: .92em; color: var(--p3-opal); overflow-wrap: anywhere; }
+    .card ul, .card ol { grid-template-columns: minmax(0, 1fr); }      /* a long command line scrolls inside its own box instead of widening the list */
+    .card li { min-width: 0; }
+    .card li .formula { margin: 8px 0; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="topbar" aria-label="Main">
+      <div class="topbar-left"><a href="/"><img src="/assets/orb.png" alt="" width="26" height="26" /><strong>Spark OS Lab</strong></a></div>
+      <div class="topbar-right">
+        <a class="pill" href="/">Leaderboard</a>
+        <a class="pill" href="/tools/">Tools</a>
+        <a class="pill" href="/guides/">Guides</a>
+        <a class="pill" href="/kits/">Kits</a>
+      </div>
+    </nav>
+
+    <header class="lead">
+      <h1>Running full-duplex voice and vision AI locally: MiniCPM-o 5.5 on a DGX Spark, with real memory, latency and gotchas</h1>
+      <p>We ran OpenBMB's MiniCPM-o 5.5 on one DGX Spark twice and wrote down what happened. Both times it worked from end to end: it answered questions about a photo, called tools, listened, spoke, and did all of it at once in full duplex. In plain <code>transformers</code>, a 26.7 GB download held 74.1 GiB of memory and each second of sound took about 1.58 seconds to process. In llama.cpp-omni, the 4-bit GGUF build peaked at 24.9 GiB and took 214.2 ms for the same second of sound. So it runs, and with the right runtime it runs in real time.</p>
+      <p class="byline">Spark OS Lab &middot; measured on our own DGX Spark on December 30, 2026 &middot; two runs, one session each, short clips &middot; maker figures and estimates are labeled as such</p>
+    </header>
+
+    <nav class="toc" aria-label="On this page">
+      <a class="pill" href="#short">Short version</a>
+      <a class="pill" href="#realtime">Real time, run 2</a>
+      <a class="pill" href="#fix">The one-setting fix</a>
+      <a class="pill" href="#setup">Run 1 setup</a>
+      <a class="pill" href="#memory">Memory</a>
+      <a class="pill" href="#speed">Photo questions</a>
+      <a class="pill" href="#duplex">Run 1, step by step</a>
+      <a class="pill" href="#tools">Tool calls</a>
+      <a class="pill" href="#gotchas">Gotchas</a>
+      <a class="pill" href="#next">Not tested yet</a>
+      <a class="pill" href="#honest">What is measured</a>
+      <a class="pill" href="#faq">FAQ</a>
+      <a class="pill" href="#sources">Sources</a>
+    </nav>
+
+    <section class="card" id="short">
+      <h2>The short version</h2>
+      <ul>
+        <li><strong>It runs on one DGX Spark, in real time.</strong> In llama.cpp-omni with the GGUF Q4_K_M build, a listening step took 214.2 ms and all 18 steps of our clip finished in under 1 second, with speech out and tool calls.</li>
+        <li><strong>The runtime made the difference.</strong> The same model as an AWQ build in plain <code>transformers</code> took about 1,575 ms for that listening step. The GGUF run was 7.35 times faster.</li>
+        <li><strong>It took a third of the memory.</strong> 24.9 GiB at the GPU peak against 74.1 GiB.</li>
+        <li><strong>One setting made it load on a Spark.</strong> <code>MTMD_BACKEND_DEVICE=CUDA0</code>. Without it the server stops with <code>GGML_ASSERT(*cur_backend_id != -1)</code>.</li>
+      </ul>
+      <p>The rest of this list is the first run, the AWQ build in <code>transformers</code>:</p>
+      <ul>
+        <li><strong>It worked from end to end.</strong> Photo questions, tool calls, speech in, cloned-voice speech out and full duplex all ran on CUDA 13 on <code>aarch64</code>.</li>
+        <li><strong>The 4-bit download did not stay 4-bit in memory.</strong> The AWQ files are 26.7 GB. In <code>transformers==5.27.1</code> the model held 70.2 GiB after loading and 74.1 GiB at its peak.</li>
+        <li><strong>Photo questions:</strong> 2.3 to 2.8 seconds to the first token, then 15.8 to 16.0 tokens a second.</li>
+        <li><strong>Full duplex ran behind real time.</strong> A step that covers 1 second of sound and one camera frame took about 1,575 ms just to listen, and 2,153 to 2,525 ms when the model was speaking and warmed up.</li>
+        <li><strong>The speaking part itself got quick.</strong> With the maker's CUDA Graphs switch on, it fell from 4,155 to 5,562 ms on the first three speaking steps to 699 to 730 ms.</li>
+        <li><strong>Tool calls during a live conversation worked.</strong> The model said it was checking, sent three tool calls, and started its answer after the result came back.</li>
+      </ul>
+      <p>If you only need the memory math for your own machine, the <a href="/tools/omni-voice-vision-calculator/">voice and vision calculator</a> carries both measured runs.</p>
+    </section>
+
+    <section class="card" id="realtime">
+      <h2>Run 2: real time with llama.cpp-omni and GGUF Q4_K_M</h2>
+      <p>Our first run, further down this page, came in at 1.58 times real time. So we tried the path we had listed first under "not tested": OpenBMB's GGUF files in llama.cpp-omni. Same Spark, same day, same kind of clip. This time it kept up.</p>
+      <div class="tw"><table><thead><tr><th>Part</th><th>What we used</th></tr></thead><tbody>
+        <tr><td>Runtime</td><td><a href="https://github.com/tc-mb/llama.cpp-omni" rel="noopener">tc-mb/llama.cpp-omni</a> at commit <code>93d0246</code>, compiled on the Spark for CUDA 13 on <code>aarch64</code> in 2 minutes 20 seconds</td></tr>
+        <tr><td>Model</td><td><code>MiniCPM-o-5_5-Q4_K_M.gguf</code> plus the voice and camera files from the same page, 24.7 GB in all</td></tr>
+        <tr><td>Server</td><td><code>llama-omni-server</code>, driven over its WebSocket interface in full duplex with tool calling on</td></tr>
+        <tr><td>Settings</td><td>Every layer on the GPU, a 16,384-token context, flash attention on, 8 threads</td></tr>
+        <tr><td>Inputs</td><td>One photo, an 8-second spoken question at 16 kHz fed one second at a time, then 10 quiet seconds, and two tools. Speech came out at 24 kHz</td></tr>
+      </tbody></table></div>
+      <h3>Side by side with the first run</h3>
+      <div class="tw"><table><thead><tr><th>Side by side</th><th>AWQ in transformers</th><th>GGUF Q4_K_M in llama.cpp-omni</th></tr></thead><tbody><tr><td>Download</td><td>26.7 GB</td><td>24.7 GB</td></tr><tr><td>From start to a loaded model</td><td>131 to 276 seconds</td><td>About 3 seconds, files already cached</td></tr><tr><td>Peak GPU memory in a full-duplex session</td><td>74.1 GiB</td><td>24.9 GiB</td></tr><tr><td>One listening step</td><td>1,575 ms typical</td><td>214.2 ms mean</td></tr><tr><td>A whole step while speaking</td><td>2,153 to 8,682 ms</td><td>310.1 to 724.1 ms</td></tr><tr><td>Reading the input in a listening step</td><td>1,178 to 1,239 ms</td><td>52.2 to 59.0 ms</td></tr><tr><td>Decode speed</td><td>15.8 to 16.0 tok/s</td><td>57.0 to 64.0 tok/s</td></tr><tr><td>Steps finished inside 1 second</td><td>None of 13</td><td>18 of 18</td></tr></tbody></table></div>
+      <p>The listening step is the clean comparison: about 1,575 ms before, 214.2 ms now, which is 7.35 times faster. Peak GPU memory fell from 74.1 GiB to 24.9 GiB, 49.2 GiB or 66.4% less. At that peak the system still had 82.28 GiB available, so this build leaves room for a chat model beside it.</p>
+      <h3>All 18 steps</h3>
+      <p>Times are in milliseconds. Each step is 1 second of sound and one camera frame, and has to finish in under 1,000 ms to keep up.</p>
+      <div class="tw"><table><thead><tr><th>Step</th><th>What the model did</th><th>Reading the input</th><th>Whole step</th></tr></thead><tbody>
+        <tr><td>0</td><td>Listened</td><td>52.2</td><td>254.4</td></tr>
+        <tr><td>1 to 6</td><td>Listened</td><td>52.2 to 59.0</td><td>201.0 to 228.2</td></tr>
+        <tr><td>7</td><td>Spoke</td><td>53.3</td><td>724.1</td></tr>
+        <tr><td>8</td><td>Spoke, 1 tool call</td><td>69.8</td><td>723.5</td></tr>
+        <tr><td>9</td><td>Spoke, 1 tool call</td><td>74.1</td><td>700.7</td></tr>
+        <tr><td>10</td><td>Spoke</td><td>75.4</td><td>636.7</td></tr>
+        <tr><td>11</td><td>Spoke, 1 tool call</td><td>56.4</td><td>410.7</td></tr>
+        <tr><td>12 to 17</td><td>Spoke</td><td>69.6 to 75.3</td><td>310.1 to 377.0</td></tr>
+      </tbody></table></div>
+      <ul>
+        <li><strong>Every step kept up.</strong> 18 of 18 finished in under 1,000 ms. The mean was 373.2 ms, the 95th percentile 723.5 ms and the slowest 724.1 ms.</li>
+        <li><strong>Listening took about a fifth of real time.</strong> 201.0 to 254.4 ms, with a mean of 214.2 ms.</li>
+        <li><strong>Speaking started slower and settled.</strong> The first five speaking steps took 410.7 to 724.1 ms and the last six took 310.1 to 377.0 ms. The mean of all 11 was 474.4 ms.</li>
+        <li><strong>Reading the input stopped being the bottleneck.</strong> 52.2 to 75.4 ms a step, against 1,178 to 1,239 ms in the first run.</li>
+        <li><strong>The smaller parts were quick too.</strong> The camera and sound encoders ran side by side in 37.9 to 51.1 ms after the first two steps. Turning speech tokens into 1 second of 24 kHz sound took 63.2 to 327.2 ms.</li>
+        <li><strong>Decode speed:</strong> 57.0 to 64.0 tokens a second in two timed bursts, and 60.9 to 67.7 in the 28-token bursts of this clip. The paper estimate for this build is 117.</li>
+      </ul>
+      <p><strong>Tool calls still worked.</strong> The model listened for the first seven steps, then said out loud that it was checking and sent 3 tool calls, each in the same step as speech. After the lookup returned, the spoken answer used the returned value. The clip produced 8.40 seconds of speech.</p>
+      <h3>What this run does not show</h3>
+      <ul>
+        <li><strong>It is one clip in one session.</strong> We have not repeated it enough to give a spread.</li>
+        <li><strong>The start time is a warm one.</strong> About 3 seconds from starting the server to a loaded model, with the files already in the system's file cache. A first read from disk takes longer, and we did not time one.</li>
+        <li><strong>Two things changed at once.</strong> The runtime and the file format are both different from the first run, so we cannot say how much each one gave.</li>
+        <li><strong>We did not grade the answers.</strong> In its pointer calls this build gave a different position label than the first run did for the same two parts. We did not check which was right.</li>
+        <li><strong>The voice was the server's own.</strong> It accepted the reference clip we sent and then spoke in its built-in voice.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="fix">
+      <h2>The one setting a DGX Spark needs: MTMD_BACKEND_DEVICE=CUDA0</h2>
+      <p>As built, the server stopped while loading the sound encoder with this line:</p>
+      <span class="formula">GGML_ASSERT(*cur_backend_id != -1)</span>
+      <p><strong>What we think happens.</strong> The Spark's GB10 chip shares one pool of memory between the CPU and the GPU, and this build's CUDA backend lists it as an integrated GPU. The sound encoder then set itself up on the CPU while its weights had already loaded on the GPU, and the two no longer matched.</p>
+      <p><strong>The fix.</strong> Set <code>MTMD_BACKEND_DEVICE=CUDA0</code> before starting the server. The sound encoder then loads on the GPU, where it took a 169 MiB work buffer. No code change is needed.</p>
+      <h3>Build</h3>
+      <span class="formula">git clone https://github.com/tc-mb/llama.cpp-omni
+cd llama.cpp-omni
+git checkout 93d0246
+PATH=/usr/local/cuda/bin:$PATH cmake -B build -DGGML_CUDA=ON \
+  -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_ARCHITECTURES=native
+cmake --build build -j</span>
+      <p>These are the settings our build used. It took 2 minutes 20 seconds on the Spark.</p>
+      <h3>Launch</h3>
+      <span class="formula">LD_LIBRARY_PATH="$PWD/build/bin:/usr/local/cuda/lib64" \
+MTMD_BACKEND_DEVICE=CUDA0 \
+OMNI_TTS_RETRY_FIRST=1 OMNI_O5_EAGER_PCM=1 \
+OMNI_O5_AUDIO_GRACE_MS=120 OMNI_O5_REQUIRE_PROMPT_CACHE=1 \
+./build/bin/llama-omni-server \
+  -m ~/models/MiniCPM-o-5_5-Q4_K_M.gguf \
+  -ngl 99 -c 16384 -b 2048 -ub 512 -fa on -t 8 --seed 123 \
+  --host 127.0.0.1 --port 19095</span>
+      <p>Keep the voice and camera files in the folders OpenBMB's GGUF page uses, next to the model file. The four <code>OMNI_</code> settings and the batch sizes are simply what our run used. We did not test the server without them, so we cannot say which ones matter.</p>
+    </section>
+
+    <section class="card" id="setup">
+      <h2>Run 1: what we ran first, the AWQ build in transformers</h2>
+      <div class="tw"><table><thead><tr><th>Part</th><th>What we used</th></tr></thead><tbody>
+        <tr><td>Machine</td><td>One NVIDIA DGX Spark: a GB10 chip, <code>aarch64</code>, 128 GB of shared memory, of which the system reports 121.7 GiB</td></tr>
+        <tr><td>Driver and CUDA</td><td>Driver 580.173.02 with the CUDA 13.0 runtime</td></tr>
+        <tr><td>Model</td><td><code>openbmb/MiniCPM-o-5_5-AWQ</code>, the maker's 4-bit AWQ build (W4A16, <code>compressed-tensors</code>)</td></tr>
+        <tr><td>Python stack</td><td>Python 3.12, <code>torch 2.14.1+cu130</code>, <code>transformers 5.27.1</code>, <code>minicpmo-utils 2.0.7</code>, <code>accelerate 1.16.0</code>, <code>compressed-tensors 0.21.0</code>, <code>onnxruntime 1.32.0</code></td></tr>
+        <tr><td>Speed options</td><td>The maker's <code>enable_accel</code> CUDA Graphs switch was on for full duplex. The optional <code>causal-conv1d</code> and <code>flash-linear-attention</code> kernels were not installed</td></tr>
+        <tr><td>Inputs</td><td>Test photos, typed questions, a short spoken question at 16 kHz, and a short reference clip for the cloned voice. Speech came out at 24 kHz</td></tr>
+      </tbody></table></div>
+      <p>Everything ran in its own Python environment so nothing else on the machine changed. The Spark was otherwise idle, with 109.15 GiB of memory available before loading.</p>
+      <p><strong>What MiniCPM-o 5.5 is.</strong> OpenBMB describes it as a 35B model with about 3B active for each token, built to take live sound and video while it speaks, reasons and calls tools. "Full duplex" means it keeps listening and watching while it talks, so you can talk over it.</p>
+    </section>
+
+    <section class="card" id="memory">
+      <h2>The 26.7 GB download that held 74.1 GiB</h2>
+      <p>This is the one to plan around. The AWQ build is 26.7 GB to download, 24.9 GiB on disk. It is tempting to read that as the memory it needs. On our Spark, in <code>transformers==5.27.1</code>, it was not:</p>
+      <div class="tw"><table><thead><tr><th>Moment</th><th>Memory the model held</th></tr></thead><tbody>
+        <tr><td>On disk</td><td>24.9 GiB</td></tr>
+        <tr><td>After loading, speech decoder included</td><td>70.2 GiB</td></tr>
+        <tr><td>Peak during a full-duplex session</td><td>74.1 GiB</td></tr>
+      </tbody></table></div>
+      <p>That is 2.8 times the download, and it is the size of the full BF16 model. The memory the system had available fell from 109.15 GiB to 33.65 GiB, a drop of 75.5 GiB.</p>
+      <p><strong>What we think happened.</strong> The loader's own progress lines for applying the 4-bit layout showed zero items processed, and the weights ended up in memory at full size. We did not track down why. It may be this version pair, or it may be how the plain <code>transformers</code> path handles this format. We are reporting what the machine did, not a diagnosis.</p>
+      <h3>What that means for your plan</h3>
+      <ul>
+        <li><strong>One Spark holds it with room left.</strong> Our calculator puts the need at 74.0 GiB with 4 GB of working memory, against 113.7 GiB usable, which leaves 39.7 GiB.</li>
+        <li><strong>It will not share the Spark with a large chat model.</strong> If your main model already takes 100 GiB, this build cannot load beside it in this setup.</li>
+        <li><strong>The full BF16 build buys nothing extra here.</strong> At 73.2 GB of files it should land in about the same place. We have not loaded it.</li>
+        <li><strong>A runtime that keeps the weights at 4 bits needs far less.</strong> The maker's GGUF Q4_K_M files are 24.7 GB for everything. We tried that path next, and it peaked at 24.9 GiB. See <a href="#realtime">run 2</a>.</li>
+      </ul>
+      <p>Our working-memory guess held up. The calculator adds 4 GB for the conversation and camera frames, which predicts 74.0 GiB. The measured peak was 74.1 GiB.</p>
+    </section>
+
+    <section class="card" id="speed">
+      <h2>Photo questions: 15.8 to 16.0 tokens a second</h2>
+      <p>Before going live we asked typed questions about single photos. The model named the parts in a photo of machinery and where each one sat, and it correctly said that a part we asked about was missing from a second photo.</p>
+      <div class="tw"><table><thead><tr><th>Test</th><th>First token</th><th>Whole answer</th><th>Tokens</th><th>Speed</th></tr></thead><tbody>
+        <tr><td>Name the parts in one photo</td><td>2.32 s</td><td>6.17 s</td><td>62</td><td>15.8 tok/s</td></tr>
+        <tr><td>Compare two views and check for a missing part</td><td>2.85 s</td><td>5.85 s</td><td>49</td><td>16.0 tok/s</td></tr>
+        <tr><td>One photo plus two tool descriptions, answer as tool calls</td><td>not recorded</td><td>12.59 s</td><td>not recorded</td><td>not recorded</td></tr>
+      </tbody></table></div>
+      <p><strong>How that compares with paper.</strong> Our calculator's spec estimate for this build on a Spark is 102 tokens a second. That estimate divides memory bandwidth by the bytes each token has to read. We measured about 16% of it. The gap has a likely cause: without the two optional kernels, part of the model ran on what the maker calls its PyTorch reference code. Until we rerun with those kernels, treat any spec estimate for this model as a ceiling.</p>
+      <p><strong>One spoken turn.</strong> We also asked one question out loud about a photo and had the model answer in a cloned voice. It produced 10.56 seconds of speech in 10.33 seconds. That is close to one second of work for each second of speech, which is fine for a take-turns assistant and too slow for talking over each other.</p>
+    </section>
+
+    <section class="card" id="duplex">
+      <h2>Run 1: full duplex, step by step</h2>
+      <p>In full duplex the model is fed one step at a time. Each step is 1 second of sound and one camera frame. Inside a step the model reads the input, decides whether to speak, speaks if it wants to, then does any thinking or tool calls. To keep up with a live microphone, a whole step has to finish in under 1,000 ms.</p>
+      <p>Our clip was 13 steps: 8 seconds of a spoken question, then 5 quiet seconds for the model to finish. Times are in milliseconds.</p>
+      <div class="tw"><table><thead><tr><th>Steps</th><th>What the model did</th><th>Reading the input</th><th>Speaking part</th><th>Thinking and tools</th><th>Whole step</th></tr></thead><tbody>
+        <tr><td>0 to 6</td><td>Listened</td><td>1,178 to 1,239</td><td>127 to 131</td><td>253 to 256</td><td>1,560 to 1,620</td></tr>
+        <tr><td>7</td><td>Spoke</td><td>1,205</td><td>5,562</td><td>1,915</td><td>8,682</td></tr>
+        <tr><td>8</td><td>Spoke, 1 tool call</td><td>1,171</td><td>4,526</td><td>1,863</td><td>7,560</td></tr>
+        <tr><td>9</td><td>Spoke, 1 tool call</td><td>1,616</td><td>4,155</td><td>1,981</td><td>7,753</td></tr>
+        <tr><td>10</td><td>Listened, 1 tool call</td><td>1,917</td><td>151</td><td>2,466</td><td>4,534</td></tr>
+        <tr><td>11</td><td>Spoke</td><td>1,579</td><td>699</td><td>247</td><td>2,525</td></tr>
+        <tr><td>12</td><td>Spoke</td><td>1,174</td><td>730</td><td>248</td><td>2,153</td></tr>
+      </tbody></table></div>
+      <h3>How to read it</h3>
+      <ul>
+        <li><strong>Listening alone was already too slow.</strong> About 1,575 ms for each 1,000 ms of input is 1.58 times real time. The session falls about 575 ms further behind with every second you talk.</li>
+        <li><strong>Reading the input is the bottleneck.</strong> It took 1,178 to 1,239 ms of each listening step. This is the part that ran on the slower fallback code.</li>
+        <li><strong>The first spoken steps were slow, then it warmed up.</strong> The speaking part took 4,155 to 5,562 ms on the first three speaking steps and 699 to 730 ms on the last two. We read that as warm-up. We did not profile it.</li>
+        <li><strong>Taken together:</strong> the mean of every step after the first was 3,552 ms, 3.55 times real time. The whole 13-second clip took about 44 seconds of work.</li>
+      </ul>
+      <p><strong>CUDA Graphs were on for this.</strong> The maker's <code>enable_accel</code> call took 0.45 to 0.50 seconds and reported graphs captured for the language model and for speech. The graph for the speech vocoder stayed off. Loading the model from disk took 131 to 276 seconds across two runs.</p>
+      <p>The maker reports a much faster on-device setup: a P95 decision time of 0.88 seconds on an M4 iPad with its own scheduler. That is their figure for their runtime. It is not what plain <code>transformers</code> did for us on a Spark. The llama.cpp-omni run above got under that mark at its 95th percentile.</p>
+    </section>
+
+    <section class="card" id="tools">
+      <h2>Tool calls while it talks</h2>
+      <p>This was the part that impressed us. We gave the model two tools, a lookup and a pointer, and asked one spoken question that needed both.</p>
+      <ul>
+        <li>It stayed silent while the question was being asked.</li>
+        <li>It then said out loud that it was checking, and sent three tool calls over the next three steps.</li>
+        <li>After the lookup result came back, it began its spoken answer. Our clip ended before the sentence finished.</li>
+      </ul>
+      <p>We added no turn-taking rules of our own. Deciding when to listen, when to talk and when to call a tool came from the model, driven by the loop in the maker's <code>as_fc_duplex</code> example.</p>
+      <h3>Two things to copy into your own code</h3>
+      <ul>
+        <li><strong>Give it a tool for any fact that matters.</strong> In the spoken test with no tools, the model answered a question about a specification from memory, and its figure did not match the reference value. With a lookup tool it asked the tool instead.</li>
+        <li><strong>Remove repeated tool calls inside a step.</strong> In our harness each finished call showed up twice, once from the thinking part and once when the step was closed. OpenBMB's own example avoids this by keying calls on the tool name plus its arguments. Do the same or you will run every tool twice.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="gotchas">
+      <h2>Gotchas on a DGX Spark and on Linux for Arm</h2>
+      <ol>
+        <li><strong>llama.cpp-omni needs one setting on a Spark.</strong> Start the server with <code>MTMD_BACKEND_DEVICE=CUDA0</code>, or it stops while loading the sound encoder. See <a href="#fix">the fix</a>.</li>
+        <li><strong>In transformers, plan memory by what loads, not by what downloads.</strong> 26.7 GB on disk, 74.1 GiB in memory. See the memory section above.</li>
+        <li><strong>The helper package will not install as written on <code>aarch64</code>.</strong> <code>minicpmo-utils 2.0.7</code> asks for <code>decord 0.6.0</code>, and we found no Linux <code>aarch64</code> build of it. Installing the helper without its dependency list, then adding the rest by hand, worked:
+          <span class="formula">pip install "minicpmo-utils==2.0.7" --no-deps
+pip install "transformers==5.27.1" "accelerate==1.16.0" \
+  "compressed-tensors==0.21.0" "onnxruntime==1.32.0" \
+  onnx librosa soundfile hyperpyyaml einops jsonschema av</span>
+          FFmpeg has to be on the machine as well. This is the set our run used, so check the package's own list for your version.</li>
+        <li><strong>Without the two optional kernels you get the slow path, quietly.</strong> <code>causal-conv1d</code> and <code>flash-linear-attention</code> are optional. If they are missing, <code>transformers</code> falls back to reference code with no error. The maker notes that the CUDA kernels need a matching CUDA toolkit to build. We did not build them for CUDA 13 on <code>aarch64</code>, and that is the first thing we would change.</li>
+        <li><strong>Give the model code a folder you own.</strong> The model ships its own Python code, which is cached in a modules folder. If the default one is not writable by your user, set <code>HF_HOME</code> and <code>HF_MODULES_CACHE</code> to a folder that is.</li>
+        <li><strong>Loading in transformers takes minutes.</strong> We saw 131 to 276 seconds. Load it once and keep it running. The llama.cpp-omni server was ready in about 3 seconds with its files already cached.</li>
+        <li><strong>The first spoken steps are slow.</strong> Play a short warm-up through the model before a real conversation.</li>
+        <li><strong>Tool calls can arrive twice.</strong> Remove repeats inside each step, as above.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="next">
+      <h2>What we have not tested</h2>
+      <p>These are the open questions, in the order we would try them. None of them is measured.</p>
+      <ul>
+        <li><strong>A live microphone with interruptions.</strong> Both runs fed recorded clips one step at a time. We did not test talking over the model.</li>
+        <li><strong>Take-turns mode in the llama.cpp-omni server.</strong> Our one quick try returned nothing, and we have not worked out whether that was our request or the server. Only full duplex is verified.</li>
+        <li><strong>The other GGUF builds.</strong> The 19.0 GB 3-bit and 40.4 GB Q8_0 files.</li>
+        <li><strong>The two optional kernels, built for CUDA 13 on <code>aarch64</code>.</strong> They target the step that took over a second in <code>transformers</code>.</li>
+        <li><strong>vLLM-Omni and SGLang-Omni.</strong> The maker lists both for servers. We do not know how either handles the AWQ files on a Spark.</li>
+        <li><strong>The speech vocoder graph,</strong> which stayed off in our run.</li>
+        <li><strong>Any Mac.</strong> Every Mac number on this site for this model is a spec estimate. The GGUF build is the one that would run there.</li>
+        <li><strong>Answer quality between the two builds.</strong> We timed them. We did not grade them.</li>
+      </ul>
+      <p>When we run one of these, the result goes into the <a href="/tools/omni-voice-vision-calculator/#measured">measured table</a> and this page.</p>
+    </section>
+
+    <section class="card" id="honest">
+      <h2>What is measured, published and estimated</h2>
+      <div class="tw"><table><thead><tr><th>Number</th><th>Label</th><th>Where it comes from</th></tr></thead><tbody>
+        <tr><td>Memory after loading and at the peak, load time, first token, tokens a second, every step time</td><td><span class="tag measured">Measured on 1&times; DGX Spark (2026-12-30)</span></td><td>Our first run. One session, short clips, AWQ build in <code>transformers</code></td></tr>
+        <tr><td>Peak memory, start time, every step time and decode speed in llama.cpp-omni</td><td><span class="tag measured">Measured on 1&times; DGX Spark (2026-12-30)</span></td><td>Our second run. One 18-step clip, GGUF Q4_K_M build</td></tr>
+        <tr><td>Tool calls in full duplex</td><td><span class="tag measured">Measured on 1&times; DGX Spark (2026-12-30)</span></td><td>One 13-step clip and one 18-step clip, two tools each</td></tr>
+        <tr><td>File sizes for every build</td><td><span class="tag published">Published Spec</span></td><td>OpenBMB's Hugging Face pages, read December 30, 2026</td></tr>
+        <tr><td>7.58 GiB and 0.88 seconds on an M4 iPad</td><td><span class="tag published">Published Spec</span></td><td>OpenBMB's figures for its own on-device setup. We have not repeated them</td></tr>
+        <tr><td>102 tok/s for AWQ and 117 tok/s for GGUF Q4_K_M on a Spark</td><td><span class="tag estimated">Estimated</span></td><td>Our bandwidth arithmetic. Both builds we measured came in below it, at 15.8 to 16.0 and 57.0 to 64.0 tok/s</td></tr>
+        <tr><td>Anything on a Mac, the 3-bit and Q8_0 GGUF builds, vLLM-Omni, SGLang-Omni</td><td><span class="tag none">Not measured</span></td><td>Left as spec estimates or left blank</td></tr>
+      </tbody></table></div>
+      <p>We did not grade how good the voice sounds or how smart the answers are. This page is about whether it runs, how much memory it takes and how long each step takes.</p>
+      <p><strong>Credit where it is due.</strong> The model, the AWQ and GGUF builds, the realtime interface and the examples we followed are all OpenBMB's work. The runtime that reached real time is tc-mb's llama.cpp-omni, built on llama.cpp. We only ran them on one more kind of machine and wrote down the numbers.</p>
+    </section>
+
+    <section class="card faq" id="faq">
+      <h2>Frequently asked</h2>
+      <dl>
+        <dt>Can a DGX Spark run MiniCPM-o 5.5?</dt>
+        <dd>Yes. On one DGX Spark the GGUF Q4_K_M build in llama.cpp-omni ran full duplex with speech out and tool calls at 214.2 ms for each second of sound. The AWQ build in plain transformers also ran, but took about 1,575 ms.</dd>
+        <dt>How much memory does MiniCPM-o 5.5 need?</dt>
+        <dd>In our runs the GGUF Q4_K_M build peaked at 24.9 GiB on the GPU in llama.cpp-omni. The AWQ build in transformers held 70.2 GiB after loading and 74.1 GiB at its peak, even though its download is 26.7 GB.</dd>
+        <dt>Why does a 25 GB AWQ model use over 70 GB of memory?</dt>
+        <dd>In transformers 5.27.1 on our Spark the 4-bit weights ended up in memory at full BF16 size, 2.8 times the download. We did not find out why. Plan for the full size unless your runtime is known to keep the weights at 4 bits.</dd>
+        <dt>Is MiniCPM-o 5.5 real time on a DGX Spark?</dt>
+        <dd>Yes in llama.cpp-omni with the GGUF Q4_K_M build: every one of the 18 one-second steps of our clip finished in 724 ms or less, and a listening step averaged 214 ms. Not in plain transformers with the AWQ build, where a listening step took 1,560 to 1,620 ms.</dd>
+        <dt>Can MiniCPM-o 5.5 call tools during a voice conversation?</dt>
+        <dd>Yes, in both runs. In full duplex it spoke an acknowledgment, sent three tool calls and answered after the result came back. In our transformers harness each call showed up twice, so remove repeats inside each step.</dd>
+        <dt>How do I fix GGML_ASSERT(*cur_backend_id != -1) in llama.cpp-omni on a DGX Spark?</dt>
+        <dd>Set MTMD_BACKEND_DEVICE=CUDA0 before starting llama-omni-server. On the Spark's shared-memory GB10 chip the sound encoder otherwise sets itself up on the CPU while its weights sit on the GPU. With the setting it loaded and ran with no code change.</dd>
+        <dt>Can a Mac run MiniCPM-o 5.5?</dt>
+        <dd>We have not measured one. By file size, the 19.0 GB 3-bit GGUF build fits a 32 GB Mac and the 24.7 GB Q4_K_M build needs 48 GB by our math. Treat every Mac speed as an estimate.</dd>
+        <dt>How do I install minicpmo-utils on a DGX Spark?</dt>
+        <dd>Install it with --no-deps, then add its other dependencies by hand. Version 2.0.7 asks for decord 0.6.0, and we found no Linux aarch64 build of that package.</dd>
+      </dl>
+    </section>
+
+    <section class="card cta">
+      <div><h2>Running your own voice and vision stack?</h2><p>The Field Guide has what to run on one or two DGX Sparks, and 8 launch scripts. The Homelab Ops Kit puts your machines' memory and health on one page. The Benchmark Kit shows whether a local model finishes the job.</p></div>
+      <div class="go"><a class="buy" data-checkout-slot="gumroad-product-1" data-price="$19" href="/kits/#field-guide">See the DGX Spark Field Guide, $19</a><a class="demo" data-checkout-slot="gumroad-product-2" data-price="$15" href="/kits/#glass-ops">See the Homelab Ops Kit, $15</a><a class="demo" data-checkout-slot="gumroad-product-3" data-price="$25" href="/kits/#agent-eval">See the Agent Benchmark Kit, $25</a><a class="demo" data-checkout-slot="gumroad-all6-bundle" data-price="$99" href="/kits/#all6-bundle">All 6 kits, $99</a></div>
+    </section>
+
+    <section class="card" id="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><strong>The model:</strong> OpenBMB, <a href="https://huggingface.co/openbmb/MiniCPM-o-5_5" rel="noopener">MiniCPM-o 5.5</a>, its <a href="https://huggingface.co/openbmb/MiniCPM-o-5_5-AWQ" rel="noopener">AWQ files</a>, its <a href="https://huggingface.co/openbmb/MiniCPM-o-5_5-gguf" rel="noopener">GGUF files</a> and the <a href="https://github.com/OpenBMB/MiniCPM-o" rel="noopener">MiniCPM-o project</a>.</li>
+        <li><strong>Install notes, the optional kernels, the realtime interface and the tool call example:</strong> the model card on those pages.</li>
+        <li><strong>The runtime for run 2:</strong> <a href="https://github.com/tc-mb/llama.cpp-omni" rel="noopener">tc-mb/llama.cpp-omni</a>, built on <a href="https://github.com/ggml-org/llama.cpp" rel="noopener">llama.cpp</a>.</li>
+        <li><strong>Every measured number:</strong> our own two runs on one DGX Spark on December 30, 2026.</li>
+        <li><strong>Spec estimates:</strong> the arithmetic in our <a href="/guides/local-llm-quantization-speed-guide/">quantization and speed guide</a>.</li>
+      </ul>
+      <p class="note">Model pages read on December 30, 2026. Independent of NVIDIA, Apple, OpenBMB and the llama.cpp projects. No affiliate links.</p>
+    </section>
+
+    <div class="next">
+      <a class="card pick" href="/tools/omni-voice-vision-calculator/"><div><h2>Run your own numbers</h2><p>Memory headroom, the power bill and cloud payback for this model on your Mac or DGX Spark, with both measured runs built in.</p><span>Open the voice and vision calculator</span></div></a>
+      <a class="card pick" href="/guides/local-first-ai-harness-guide/"><div><h2>Next guide: one local harness</h2><p>Where a live voice fits in a home setup that replaces paid cloud plans, and what it honestly takes to run one.</p><span>Read the local harness guide</span></div></a>
+    </div>
+
+    <footer>
+      <span><strong>Spark OS</strong> Lab</span>
+      <a href="https://x.com/sparkoslab">@sparkoslab on X</a>
+    </footer>
+  </main>
+  <script src="/kits/kits-config.js"></script>
+  <script>
+    /* When a kit's checkout link is filled in kits-config.js, its button here goes straight to checkout. Until then it opens the kit's card. */
+    (function () {
+      var cfg = window.SPARK_KITS || {};
+      document.querySelectorAll("[data-checkout-slot]").forEach(function (a) {
+        var url = String(cfg[a.getAttribute("data-checkout-slot")] || "").trim();
+        if (!/^https:\/\/\S+$/.test(url)) return;          // empty or malformed: keep the link to the kit's card
+        a.href = url; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = a.textContent.replace(/^See the /, "Buy the ");
+      });
+    })();
+  </script>
+</body>
+</html>

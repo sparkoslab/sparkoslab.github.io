@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>KV Cache &amp; Concurrent Users Calculator for LLMs | Spark OS Lab</title>
+  <meta name="description" content="Free calculator: how many local LLM users or agents fit at once? KV cache per session, max context and OOM fixes for DGX Spark, RTX and Mac." />
+<!-- seo -->
+<link rel="canonical" href="https://sparkoslab.github.io/tools/kv-cache-concurrent-users-calculator/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Spark OS Lab" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://sparkoslab.github.io/tools/kv-cache-concurrent-users-calculator/" />
+<meta property="og:title" content="KV Cache &amp; Concurrent Users Calculator for LLMs | Spark OS Lab" />
+<meta property="og:description" content="Free calculator: how many local LLM users or agents fit at once? KV cache per session, max context and OOM fixes for DGX Spark, RTX and Mac." />
+<meta property="og:image" content="https://sparkoslab.github.io/tools/assets/kv-cache-concurrent-users-calculator.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="720" />
+<meta property="og:image:alt" content="The concurrent users calculator with sessions that fit, longest context and fixes" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@sparkoslab" />
+<meta name="twitter:title" content="KV Cache &amp; Concurrent Users Calculator for LLMs | Spark OS Lab" />
+<meta name="twitter:description" content="Free calculator: how many local LLM users or agents fit at once? KV cache per session, max context and OOM fixes for DGX Spark, RTX and Mac." />
+<meta name="twitter:image" content="https://sparkoslab.github.io/tools/assets/kv-cache-concurrent-users-calculator.jpg" />
+<meta name="twitter:image:alt" content="The concurrent users calculator with sessions that fit, longest context and fixes" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://sparkoslab.github.io/#org",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/",
+   "logo": "https://sparkoslab.github.io/assets/orb.png",
+   "sameAs": [
+    "https://github.com/sparkoslab",
+    "https://x.com/sparkoslab",
+    "https://www.youtube.com/@SparkOSLab",
+    "https://www.instagram.com/sparkoslab/",
+    "https://www.tiktok.com/@sparkoslab",
+    "https://www.facebook.com/SparkOSLab"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://sparkoslab.github.io/#site",
+   "url": "https://sparkoslab.github.io/",
+   "name": "Spark OS Lab",
+   "inLanguage": "en-US",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "@id": "https://sparkoslab.github.io/tools/kv-cache-concurrent-users-calculator/#app",
+   "url": "https://sparkoslab.github.io/tools/kv-cache-concurrent-users-calculator/",
+   "name": "Local LLM KV Cache and Concurrent Users Calculator",
+   "description": "Free calculator: how many local LLM users or agents fit at once? KV cache per session, max context and OOM fixes for DGX Spark, RTX and Mac.",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Requires JavaScript.",
+   "inLanguage": "en-US",
+   "image": "https://sparkoslab.github.io/tools/assets/kv-cache-concurrent-users-calculator.jpg",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "isRelatedTo": {
+    "@id": "https://sparkoslab.github.io/kits/#field-guide"
+   }
+  }
+ ]
+}
+</script>
+<!-- /seo -->
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="/assets/orb.png" type="image/png" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --p3-r: 20px;
+      --p3-r2: 14px;
+      --p3-spring: cubic-bezier(.22, 1, .36, 1);
+      --p3-ice: #50d7ff;
+      --p3-opal: #edf6ff;
+      --p3-txt: #f3f6fb;
+      --p3-dim: rgba(214, 224, 240, .68);
+      --p3-faint: rgba(214, 224, 240, .48);
+      --so-ok: #7dffc0;
+      --so-bad: #ff6a5a;
+      --so-line: rgba(206, 220, 244, .1);
+      --so-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Figtree", system-ui, sans-serif;
+      --so-mono: "SF Mono", ui-monospace, Menlo, monospace;
+
+      /* Spark OS Clear Liquid Glass v5 (pure black canvas + whisper-clear frosted glass, zero purple) */
+      --p3-panel: linear-gradient(180deg, rgba(228, 246, 255, .062), transparent min(20%, 24px)), rgba(205, 238, 255, .028);
+      --p3-sub: linear-gradient(180deg, rgba(228, 246, 255, .11), transparent min(20%, 10px)), rgba(205, 238, 255, .045);
+      --p3-on: linear-gradient(180deg, rgba(228, 246, 255, .17), transparent min(20%, 14px)), rgba(40, 155, 255, .20);
+      --p3-edge: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14), 0 12px 28px rgba(0, 0, 0, .55);
+      --p3-edge-sub: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14);
+      --p3-lit: inset 0 0 0 1px rgba(150, 226, 255, .44), inset 0 1px .5px rgba(255, 255, 255, .68), inset 0 -1px .5px rgba(100, 215, 255, .40), 0 0 22px -6px rgba(80, 205, 255, .45);
+      --p3-pearl: radial-gradient(circle at 34% 26%, #fff, #f2f5fb 42%, #cdd5e4 78%, #b4bed2);
+      --p3-bar: linear-gradient(90deg, rgba(20, 120, 205, .62), #62c8ff 58%, #edf6ff);
+      --p3-track: rgba(206, 220, 244, .11);
+      --p3-tip: 0 0 6px rgba(237, 246, 255, .82), 0 0 16px rgba(98, 200, 255, .56);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #000000 !important;
+      color: var(--p3-txt);
+      font-family: var(--so-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    ::selection { background: rgba(80, 215, 255, .28); color: #fff; }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 20px 68px;
+    }
+
+    /* Top Status Capsule */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge);
+      margin-bottom: 22px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--p3-dim);
+      font-variant-numeric: tabular-nums;
+    }
+    .topbar-left strong { color: var(--p3-txt); font-weight: 600; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex: none;
+    }
+    .dot.ok { background: var(--so-ok); box-shadow: 0 0 9px var(--so-ok); }
+    .dot.ice { background: var(--p3-ice); box-shadow: 0 0 9px var(--p3-ice); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--p3-opal);
+      background: var(--p3-sub);
+      box-shadow: var(--p3-edge-sub);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      transition: box-shadow .22s ease, transform .28s var(--p3-spring), background .22s ease;
+    }
+    .pill.ok { color: var(--so-ok); }
+    .pill.ice { color: var(--p3-ice); }
+    a.pill:hover { box-shadow: var(--p3-lit); transform: translateY(-1px); }
+
+    footer {
+      margin-top: 16px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge-sub);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--p3-faint);
+    }
+    footer a { color: var(--p3-opal); }
+
+    
+    .topbar-left a { display: inline-flex; align-items: center; gap: 10px; }
+    .topbar-left img { width: 26px; height: 26px; border-radius: 50%; }
+    .pill[aria-current] { background: var(--p3-on); box-shadow: var(--p3-lit); color: #fff; }
+    .lead { padding: 22px 4px 20px; max-width: 780px; }
+    .lead h1 { font-size: clamp(28px, 4.6vw, 42px); line-height: 1.1; letter-spacing: -.03em; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .lead p { font-size: 16px; line-height: 1.55; color: var(--p3-dim); }
+    .card { border-radius: var(--p3-r); background: var(--p3-panel); box-shadow: var(--p3-edge); padding: 22px 24px; margin-bottom: 18px; min-width: 0; }
+    .card h2 { font-size: 18px; letter-spacing: -.01em; color: #fff; margin-bottom: 12px; }
+    .card p, .card li { font-size: 14.5px; line-height: 1.6; color: var(--p3-dim); }
+    .card p + p { margin-top: 10px; }
+    .card strong { color: var(--p3-txt); font-weight: 600; }
+    .card p a, .card li a, .card td a { color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px; }
+    .tool { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 18px; align-items: start; }
+    .form { display: grid; gap: 14px; }
+    .form label { display: grid; gap: 6px; font-size: 13px; font-weight: 500; color: var(--p3-dim); }
+    .form small { font-size: 12px; line-height: 1.4; color: var(--p3-dim); font-weight: 400; }
+    .form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
+    input, select { width: 100%; min-height: 46px; padding: 0 14px; border: 0; border-radius: var(--p3-r2); font: inherit; font-size: 16px; color: #fff; background: var(--p3-sub); box-shadow: var(--p3-edge-sub); font-variant-numeric: tabular-nums; }
+    select { appearance: none; -webkit-appearance: none; padding-right: 34px; background: var(--p3-sub), #0b1116; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2350d7ff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; text-overflow: ellipsis; }
+    option { background: #0b1116; color: #fff; }
+    input[type=range] { padding: 0; background: none; box-shadow: none; accent-color: #50d7ff; min-height: 34px; }
+    input:focus-visible, select:focus-visible, a:focus-visible, .tw:focus-visible { outline: 2px solid var(--p3-ice); outline-offset: 2px; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stats.size { grid-template-columns: 1fr 1.35fr 1.1fr; }
+    .stat { border-radius: var(--p3-r2); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); padding: 12px 14px; min-width: 0; }
+    .stat span { display: block; font-size: 12px; color: var(--p3-dim); }
+    .stat b { display: block; font-size: 21px; line-height: 1.25; font-weight: 650; letter-spacing: -.02em; color: #fff; font-variant-numeric: tabular-nums; margin: 3px 0 2px; overflow-wrap: anywhere; }
+    .msg { border-radius: var(--p3-r2); padding: 13px 16px; font-size: 14.5px; line-height: 1.5; color: var(--p3-txt); background: var(--p3-on); box-shadow: var(--p3-edge-sub); margin-bottom: 14px; }
+    .msg.good { box-shadow: inset 3px 0 0 var(--so-ok), var(--p3-edge-sub); }
+    .msg.warn { box-shadow: inset 3px 0 0 #ffd27a, var(--p3-edge-sub); }
+    .msg.bad { box-shadow: inset 3px 0 0 var(--so-bad), var(--p3-edge-sub); }
+    .tw { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+    th { text-align: left; font-weight: 500; color: var(--p3-dim); padding: 7px 14px 7px 0; vertical-align: bottom; }
+    td { padding: 9px 14px 9px 0; border-top: 1px solid var(--so-line); color: var(--p3-opal); vertical-align: top; }
+    tr.on td { color: #fff; font-weight: 600; background: rgba(80, 215, 255, .09); }
+    .yes { color: var(--so-ok); } .no { color: #ff8d80; } .tight { color: #ffd27a; }
+    .note { font-size: 12.5px !important; line-height: 1.5; color: var(--p3-dim); margin-top: 10px; }
+    .draw svg { display: block; width: 100%; height: auto; max-height: 460px; }
+    .bar { display: flex; height: 30px; border-radius: 999px; overflow: hidden; background: var(--p3-track); margin: 4px 0 10px; }
+    .bar i { display: block; height: 100%; min-width: 0; }
+    .bar .w { background: #62c8ff; } .bar .k { background: #edf6ff; } .bar .o { background: var(--so-bad); }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--p3-dim); margin-bottom: 14px; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; }
+    .cta { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: center; background: var(--p3-on); box-shadow: var(--p3-lit); }
+    .cta .go { display: grid; gap: 10px; }
+    .buy, .demo { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 46px; padding: 6px 18px; border-radius: 999px; font-size: 14.5px; font-weight: 600; }
+    .buy { color: #04121c; background: var(--p3-pearl); }
+    .demo { color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); }
+    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .pick { display: flex; flex-direction: column; padding: 0; overflow: hidden; margin: 0; transition: box-shadow .22s ease; }
+    .pick:hover { box-shadow: var(--p3-lit); }
+    .pick img { display: block; width: 100%; height: auto; }
+    .pick div { padding: 18px 20px 20px; }
+    .pick h2 { margin-bottom: 6px; }
+    .pick span { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--p3-ice); }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 860px) { .tool, .cta, .grid3 { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 760px) {
+      .card { padding: 18px 16px; }
+      .pick { padding: 0; }
+      .stats, .stats.size { grid-template-columns: 1fr 1fr; }
+      .stats.size .stat:nth-child(2) { grid-column: 1 / -1; order: -1; }
+      .topbar { border-radius: var(--p3-r); }
+      .topbar .pill, .topbar-left a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
+      footer { border-radius: var(--p3-r2); }
+      .matrix table { min-width: 860px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    .form fieldset { border: 0; display: grid; gap: 14px; min-width: 0; padding-bottom: 8px; }
+    .form [hidden], [hidden].card { display: none; }
+    .form details { border-top: 1px solid var(--so-line); padding-top: 4px; }
+    .form summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--p3-ice); list-style: none; }
+    .form summary::-webkit-details-marker { display: none; }
+    .form summary::after { content: "+"; margin-left: auto; font-size: 18px; } .form details[open] summary::after { content: "\2212"; }
+    .form summary:focus-visible, button:focus-visible { outline: 2px solid var(--p3-ice); outline-offset: 2px; }
+    .form small:empty { display: none; }
+    button.demo { width: 100%; border: 0; font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; }
+    .formula { display: block; font-family: var(--so-mono); font-size: 13.5px; line-height: 1.6; color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); border-radius: var(--p3-r2); padding: 13px 16px; margin: 10px 0; overflow-x: auto; white-space: pre; }
+    .fix { margin: 8px 0 0 18px; display: grid; gap: 4px; } .fix li { font-size: 14px; color: var(--p3-txt); }
+    .form output { float: right; color: #fff; font-variant-numeric: tabular-nums; }
+    #all td { white-space: nowrap; } #all th, #all td { padding-right: 10px; }
+    #parts { margin: 4px 0 14px; } #parts td:last-child, #parts th:last-child { text-align: right; padding-right: 0; } #parts tr:last-child td { color: #fff; font-weight: 600; }
+    .dot-c { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 8px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="topbar" aria-label="Main">
+      <div class="topbar-left"><a href="/"><img src="/assets/orb.png" alt="" width="26" height="26" /><strong>Spark OS Lab</strong></a></div>
+      <div class="topbar-right">
+        <a class="pill" href="/">Leaderboard</a>
+        <a class="pill" href="/tools/">Tools</a>
+        <a class="pill" href="/kits/">Kits</a>
+      </div>
+    </nav>
+
+    <header class="lead">
+      <h1>Local LLM KV Cache &amp; Concurrent Users Calculator</h1>
+      <p>The weights fit, so why does it run out of memory at 64K context or with four agents? Because every session needs its own KV cache. Pick your hardware, model and context to see how many sessions fit at once, how long one can get, and what to change if it does not fit. Free, no sign-up, and it runs in this page.</p>
+    </header>
+    <div class="tool">
+      <form class="card form" id="f" autocomplete="off">
+        <label>Hardware <select id="hw"></select><small id="hwnote"></small></label>
+        <div class="two"><label>Memory, GiB <input id="mem" type="number" inputmode="decimal" min="0" step="any" /></label><label>Overhead, GiB <input id="keep" type="number" inputmode="decimal" min="0" step="any" /></label></div>
+        <small>Overhead is the driver, engine and system. It is our guess, so change it to match yours.</small>
+        <label>Model <select id="model"></select><small id="modelnote"></small></label>
+        <fieldset id="modelbox" hidden>
+          <div class="two"><label>Parameters, billions <input id="params" type="number" inputmode="decimal" min="0" step="any" /></label><label>Layers <input id="layers" type="number" inputmode="numeric" min="1" step="any" /></label></div>
+          <div class="two"><label>KV heads <input id="heads" type="number" inputmode="numeric" min="1" step="any" /></label><label>Head size <input id="dim" type="number" inputmode="numeric" min="1" step="any" /></label></div>
+          <small>In config.json: num_hidden_layers, num_key_value_heads and head_dim. Count only layers with a full attention cache. For a DeepSeek-style MLA model, enter 1 head of 288.</small>
+        </fieldset>
+        <label>Weights <select id="quant"></select><small id="quantnote"></small></label>
+        <label>KV cache <select id="kv"></select></label>
+        <label>Context per session <select id="ctx"></select></label>
+        <label id="tokenbox" hidden>Tokens per session <input id="tokens" type="number" inputmode="numeric" min="1" step="any" /></label>
+        <label>Sessions or agents at once <input id="sessions" type="number" inputmode="numeric" min="1" step="1" /></label>
+        <label for="share"><span>Shared prefix <output id="shareval" for="share"></output></span><input id="share" type="range" min="0" max="80" step="5" /><small>How much of each context is the same for everyone, like a system prompt and tool list. Leave it at 0% unless your engine has prefix caching on.</small></label>
+        <button class="demo" type="button" id="copy">Copy link to this setup</button>
+        <label id="linkbox" hidden>Link to this setup <input id="link" type="text" readonly /></label>
+      </form>
+      <div>
+        <section class="card" aria-label="Result">
+          <h2>How many sessions fit?</h2>
+          <div id="out" aria-live="polite"></div>
+        </section>
+        <section class="card" aria-label="Every KV cache precision">
+          <h2>The same setup at every cache precision</h2>
+          <div class="tw" id="all" tabindex="0" role="region" aria-label="Comparison of KV cache precisions"></div>
+          <p class="note">FP8 is the vLLM name. Q8_0 and Q4_0 are the llama.cpp ones, and they carry a little scaling data. Lower precision can cost quality, and how much depends on the model. <a href="/guides/local-llm-kv-cache-concurrent-users-guide/#precision">See the test results</a>.</p>
+        </section>
+      </div>
+    </div>
+    <section class="card cta">
+      <div><h2>It fits on paper. Now serve it.</h2><p>The Field Guide has our launch scripts and cache settings for one and two DGX Sparks. The Benchmark Kit shows whether a smaller cache still finishes the job. The MCP Kit gives your agents tools to work with.</p></div>
+      <div class="go"><a class="buy" data-checkout-slot="gumroad-product-1" data-price="$19" href="/kits/#field-guide">See the DGX Spark Field Guide, $19</a><a class="demo" data-checkout-slot="gumroad-product-3" data-price="$25" href="/kits/#agent-eval">See the Agent Benchmark Kit, $25</a><a class="demo" data-checkout-slot="gumroad-product-4" data-price="$29" href="/kits/#mcp-kit">See the MCP Server Kit, $29</a><a class="demo" data-checkout-slot="gumroad-all6-bundle" data-price="$99" href="/kits/#all6-bundle">All 6 kits, $99</a></div>
+    </section>
+    <section class="card">
+      <h2>How the numbers work</h2>
+      <span class="formula">bytes per token = 2 x layers x KV heads x head size x bytes per number
+one session     = bytes per token x context
+all sessions    = one session + (sessions - 1) x one session x (1 - shared prefix)
+most sessions   = 1 + (memory - overhead - weights - one session) / each extra session</span>
+      <p><strong>The formula is exact for the cache itself.</strong> Layers, KV heads and head size come from each model's public files. Real engines round up to small blocks of tokens, so expect to land a little under the number here.</p>
+      <p><strong>Sessions are counted as full.</strong> Every session is assumed to use its whole context. Engines with a paged cache, like vLLM, only hand out memory as tokens arrive, so short chats leave room for more.</p>
+      <p><strong>Shared prefix:</strong> the first session always pays for its whole context. Each one after it pays only for what is different. It works only when the matching text is at the very start.</p>
+      <p><strong>Left out:</strong> draft models, image encoders, adapters and speed. Twenty sessions can fit in memory and still be too slow to use. A tight fit is under 10% of usable memory left.</p>
+      <p>Blank, negative or unreadable boxes go back to their starting value, so you always get an answer.</p>
+    </section>
+    <section class="card">
+      <h2>Model layouts used here</h2>
+      <div class="tw"><table><thead><tr><th>Model</th><th>Layers with a cache</th><th>KV heads</th><th>Head size</th><th>FP16 cache per 1K tokens</th><th>Q4_K_M file</th><th>Longest context</th><th>Layout</th></tr></thead><tbody><tr><td>Llama 3.1 8B</td><td>32</td><td>8</td><td>128</td><td>128 MiB</td><td>4.92 GB</td><td>128K</td><td>Config</td></tr><tr><td>Qwen3 14B</td><td>40</td><td>8</td><td>128</td><td>160 MiB</td><td>9 GB</td><td>128K</td><td>Config</td></tr><tr><td>Qwen2.5 14B</td><td>48</td><td>8</td><td>128</td><td>192 MiB</td><td>8.99 GB</td><td>128K</td><td>Config</td></tr><tr><td>Mistral Small 3.2 24B</td><td>40</td><td>8</td><td>128</td><td>160 MiB</td><td>14.33 GB</td><td>128K</td><td>Config</td></tr><tr><td>Qwen3 32B</td><td>64</td><td>8</td><td>128</td><td>256 MiB</td><td>19.76 GB</td><td>128K</td><td>Config</td></tr><tr><td>Llama 3.3 70B</td><td>80</td><td>8</td><td>128</td><td>320 MiB</td><td>42.52 GB</td><td>128K</td><td>Config</td></tr><tr><td>Qwen3-Coder-Next 80B MoE</td><td>12</td><td>2</td><td>256</td><td>24 MiB</td><td>48.41 GB</td><td>256K</td><td>Config, plus our count of the fixed state</td></tr><tr><td>Mistral 5 Nano 95B MoE (NemoChonk-Nano)</td><td>8</td><td>1</td><td>512</td><td>16 MiB</td><td>53.38 GB</td><td>1M</td><td>Our count, estimated</td></tr></tbody></table></div>
+      <p class="note">Read on December 30, 2026. File sizes are published downloads in GB. Where a format has no published file, the page estimates it from average bits per weight and says so. For Mistral 5 Nano, the 4-bit rows use the closest files we found: a 53.4 GB MXFP4 GGUF, and EXL3 at 4.12 and 3.60 bits. Memory is in GiB. One GiB is 1.074 GB. Independent of NVIDIA, Apple and the model makers.</p>
+    </section>
+    <section class="card">
+      <h2>Read the guide: KV cache and concurrent users</h2>
+      <p>Where the formula comes from, why a 95B model can need 20 times less cache than a 70B one, and what an 8-bit or 4-bit cache really costs in quality. <a href="/guides/local-llm-kv-cache-concurrent-users-guide/">Read the guide &rarr;</a></p>
+      <p>For 11 models up to 753B, use the <a href="/tools/vram-calculator/">memory calculator</a>. For tokens per second, use the <a href="/tools/llm-quant-speed-estimator/">speed estimator</a>. To train instead of serve, use the <a href="/tools/fine-tune-lora-vram-time-calculator/">fine-tuning calculator</a>. For voice, music, images or video, use the <a href="/tools/local-audio-video-hardware-calculator/">media hardware calculator</a>.</p>
+    </section>
+
+    <footer>
+      <span><strong>Spark OS</strong> Lab</span>
+      <a href="https://x.com/sparkoslab">@sparkoslab on X</a>
+    </footer>
+    <noscript><p class="msg warn">This calculator needs JavaScript. The tables on this page work without it.</p></noscript>
+  <script>
+/* How many chats or agents fit at once: weights + overhead + one KV cache for each session. Pure functions, no page access: the tests run this same code in Node.
+   Layers, KV heads, head size and file sizes come from each model's public Hugging Face files, read Dec 30, 2026. */
+var KVU = (function () {
+  var GIB = 1073741824;
+  /* n = devices. mem = GiB each one reports. keep = GiB each one loses to the driver, engine and system: our guess, and it can be changed on the page */
+  var HARDWARE = [
+    { id: "dgx1", name: "1x DGX Spark, 128 GB", n: 1, mem: 121.7, keep: 8, note: "The system reports 121.7 GiB of the 128 GB." },
+    { id: "dgx2", name: "2x DGX Spark, 256 GB", n: 2, mem: 121.7, keep: 8, each: "Spark", note: "The engine must split the model across both. Each Spark holds about half the weights and half the cache. Memory below is for each one." },
+    { id: "rtx5090", name: "RTX 5090, 32 GB", n: 1, mem: 32, keep: 1.5, note: "" },
+    { id: "rtx4090", name: "RTX 4090, 24 GB", n: 1, mem: 24, keep: 1.5, note: "" },
+    { id: "rtx3090x2", name: "2x RTX 3090, 48 GB", n: 2, mem: 24, keep: 1.5, each: "card", note: "The engine must split the model across both cards. Memory below is for each one." },
+    { id: "m4max", name: "Mac M4 Max, 128 GB", n: 1, mem: 128, keep: 32, note: "We leave a quarter of a Mac's memory to macOS. That is our guess at a safe share." },
+    { id: "m3ultra", name: "Mac M3 Ultra, 256 GB", n: 1, mem: 256, keep: 64, note: "We leave a quarter of a Mac's memory to macOS. That is our guess at a safe share." },
+    { id: "custom", name: "Custom memory", n: 1, mem: 48, keep: 1.5, note: "Placeholders. Type your own memory and overhead below." }
+  ];
+  /* params in billions. layers = layers whose cache grows with every token. fixed = bytes a session needs at any length (hybrid models only, our count). files = published sizes in GB. max = longest context */
+  var MODELS = [
+    { id: "llama8b", name: "Llama 3.1 8B", params: 8.030261248, layers: 32, heads: 8, dim: 128, max: 131072, files: { fp16: 16.06, q8: 8.54, q6k: 6.6, q4km: 4.92, "exl3-4": 4.94, "exl3-3.5": 4.5 } },
+    { id: "qwen3-14b", name: "Qwen3 14B", params: 14.7683072, layers: 40, heads: 8, dim: 128, max: 131072, files: { fp16: 29.54, q8: 15.7, q6k: 12.12, q4km: 9, "exl3-4": 8.75 }, note: "Built for 32K. Going up to 128K needs YaRN turned on." },
+    { id: "qwen2.5-14b", name: "Qwen2.5 14B", params: 14.770033664, layers: 48, heads: 8, dim: 128, max: 131072, files: { fp16: 29.54, q8: 15.7, q6k: 12.12, q4km: 8.99 }, note: "Built for 32K. Going up to 128K needs YaRN turned on. It has 48 layers to Qwen3's 40, so its cache is 20% bigger." },
+    { id: "mistral24b", name: "Mistral Small 3.2 24B", params: 24.01136128, layers: 40, heads: 8, dim: 128, max: 131072, files: { fp16: 48.02, q8: 25.05, q6k: 19.35, q4km: 14.33, "exl3-4": 13.85, "exl3-3.5": 12.46 } },
+    { id: "qwen3-32b", name: "Qwen3 32B", params: 32.762123264, layers: 64, heads: 8, dim: 128, max: 131072, files: { fp16: 65.52, q8: 34.82, q6k: 26.88, q4km: 19.76, "exl3-4": 17.76, "exl3-3.5": 15.81 }, note: "Built for 32K. Going up to 128K needs YaRN turned on." },
+    { id: "llama70b", name: "Llama 3.3 70B", params: 70.553706496, layers: 80, heads: 8, dim: 128, max: 131072, files: { fp16: 141.11, q8: 74.98, q6k: 57.89, q4km: 42.52, "exl3-4": 37.14 } },
+    { id: "coder80b", name: "Qwen3-Coder-Next 80B MoE", params: 79.674391296, layers: 12, heads: 2, dim: 256, fixed: 79036416, max: 262144, files: { fp16: 159.36, q8: 84.81, q6k: 65.53, q4km: 48.41, "exl3-4": 40.88 },
+      note: "Only 12 of its 48 layers keep a growing cache. The other 36 keep a small fixed state, which we count as 0.07 GiB a session." },
+    { id: "nano95b", name: "Mistral 5 Nano 95B MoE (NemoChonk-Nano)", params: 95.192439439, layers: 8, heads: 1, dim: 512, fixed: 28114944, max: 1048576, files: { q4km: 53.38, "exl3-4": 52.69, "exl3-3.5": 46.22 },
+      note: "Estimated layout: 8 of 72 layers keep a growing cache. We count 256 numbers each for keys and values plus 512 for its search index, entered here as one head of 512. It was built for an FP8 cache. The maker released it in 4-bit (63.3 GB), so FP16, Q8 and Q6 sizes are only arithmetic." },
+    { id: "custom", name: "Custom architecture", params: 32, layers: 64, heads: 8, dim: 128, max: Infinity, files: {}, note: "Placeholders. Copy yours from the model's config.json. If head_dim is missing, use hidden_size / num_attention_heads." }
+  ];
+  /* bits = average bits a weight in real files, not the label. Only used where we have no published size */
+  var QUANTS = [
+    { id: "fp16", name: "BF16 / FP16", bits: 16 }, { id: "q8", name: "FP8 / Q8_0", bits: 8.5 }, { id: "q6k", name: "Q6_K", bits: 6.56 },
+    { id: "q4km", name: "Q4_K_M", bits: 4.85 }, { id: "exl3-4", name: "EXL3 4 bpw", bits: 4.3 }, { id: "exl3-3.5", name: "EXL3 3.5 bpw", bits: 3.8 }
+  ];
+  /* bytes for each stored number. Q8_0 and Q4_0 carry a 2-byte scale for every 32 numbers */
+  var KVQ = [{ id: "fp16", name: "FP16", bytes: 2 }, { id: "fp8", name: "FP8", bytes: 1 }, { id: "q8_0", name: "Q8_0", bytes: 1.0625 }, { id: "q4_0", name: "Q4_0", bytes: 0.5625 }];
+  var CTX = [4096, 8192, 16384, 32768, 65536, 131072, 262144, 524288, 1048576];
+  var DEFAULTS = { hw: "dgx1", model: "llama70b", quant: "q4km", kv: "fp16", ctx: 65536, sessions: 4, share: 0 };
+  var PICK = ["hw", "model", "quant", "kv"], BOX = ["ctx", "sessions", "share"], HWBOX = ["mem", "keep"], MBOX = ["params", "layers", "heads", "dim"];
+  var ZERO = { share: 1, keep: 1 }, WHOLE = { ctx: 1, sessions: 1, layers: 1, heads: 1, dim: 1 }, MAXSHARE = 80;
+  var BIG = 1e12, TINY = 1e-6;               /* only keep the arithmetic inside what a JavaScript number can hold */
+
+  function find(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
+  /* a blank, negative or unreadable box falls back to its starting value, so there is always an answer */
+  function num(v, back, k) {
+    if (v === null || v === undefined || String(v).trim() === "") return back;
+    v = Number(v);
+    if (v !== v || v < 0 || (v === 0 && !ZERO[k])) return back;
+    v = v === 0 ? 0 : Math.max(TINY, Math.min(v, BIG));
+    return WHOLE[k] ? Math.max(1, Math.round(v)) : v;
+  }
+  function inputs(o) {
+    var x = { hw: find(HARDWARE, o.hw) || find(HARDWARE, DEFAULTS.hw), model: find(MODELS, o.model) || find(MODELS, DEFAULTS.model), quant: find(QUANTS, o.quant) || find(QUANTS, DEFAULTS.quant), kv: find(KVQ, o.kv) || KVQ[0] };
+    BOX.forEach(function (k) { x[k] = num(o[k], DEFAULTS[k], k); });
+    HWBOX.forEach(function (k) { x[k] = num(o[k], x.hw[k], k); });
+    MBOX.forEach(function (k) { x[k] = x.model.id === "custom" ? num(o[k], x.model[k], k) : x.model[k]; });
+    x.share = Math.min(MAXSHARE, x.share);
+    return x;
+  }
+  function plan(o) {
+    var x = inputs(o), m = x.model, n = x.hw.n, file = m.files[x.quant.id], weights = file ? file * 1e9 : x.params * 1e9 * x.quant.bits / 8;
+    var per = 2 * x.layers * x.heads * x.dim * x.kv.bytes, fixed = m.fixed || 0;                     /* bytes a token, and bytes a session needs at any length */
+    var own = 1 - x.share / 100, first = per * x.ctx + fixed, more = per * x.ctx * own + fixed;       /* the first session stores everything, the rest only what is not shared */
+    var kv = first + (x.sessions - 1) * more, over = x.keep * GIB * n, have = x.mem * GIB * n, need = weights + over + kv, left = have - need, room = have - over - weights;
+    var most = room < first ? 0 : 1 + Math.floor((room - first) / more), alone = Math.max(0, Math.floor((room - fixed) / per));
+    var each = Math.max(0, Math.floor((room - fixed * x.sessions) / (per * (1 + (x.sessions - 1) * own))));
+    return { x: x, n: n, weights: weights, real: !!file, over: over, per: per, first: first, more: more, kv: kv, saved: first * x.sessions - kv, need: need, have: have, left: left, room: room,
+             state: left < 0 ? "oom" : left < (have - over) * 0.1 ? "tight" : "fits", most: most, alone: Math.min(alone, m.max), capped: alone >= m.max, each: Math.min(each, m.max), long: x.ctx > m.max };
+  }
+  function swap(o, more) { var c = {}, k; for (k in o) c[k] = o[k]; for (k in more) c[k] = more[k]; return c; }
+  function table(o) { return KVQ.map(function (k) { return plan(swap(o, { kv: k.id })); }); }
+  function size(n) { return n >= 1048576 && n % 1048576 === 0 ? n / 1048576 + "M" : n >= 1024 && n % 1024 === 0 ? n / 1024 + "K" : n.toLocaleString("en-US"); }
+  /* every single change that would make it fit, then combinations if no single one does. Each entry carries the change, so the tests can apply it and check */
+  function fixes(o) {
+    var x = inputs(o), p = plan(o), out = [], i, j, q, c, s, lower = QUANTS.slice(QUANTS.indexOf(x.quant) + 1);
+    function ok(more) { return plan(swap(o, more)).left >= 0; }
+    function add(more, text) { out.push({ set: more, text: text, left: plan(swap(o, more)).left }); }
+    if (p.left >= 0) return out;
+    if (x.kv.bytes > 1.0625 && ok({ kv: "q8_0" })) add({ kv: "q8_0" }, "Store the KV cache in 8-bit (FP8 or Q8_0)");
+    else if (x.kv.bytes > 0.5625 && ok({ kv: "q4_0" })) add({ kv: "q4_0" }, "Store the KV cache in Q4_0, and test the quality first");
+    if (x.sessions > 1) for (s = Math.floor(x.share / 5) * 5 + 5; s <= MAXSHARE; s += 5) if (ok({ share: s })) { add({ share: s }, "Turn on prefix caching, if at least " + s + "% of each context is the same"); break; }
+    for (i = 0; i < lower.length; i++) if (ok({ quant: lower[i].id })) { add({ quant: lower[i].id }, "Use " + lower[i].name + " weights"); break; }
+    if (p.most >= 1) add({ sessions: p.most }, "Run " + p.most.toLocaleString("en-US") + (p.most === 1 ? " session" : " sessions") + " instead of " + x.sessions.toLocaleString("en-US"));
+    for (i = CTX.length - 1; i >= 0; i--) if (CTX[i] < x.ctx && ok({ ctx: CTX[i] })) { add({ ctx: CTX[i] }, "Cap each session at " + size(CTX[i]) + " tokens"); break; }
+    if (!out.length) {
+      for (j = 0; j < 2 && !out.length; j++) for (i = 0; i < lower.length; i++) {
+        c = { quant: lower[i].id, kv: j ? "q4_0" : "q8_0" }; q = find(KVQ, c.kv);
+        if (q.bytes <= x.kv.bytes && ok(c)) { add(c, "Use " + lower[i].name + " weights and a " + q.name + " cache together"); break; }
+      }
+      if (!out.length) for (i = 0; i < lower.length; i++) { s = plan(swap(o, { quant: lower[i].id })).most; if (s >= 1) { add({ quant: lower[i].id, sessions: s }, "Use " + lower[i].name + " weights and run " + s.toLocaleString("en-US") + (s === 1 ? " session" : " sessions")); break; } }
+    }
+    if (!out.length) {                       /* last resort: one session, a smaller cache and a shorter context, keeping the best weights that work */
+      c = null; q = QUANTS.slice(QUANTS.indexOf(x.quant));
+      for (j = 0; j < 2 && !c; j++) for (i = 0; i < q.length && !c; i++) for (s = CTX.length - 1; s >= 0 && !c; s--) {
+        c = { quant: q[i].id, kv: j || x.kv.bytes < 1 ? "q4_0" : "q8_0", sessions: 1, ctx: Math.min(x.ctx, CTX[s]) };
+        if (ok(c)) add(c, "Use " + q[i].name + " weights, a " + find(KVQ, c.kv).name + " cache and one session of " + size(c.ctx) + " tokens"); else c = null;
+      }
+    }
+    var up = HARDWARE.filter(function (h) { return h.id !== "custom" && h.n * (h.mem - h.keep) * GIB > p.have - p.over && ok({ hw: h.id, mem: h.mem, keep: h.keep }); }).sort(function (a, b) { return a.n * (a.mem - a.keep) - b.n * (b.mem - b.keep); }).slice(0, 2);
+    if (up.length) add({ hw: up[0].id, mem: up[0].mem, keep: up[0].keep }, "Move up to " + up.map(function (h) { return h.name; }).join(" or "));
+    return out;
+  }
+  /* shareable link: the four picks, plus anything changed from its starting value */
+  function encode(o) {
+    var x = inputs(o), out = PICK.map(function (k) { return k + "=" + x[k].id; });
+    BOX.forEach(function (k) { out.push(k + "=" + x[k]); });
+    HWBOX.forEach(function (k) { if (x[k] !== x.hw[k]) out.push(k + "=" + x[k]); });
+    if (x.model.id === "custom") MBOX.forEach(function (k) { if (x[k] !== x.model[k]) out.push(k + "=" + x[k]); });
+    return out.join("&");
+  }
+  function decode(s) {
+    var o = {}, ok = PICK.concat(BOX, HWBOX, MBOX);
+    String(s || "").replace(/^[#?]/, "").split("&").forEach(function (p) { var i = p.indexOf("="), k = p.slice(0, i); if (i > 0 && ok.indexOf(k) >= 0) o[k] = p.slice(i + 1); });
+    return inputs(o);
+  }
+  return { GIB: GIB, HARDWARE: HARDWARE, MODELS: MODELS, QUANTS: QUANTS, KVQ: KVQ, CTX: CTX, DEFAULTS: DEFAULTS, PICK: PICK, BOX: BOX, HWBOX: HWBOX, MBOX: MBOX,
+           find: find, inputs: inputs, plan: plan, table: table, fixes: fixes, size: size, encode: encode, decode: decode };
+})();
+if (typeof module !== "undefined") module.exports = KVU;
+  </script>
+  <script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function big(v, d) { return v >= 1e9 ? v.toExponential(1) : v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  function gib(b) { var v = b / KVU.GIB; return v > 0 && v < 0.01 ? "under 0.01 GiB" : big(v, v < 10 ? 2 : 1) + " GiB"; }
+  function mem(b) { return b < 1048576 ? big(b / 1024, 1) + " KiB" : b < KVU.GIB ? big(b / 1048576, 0) + " MiB" : gib(b); }
+  function whole(v) { return big(v, 0); }
+  function toks(v) { return v < 1 ? "0" : v >= 1024 && v < 1e9 ? KVU.size(v) : big(v, 0); }
+  function stat(label, value, small) { return '<div class="stat"><span>' + label + "</span><b>" + value + "</b><span>" + small + "</span></div>"; }
+  var WORD = { fits: "Fits Cleanly", tight: "Tight Fit", oom: "OOM, Exceeds Memory" }, SHORT = { fits: "Fits", tight: "Tight", oom: "OOM" }, TINT = { fits: "yes", tight: "tight", oom: "no" }, KIND = { fits: "good", tight: "warn", oom: "bad" };
+  var KEYS = KVU.PICK.concat(["sessions", "share"], KVU.HWBOX, KVU.MBOX);
+  [["hw", KVU.HARDWARE], ["model", KVU.MODELS], ["quant", KVU.QUANTS]].forEach(function (p) { p[1].forEach(function (x) { $(p[0]).add(new Option(x.name, x.id)); }); });
+  KVU.KVQ.forEach(function (k) { $("kv").add(new Option(k.name + (k.bytes === 1 ? ", 1 byte" : ", " + k.bytes + " bytes"), k.id)); });
+  KVU.CTX.forEach(function (c) { $("ctx").add(new Option(KVU.size(c) + " tokens", c)); });
+  $("ctx").add(new Option("Custom length", "custom"));
+
+  function put(x) {                          /* a full setup onto the form, from the start values or a shared link */
+    KEYS.forEach(function (k) { $(k).value = x[k] && x[k].id ? x[k].id : x[k]; });
+    $("ctx").value = KVU.CTX.indexOf(x.ctx) >= 0 ? x.ctx : "custom"; $("tokens").value = x.ctx;
+  }
+  function read() { var o = {}; KEYS.forEach(function (k) { o[k] = $(k).value; }); o.ctx = $("ctx").value === "custom" ? $("tokens").value : $("ctx").value; return o; }
+
+  function verdict(p, o) {
+    if (p.state !== "oom") return (p.state === "fits" ? gib(p.left) + " to spare." : "Only " + gib(p.left) + " to spare. Leave more room before you rely on it.") + (p.most > p.x.sessions ? " Room for " + whole(p.most) + " sessions this size." : " No room for another session this size.");
+    var f = KVU.fixes(o);
+    return "It is " + gib(-p.left) + " over" + (p.room < 0 ? ", and the weights alone do not fit" : "") + ". " + (f.length ? (f.length > 1 ? "Any one of these fixes it:" : "This fixes it:") + '<ul class="fix">' + f.map(function (q) { return "<li>" + q.text + (q.set.hw ? ". Leaves at least " : ". Leaves ") + gib(q.left) + ".</li>"; }).join("") + "</ul>" : "Nothing on this page makes it fit. Pick a smaller model or more memory.");
+  }
+  function run() {
+    var o = read(), p = KVU.plan(o), x = p.x, m = x.model, bar = Math.max(p.have, p.need), many = x.sessions > 1;
+    $("hwnote").textContent = x.hw.note; $("modelnote").textContent = m.note || ""; $("modelbox").hidden = m.id !== "custom"; $("tokenbox").hidden = $("ctx").value !== "custom";
+    $("shareval").textContent = big(x.share, x.share % 1 ? 1 : 0) + "%"; $("quantnote").textContent = p.real ? "Size of a published file." : "Our estimate from average bits per weight.";
+    var parts = [["Model weights", p.weights, "#62c8ff"], ["Driver, engine and system", p.over, "#7d8ca3"], ["KV cache, " + whole(x.sessions) + (many ? " sessions" : " session"), p.kv, "#edf6ff"]];
+    $("out").innerHTML = '<div class="msg ' + KIND[p.state] + '"><strong>' + WORD[p.state] + ".</strong> " + verdict(p, o) + (p.long ? " This model was built for up to " + KVU.size(m.max) + " tokens, so a longer context is not useful." : "") + '</div><div class="stats">' +
+      stat("Most sessions that fit", whole(p.most), "at " + toks(x.ctx) + " tokens each") + stat("Longest single session", toks(p.alone), p.alone < 1 ? "the weights fill the memory" : p.capped ? "tokens, the model's own limit" : "tokens, with nothing else running") +
+      stat(many ? "Longest for all " + whole(x.sessions) : "Cache per 1K tokens", many ? toks(p.each) : mem(p.per * 1024), many ? "tokens each, at once" : "one session") +
+      stat("Memory needed", gib(p.need), "of " + gib(p.have)) + stat("Cache per session", mem(p.first), many && x.share > 0 ? mem(p.more) + " for each one after the first" : mem(p.per * 1024) + " per 1K tokens") +
+      stat(p.left < 0 ? "Over by" : "Left over", gib(Math.abs(p.left)), "after everything") + "</div>" +
+      '<div class="bar" role="img" aria-label="' + parts.map(function (q) { return q[0] + " " + gib(q[1]); }).join(", ") + ", memory " + gib(p.have) + '">' + parts.map(function (q) { return '<i style="background:' + q[2] + ";width:" + (100 * q[1] / bar).toFixed(3) + '%"></i>'; }).join("") + "</div>" +
+      '<table id="parts"><thead><tr><th>Where the memory goes' + (p.n > 1 ? ", both " + x.hw.each + "s" : "") + "</th><th>GiB</th></tr></thead><tbody>" + parts.map(function (q) { return '<tr><td><i class="dot-c" style="background:' + q[2] + '"></i>' + q[0] + "</td><td>" + big(q[1] / KVU.GIB, 2) + "</td></tr>"; }).join("") +
+      "<tr><td>Total</td><td>" + big(p.need / KVU.GIB, 2) + "</td></tr></tbody></table>" +
+      '<p class="note">2 x ' + whole(x.layers) + " layers x " + whole(x.heads) + (x.heads === 1 ? " KV head x " : " KV heads x ") + whole(x.dim) + " x " + x.kv.bytes + (x.kv.bytes === 1 ? " byte = " : " bytes = ") + big(p.per, p.per % 1 ? 1 : 0) + " bytes per token." +
+      (p.saved > 0 ? " Prefix sharing saves " + gib(p.saved) + "." : "") + "</p>";
+    $("all").innerHTML = "<table><thead><tr><th>KV cache</th><th>Result</th><th>Per session</th><th>All sessions</th><th>Needed</th><th>Most sessions</th><th>Longest single</th></tr></thead><tbody>" + KVU.table(o).map(function (r) {
+      return "<tr" + (r.x.kv.id === x.kv.id ? ' class="on"' : "") + "><td>" + r.x.kv.name + '</td><td class="' + TINT[r.state] + '">' + SHORT[r.state] + "</td><td>" + mem(r.first) + "</td><td>" + mem(r.kv) + "</td><td>" + gib(r.need) + "</td><td>" + whole(r.most) + "</td><td>" + toks(r.alone) + "</td></tr>";
+    }).join("") + "</tbody></table>";
+  }
+  function link() { return location.href.split("#")[0] + "#" + KVU.encode(read()); }
+  function preset(list, id, boxes) { var p = KVU.find(list, id); boxes.forEach(function (k) { $(k).value = p[k]; }); }
+  $("hw").addEventListener("input", function () { preset(KVU.HARDWARE, $("hw").value, KVU.HWBOX); });
+  $("model").addEventListener("input", function () { preset(KVU.MODELS, $("model").value, KVU.MBOX); });
+  $("ctx").addEventListener("input", function () { if ($("ctx").value !== "custom") $("tokens").value = $("ctx").value; });
+  $("f").addEventListener("input", function () { run(); $("linkbox").hidden = true; $("copy").textContent = "Copy link to this setup"; try { history.replaceState(null, "", "#" + KVU.encode(read())); } catch (e) { /* opened as a local file */ } });
+  $("f").addEventListener("submit", function (e) { e.preventDefault(); });
+  $("copy").addEventListener("click", function () {
+    function show() { $("linkbox").hidden = false; $("link").value = link(); $("link").focus(); $("link").select(); }
+    if (!navigator.clipboard) return show();
+    navigator.clipboard.writeText(link()).then(function () { $("copy").textContent = "Link copied"; }, show);
+  });
+  function load() { put(KVU.decode(location.hash)); run(); }
+  window.addEventListener("hashchange", load);
+  load();
+})();
+  </script>
+  </main>
+  <script src="/kits/kits-config.js"></script>
+  <script>
+    /* When a kit's checkout link is filled in kits-config.js, its button here goes straight to checkout. Until then it opens the kit's card. */
+    (function () {
+      var cfg = window.SPARK_KITS || {};
+      document.querySelectorAll("[data-checkout-slot]").forEach(function (a) {
+        var url = String(cfg[a.getAttribute("data-checkout-slot")] || "").trim();
+        if (!/^https:\/\/\S+$/.test(url)) return;          // empty or malformed: keep the link to the kit's card
+        a.href = url; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = a.textContent.replace(/^See the /, "Buy the ");
+      });
+    })();
+  </script>
+</body>
+</html>
