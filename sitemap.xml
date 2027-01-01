@@ -11,6 +11,24 @@
   <url><loc>https://sparkoslab.github.io/tools/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://sparkoslab.github.io/tools/kdp-calculator/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://sparkoslab.github.io/tools/vram-calculator/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://sparkoslab.github.io/tools/vram-calculator/qwen2.5-7b/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://sparkoslab.github.io/tools/vram-calculator/llama-3.1-8b/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://sparkoslab.github.io/tools/vram-calculator/qwen2.5-14b/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://sparkoslab.github.io/tools/vram-calculator/gpt-oss-20b/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://sparkoslab.github.io/tools/vram-calculator/mistral-small-3.2-24b/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://sparkoslab.github.io/tools/vram-calculator/qwen3.8-27b/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://sparkoslab.github.io/tools/vram-calculator/muse-glimmer-1.5-30b/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://sparkoslab.github.io/tools/vram-calculator/qwen2.5-32b/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://sparkoslab.github.io/tools/vram-calculator/qwen3-32b/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://sparkoslab.github.io/tools/vram-calculator/qwen3.6-35b/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://sparkoslab.github.io/tools/vram-calculator/llama-3.3-70b/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://sparkoslab.github.io/tools/vram-calculator/qwen3-coder-next-80b/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://sparkoslab.github.io/tools/vram-calculator/nemochonk-nano-95b/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://sparkoslab.github.io/tools/vram-calculator/gpt-oss-120b/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://sparkoslab.github.io/tools/vram-calculator/llama-3.1-405b/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://sparkoslab.github.io/tools/vram-calculator/nemochonk-flash-422b/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://sparkoslab.github.io/tools/vram-calculator/deepseek-v3.1/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://sparkoslab.github.io/tools/vram-calculator/glm-5.2/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://sparkoslab.github.io/tools/kv-cache-concurrent-users-calculator/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://sparkoslab.github.io/tools/llm-quant-speed-estimator/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://sparkoslab.github.io/tools/fine-tune-lora-vram-time-calculator/</loc><lastmod>2027-01-01</lastmod></url>

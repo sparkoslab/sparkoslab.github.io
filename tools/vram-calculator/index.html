@@ -3,27 +3,27 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Local LLM VRAM &amp; KV Cache Calculator | Spark OS Lab</title>
-  <meta name="description" content="Free calculator for local LLM memory: weights, KV cache and headroom for 7B to 753B models on DGX Spark, Mac Studio, RTX 4090 and RTX 5090." />
+  <title>Local LLM VRAM &amp; Quantization Calculator | Spark OS Lab</title>
+  <meta name="description" content="Will that model fit? Free VRAM calculator for 18 local LLMs or your own: real 4, 5, 6, 8 and 16-bit file sizes, KV cache by context, and multi-GPU splits." />
 <!-- seo -->
 <link rel="canonical" href="https://sparkoslab.github.io/tools/vram-calculator/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Spark OS Lab" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:url" content="https://sparkoslab.github.io/tools/vram-calculator/" />
-<meta property="og:title" content="Local LLM VRAM &amp; KV Cache Calculator | Spark OS Lab" />
-<meta property="og:description" content="Free calculator for local LLM memory: weights, KV cache and headroom for 7B to 753B models on DGX Spark, Mac Studio, RTX 4090 and RTX 5090." />
+<meta property="og:title" content="Local LLM VRAM &amp; Quantization Calculator | Spark OS Lab" />
+<meta property="og:description" content="Will that model fit? Free VRAM calculator for 18 local LLMs or your own: real 4, 5, 6, 8 and 16-bit file sizes, KV cache by context, and multi-GPU splits." />
 <meta property="og:image" content="https://sparkoslab.github.io/tools/assets/vram-calculator.jpg" />
 <meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="1280" />
 <meta property="og:image:height" content="720" />
-<meta property="og:image:alt" content="The memory calculator with weights and KV cache against usable memory" />
+<meta property="og:image:alt" content="The calculator's answer for Llama 3.3 70B: weights, KV cache and what is left on one DGX Spark" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:site" content="@sparkoslab" />
-<meta name="twitter:title" content="Local LLM VRAM &amp; KV Cache Calculator | Spark OS Lab" />
-<meta name="twitter:description" content="Free calculator for local LLM memory: weights, KV cache and headroom for 7B to 753B models on DGX Spark, Mac Studio, RTX 4090 and RTX 5090." />
+<meta name="twitter:title" content="Local LLM VRAM &amp; Quantization Calculator | Spark OS Lab" />
+<meta name="twitter:description" content="Will that model fit? Free VRAM calculator for 18 local LLMs or your own: real 4, 5, 6, 8 and 16-bit file sizes, KV cache by context, and multi-GPU splits." />
 <meta name="twitter:image" content="https://sparkoslab.github.io/tools/assets/vram-calculator.jpg" />
-<meta name="twitter:image:alt" content="The memory calculator with weights and KV cache against usable memory" />
+<meta name="twitter:image:alt" content="The calculator's answer for Llama 3.3 70B: weights, KV cache and what is left on one DGX Spark" />
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -54,17 +54,68 @@
    }
   },
   {
-   "@type": "WebApplication",
+   "@type": "WebPage",
+   "@id": "https://sparkoslab.github.io/tools/vram-calculator/#page",
+   "url": "https://sparkoslab.github.io/tools/vram-calculator/",
+   "name": "Local LLM VRAM & Quantization Calculator | Spark OS Lab",
+   "description": "Will that model fit? Free VRAM calculator for 18 local LLMs or your own: real 4, 5, 6, 8 and 16-bit file sizes, KV cache by context, and multi-GPU splits.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://sparkoslab.github.io/#site"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://sparkoslab.github.io/tools/assets/vram-calculator.jpg"
+   },
+   "dateModified": "2027-01-01",
+   "mainEntity": {
+    "@id": "https://sparkoslab.github.io/tools/vram-calculator/#app"
+   },
+   "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Spark OS Lab",
+      "item": "https://sparkoslab.github.io/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tools",
+      "item": "https://sparkoslab.github.io/tools/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "VRAM calculator",
+      "item": "https://sparkoslab.github.io/tools/vram-calculator/"
+     }
+    ]
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
    "@id": "https://sparkoslab.github.io/tools/vram-calculator/#app",
    "url": "https://sparkoslab.github.io/tools/vram-calculator/",
-   "name": "Local LLM Memory and KV Cache Calculator",
-   "description": "Free calculator for local LLM memory: weights, KV cache and headroom for 7B to 753B models on DGX Spark, Mac Studio, RTX 4090 and RTX 5090.",
-   "applicationCategory": "UtilitiesApplication",
+   "name": "Local LLM VRAM & Quantization Calculator",
+   "description": "Works out the memory a local language model needs: weights at each quantization, KV cache by context and chats, engine buffers, and the split over several GPUs.",
+   "applicationCategory": "DeveloperApplication",
    "operatingSystem": "Any",
-   "browserRequirements": "Requires JavaScript.",
    "inLanguage": "en-US",
    "image": "https://sparkoslab.github.io/tools/assets/vram-calculator.jpg",
    "isAccessibleForFree": true,
+   "dateModified": "2027-01-01",
+   "featureList": [
+    "16-bit, 8-bit, 6-bit, 5-bit, 4-bit and EXL3 weights",
+    "KV cache by context length, chats and precision",
+    "Split over several GPUs",
+    "Links that reopen a setup"
+   ],
    "offers": {
     "@type": "Offer",
     "price": "0",
@@ -72,10 +123,82 @@
    },
    "publisher": {
     "@id": "https://sparkoslab.github.io/#org"
-   },
-   "isRelatedTo": {
-    "@id": "https://sparkoslab.github.io/kits/#field-guide"
    }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://sparkoslab.github.io/tools/vram-calculator/#faq",
+   "url": "https://sparkoslab.github.io/tools/vram-calculator/",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://sparkoslab.github.io/tools/vram-calculator/#page"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How much VRAM does a 70B model need?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Llama 3.3 70B at Q4_K_M is a 42.52 GB file, which is 39.6 GiB. A 32k chat with an FP16 cache adds 10.0 GiB, and the engine needs a little more. That takes 3 cards with 24 GB, or one DGX Spark. At 128k the cache alone is 40.0 GiB."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why is a 4-bit model bigger than 4 bits per weight?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The name is the format of most weights, not the average of the whole file. Each block also stores a scale, and some layers stay at higher precision. In the files we read, Q4_K_M averages 4.90 bits, and 4-bit NVFP4 and MXFP4 files run from 4.6 to 7.1."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does a longer context use more VRAM?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The KV cache grows in step with the context, and again with every chat you run at once. For Llama 3.3 70B each 1,000 tokens cost 327.7 MB at FP16. Some newer models need far less."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does batch size change the memory?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "There are two kinds. Each chat running at once needs its own KV cache, which is the Chats at once box. The prompt batch, which llama.cpp calls ubatch, changes the engine buffer: about batch x vocabulary x 4 bytes. That came to 0.48 GiB at 512 tokens and 3.88 GiB at 4,096 for the model we checked."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I split a model over two GPUs?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, if the engine supports it. By layer, each card holds whole layers. Inside each layer, every card holds an equal share of the weights. In both cases each card also keeps its own engine buffers, so two 24 GB cards hold a little less than one 48 GB card."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How close is this to a real run?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For the cache, within 6% of what four engines reported on our machines. Weights can take more room than the file: one 4-bit model took 20.51 GiB in memory from a 16.2 GiB file. Leave some room, and try it before you buy hardware for it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is anything I pick sent or saved?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The math runs in this page. Your setup sits in the address after the # sign, which browsers do not send to a website, and it goes wherever you share the link."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Will it be fast?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "This page only answers whether it fits. Speed depends on memory bandwidth and on how much of the model is read for each token. The speed estimator covers that."
+     }
+    }
+   ]
   }
  ]
 }
@@ -83,196 +206,9 @@
 <!-- /seo -->
   <meta name="theme-color" content="#000000" />
   <link rel="icon" href="/assets/orb.png" type="image/png" />
-  <style>
-    :root {
-      color-scheme: dark;
-      --p3-r: 20px;
-      --p3-r2: 14px;
-      --p3-spring: cubic-bezier(.22, 1, .36, 1);
-      --p3-ice: #50d7ff;
-      --p3-opal: #edf6ff;
-      --p3-txt: #f3f6fb;
-      --p3-dim: rgba(214, 224, 240, .68);
-      --p3-faint: rgba(214, 224, 240, .48);
-      --so-ok: #7dffc0;
-      --so-bad: #ff6a5a;
-      --so-line: rgba(206, 220, 244, .1);
-      --so-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Figtree", system-ui, sans-serif;
-      --so-mono: "SF Mono", ui-monospace, Menlo, monospace;
-
-      /* Spark OS Clear Liquid Glass v5 (pure black canvas + whisper-clear frosted glass, zero purple) */
-      --p3-panel: linear-gradient(180deg, rgba(228, 246, 255, .062), transparent min(20%, 24px)), rgba(205, 238, 255, .028);
-      --p3-sub: linear-gradient(180deg, rgba(228, 246, 255, .11), transparent min(20%, 10px)), rgba(205, 238, 255, .045);
-      --p3-on: linear-gradient(180deg, rgba(228, 246, 255, .17), transparent min(20%, 14px)), rgba(40, 155, 255, .20);
-      --p3-edge: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14), 0 12px 28px rgba(0, 0, 0, .55);
-      --p3-edge-sub: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14);
-      --p3-lit: inset 0 0 0 1px rgba(150, 226, 255, .44), inset 0 1px .5px rgba(255, 255, 255, .68), inset 0 -1px .5px rgba(100, 215, 255, .40), 0 0 22px -6px rgba(80, 205, 255, .45);
-      --p3-pearl: radial-gradient(circle at 34% 26%, #fff, #f2f5fb 42%, #cdd5e4 78%, #b4bed2);
-      --p3-bar: linear-gradient(90deg, rgba(20, 120, 205, .62), #62c8ff 58%, #edf6ff);
-      --p3-track: rgba(206, 220, 244, .11);
-      --p3-tip: 0 0 6px rgba(237, 246, 255, .82), 0 0 16px rgba(98, 200, 255, .56);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      background: #000000 !important;
-      color: var(--p3-txt);
-      font-family: var(--so-sans);
-      min-height: 100vh;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-    }
-    ::selection { background: rgba(80, 215, 255, .28); color: #fff; }
-    a { color: inherit; text-decoration: none; }
-
-    .wrap {
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 20px 20px 68px;
-    }
-
-    /* Top Status Capsule */
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding: 10px 16px;
-      border-radius: 999px;
-      background: var(--p3-panel);
-      box-shadow: var(--p3-edge);
-      margin-bottom: 22px;
-    }
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 13px;
-      color: var(--p3-dim);
-      font-variant-numeric: tabular-nums;
-    }
-    .topbar-left strong { color: var(--p3-txt); font-weight: 600; }
-    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      flex: none;
-    }
-    .dot.ok { background: var(--so-ok); box-shadow: 0 0 9px var(--so-ok); }
-    .dot.ice { background: var(--p3-ice); box-shadow: 0 0 9px var(--p3-ice); }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      height: 30px;
-      padding: 0 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--p3-opal);
-      background: var(--p3-sub);
-      box-shadow: var(--p3-edge-sub);
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-      transition: box-shadow .22s ease, transform .28s var(--p3-spring), background .22s ease;
-    }
-    .pill.ok { color: var(--so-ok); }
-    .pill.ice { color: var(--p3-ice); }
-    a.pill:hover { box-shadow: var(--p3-lit); transform: translateY(-1px); }
-
-    footer {
-      margin-top: 16px;
-      padding: 12px 18px;
-      border-radius: 999px;
-      background: var(--p3-panel);
-      box-shadow: var(--p3-edge-sub);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 12px;
-      color: var(--p3-faint);
-    }
-    footer a { color: var(--p3-opal); }
-
-    
-    .topbar-left a { display: inline-flex; align-items: center; gap: 10px; }
-    .topbar-left img { width: 26px; height: 26px; border-radius: 50%; }
-    .pill[aria-current] { background: var(--p3-on); box-shadow: var(--p3-lit); color: #fff; }
-    .lead { padding: 22px 4px 20px; max-width: 780px; }
-    .lead h1 { font-size: clamp(28px, 4.6vw, 42px); line-height: 1.1; letter-spacing: -.03em; font-weight: 700; color: #fff; margin-bottom: 10px; }
-    .lead p { font-size: 16px; line-height: 1.55; color: var(--p3-dim); }
-    .card { border-radius: var(--p3-r); background: var(--p3-panel); box-shadow: var(--p3-edge); padding: 22px 24px; margin-bottom: 18px; min-width: 0; }
-    .card h2 { font-size: 18px; letter-spacing: -.01em; color: #fff; margin-bottom: 12px; }
-    .card p, .card li { font-size: 14.5px; line-height: 1.6; color: var(--p3-dim); }
-    .card p + p { margin-top: 10px; }
-    .card strong { color: var(--p3-txt); font-weight: 600; }
-    .card p a, .card li a, .card td a { color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px; }
-    .tool { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 18px; align-items: start; }
-    .form { display: grid; gap: 14px; }
-    .form label { display: grid; gap: 6px; font-size: 13px; font-weight: 500; color: var(--p3-dim); }
-    .form small { font-size: 12px; line-height: 1.4; color: var(--p3-dim); font-weight: 400; }
-    .form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
-    input, select { width: 100%; min-height: 46px; padding: 0 14px; border: 0; border-radius: var(--p3-r2); font: inherit; font-size: 16px; color: #fff; background: var(--p3-sub); box-shadow: var(--p3-edge-sub); font-variant-numeric: tabular-nums; }
-    select { appearance: none; -webkit-appearance: none; padding-right: 34px; background: var(--p3-sub), #0b1116; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2350d7ff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; text-overflow: ellipsis; }
-    option { background: #0b1116; color: #fff; }
-    input[type=range] { padding: 0; background: none; box-shadow: none; accent-color: #50d7ff; min-height: 34px; }
-    input:focus-visible, select:focus-visible, a:focus-visible, .tw:focus-visible { outline: 2px solid var(--p3-ice); outline-offset: 2px; }
-    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
-    .stats.size { grid-template-columns: 1fr 1.35fr 1.1fr; }
-    .stat { border-radius: var(--p3-r2); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); padding: 12px 14px; min-width: 0; }
-    .stat span { display: block; font-size: 12px; color: var(--p3-dim); }
-    .stat b { display: block; font-size: 21px; line-height: 1.25; font-weight: 650; letter-spacing: -.02em; color: #fff; font-variant-numeric: tabular-nums; margin: 3px 0 2px; overflow-wrap: anywhere; }
-    .msg { border-radius: var(--p3-r2); padding: 13px 16px; font-size: 14.5px; line-height: 1.5; color: var(--p3-txt); background: var(--p3-on); box-shadow: var(--p3-edge-sub); margin-bottom: 14px; }
-    .msg.good { box-shadow: inset 3px 0 0 var(--so-ok), var(--p3-edge-sub); }
-    .msg.warn { box-shadow: inset 3px 0 0 #ffd27a, var(--p3-edge-sub); }
-    .msg.bad { box-shadow: inset 3px 0 0 var(--so-bad), var(--p3-edge-sub); }
-    .tw { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.45; font-variant-numeric: tabular-nums; }
-    th { text-align: left; font-weight: 500; color: var(--p3-dim); padding: 7px 14px 7px 0; vertical-align: bottom; }
-    td { padding: 9px 14px 9px 0; border-top: 1px solid var(--so-line); color: var(--p3-opal); vertical-align: top; }
-    tr.on td { color: #fff; font-weight: 600; background: rgba(80, 215, 255, .09); }
-    .yes { color: var(--so-ok); } .no { color: #ff8d80; } .tight { color: #ffd27a; }
-    .note { font-size: 12.5px !important; line-height: 1.5; color: var(--p3-dim); margin-top: 10px; }
-    .draw svg { display: block; width: 100%; height: auto; max-height: 460px; }
-    .bar { display: flex; height: 30px; border-radius: 999px; overflow: hidden; background: var(--p3-track); margin: 4px 0 10px; }
-    .bar i { display: block; height: 100%; min-width: 0; }
-    .bar .w { background: #62c8ff; } .bar .k { background: #edf6ff; } .bar .o { background: var(--so-bad); }
-    .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--p3-dim); margin-bottom: 14px; }
-    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; }
-    .cta { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: center; background: var(--p3-on); box-shadow: var(--p3-lit); }
-    .cta .go { display: grid; gap: 10px; }
-    .buy, .demo { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 46px; padding: 6px 18px; border-radius: 999px; font-size: 14.5px; font-weight: 600; }
-    .buy { color: #04121c; background: var(--p3-pearl); }
-    .demo { color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); }
-    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
-    .pick { display: flex; flex-direction: column; padding: 0; overflow: hidden; margin: 0; transition: box-shadow .22s ease; }
-    .pick:hover { box-shadow: var(--p3-lit); }
-    .pick img { display: block; width: 100%; height: auto; }
-    .pick div { padding: 18px 20px 20px; }
-    .pick h2 { margin-bottom: 6px; }
-    .pick span { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--p3-ice); }
-    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    @media (max-width: 860px) { .tool, .cta, .grid3 { grid-template-columns: minmax(0, 1fr); } }
-    @media (max-width: 760px) {
-      .card { padding: 18px 16px; }
-      .pick { padding: 0; }
-      .stats, .stats.size { grid-template-columns: 1fr 1fr; }
-      .stats.size .stat:nth-child(2) { grid-column: 1 / -1; order: -1; }
-      .topbar { border-radius: var(--p3-r); }
-      .topbar .pill, .topbar-left a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
-      footer { border-radius: var(--p3-r2); }
-      .matrix table { min-width: 860px; }
-    }
-    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-  </style>
+  <link rel="stylesheet" href="/tools/vram-calculator/style.css" />
 </head>
-<body>
+<body data-model="llama-3.3-70b">
   <main class="wrap">
     <nav class="topbar" aria-label="Main">
       <div class="topbar-left"><a href="/"><img src="/assets/orb.png" alt="" width="26" height="26" /><strong>Spark OS Lab</strong></a></div>
@@ -285,17 +221,29 @@
     </nav>
 
     <header class="lead">
-      <h1>Local LLM Memory Calculator</h1>
-      <p>Will it fit? Pick a model, a quantization, a context length and your hardware. You get the memory for the weights and the KV cache, what is left over, and the longest context that fits. Free, no sign-up, and it runs in this page.</p>
+      <h1>Local LLM VRAM &amp; Quantization Calculator</h1>
+      <p>Will it fit? Pick a model, a quantization, a context length and your GPU, Mac or DGX Spark. You see the weights, the KV cache, what is left over, and what to change if it does not fit. Free, no sign-up, and the math runs in this page.</p>
     </header>
-    <div class="tool">
+    <div class="tool" id="calculator">
       <form class="card form" id="f" autocomplete="off">
         <label>Model <select id="model"></select><small id="modelnote"></small></label>
+        <fieldset id="own" hidden>
+          <div class="two"><label>Parameters, billions <input id="params" type="number" inputmode="decimal" min="0" step="any" /></label><label>Layers <input id="layers" type="number" inputmode="numeric" min="1" step="1" /></label></div>
+          <div class="two"><label>KV heads <input id="heads" type="number" inputmode="numeric" min="1" step="1" /></label><label>Head size <input id="dim" type="number" inputmode="numeric" min="1" step="1" /></label></div>
+        </fieldset>
         <label>Weights <select id="quant"></select></label>
         <label>Context per chat <select id="ctx"></select></label>
-        <div class="two"><label>KV cache <select id="kv"></select></label><label>Chats at once <input id="chats" type="number" inputmode="numeric" min="1" max="256" step="1" value="1" /></label></div>
+        <div class="two"><label>KV cache <select id="kv"></select></label><label>Chats at once <input id="chats" type="number" inputmode="numeric" min="1" step="1" /></label></div>
+        <label class="check" id="draftbox" hidden><input id="draft" type="checkbox" /> <span>Use the built-in draft layer (MTP)</span></label>
         <label>Hardware <select id="hw"></select></label>
-        <label>Kept free on each device, GiB <input id="keep" type="number" inputmode="decimal" min="0" step="0.5" /><small>For the system and the engine's own buffers. Our starting guess, so change it to match yours.</small></label>
+        <label id="membox" hidden>Memory on each, GiB <input id="mem" type="number" inputmode="decimal" min="0" step="any" /></label>
+        <label id="nbox">How many <select id="n"></select></label>
+        <label id="splitbox" hidden>How the model is split <select id="split"><option value="layer">By layer (llama.cpp, Ollama)</option><option value="tensor">Inside each layer (vLLM, TensorFold)</option></select></label>
+        <div class="two"><label>System keeps, GiB <input id="sys" type="number" inputmode="decimal" min="0" step="any" /></label><label>Engine buffers, GiB <input id="eng" type="number" inputmode="decimal" min="0" step="any" /></label></div>
+        <small>On each device. These two are starting guesses, so change them to match yours.</small>
+        <button class="demo" type="button" id="copy" data-label="Copy link to this setup">Copy link to this setup</button>
+        <div class="two"><button class="demo" type="button" id="text" data-label="Copy as text">Copy as text</button><button class="demo" type="button" id="reset">Start over</button></div>
+        <label id="linkbox" hidden>Copy this <input id="link" type="text" readonly /></label>
       </form>
       <div>
         <section class="card" aria-label="Result">
@@ -304,147 +252,91 @@
         </section>
         <section class="card" aria-label="Every quantization">
           <h2>Every quantization on this hardware</h2>
-          <div class="tw" id="all"></div>
-          <p class="note">Same context, chats and KV cache as above. Sizes marked with a dot are real published files. The rest are estimates, usually within a few percent and up to about 12% off.</p>
+          <div class="tw" id="all" tabindex="0" role="region" aria-label="Comparison of quantizations"></div>
+          <p class="note">Same context, chats and KV cache as above. Sizes with a dot are real published files. The rest are estimates.</p>
+        </section>
+        <section class="card" aria-label="Other machines">
+          <h2>The same setup on other machines</h2>
+          <div class="tw" id="machines" tabindex="0" role="region" aria-label="Comparison of machines"></div>
+          <p class="note">Uses each machine's starting numbers for the system and engine. Several RTX cards are split by layer. Several Sparks or H100s are split inside each layer. Macs are counted one at a time.</p>
         </section>
       </div>
     </div>
+    <noscript><p class="msg warn">This calculator needs JavaScript. The tables on this page work without it.</p></noscript>
+    <section class="card" aria-label="Examples">
+      <h2>Try one of these</h2>
+      <div class="chips"><button type="button" data-setup="model=llama-3.3-70b&amp;quant=q4km&amp;kv=fp16&amp;ctx=32768&amp;chats=1&amp;hw=dgx-spark">70B on one Spark, 32k</button><button type="button" data-setup="model=llama-3.3-70b&amp;quant=q4km&amp;kv=fp16&amp;ctx=131072&amp;chats=4&amp;hw=dgx-spark">The same with four 128k chats</button><button type="button" data-setup="model=llama-3.3-70b&amp;quant=q4km&amp;kv=fp16&amp;ctx=8192&amp;chats=1&amp;hw=rtx3090&amp;n=2&amp;split=layer">70B on two RTX 3090s</button><button type="button" data-setup="model=nemochonk-nano-95b&amp;quant=nvfp4&amp;kv=fp8&amp;ctx=1048576&amp;chats=1&amp;hw=dgx-spark">95B with a 1M context</button><button type="button" data-setup="model=llama-3.1-405b&amp;quant=nvfp4&amp;kv=fp16&amp;ctx=32768&amp;chats=1&amp;hw=dgx-spark&amp;n=2&amp;split=tensor">405B on two Sparks</button><button type="button" data-setup="model=mistral-small-3.2-24b&amp;quant=q4km&amp;kv=fp16&amp;ctx=32768&amp;chats=1&amp;hw=rtx4090">24B on one RTX 4090</button></div>
+    </section>
     <section class="card cta">
       <div><h2>It fits. Now make it run well.</h2><p>Our kits pick up where the math stops: launch scripts for one and two DGX Sparks built from the settings we ran, a benchmark that tells you whether a quantized model still finishes the job, and an MCP server that gives it tools.</p><p class="note">More from the lab: <a href="/tools/#offline-pack">all 12 calculators offline, $9</a>, and <a href="/prints/">3D print files for your desk and homelab</a>.</p></div>
       <div class="go"><a class="buy" data-checkout-slot="gumroad-product-1" data-price="$19" href="/kits/#field-guide">DGX Spark Field Guide, $19</a><a class="demo" data-checkout-slot="gumroad-product-3" data-price="$25" href="/kits/#agent-eval">Agent Benchmark Kit, $25</a><a class="demo" data-checkout-slot="gumroad-product-4" data-price="$29" href="/kits/#mcp-kit">MCP Server Kit, $29</a><a class="demo" data-checkout-slot="gumroad-all6-bundle" data-price="$99" href="/kits/#all6-bundle">All 6 kits, $99</a></div>
     </section>
-    <section class="card">
+    <section class="card" id="bits">
+      <h2>4-bit is not 4 bits</h2>
+      <p>The number in the name is the format of most weights. Real files also hold scales, and some layers kept at higher precision. So the average is always higher, and two files that both say 4-bit can differ by gigabytes. Qwen3.8-27B is 16.56 GB as Q4_K_M and 24.69 GB as NVFP4.</p>
+      <div class="tw" tabindex="0" role="region" aria-label="Bits in the name and real bits per weight"><table><thead><tr><th>Format</th><th>Real average</th><th>Lowest to highest</th><th>70B file</th></tr></thead><tbody><tr><td>FP16</td><td>16.00 bits</td><td>16.00 to 16.01<small>Qwen2.5-7B to Muse-Glimmer-1.5-30B</small></td><td>141.11 GB</td></tr><tr><td>8-bit (Q8_0, FP8)</td><td>8.45 bits</td><td>8.21 to 8.52<small>Qwen3.6-35B-A3B to Qwen3-Coder-Next</small></td><td>74.98 GB</td></tr><tr><td>6-bit (Q6_K)</td><td>6.52 bits</td><td>6.33 to 6.65<small>Qwen3.8-27B to GLM-5.2</small></td><td>57.89 GB</td></tr><tr><td>5-bit (Q5_K_M)</td><td>5.71 bits</td><td>5.57 to 5.96<small>DeepSeek-V3.1 to GLM-5.2</small></td><td>49.95 GB</td></tr><tr><td>4-bit (Q4_K_M)</td><td>4.90 bits</td><td>4.74 to 5.53<small>DeepSeek-V3.1 to Muse-Glimmer-1.5-30B</small></td><td>42.52 GB</td></tr><tr><td>4-bit (NVFP4, MXFP4)</td><td>5.23 bits</td><td>4.62 to 7.11<small>Llama 3.1 405B to Qwen3.8-27B</small></td><td>42.71 GB</td></tr></tbody></table></div>
+      <p class="note">File size x 8 / parameters, for the files in the model list below. The two gpt-oss models are left out, because they were only released in 4-bit.</p>
+    </section>
+    <section class="card" id="formulas">
       <h2>How the numbers work</h2>
-      <p><strong>Weights</strong> = parameters x bits per weight / 8. Real files run a little over the name on the label: Q4_K_M averages about 4.85 bits, Q8_0 is 8.5, and EXL3 files land about 0.3 bit above their bpw.</p>
-      <p><strong>KV cache</strong> = 2 x layers x KV heads x head size x context x chats x bytes per number. FP16 is 2 bytes, FP8 is 1, and Q4 is 0.5625 with its scale factors. Models with compressed or mixed attention store far less, and this page uses each model's own layout.</p>
-      <p><strong>Checked on real hardware:</strong> our two-Spark setup of NemoChonk-Flash-422B holds 1,638,400 tokens of FP8 cache in 13.1 GiB per Spark. This page's formula says 14.1, so it errs on the safe side.</p>
+      <span class="formula">weights       = file size, or parameters x real bits per weight / 8
+KV cache      = 2 x layers x KV heads x head size x bytes per number x context x chats
+needed        = weights + KV cache
+room          = device memory - system - engine buffers
+it fits when  = needed is not more than room, on every device</span>
+      <ul>
+        <li><strong>Weights:</strong> where a model has a published file, we use its size. Otherwise we use the average of real files. For Q4_K_M up to Q8_0, that average was within 13% of every real file we could compare. 4-bit NVFP4 and MXFP4 files vary more, up to 30% above the average we use. EXL3 sizes assume 0.3 bit above the name.</li>
+        <li><strong>KV cache:</strong> the 2 is one key and one value. FP16 is 2 bytes per number, FP8 is 1, Q8_0 is 1.0625 and 4-bit is 0.5625, because the last two carry scales. An engine that adds scales to FP8 lands 3 to 6% higher. Only layers that keep the whole context are counted in full. Layers with a sliding window stop growing at the window. Hybrid models add a small fixed state per chat.</li>
+        <li><strong>System and engine:</strong> our starting guesses. On a DGX Spark, 3.5 and 4.5 GiB. On an RTX card, 0.5 and 1. On a Mac, a quarter of the memory and 1. In our logs, engine buffers came to 1.5 GiB in Engine Plus, 3.6 GiB in NemoChonk-Engine and 4.5 GiB in vLLM. llama.cpp's own planner said 0.5 GiB.</li>
+        <li><strong>Several devices, by layer:</strong> each one holds whole layers, so the fullest one holds layers / devices, rounded up. We treat all layers as the same size.</li>
+        <li><strong>Several devices, inside each layer:</strong> each one holds an equal share of the weights. KV heads are shared out too, but one head can't be cut. A model with one KV head, which includes DeepSeek-style attention, keeps a full copy of its cache on every device.</li>
+        <li><strong>Left out:</strong> image encoders and draft models you load separately, adapters, and speed. Tight means less than 10% of the room is left.</li>
+      </ul>
+      <p class="note">Memory is in GiB, the unit nvidia-smi and free use. Files are in GB. One GiB is 1.074 GB. RTX and H100 memory is the size on the box.</p>
+    </section>
+    <section class="card" id="measured">
+      <h2>Measured next to predicted</h2>
+      <p>The same formulas, next to what each engine printed when it started on our own DGX Sparks in December 2026 and January 2027. A minus means the page guessed too low.</p>
+      <div class="tw" tabindex="0" role="region" aria-label="Measured next to predicted"><table><thead><tr><th>What, and which engine</th><th>This page</th><th>Engine's log</th><th>Off by</th></tr></thead><tbody><tr><td>NemoChonk-Nano-95B, FP8 cache for 2,097,152 tokens<small>NemoChonk-Engine v1.1, one Spark</small></td><td>11.25 GiB</td><td>11.60 GiB</td><td>-3.0%</td></tr><tr><td>The same model, weights in memory<small>NemoChonk-Engine v1.1, one Spark</small></td><td>58.94 GiB</td><td>59.52 GiB</td><td>-1.0%</td></tr><tr><td>The same run, everything the engine holds<small>NemoChonk-Engine v1.1, one Spark, 8 chats</small></td><td>75.23 GiB</td><td>75.26 GiB</td><td>0.0%</td></tr><tr><td>NemoChonk-Flash-422B, FP8 cache for 1,638,400 tokens, on each Spark<small>NemoChonk-Engine, two Sparks</small></td><td>12.70 GiB</td><td>13.09 GiB</td><td>-3.0%</td></tr><tr><td>Muse-Glimmer-1.5-30B, FP8 cache for four 1M chats<small>TensorFold, one Spark</small></td><td>26.00 GiB</td><td>27.64 GiB</td><td>-5.9%</td></tr><tr><td>Muse-Glimmer-1.5-30B, FP16 cache for 1.90 million tokens<small>Engine Plus, one Spark</small></td><td>23.56 GiB</td><td>24.00 GiB</td><td>-1.9%</td></tr><tr><td>Qwen4-35B-A3B, 4-bit cache for 5,844,952 tokens<small>vLLM 0.36.0, one Spark</small></td><td>42.15 GiB</td><td>43.38 GiB</td><td>-2.8%</td></tr><tr><td>Muse-Glimmer-1.5-30B, NVFP4 weights in memory<small>Engine Plus, one Spark</small></td><td>16.21 GiB</td><td>20.51 GiB</td><td>-21.0%</td></tr></tbody></table></div>
+      <ul>
+        <li><strong>Cache:</strong> we land 2 to 6% low. NemoChonk-Engine and TensorFold store a scale for every 32 numbers, which explains theirs.</li>
+        <li><strong>Weights:</strong> the last row is the big miss. That engine used 4.3 GiB more than the size of the file. So a file that only just fits may not load.</li>
+        <li><strong>The whole run:</strong> that close match is partly luck. We guessed the weights and cache a little low, and the engine's buffers a little high.</li>
+        <li><strong>llama.cpp:</strong> its own memory planner gave the same cache size as this formula, to the nearest MiB, in all 21 settings we tried. That was a planning run with no model loaded, for a hybrid model with the same layout as Qwen3.6-35B.</li>
+      </ul>
+      <p class="note">One start of each. The two-Spark figure is the size the engine lists for the setup we ran. Your engine, version and settings will differ.</p>
+    </section>
+    <section class="card" id="models">
+      <h2>18 models, and the numbers behind them</h2>
+      <div class="tw" tabindex="0" role="region" aria-label="Model data"><table><thead><tr><th>Model</th><th>Parameters</th><th>4-bit file</th><th>KV cache per 1,000 tokens, FP16</th><th>Longest context</th></tr></thead><tbody><tr><td><a href="/tools/vram-calculator/qwen2.5-7b/">Qwen2.5-7B</a></td><td>7.6B</td><td>4.68 GB</td><td>57.3 MB</td><td>128k</td></tr><tr><td><a href="/tools/vram-calculator/llama-3.1-8b/">Llama 3.1 8B</a></td><td>8.0B</td><td>4.92 GB</td><td>131.1 MB</td><td>128k</td></tr><tr><td><a href="/tools/vram-calculator/qwen2.5-14b/">Qwen2.5-14B</a></td><td>14.8B</td><td>8.99 GB</td><td>196.6 MB</td><td>128k</td></tr><tr><td><a href="/tools/vram-calculator/gpt-oss-20b/">gpt-oss-20b</a></td><td>20.9B</td><td>11.62 GB</td><td>24.6 MB</td><td>128k</td></tr><tr><td><a href="/tools/vram-calculator/mistral-small-3.2-24b/">Mistral Small 3.2 24B</a></td><td>24.0B</td><td>14.33 GB</td><td>163.8 MB</td><td>128k</td></tr><tr><td><a href="/tools/vram-calculator/qwen3.8-27b/">Qwen3.8-27B</a></td><td>27.8B</td><td>16.56 GB</td><td>65.5 MB</td><td>256k</td></tr><tr><td><a href="/tools/vram-calculator/muse-glimmer-1.5-30b/">Muse-Glimmer-1.5-30B</a></td><td>27.9B</td><td>19.25 GB</td><td>13.3 MB</td><td>1M</td></tr><tr><td><a href="/tools/vram-calculator/qwen2.5-32b/">Qwen2.5-32B</a></td><td>32.8B</td><td>19.85 GB</td><td>262.1 MB</td><td>128k</td></tr><tr><td><a href="/tools/vram-calculator/qwen3-32b/">Qwen3-32B</a></td><td>32.8B</td><td>19.76 GB</td><td>262.1 MB</td><td>128k</td></tr><tr><td><a href="/tools/vram-calculator/qwen3.6-35b/">Qwen3.6-35B-A3B</a></td><td>36.0B</td><td>22.13 GB</td><td>20.5 MB</td><td>256k</td></tr><tr><td><a href="/tools/vram-calculator/llama-3.3-70b/">Llama 3.3 70B</a></td><td>70.6B</td><td>42.52 GB</td><td>327.7 MB</td><td>128k</td></tr><tr><td><a href="/tools/vram-calculator/qwen3-coder-next-80b/">Qwen3-Coder-Next</a></td><td>79.7B</td><td>48.41 GB</td><td>24.6 MB</td><td>256k</td></tr><tr><td><a href="/tools/vram-calculator/nemochonk-nano-95b/">NemoChonk-Nano-95B-A7B</a></td><td>95.2B</td><td>63.29 GB</td><td>10.2 MB</td><td>1M</td></tr><tr><td><a href="/tools/vram-calculator/gpt-oss-120b/">gpt-oss-120b</a></td><td>116.8B</td><td>62.77 GB</td><td>36.9 MB</td><td>128k</td></tr><tr><td><a href="/tools/vram-calculator/llama-3.1-405b/">Llama 3.1 405B</a></td><td>405.9B</td><td>234.34 GB</td><td>516.1 MB</td><td>128k</td></tr><tr><td><a href="/tools/vram-calculator/nemochonk-flash-422b/">NemoChonk-Flash-422B-A24B</a></td><td>422.2B</td><td>258.27 GB</td><td>15.4 MB</td><td>1M</td></tr><tr><td><a href="/tools/vram-calculator/deepseek-v3.1/">DeepSeek-V3.1</a></td><td>684.5B</td><td>405.4 GB</td><td>70.3 MB</td><td>160k</td></tr><tr><td><a href="/tools/vram-calculator/glm-5.2/">GLM-5.2</a></td><td>753.3B</td><td>465.83 GB</td><td>95.2 MB</td><td>1M</td></tr></tbody></table></div>
+      <p>Parameter count does not tell you what context costs. NemoChonk-Nano has 95B parameters and needs 10.2 MB for each 1,000 tokens. Llama 3.3 70B needs 327.7 MB, which is 32 times more.</p>
+      <p class="note">Read from each model's public files on January 1, 2027. Each model page links to them. Independent of NVIDIA, Apple and the model makers.</p>
+      <p class="note" id="corrections"><strong>Corrected January 1, 2027.</strong> Before then, this page counted the search index of the two NemoChonk models 4 and 8 times instead of once. It said 16.4 MB per 1,000 tokens for NemoChonk-Nano, and the right number is 10.2 MB. It also listed both of their files about 4% too large, and split their cache over two Sparks when the engine keeps a full copy on each. Our own engine logs showed the mistake.</p>
+    </section>
+    <section class="card" id="faq">
+      <h2>Questions</h2>
+      <dl><dt>How much VRAM does a 70B model need?</dt><dd>Llama 3.3 70B at Q4_K_M is a 42.52 GB file, which is 39.6 GiB. A 32k chat with an FP16 cache adds 10.0 GiB, and the engine needs a little more. That takes 3 cards with 24 GB, or one DGX Spark. At 128k the cache alone is 40.0 GiB.</dd>
+      <dt>Why is a 4-bit model bigger than 4 bits per weight?</dt><dd>The name is the format of most weights, not the average of the whole file. Each block also stores a scale, and some layers stay at higher precision. In the files we read, Q4_K_M averages 4.90 bits, and 4-bit NVFP4 and MXFP4 files run from 4.6 to 7.1.</dd>
+      <dt>Does a longer context use more VRAM?</dt><dd>Yes. The KV cache grows in step with the context, and again with every chat you run at once. For Llama 3.3 70B each 1,000 tokens cost 327.7 MB at FP16. Some newer models need far less.</dd>
+      <dt>Does batch size change the memory?</dt><dd>There are two kinds. Each chat running at once needs its own KV cache, which is the Chats at once box. The prompt batch, which llama.cpp calls ubatch, changes the engine buffer: about batch x vocabulary x 4 bytes. That came to 0.48 GiB at 512 tokens and 3.88 GiB at 4,096 for the model we checked.</dd>
+      <dt>Can I split a model over two GPUs?</dt><dd>Yes, if the engine supports it. By layer, each card holds whole layers. Inside each layer, every card holds an equal share of the weights. In both cases each card also keeps its own engine buffers, so two 24 GB cards hold a little less than one 48 GB card.</dd>
+      <dt>How close is this to a real run?</dt><dd>For the cache, within 6% of what four engines reported on our machines. Weights can take more room than the file: one 4-bit model took 20.51 GiB in memory from a 16.2 GiB file. Leave some room, and try it before you buy hardware for it.</dd>
+      <dt>Is anything I pick sent or saved?</dt><dd>No. The math runs in this page. Your setup sits in the address after the # sign, which browsers do not send to a website, and it goes wherever you share the link.</dd>
+      <dt>Will it be fast?</dt><dd>This page only answers whether it fits. Speed depends on memory bandwidth and on how much of the model is read for each token. The <a href="/tools/llm-quant-speed-estimator/">speed estimator</a> covers that.</dd></dl>
     </section>
     <section class="card">
-      <h2>Two or more machines</h2>
-      <p>With two DGX Sparks, each one holds about half of the weights and half of the cache, linked by a 200 Gb/s cable. The engine has to support splitting a model across machines, and the split is never perfectly even, so leave extra room. Two Sparks let you run a bigger model. They do not double the speed of a small one.</p>
-    </section>
-    <section class="card">
-      <h2>Model data used here</h2>
-      <div class="tw"><table><thead><tr><th>Model</th><th>Parameters</th><th>KV cache per 1,000 tokens, FP16</th><th>Longest context</th></tr></thead><tbody><tr><td>Qwen2.5-7B</td><td>7.6B</td><td>57.3 MB</td><td>128k</td></tr><tr><td>Qwen2.5-14B</td><td>14.8B</td><td>196.6 MB</td><td>128k</td></tr><tr><td>Qwen2.5-32B</td><td>32.8B</td><td>262.1 MB</td><td>128k</td></tr><tr><td>Qwen3.6-35B-A3B</td><td>36.0B</td><td>20.5 MB</td><td>256k</td></tr><tr><td>Llama 3.3 70B</td><td>70.6B</td><td>327.7 MB</td><td>128k</td></tr><tr><td>NemoChonk-Nano-95B-A7B</td><td>95.2B</td><td>16.4 MB</td><td>1M</td></tr><tr><td>gpt-oss-120b</td><td>116.8B</td><td>36.9 MB</td><td>128k</td></tr><tr><td>Llama 3.1 405B (dense)</td><td>405.9B</td><td>516.1 MB</td><td>128k</td></tr><tr><td>NemoChonk-Flash-422B-A24B</td><td>422.2B</td><td>36.9 MB</td><td>1M</td></tr><tr><td>DeepSeek-V3.1</td><td>684.5B</td><td>70.3 MB</td><td>160k</td></tr><tr><td>GLM-5.2</td><td>753.3B</td><td>95.2 MB</td><td>1M</td></tr></tbody></table></div>
-      <p class="note">Read from each model's public files on December 29, 2026. Memory is in GiB, the unit nvidia-smi and free use. One GiB is 1.074 GB. Download sizes are in GB. The math leaves out the small fixed state some models keep, image encoders you load separately, and draft models. Independent of NVIDIA, Apple and the model makers.</p>
-    </section>
-    <section class="card">
-      <h2>Read the guide: VRAM, KV cache and NVFP4 sizing</h2>
-      <p>The companion guide to this calculator: how weights, KV cache and runtime overhead divide 128 GB, what each quantization really costs, and why memory bandwidth sets tokens per second. <a href="/guides/dgx-spark-local-llm-vram-kv-cache.html">Read the guide &rarr;</a></p>
-      <p>It fits, but how fast? The <a href="/tools/llm-quant-speed-estimator/">speed estimator</a> turns memory bandwidth into tokens per second for seven formats.</p>
-      <p>Serving several people or agents? The <a href="/tools/kv-cache-concurrent-users-calculator/">concurrent users calculator</a> shows how many sessions fit at once, and what to change if they do not.</p>
-      <p>Running voice, music, image or video models instead of chat? Use the <a href="/tools/local-audio-video-hardware-calculator/">media hardware calculator</a>.</p>
-      <p>It fits, but is it worth buying? The <a href="/tools/local-vs-api-breakeven.html">break-even calculator</a> compares the hardware and power bill with paying for the cloud.</p>
+      <h2>Next step</h2>
+      <p>The <a href="/guides/dgx-spark-local-llm-vram-kv-cache.html">VRAM and KV cache guide</a> explains each part with worked examples. Serving several people or agents? The <a href="/tools/kv-cache-concurrent-users-calculator/">concurrent users calculator</a> shows how many sessions fit, and counts shared prompts.</p>
+      <p>It fits, but how fast? The <a href="/tools/llm-quant-speed-estimator/">speed estimator</a> turns memory bandwidth into tokens per second. Is it worth buying? The <a href="/tools/local-vs-api-breakeven.html">break-even calculator</a> compares it with paying for the cloud. For voice, music, image or video models, use the <a href="/tools/local-audio-video-hardware-calculator/">media hardware calculator</a>.</p>
     </section>
 
     <footer>
       <span><strong>Spark OS</strong> Lab</span>
       <a href="https://x.com/sparkoslab">@sparkoslab on X</a>
     </footer>
-    <noscript><p class="msg warn">This calculator needs JavaScript. The tables on this page work without it.</p></noscript>
-  <script>
-/* Local LLM memory math. Pure functions, no page access: the tests run this same code in Node.
-   params, attention layout and file sizes come from each model's public Hugging Face repo, read Dec 29, 2026.
-   kv = numbers stored per token of context, over all layers. win = layers that only ever keep a short window. files = real download sizes in GB. */
-var VRAM = (function () {
-  var GIB = 1073741824;
-  var MODELS = [
-    { id: "qwen2.5-7b", size: "7B", name: "Qwen2.5-7B", params: 7615616512, kv: 2 * 28 * 4 * 128, ctx: 131072, files: { fp16: 15.23, q8: 8.10, q4km: 4.68 } },
-    { id: "qwen2.5-14b", size: "14B", name: "Qwen2.5-14B", params: 14770033664, kv: 2 * 48 * 8 * 128, ctx: 131072, files: { fp16: 29.54, q8: 15.70, q4km: 8.99 } },
-    { id: "qwen2.5-32b", size: "32B", name: "Qwen2.5-32B", params: 32763876352, kv: 2 * 64 * 8 * 128, ctx: 131072, files: { fp16: 65.53, q8: 34.82, q4km: 19.85 } },
-    { id: "qwen3.6-35b", size: "35B MoE", name: "Qwen3.6-35B-A3B", params: 35951822704, kv: 2 * 10 * 2 * 256, ctx: 262144, files: { fp16: 71.90, q8: 36.90, q4km: 22.13, nvfp4: 23.42 },
-      note: "Only 10 of its 40 layers keep a growing cache, so long context is cheap." },
-    { id: "llama-3.3-70b", size: "70B", name: "Llama 3.3 70B", params: 70553706496, kv: 2 * 80 * 8 * 128, ctx: 131072, files: { fp16: 141.11, q8: 74.98, q4km: 42.52, nvfp4: 42.71 } },
-    { id: "nemochonk-nano-95b", size: "95B MoE", name: "NemoChonk-Nano-95B-A7B", params: 95192439439, kv: 8 * (2 * 256 + 4 * 128), ctx: 1048576, files: { nvfp4: 65.6 },
-      note: "Only 8 of its attention layers keep a growing cache, and the model is built to store it in FP8." },
-    { id: "gpt-oss-120b", size: "120B MoE", name: "gpt-oss-120b", params: 116829156672, kv: 18 * 2 * 8 * 64, win: { kv: 18 * 2 * 8 * 64, tokens: 128 }, ctx: 131072, files: {},
-      note: "Released in 4-bit MXFP4 as a 65.2 GB download, so real 8-bit and FP16 files hold no extra detail." },
-    { id: "llama-3.1-405b", size: "405B", name: "Llama 3.1 405B (dense)", params: 405853388800, kv: 2 * 126 * 8 * 128, ctx: 131072, files: { fp16: 811.71, nvfp4: 234.34 } },
-    { id: "nemochonk-flash-422b", size: "422B MoE", name: "NemoChonk-Flash-422B-A24B", params: 422234747987, kv: 12 * (2 * 256 + 8 * 128), ctx: 1048576, files: { nvfp4: 269.9, "exl3-3.0": 175.4 },
-      note: "Only 12 of its attention layers keep a growing cache, and the model is built to store it in FP8." },
-    { id: "deepseek-v3.1", size: "671B MoE", name: "DeepSeek-V3.1", params: 684489845504, kv: 61 * (512 + 64), ctx: 163840, files: { q8: 713.29, q4km: 404.43, nvfp4: 413.33 },
-      note: "The files hold 684B weights: the 671B model plus its draft layer. Its compressed attention keeps the cache small." },
-    { id: "glm-5.2", size: "753B MoE", name: "GLM-5.2", params: 753329940480, kv: 78 * (512 + 64) + 21 * 128, ctx: 1048576, files: { fp16: 1506.67, q8: 801.36, q4km: 465.83, nvfp4: 464.82 },
-      note: "Often rounded to 754B. Its compressed attention keeps the cache small." }
-  ];
-  /* bits = average bits per weight in real files, not the label. EXL3 keeps a few layers at higher precision, about 0.3 bit on average. */
-  var QUANTS = [
-    { id: "fp16", name: "FP16", bits: 16 }, { id: "q8", name: "Q8 (GGUF Q8_0)", bits: 8.5 }, { id: "nvfp4", name: "NVFP4", bits: 4.85 }, { id: "q4km", name: "Q4_K_M (GGUF)", bits: 4.85 },
-    { id: "exl3-4.0", name: "EXL3 4.0 bpw", bits: 4.3 }, { id: "exl3-3.5", name: "EXL3 3.5 bpw", bits: 3.8 }, { id: "exl3-3.0", name: "EXL3 3.0 bpw", bits: 3.3 },
-    { id: "exl3-2.5", name: "EXL3 2.5 bpw", bits: 2.8 }, { id: "exl3-2.25", name: "EXL3 2.25 bpw", bits: 2.55 }
-  ];
-  var KVQ = [{ id: "fp16", name: "FP16", bits: 16 }, { id: "fp8", name: "FP8", bits: 8 }, { id: "q4", name: "Q4", bits: 4.5 }];
-  var CTX = [8192, 16384, 32768, 65536, 131072, 262144, 524288, 1048576];
-  /* bytes the system really has per device, and a starting point for what to leave free on each one */
-  var HARDWARE = [
-    { id: "dgx1", name: "1x DGX Spark, 128 GB", n: 1, bytes: 130663165952, keep: 8 }, { id: "dgx2", name: "2x DGX Spark, 256 GB", n: 2, bytes: 130663165952, keep: 8 },
-    { id: "mac128", name: "Mac Studio, 128 GB", n: 1, bytes: 128 * GIB, keep: 32 }, { id: "mac192", name: "Mac Studio, 192 GB", n: 1, bytes: 192 * GIB, keep: 48 },
-    { id: "mac512", name: "Mac Studio, 512 GB", n: 1, bytes: 512 * GIB, keep: 128 },
-    { id: "rtx4090", name: "RTX 4090, 24 GB", n: 1, bytes: 24 * GIB, keep: 1.5 }, { id: "rtx5090", name: "RTX 5090, 32 GB", n: 1, bytes: 32 * GIB, keep: 1.5 }
-  ];
-  function find(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
-  function weights(m, q) { var gb = m.files[q.id]; return gb ? { bytes: gb * 1e9, real: true } : { bytes: m.params * q.bits / 8, real: false }; }
-  function kvBytes(m, kvq, tokens, chats) {
-    var n = m.kv * tokens + (m.win ? m.win.kv * Math.min(tokens, m.win.tokens) : 0);
-    return n * chats * kvq.bits / 8;
-  }
-  function plan(o) {
-    var m = find(MODELS, o.model), q = find(QUANTS, o.quant), k = find(KVQ, o.kv), h = find(HARDWARE, o.hw);
-    var keep = isFinite(o.keep) && o.keep >= 0 ? o.keep : h.keep, chats = Math.max(1, Math.floor(o.chats) || 1);
-    var w = weights(m, q), kv = kvBytes(m, k, o.ctx, chats), usable = Math.max(0, h.bytes - keep * GIB) * h.n, need = w.bytes + kv, left = usable - need;
-    var per = kvBytes(m, k, 1048576, 1) / 1048576, room = usable - w.bytes, most = room > 0 ? Math.floor(room / (per * chats)) : 0;
-    return { model: m, quant: q, kvq: k, hw: h, keep: keep, chats: chats, weights: w.bytes, real: w.real, kv: kv, need: need, usable: usable, left: left, total: h.bytes * h.n,
-             perDevice: need / h.n, state: left < 0 ? "no" : left < usable * 0.1 ? "tight" : "yes", maxCtx: Math.min(most, m.ctx), capped: most >= m.ctx, overCtx: o.ctx > m.ctx };
-  }
-  return { GIB: GIB, MODELS: MODELS, QUANTS: QUANTS, KVQ: KVQ, CTX: CTX, HARDWARE: HARDWARE, find: find, weights: weights, kvBytes: kvBytes, plan: plan };
-})();
-if (typeof module !== "undefined") module.exports = VRAM;
-  </script>
-  <script>
-(function () {
-  function $(id) { return document.getElementById(id); }
-  function gib(b) { var v = b / VRAM.GIB; return (v < 10 ? v.toFixed(2) : v.toFixed(1)) + " GiB"; }
-  function tokens(n) { return n >= 1048576 ? n / 1048576 + "M" : Math.floor(n / 1024) + "k"; }
-  function stat(label, big, small) { return '<div class="stat"><span>' + label + "</span><b>" + big + "</b><span>" + small + "</span></div>"; }
-  var WORD = { yes: "Fits", tight: "Tight", no: "Does not fit" };
-  VRAM.MODELS.forEach(function (m) { $("model").add(new Option(m.size + ": " + m.name, m.id)); });
-  VRAM.QUANTS.forEach(function (q) { $("quant").add(new Option(q.name, q.id)); });
-  VRAM.KVQ.forEach(function (k) { $("kv").add(new Option(k.name, k.id)); });
-  VRAM.CTX.forEach(function (c) { $("ctx").add(new Option(tokens(c) + " tokens", c)); });
-  VRAM.HARDWARE.forEach(function (h) { $("hw").add(new Option(h.name, h.id)); });
-  $("model").value = "llama-3.3-70b"; $("quant").value = "q4km"; $("ctx").value = "32768";
-  function keep() { $("keep").value = VRAM.find(VRAM.HARDWARE, $("hw").value).keep; }
-  keep();
-
-  function run() {
-    var typed = $("keep").value === "" ? NaN : Number($("keep").value);
-    var o = { model: $("model").value, quant: $("quant").value, kv: $("kv").value, hw: $("hw").value, ctx: Number($("ctx").value), chats: Number($("chats").value), keep: typed };
-    var p = VRAM.plan(o), n = p.hw.n, full = Math.max(p.usable, p.need) || 1;
-    function part(b) { return (100 * b / full).toFixed(3) + "%"; }
-    $("modelnote").textContent = p.model.note || "";
-    var over = p.left < 0, words = p.state === "yes" ? "<strong>Fits</strong> with " + gib(p.left) + " to spare." : p.state === "tight" ? "<strong>Tight.</strong> Only " + gib(p.left) + " to spare. Close other apps, or pick a smaller quantization." : "<strong>Does not fit.</strong> It is " + gib(-p.left) + " over.";
-    if (p.overCtx) words += " This model was built for up to " + tokens(p.model.ctx) + " tokens, so a longer context is not useful.";
-    var best = p.maxCtx < 1024 ? "None" : tokens(p.maxCtx);
-    $("out").innerHTML = '<div class="msg ' + (over ? "bad" : p.state === "tight" || p.overCtx ? "warn" : "good") + '">' + words + "</div>" +
-      '<div class="bar" role="img" aria-label="Weights ' + gib(p.weights) + ", KV cache " + gib(p.kv) + ", usable memory " + gib(p.usable) + '">' +
-      (over ? '<i class="w" style="width:' + part(Math.min(p.weights, p.usable)) + '"></i><i class="k" style="width:' + part(Math.max(0, p.usable - p.weights)) + '"></i><i class="o" style="width:' + part(p.need - p.usable) + '"></i>'
-            : '<i class="w" style="width:' + part(p.weights) + '"></i><i class="k" style="width:' + part(p.kv) + '"></i>') + "</div>" +
-      '<div class="legend"><span><i style="background:#62c8ff"></i>Weights ' + gib(p.weights) + '</span><span><i style="background:#edf6ff"></i>KV cache ' + gib(p.kv) + "</span>" +
-      (over ? '<span><i style="background:#ff6a5a"></i>Over by ' + gib(-p.left) + "</span>" : '<span><i style="background:rgba(206,220,244,.3)"></i>Free ' + gib(p.left) + "</span>") + "</div>" +
-      '<div class="stats">' + stat("Needed", gib(p.need), n > 1 ? gib(p.perDevice) + " on each" : "weights + cache") + stat("Usable", gib(p.usable), "of " + gib(p.total)) +
-      stat("Longest context", best, p.maxCtx < 1024 ? "weights fill the memory" : p.capped ? "the model's own limit" : "tokens per chat") + "</div>" +
-      (n > 1 ? '<p class="note">Split across ' + n + " machines. The engine must support it, and each one needs its half to fit.</p>" : "");
-    $("all").innerHTML = "<table><thead><tr><th>Weights</th><th>Download</th><th>Needed</th><th>Left over</th><th>Result</th></tr></thead><tbody>" + VRAM.QUANTS.map(function (q) {
-      var r = VRAM.plan({ model: o.model, quant: q.id, kv: o.kv, hw: o.hw, ctx: o.ctx, chats: o.chats, keep: o.keep });
-      return "<tr" + (q.id === o.quant ? ' class="on"' : "") + "><td>" + q.name + "</td><td>" + (r.weights / 1e9).toFixed(1) + " GB" + (r.real ? " &bull;" : "") + "</td><td>" + gib(r.need) + "</td><td>" + (r.left < 0 ? "-" : "") + gib(Math.abs(r.left)) + '</td><td class="' + r.state + '">' + WORD[r.state] + "</td></tr>";
-    }).join("") + "</tbody></table>";
-  }
-  $("hw").addEventListener("input", keep);
-  $("f").addEventListener("input", run); $("f").addEventListener("submit", function (e) { e.preventDefault(); });
-  run();
-})();
-  </script>
   </main>
+  <script src="/tools/vram-calculator/vram.js?v=ae76f793"></script>
+  <script src="/tools/vram-calculator/app.js?v=eb62eafa"></script>
   <script src="/kits/kits-config.js"></script>
   <script>
     /* When a kit's checkout link is filled in kits-config.js, its button here goes straight to checkout. Until then it opens the kit's card. */

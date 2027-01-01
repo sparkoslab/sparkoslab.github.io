@@ -364,7 +364,7 @@ shown     = 70% to 85% of the ceiling</span>
     <section class="card">
       <h2>Read the guide: quantization and decode speed</h2>
       <p>Why active parameters matter more than total ones, why a file half the size is not twice as fast, and what quantizing the cache buys. <a href="/guides/local-llm-quantization-speed-guide/">Read the guide &rarr;</a></p>
-      <p>For 11 models with real file sizes where we have them, use the <a href="/tools/vram-calculator/">memory calculator</a>. To see whether the hardware pays for itself, use the <a href="/tools/local-vs-api-breakeven.html">break-even calculator</a>, and to see what it costs to leave on, the <a href="/tools/ai-server-power-cost-calculator/">power cost calculator</a>. To see how many chats or agents fit at once, use the <a href="/tools/kv-cache-concurrent-users-calculator/">concurrent users calculator</a>. Training needs far more memory than running: check it with the <a href="/tools/fine-tune-lora-vram-time-calculator/">fine-tuning calculator</a>.</p>
+      <p>For 18 models with real file sizes where we have them, use the <a href="/tools/vram-calculator/">memory calculator</a>. To see whether the hardware pays for itself, use the <a href="/tools/local-vs-api-breakeven.html">break-even calculator</a>, and to see what it costs to leave on, the <a href="/tools/ai-server-power-cost-calculator/">power cost calculator</a>. To see how many chats or agents fit at once, use the <a href="/tools/kv-cache-concurrent-users-calculator/">concurrent users calculator</a>. Training needs far more memory than running: check it with the <a href="/tools/fine-tune-lora-vram-time-calculator/">fine-tuning calculator</a>.</p>
     </section>
 
     <footer>
@@ -396,8 +396,8 @@ var SPEED = (function () {
     { id: "32b", name: "32B dense (Qwen2.5-32B)", total: 32.76, active: 32.76, layers: 64, width: 1024, ctx: 131072 },
     { id: "35b", name: "35B MoE, 3B active (Qwen3.6-35B-A3B)", total: 35.95, active: 3, layers: 10, width: 512, ctx: 262144, note: "Only 10 of its 40 layers keep a growing cache." },
     { id: "70b", name: "70B dense (Llama 3.3 70B)", total: 70.55, active: 70.55, layers: 80, width: 1024, ctx: 131072 },
-    { id: "95b", name: "95B MoE, 6.7B active (NemoChonk-Nano)", total: 95.2, active: 6.7, layers: 8, width: 512, ctx: 1048576, note: "Only 8 of its attention layers keep a growing cache, built for FP8." },
-    { id: "422b", name: "422B MoE, 24.1B active (NemoChonk-Flash)", total: 422.1, active: 24.1, layers: 12, width: 768, ctx: 1048576, note: "Only 12 of its attention layers keep a growing cache, built for FP8." },
+    { id: "95b", name: "95B MoE, 6.7B active (NemoChonk-Nano)", total: 95.2, active: 6.7, layers: 8, width: 320, ctx: 1048576, note: "Only 8 of its attention layers keep a growing cache, built for FP8." },
+    { id: "422b", name: "422B MoE, 24.1B active (NemoChonk-Flash)", total: 422.1, active: 24.1, layers: 12, width: 320, ctx: 1048576, note: "Only 12 of its attention layers keep a growing cache, built for FP8." },
     { id: "custom", name: "Custom model", total: 120, active: 12, layers: 48, width: 1024, ctx: 1048576, note: "Placeholders. Open Model details and type your own." }
   ];
   /* bits = average bits per weight in real files, not the label */

@@ -475,7 +475,7 @@ runtime      = engine, CUDA graphs, activations, fragmentation (budget 8-12% of 
         <li><strong>Sub-4-bit only on big models.</strong> Quantization error is roughly a fixed fraction of each weight; a 400B model has enough redundancy to absorb it, a 7B does not.</li>
         <li><strong>Check the pack, not the family name.</strong> Two "NVFP4" releases of the same model can differ by gigabytes depending on what they left in higher precision.</li>
       </ul>
-      <p>Our <a href="/tools/vram-calculator/">free VRAM and KV cache calculator</a> does these multiplications for 11 models from 7B to 753B against DGX Spark, Mac Studio, RTX 4090 and RTX 5090, including the block-scale overhead above.</p>
+      <p>Our <a href="/tools/vram-calculator/">free VRAM and KV cache calculator</a> does these multiplications for 18 models from 7B to 753B, or your own, on DGX Sparks, Macs and RTX cards. It also lists <a href="/tools/vram-calculator/#bits">the real bits per weight in each format</a> and <a href="/tools/vram-calculator/#measured">what our engines reported next to what the formula says</a>.</p>
     </section>
 
     <section class="card" id="kv">

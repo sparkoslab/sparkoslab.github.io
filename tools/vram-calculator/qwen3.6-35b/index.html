@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Qwen3.6-35B-A3B VRAM Requirements | Spark OS Lab</title>
+  <meta name="description" content="Qwen3.6-35B-A3B is 22.13 GB at 4-bit, and a 32k chat adds 0.69 GiB. See every quantization, context length and GPU, then try your own setup. Free." />
+<!-- seo -->
+<link rel="canonical" href="https://sparkoslab.github.io/tools/vram-calculator/qwen3.6-35b/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Spark OS Lab" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://sparkoslab.github.io/tools/vram-calculator/qwen3.6-35b/" />
+<meta property="og:title" content="Qwen3.6-35B-A3B VRAM Requirements | Spark OS Lab" />
+<meta property="og:description" content="Qwen3.6-35B-A3B is 22.13 GB at 4-bit, and a 32k chat adds 0.69 GiB. See every quantization, context length and GPU, then try your own setup. Free." />
+<meta property="og:image" content="https://sparkoslab.github.io/tools/vram-calculator/cards/qwen3.6-35b.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="720" />
+<meta property="og:image:alt" content="Qwen3.6-35B-A3B: 22.13 GB at 4-bit, plus 0.69 GiB for a 32k chat" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@sparkoslab" />
+<meta name="twitter:title" content="Qwen3.6-35B-A3B VRAM Requirements | Spark OS Lab" />
+<meta name="twitter:description" content="Qwen3.6-35B-A3B is 22.13 GB at 4-bit, and a 32k chat adds 0.69 GiB. See every quantization, context length and GPU, then try your own setup. Free." />
+<meta name="twitter:image" content="https://sparkoslab.github.io/tools/vram-calculator/cards/qwen3.6-35b.jpg" />
+<meta name="twitter:image:alt" content="Qwen3.6-35B-A3B: 22.13 GB at 4-bit, plus 0.69 GiB for a 32k chat" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://sparkoslab.github.io/#org",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/",
+   "logo": "https://sparkoslab.github.io/assets/orb.png",
+   "sameAs": [
+    "https://github.com/sparkoslab",
+    "https://x.com/sparkoslab",
+    "https://www.youtube.com/@SparkOSLab",
+    "https://www.instagram.com/sparkoslab/",
+    "https://www.tiktok.com/@sparkoslab",
+    "https://www.facebook.com/SparkOSLab"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://sparkoslab.github.io/#site",
+   "url": "https://sparkoslab.github.io/",
+   "name": "Spark OS Lab",
+   "inLanguage": "en-US",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://sparkoslab.github.io/tools/vram-calculator/qwen3.6-35b/#page",
+   "url": "https://sparkoslab.github.io/tools/vram-calculator/qwen3.6-35b/",
+   "name": "Qwen3.6-35B-A3B VRAM Requirements | Spark OS Lab",
+   "description": "Qwen3.6-35B-A3B is 22.13 GB at 4-bit, and a 32k chat adds 0.69 GiB. See every quantization, context length and GPU, then try your own setup. Free.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://sparkoslab.github.io/#site"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://sparkoslab.github.io/tools/vram-calculator/cards/qwen3.6-35b.jpg"
+   },
+   "dateModified": "2027-01-01",
+   "mainEntity": {
+    "@id": "https://sparkoslab.github.io/tools/vram-calculator/#app"
+   },
+   "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Spark OS Lab",
+      "item": "https://sparkoslab.github.io/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tools",
+      "item": "https://sparkoslab.github.io/tools/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "VRAM calculator",
+      "item": "https://sparkoslab.github.io/tools/vram-calculator/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Qwen3.6-35B-A3B",
+      "item": "https://sparkoslab.github.io/tools/vram-calculator/qwen3.6-35b/"
+     }
+    ]
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://sparkoslab.github.io/tools/vram-calculator/#app",
+   "url": "https://sparkoslab.github.io/tools/vram-calculator/",
+   "name": "Local LLM VRAM & Quantization Calculator",
+   "description": "Works out the memory a local language model needs: weights at each quantization, KV cache by context and chats, engine buffers, and the split over several GPUs.",
+   "applicationCategory": "DeveloperApplication",
+   "operatingSystem": "Any",
+   "inLanguage": "en-US",
+   "image": "https://sparkoslab.github.io/tools/assets/vram-calculator.jpg",
+   "isAccessibleForFree": true,
+   "dateModified": "2027-01-01",
+   "featureList": [
+    "16-bit, 8-bit, 6-bit, 5-bit, 4-bit and EXL3 weights",
+    "KV cache by context length, chats and precision",
+    "Split over several GPUs",
+    "Links that reopen a setup"
+   ],
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://sparkoslab.github.io/tools/vram-calculator/qwen3.6-35b/#faq",
+   "url": "https://sparkoslab.github.io/tools/vram-calculator/qwen3.6-35b/",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://sparkoslab.github.io/tools/vram-calculator/qwen3.6-35b/#page"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How much VRAM does Qwen3.6-35B-A3B need?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "At 4-bit the file is 22.13 GB, or 20.6 GiB in memory if the engine loads it as it is. A 32k chat with an FP16 cache adds 0.69 GiB, so plan for 21.3 GiB plus engine buffers. The smallest single card on our list that holds it has 24 GB (RTX 3090)."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can one RTX 4090 run Qwen3.6-35B-A3B?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, with 1.20 GiB to spare. That is for 4-bit weights, one 32k chat and an FP16 cache, all on the card."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can a DGX Spark run Qwen3.6-35B-A3B?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, with 92.4 GiB to spare. That is for the same setup, with 8 GiB kept for the system and the engine."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does a longer context cost?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Each 1,000 tokens take 20.5 MB at FP16, or half of that at FP8. One chat with 128k tokens needs 2.56 GiB."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- /seo -->
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="/assets/orb.png" type="image/png" />
+  <link rel="stylesheet" href="/tools/vram-calculator/style.css" />
+</head>
+<body data-model="qwen3.6-35b">
+  <main class="wrap">
+    <nav class="topbar" aria-label="Main">
+      <div class="topbar-left"><a href="/"><img src="/assets/orb.png" alt="" width="26" height="26" /><strong>Spark OS Lab</strong></a></div>
+      <div class="topbar-right">
+        <a class="pill" href="/">Leaderboard</a>
+        <a class="pill" href="/tools/">Tools</a>
+        <a class="pill" href="/kits/">Kits</a>
+        <a class="pill" href="/prints/">Prints</a>
+      </div>
+    </nav>
+
+    <header class="lead">
+      <h1>Qwen3.6-35B-A3B VRAM requirements</h1>
+      <p>At 4-bit, Qwen3.6-35B-A3B is a <strong>22.13 GB</strong> file. A 32k chat adds <strong>0.69 GiB</strong> of KV cache. Change the quantization, context and hardware below to see if it fits yours.</p>
+    </header>
+    <div class="tool" id="calculator">
+      <form class="card form" id="f" autocomplete="off">
+        <label>Model <select id="model"></select><small id="modelnote"></small></label>
+        <fieldset id="own" hidden>
+          <div class="two"><label>Parameters, billions <input id="params" type="number" inputmode="decimal" min="0" step="any" /></label><label>Layers <input id="layers" type="number" inputmode="numeric" min="1" step="1" /></label></div>
+          <div class="two"><label>KV heads <input id="heads" type="number" inputmode="numeric" min="1" step="1" /></label><label>Head size <input id="dim" type="number" inputmode="numeric" min="1" step="1" /></label></div>
+        </fieldset>
+        <label>Weights <select id="quant"></select></label>
+        <label>Context per chat <select id="ctx"></select></label>
+        <div class="two"><label>KV cache <select id="kv"></select></label><label>Chats at once <input id="chats" type="number" inputmode="numeric" min="1" step="1" /></label></div>
+        <label class="check" id="draftbox" hidden><input id="draft" type="checkbox" /> <span>Use the built-in draft layer (MTP)</span></label>
+        <label>Hardware <select id="hw"></select></label>
+        <label id="membox" hidden>Memory on each, GiB <input id="mem" type="number" inputmode="decimal" min="0" step="any" /></label>
+        <label id="nbox">How many <select id="n"></select></label>
+        <label id="splitbox" hidden>How the model is split <select id="split"><option value="layer">By layer (llama.cpp, Ollama)</option><option value="tensor">Inside each layer (vLLM, TensorFold)</option></select></label>
+        <div class="two"><label>System keeps, GiB <input id="sys" type="number" inputmode="decimal" min="0" step="any" /></label><label>Engine buffers, GiB <input id="eng" type="number" inputmode="decimal" min="0" step="any" /></label></div>
+        <small>On each device. These two are starting guesses, so change them to match yours.</small>
+        <button class="demo" type="button" id="copy" data-label="Copy link to this setup">Copy link to this setup</button>
+        <div class="two"><button class="demo" type="button" id="text" data-label="Copy as text">Copy as text</button><button class="demo" type="button" id="reset">Start over</button></div>
+        <label id="linkbox" hidden>Copy this <input id="link" type="text" readonly /></label>
+      </form>
+      <div>
+        <section class="card" aria-label="Result">
+          <h2>Does it fit?</h2>
+          <div id="out" aria-live="polite"></div>
+        </section>
+        <section class="card" aria-label="Every quantization">
+          <h2>Every quantization on this hardware</h2>
+          <div class="tw" id="all" tabindex="0" role="region" aria-label="Comparison of quantizations"></div>
+          <p class="note">Same context, chats and KV cache as above. Sizes with a dot are real published files. The rest are estimates.</p>
+        </section>
+        <section class="card" aria-label="Other machines">
+          <h2>The same setup on other machines</h2>
+          <div class="tw" id="machines" tabindex="0" role="region" aria-label="Comparison of machines"></div>
+          <p class="note">Uses each machine's starting numbers for the system and engine. Several RTX cards are split by layer. Several Sparks or H100s are split inside each layer. Macs are counted one at a time.</p>
+        </section>
+      </div>
+    </div>
+    <noscript><p class="msg warn">This calculator needs JavaScript. The tables on this page work without it.</p></noscript>
+    <section class="card" id="weights">
+      <h2>Qwen3.6-35B-A3B: memory for every quantization</h2>
+      <div class="tw" tabindex="0" role="region" aria-label="Memory for every quantization"><table><thead><tr><th>Weights</th><th>File</th><th>Real bits per weight</th><th>In memory</th><th>With a 32k chat</th></tr></thead><tbody><tr><td>FP16</td><td>71.9 GB &bull;</td><td>16.00</td><td>67.0 GiB</td><td>67.6 GiB</td></tr><tr><td>8-bit (Q8_0, FP8)</td><td>36.9 GB &bull;</td><td>8.21</td><td>34.4 GiB</td><td>35.1 GiB</td></tr><tr><td>6-bit (Q6_K)</td><td>29.3 GB &bull;</td><td>6.52</td><td>27.3 GiB</td><td>28.0 GiB</td></tr><tr><td>5-bit (Q5_K_M)</td><td>26.5 GB &bull;</td><td>5.89</td><td>24.6 GiB</td><td>25.3 GiB</td></tr><tr><td>4-bit (Q4_K_M)</td><td>22.1 GB &bull;</td><td>4.92</td><td>20.6 GiB</td><td>21.3 GiB</td></tr><tr><td>4-bit (NVFP4, MXFP4)</td><td>23.4 GB &bull;</td><td>5.21</td><td>21.8 GiB</td><td>22.5 GiB</td></tr><tr><td>EXL3 4.0 bpw</td><td>19.3 GB</td><td>4.30</td><td>18.0 GiB</td><td>18.7 GiB</td></tr><tr><td>EXL3 3.5 bpw</td><td>17.1 GB</td><td>3.80</td><td>15.9 GiB</td><td>16.6 GiB</td></tr><tr><td>EXL3 3.0 bpw</td><td>14.8 GB</td><td>3.30</td><td>13.8 GiB</td><td>14.5 GiB</td></tr><tr><td>EXL3 2.5 bpw</td><td>12.6 GB</td><td>2.80</td><td>11.7 GiB</td><td>12.4 GiB</td></tr><tr><td>EXL3 2.25 bpw</td><td>11.5 GB</td><td>2.55</td><td>10.7 GiB</td><td>11.4 GiB</td></tr></tbody></table></div>
+      <p class="note">Sizes with a dot are real published files. The rest are estimates. The last column adds one chat of 32,768 tokens with an FP16 cache, and no engine buffers.</p>
+    </section>
+    <section class="card" id="context">
+      <h2>What context costs</h2>
+      <p>Only 10 of its 40 layers keep a growing cache, so long context is cheap. The other 30 keep a small fixed state. Each 1,000 tokens take 20.5 MB at FP16.</p>
+      <div class="tw" tabindex="0" role="region" aria-label="KV cache by context"><table><thead><tr><th>Context, one chat</th><th>FP16</th><th>FP8</th><th>4-bit</th></tr></thead><tbody><tr><td>8k tokens</td><td>0.22 GiB</td><td>0.14 GiB</td><td>0.11 GiB</td></tr><tr><td>16k tokens</td><td>0.37 GiB</td><td>0.22 GiB</td><td>0.15 GiB</td></tr><tr><td>32k tokens</td><td>0.69 GiB</td><td>0.37 GiB</td><td>0.24 GiB</td></tr><tr><td>64k tokens</td><td>1.31 GiB</td><td>0.69 GiB</td><td>0.41 GiB</td></tr><tr><td>128k tokens</td><td>2.56 GiB</td><td>1.31 GiB</td><td>0.76 GiB</td></tr><tr><td>256k tokens</td><td>5.06 GiB</td><td>2.56 GiB</td><td>1.47 GiB</td></tr></tbody></table></div>
+      <p class="note">Includes 63 MiB of fixed state per chat. Two chats at once need twice as much. A smaller cache can cost quality, so test your own tasks.</p>
+    </section>
+    <section class="card" id="machines-fit">
+      <h2>Which machines hold it at 4-bit</h2>
+      <div class="tw" tabindex="0" role="region" aria-label="Machines that hold it at 4-bit"><table><thead><tr><th>Machine</th><th>On one</th><th>Left over</th><th>Fewest needed</th></tr></thead><tbody><tr><td>DGX Spark, 128 GB</td><td class="yes">Fits</td><td>92.4 GiB</td><td>1</td></tr><tr><td>RTX 3060, 12 GB</td><td class="no">Does not fit</td><td>-10.8 GiB</td><td>3</td></tr><tr><td>RTX 4060 Ti, 16 GB</td><td class="no">Does not fit</td><td>-6.80 GiB</td><td>2</td></tr><tr><td>RTX 5080, 16 GB</td><td class="no">Does not fit</td><td>-6.80 GiB</td><td>2</td></tr><tr><td>RTX 3090, 24 GB</td><td class="tight">Tight</td><td>1.20 GiB</td><td>1</td></tr><tr><td>RTX 4090, 24 GB</td><td class="tight">Tight</td><td>1.20 GiB</td><td>1</td></tr><tr><td>RTX 5090, 32 GB</td><td class="yes">Fits</td><td>9.20 GiB</td><td>1</td></tr><tr><td>RTX 6000 Ada, 48 GB</td><td class="yes">Fits</td><td>25.2 GiB</td><td>1</td></tr><tr><td>RTX PRO 6000, 96 GB</td><td class="yes">Fits</td><td>73.2 GiB</td><td>1</td></tr><tr><td>H100, 80 GB</td><td class="yes">Fits</td><td>57.2 GiB</td><td>1</td></tr><tr><td>Mac, 64 GB</td><td class="yes">Fits</td><td>25.7 GiB</td><td>1</td></tr><tr><td>Mac, 128 GB</td><td class="yes">Fits</td><td>73.7 GiB</td><td>1</td></tr><tr><td>Mac Studio, 256 GB</td><td class="yes">Fits</td><td>169.7 GiB</td><td>1</td></tr><tr><td>Mac Studio, 512 GB</td><td class="yes">Fits</td><td>361.7 GiB</td><td>1</td></tr></tbody></table></div>
+      <p class="note">4-bit (Q4_K_M) weights, one 32k chat, FP16 cache. Change any of it in the calculator above.</p>
+    </section>
+    <section class="card" id="faq">
+      <h2>Questions</h2>
+      <dl><dt>How much VRAM does Qwen3.6-35B-A3B need?</dt><dd>At 4-bit the file is 22.13 GB, or 20.6 GiB in memory if the engine loads it as it is. A 32k chat with an FP16 cache adds 0.69 GiB, so plan for 21.3 GiB plus engine buffers. The smallest single card on our list that holds it has 24 GB (RTX 3090).</dd>
+      <dt>Can one RTX 4090 run Qwen3.6-35B-A3B?</dt><dd>Yes, with 1.20 GiB to spare. That is for 4-bit weights, one 32k chat and an FP16 cache, all on the card.</dd>
+      <dt>Can a DGX Spark run Qwen3.6-35B-A3B?</dt><dd>Yes, with 92.4 GiB to spare. That is for the same setup, with 8 GiB kept for the system and the engine.</dd>
+      <dt>How much does a longer context cost?</dt><dd>Each 1,000 tokens take 20.5 MB at FP16, or half of that at FP8. One chat with 128k tokens needs 2.56 GiB.</dd></dl>
+    </section>
+    <section class="card">
+      <h2>Where the numbers come from</h2>
+      <p>The layout and file sizes are from <a href="https://huggingface.co/Qwen/Qwen3.6-35B-A3B" target="_blank" rel="noopener">Qwen/Qwen3.6-35B-A3B</a> and <a href="https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF" target="_blank" rel="noopener">unsloth/Qwen3.6-35B-A3B-GGUF</a>, and the NVFP4 file from its own page there, read on January 1, 2027. The <a href="/tools/vram-calculator/#formulas">formulas</a> and <a href="/tools/vram-calculator/#measured">our measured runs</a> are on the main page. This is an estimate, not a test run of this model.</p>
+      <p>Other models:</p>
+      <div class="chips" style="margin-top:10px"><a href="/tools/vram-calculator/qwen2.5-7b/">Qwen2.5-7B</a><a href="/tools/vram-calculator/llama-3.1-8b/">Llama 3.1 8B</a><a href="/tools/vram-calculator/qwen2.5-14b/">Qwen2.5-14B</a><a href="/tools/vram-calculator/gpt-oss-20b/">gpt-oss-20b</a><a href="/tools/vram-calculator/mistral-small-3.2-24b/">Mistral Small 3.2 24B</a><a href="/tools/vram-calculator/qwen3.8-27b/">Qwen3.8-27B</a><a href="/tools/vram-calculator/muse-glimmer-1.5-30b/">Muse-Glimmer-1.5-30B</a><a href="/tools/vram-calculator/qwen2.5-32b/">Qwen2.5-32B</a><a href="/tools/vram-calculator/qwen3-32b/">Qwen3-32B</a><a href="/tools/vram-calculator/qwen3.6-35b/" aria-current="page">Qwen3.6-35B-A3B</a><a href="/tools/vram-calculator/llama-3.3-70b/">Llama 3.3 70B</a><a href="/tools/vram-calculator/qwen3-coder-next-80b/">Qwen3-Coder-Next</a><a href="/tools/vram-calculator/nemochonk-nano-95b/">NemoChonk-Nano-95B-A7B</a><a href="/tools/vram-calculator/gpt-oss-120b/">gpt-oss-120b</a><a href="/tools/vram-calculator/llama-3.1-405b/">Llama 3.1 405B</a><a href="/tools/vram-calculator/nemochonk-flash-422b/">NemoChonk-Flash-422B-A24B</a><a href="/tools/vram-calculator/deepseek-v3.1/">DeepSeek-V3.1</a><a href="/tools/vram-calculator/glm-5.2/">GLM-5.2</a></div>
+    </section>
+
+    <footer>
+      <span><strong>Spark OS</strong> Lab</span>
+      <a href="https://x.com/sparkoslab">@sparkoslab on X</a>
+    </footer>
+  </main>
+  <script src="/tools/vram-calculator/vram.js?v=ae76f793"></script>
+  <script src="/tools/vram-calculator/app.js?v=eb62eafa"></script>
+  <script src="/kits/kits-config.js"></script>
+  <script>
+    /* When a kit's checkout link is filled in kits-config.js, its button here goes straight to checkout. Until then it opens the kit's card. */
+    (function () {
+      var cfg = window.SPARK_KITS || {};
+      document.querySelectorAll("[data-checkout-slot]").forEach(function (a) {
+        var url = String(cfg[a.getAttribute("data-checkout-slot")] || "").trim();
+        if (!/^https:\/\/\S+$/.test(url)) return;          // empty or malformed: keep the link to the kit's card
+        a.href = url; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = a.textContent.replace(/^See the /, "Buy the ");
+      });
+    })();
+  </script>
+  <script src="/assets/analytics.js" defer></script>
+</body>
+</html>

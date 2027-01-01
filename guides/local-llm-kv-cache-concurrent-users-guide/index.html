@@ -434,7 +434,7 @@
 
     <header class="lead">
       <h1>Local LLM KV cache: how many users and agents fit at once</h1>
-      <p>The model loads, the first chat works, and then the fourth agent or a 64K context runs out of memory. The weights did not grow. The KV cache did. Here is the exact formula, why some models need 20 times less of it than others, and what a smaller cache costs in quality.</p>
+      <p>The model loads, the first chat works, and then the fourth agent or a 64K context runs out of memory. The weights did not grow. The KV cache did. Here is the exact formula, why some models need 32 times less of it than others, and what a smaller cache costs in quality.</p>
       <p class="byline">Spark OS Lab &middot; cache sizes are exact arithmetic, overhead is a labeled guess, test results are cited &middot; December 2026</p>
     </header>
 
@@ -482,13 +482,13 @@ total           = 127.6 GiB, on a machine with 121.7</span>
     <section class="card" id="attention">
       <h2>Why GQA and MLA change everything</h2>
       <p>Older models gave every attention head its own keys and values. Newer ones share or compress them. This is the FP16 cache for each 1,024 tokens:</p>
-      <div class="tw"><table><thead><tr><th>Model</th><th>Attention</th><th>Cache per 1K tokens</th></tr></thead><tbody><tr><td>Llama 3.3 70B, if it had no grouping</td><td>Full multi-head, 64 KV heads</td><td>2,560 MiB</td></tr><tr><td>Llama 3.3 70B, as built</td><td>Grouped (GQA), 8 KV heads</td><td>320 MiB</td></tr><tr><td>DeepSeek-V3.1 671B</td><td>Compressed (MLA), 576 numbers a layer</td><td>68.6 MiB</td></tr><tr><td>Qwen3-Coder-Next 80B</td><td>Hybrid, 12 of 48 layers</td><td>24.0 MiB</td></tr><tr><td>Mistral 5 Nano 95B</td><td>Hybrid, 8 of 72 layers (our count)</td><td>16.0 MiB</td></tr></tbody></table></div>
+      <div class="tw"><table><thead><tr><th>Model</th><th>Attention</th><th>Cache per 1K tokens</th></tr></thead><tbody><tr><td>Llama 3.3 70B, if it had no grouping</td><td>Full multi-head, 64 KV heads</td><td>2,560 MiB</td></tr><tr><td>Llama 3.3 70B, as built</td><td>Grouped (GQA), 8 KV heads</td><td>320 MiB</td></tr><tr><td>DeepSeek-V3.1 671B</td><td>Compressed (MLA), 576 numbers a layer</td><td>68.6 MiB</td></tr><tr><td>Qwen3-Coder-Next 80B</td><td>Hybrid, 12 of 48 layers</td><td>24.0 MiB</td></tr><tr><td>Mistral 5 Nano 95B</td><td>Hybrid, 8 of 72 layers</td><td>10.0 MiB</td></tr></tbody></table></div>
       <ul>
         <li><strong>GQA (grouped-query attention)</strong> lets several heads share one set of keys and values. Llama 3.3 70B has 64 heads but only 8 KV heads, so its cache is an eighth of the size.</li>
         <li><strong>MLA (multi-head latent attention)</strong> stores one compressed vector per layer. DeepSeek's V2 paper reports a 93.3% smaller cache next to its older 67B model.</li>
         <li><strong>Hybrids</strong> keep a full cache in only a few layers. The rest hold a small state that does not grow. For Qwen3-Coder-Next we count that state at about 75 MiB a session.</li>
       </ul>
-      <p><strong>So parameter count tells you little about context cost.</strong> A 95B hybrid needs a twentieth of the cache a 70B dense model does. If you want many agents on one machine, choose the model by its cache as well as its size.</p>
+      <p><strong>So parameter count tells you little about context cost.</strong> This 95B hybrid needs 32 times less cache than the 70B dense model. You can compare 18 models in the <a href="/tools/vram-calculator/#models">VRAM calculator</a>. If you want many agents on one machine, choose the model by its cache as well as its size.</p>
     </section>
 
     <section class="card" id="precision">
@@ -532,7 +532,7 @@ total           = 127.6 GiB, on a machine with 121.7</span>
       <div class="tw"><table><thead><tr><th>Context each</th><th>1 Spark, FP16</th><th>1 Spark, Q8_0</th><th>1 Spark, Q4_0</th><th>2 Sparks, FP16</th><th>2 Sparks, Q8_0</th><th>2 Sparks, Q4_0</th></tr></thead><tbody><tr><td>32K</td><td>7</td><td>13</td><td>26</td><td>18</td><td>35</td><td>66</td></tr><tr><td>64K</td><td>3</td><td>6</td><td>13</td><td>9</td><td>17</td><td>33</td></tr><tr><td>128K</td><td>1</td><td>3</td><td>6</td><td>4</td><td>8</td><td>16</td></tr></tbody></table></div>
       <p>The second Spark more than doubles the sessions, because the weights are paid only once. The engine has to support splitting a model across machines.</p>
       <h3>Other machines and models</h3>
-      <div class="tw"><table><thead><tr><th>Machine</th><th>Model and weights</th><th>32K each, FP16</th><th>32K each, Q8_0</th><th>128K each, FP16</th><th>128K each, Q8_0</th></tr></thead><tbody><tr><td>RTX 4090</td><td>Mistral Small 3.2 24B, Q4_K_M</td><td>1</td><td>3</td><td>0</td><td>0</td></tr><tr><td>RTX 5090</td><td>Llama 3.1 8B, FP8 / Q8_0</td><td>5</td><td>10</td><td>1</td><td>2</td></tr><tr><td>RTX 5090</td><td>Qwen3 32B, Q4_K_M</td><td>1</td><td>2</td><td>0</td><td>0</td></tr><tr><td>2x RTX 3090</td><td>Qwen3 32B, Q4_K_M</td><td>3</td><td>6</td><td>0</td><td>1</td></tr><tr><td>Mac M4 Max</td><td>Llama 3.3 70B, Q4_K_M</td><td>5</td><td>10</td><td>1</td><td>2</td></tr><tr><td>Mac M3 Ultra</td><td>Llama 3.3 70B, FP8 / Q8_0</td><td>12</td><td>22</td><td>3</td><td>5</td></tr><tr><td>1x DGX Spark</td><td>Qwen3-Coder-Next 80B MoE, Q4_K_M</td><td>83</td><td>145</td><td>22</td><td>41</td></tr><tr><td>1x DGX Spark</td><td>Mistral 5 Nano 95B MoE, Q4_K_M</td><td>121</td><td>219</td><td>31</td><td>58</td></tr><tr><td>2x DGX Spark</td><td>Llama 3.3 70B, FP8 / Q8_0</td><td>15</td><td>29</td><td>3</td><td>7</td></tr></tbody></table></div>
+      <div class="tw"><table><thead><tr><th>Machine</th><th>Model and weights</th><th>32K each, FP16</th><th>32K each, Q8_0</th><th>128K each, FP16</th><th>128K each, Q8_0</th></tr></thead><tbody><tr><td>RTX 4090</td><td>Mistral Small 3.2 24B, Q4_K_M</td><td>1</td><td>3</td><td>0</td><td>0</td></tr><tr><td>RTX 5090</td><td>Llama 3.1 8B, FP8 / Q8_0</td><td>5</td><td>10</td><td>1</td><td>2</td></tr><tr><td>RTX 5090</td><td>Qwen3 32B, Q4_K_M</td><td>1</td><td>2</td><td>0</td><td>0</td></tr><tr><td>2x RTX 3090</td><td>Qwen3 32B, Q4_K_M</td><td>3</td><td>6</td><td>0</td><td>1</td></tr><tr><td>Mac M4 Max</td><td>Llama 3.3 70B, Q4_K_M</td><td>5</td><td>10</td><td>1</td><td>2</td></tr><tr><td>Mac M3 Ultra</td><td>Llama 3.3 70B, FP8 / Q8_0</td><td>12</td><td>22</td><td>3</td><td>5</td></tr><tr><td>1x DGX Spark</td><td>Qwen3-Coder-Next 80B MoE, Q4_K_M</td><td>83</td><td>145</td><td>22</td><td>41</td></tr><tr><td>1x DGX Spark</td><td>Mistral 5 Nano 95B MoE, Q4_K_M</td><td>168</td><td>274</td><td>48</td><td>87</td></tr><tr><td>2x DGX Spark</td><td>Llama 3.3 70B, FP8 / Q8_0</td><td>15</td><td>29</td><td>3</td><td>7</td></tr></tbody></table></div>
       <ul>
         <li><strong>RTX 5090:</strong> Qwen3 32B leaves 12.1 GiB after weights and overhead. One 32K session takes 8.0 GiB at FP16, so a second does not fit. One session alone can reach 49,549 tokens.</li>
         <li><strong>Mac M3 Ultra, 256 GB:</strong> with Q8_0 weights, the 70B leaves 122.2 GiB for cache. A full 128K session takes 40.0 GiB at FP16, so 3 fit.</li>
@@ -560,13 +560,14 @@ total           = 127.6 GiB, on a machine with 121.7</span>
         <li><strong>Exact:</strong> the cache formula, and the layers, KV heads and head sizes of the Llama, Qwen and Mistral Small models. They come from each model's published config.</li>
         <li><strong>Published:</strong> weight sizes, wherever a public file exists in that format. Uploaders differ by a little.</li>
         <li><strong>Estimated:</strong> weight sizes with no public file, and anything you enter as a custom model.</li>
-        <li><strong>Our count, not confirmed:</strong> the cache layout of Mistral 5 Nano, including its search index, and the fixed state of both hybrid models. We assume that state is stored as 32-bit numbers.</li>
+        <li><strong>Checked on our machine:</strong> the cache layout of Mistral 5 Nano. We first counted its search index four times, and our engine log showed it is stored once. Corrected January 1, 2027.</li>
+        <li><strong>Our count, not confirmed:</strong> the fixed state of Qwen3-Coder-Next. We assume it is stored as 32-bit numbers.</li>
         <li><strong>Our guess:</strong> overhead. We allow 8 GiB on each Spark, 1.5 GiB on each graphics card and a quarter of a Mac's memory. This moves the answer most on small cards.</li>
         <li><strong>Not included:</strong> draft models, image encoders, block rounding and engine buffers that grow with batch size.</li>
       </ul>
       <h3>Checked against real servers</h3>
       <p>Spheron's test printed vLLM's real cache pool for Qwen3-14B on one 96 GB card: 428,544 tokens at 16-bit, 857,088 at FP8 and 1,523,712 at NVFP4. That is 2 times and 3.56 times as many. The formula predicts the same ratios. At 163,840 bytes per token, the 16-bit pool works out to 65.4 GiB.</p>
-      <p>On our own two Sparks, a 422B model held 1,638,400 tokens of FP8 cache in 13.1 GiB per Spark. The formula says 14.1, so it was a little high there. We have not load-tested the session counts on this page.</p>
+      <p>On our own two Sparks, we ran a 422B model with an FP8 cache of 1,638,400 tokens. The engine lists that cache at 13.1 GiB per Spark, and the formula says 12.7. The engine also stores a scale for every 32 numbers, which the formula leaves out. We have not load-tested the session counts on this page.</p>
     </section>
 
     <section class="card faq" id="faq">
