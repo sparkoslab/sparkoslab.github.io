@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Two-Color Drawer Label Maker for 3D Printers, Free</title>
+<meta name="description" content="Type your words, see the label in 3D, and download a two-color 3MF for Bambu Studio or OrcaSlicer, or STL files. Runs in your browser, nothing to install.">
+<meta name="theme-color" content="#000000">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://sparkoslab.github.io/demo/labels/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spark OS Lab">
+<meta property="og:url" content="https://sparkoslab.github.io/demo/labels/">
+<meta property="og:title" content="Two-Color Drawer Label Maker for 3D Printers, Free">
+<meta property="og:description" content="Type your words, see the label in 3D, and download a two-color 3MF for Bambu Studio or OrcaSlicer, or STL files. Runs in your browser, nothing to install.">
+<meta property="og:image" content="https://sparkoslab.github.io/demo/labels/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The label maker with a yellow label for allen keys and wrenches in 3D">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@sparkoslab">
+<meta name="twitter:title" content="Two-Color Drawer Label Maker for 3D Printers, Free">
+<meta name="twitter:description" content="Type your words, see the label in 3D, and download a two-color 3MF for Bambu Studio or OrcaSlicer, or STL files. Runs in your browser, nothing to install.">
+<meta name="twitter:image" content="https://sparkoslab.github.io/demo/labels/card.jpg">
+<meta name="twitter:image:alt" content="The label maker with a yellow label for allen keys and wrenches in 3D">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" as="fetch" crossorigin href="harfbuzz.wasm">
+<link rel="preload" as="fetch" crossorigin href="manifold.wasm">
+<link rel="preload" as="fetch" crossorigin href="condensed.ttf">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://sparkoslab.github.io/#org",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://sparkoslab.github.io/#website",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "@id": "https://sparkoslab.github.io/demo/labels/#app",
+   "url": "https://sparkoslab.github.io/demo/labels/",
+   "name": "Two-color drawer label maker",
+   "description": "Type your words, see the label in 3D, and download a two-color 3MF for Bambu Studio or OrcaSlicer, or STL files. Runs in your browser, nothing to install.",
+   "image": "https://sparkoslab.github.io/demo/labels/card.jpg",
+   "applicationCategory": "DesignApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Needs JavaScript and WebAssembly.",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "sameAs": "https://github.com/sparkoslab/spark-labels",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "isPartOf": {
+    "@id": "https://sparkoslab.github.io/#website"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header id="top"><img src="icon.svg" alt="" width="36" height="36"><div><h1>Two-color drawer label maker for 3D printers</h1><p class="dim">Free, in your browser. Nothing to install.</p></div></header>
+
+<noscript><p class="glass">The label maker needs JavaScript. <a href="https://github.com/sparkoslab/spark-labels">The app's page on GitHub</a> has pictures, and eight labels ready to print.</p></noscript>
+<section id="stage" aria-label="Preview">
+  <canvas id="view" tabindex="0" aria-label="3D preview of the label. Drag to turn, pinch or scroll to zoom, arrow keys also turn it."></canvas>
+  <p id="note" role="status"></p>
+  <div id="under"><b id="what" class="num"></b><ul id="warn" role="status"></ul></div>
+</section>
+
+<main id="panel">
+  <form class="glass card" id="add" aria-label="Add labels">
+    <textarea id="words" rows="2" placeholder="M3 screws, washers and nuts, white on blue" aria-label="Words for new labels"></textarea>
+    <div class="row"><button type="button" id="list">Open a list</button><span class="grow"></span><button class="primary">Add</button></div>
+    <input type="file" id="file" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden>
+  </form>
+  <section class="glass card" aria-label="Labels"><div class="row"><h2 id="count" class="grow num"></h2><button id="clear">Clear</button></div><ul id="rows"></ul></section>
+  <section class="glass card" aria-label="Look">
+    <div class="seg" id="scope" role="group" aria-label="Change"><button value="all" aria-pressed="true">All labels</button><button value="one" aria-pressed="false">Only this one</button></div>
+    <div class="field tall"><span>Size</span><div class="seg" id="size"><button value="60">60 × 12</button><button value="36">36 × 12</button><button value="24">24 × 12</button><button value="custom">Custom</button></div></div>
+    <div id="custom" class="three" hidden><label><span class="dim">Width</span><input data-size="width" inputmode="decimal"></label><label><span class="dim">Height</span><input data-size="height" inputmode="decimal"></label><label><span class="dim">Thickness</span><input data-size="thick" inputmode="decimal"></label></div>
+    <div class="field tall"><span>Words</span><div class="colors" data-color="ink" role="group" aria-label="Color of the words"></div></div>
+    <div class="field tall"><span>Label</span><div class="colors" data-color="base" role="group" aria-label="Color of the label"></div></div>
+    <label class="field"><span>Font</span><select id="font"></select></label>
+    <input type="file" id="fontfile" accept=".ttf,.otf" hidden>
+    <div class="field tall"><span>Words are</span><div class="seg" id="style"><button value="flush">Flush</button><button value="raised">Raised</button></div></div>
+    <div class="field"><span id="capsname">Capitals</span><button class="toggle" id="caps" role="switch" aria-labelledby="capsname"></button></div>
+  </section>
+  <section class="glass card" aria-label="Files">
+    <div id="get"><button class="primary" data-get="3mf">Download 3MF</button><button data-get="stl">Download STL</button></div>
+    <p id="beds" class="dim num"></p>
+    <p class="unproven">Checked by computer, but nobody has printed one of these yet. Print one before you print fifty.</p>
+  </section>
+</main>
+<footer class="after"><div>
+  <section><h2>How to print it</h2><p>Open the 3MF in Bambu Studio or OrcaSlicer. Every label comes as two parts, and the file says which part gets which filament. Pick your two filaments and slice with 0.2 mm layers and no supports.</p><p><b>One nozzle, no color changer?</b> Choose Raised, and swap the filament once, where the words begin.</p></section>
+  <section><h2>Which sizes</h2><p>60, 36 and 24 by 12 mm are made for the slots of our free <a href="https://github.com/sparkoslab/spark-gridfinity-glow">Gridfinity drawers with a light</a>. Custom goes from 8 by 6 up to 250 by 250 mm.</p><p>Paste a list with one label per line, or open a CSV file with columns like text, copies, width and label color.</p></section>
+  <section><h2>Your words stay here</h2><p>The labels are made by your own browser. Nothing you type is sent or stored, and the page has no visitor counter. That also means your list is gone when you close the page, so download it first.</p></section>
+  <section><h2>Letters and symbols</h2><p>Three fonts for Latin, Greek and Cyrillic, plus one-color emoji. For other alphabets, like Chinese or Arabic, add your own TTF or OTF font. A character no font has becomes a box with its Unicode number.</p></section>
+  <section><h2>What is not proven</h2><p>Nobody has printed one from this page yet. We checked that the parts are closed, don't overlap and match the files of our <a href="https://github.com/sparkoslab/spark-labels">free app</a>, and sliced samples in OrcaSlicer.</p></section>
+  <section><h2>Use it offline</h2><p>The same maker runs on your own computer, keeps your list, and adds voice input and a command line. If you like it, a star on GitHub helps other people find it.</p><p><a href="https://github.com/sparkoslab/spark-labels#try-it-in-three-commands">How to install it</a></p></section>
+  <section class="book"><div><h2>Keep notes on what printed well</h2><p>Our 3D Print Log Book is a PDF to print: 100 print logs, spool cards, calibration sheets and troubleshooting, in US Letter and A4. We checked it on screen and haven't test-printed it on paper. AI tools helped make it.</p><p>The troubleshooting sheet is free: <a href="/downloads/3d-print-troubleshooting-sheet-us-letter.pdf">US Letter</a> or <a href="/downloads/3d-print-troubleshooting-sheet-a4.pdf">A4</a>, 2 pages.</p></div><a class="buy" href="https://payhip.com/b/M9pJO" target="_blank" rel="noopener">Buy the log book, $5</a></section>
+  <p class="small">Free, from <a href="/">Spark OS Lab</a>. Not made by or connected with Bambu Lab or OrcaSlicer. Gridfinity is an open system by Zack Freedman. <a href="LICENSES.txt">MIT License, and the licenses of the fonts and engines</a></p>
+</div></footer>
+<div id="toast" role="status"><span></span><button hidden>Undo</button></div>
+<script src="app.js"></script>
+</body>
+</html>
