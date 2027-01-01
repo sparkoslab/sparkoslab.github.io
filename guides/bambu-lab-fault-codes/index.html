@@ -1,0 +1,1708 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>75 Bambu Lab Fault Codes in Plain Words | Spark OS Lab</title>
+  <meta name="description" content="Look up 75 Bambu Lab HMS codes for the A1, P1S, P2S, X1C and H2D: what each means, what to do first, and when to switch off. Not made by Bambu Lab." />
+<!-- seo -->
+<link rel="canonical" href="https://sparkoslab.github.io/guides/bambu-lab-fault-codes/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Spark OS Lab" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://sparkoslab.github.io/guides/bambu-lab-fault-codes/" />
+<meta property="og:title" content="75 Bambu Lab Fault Codes in Plain Words | Spark OS Lab" />
+<meta property="og:description" content="Look up 75 Bambu Lab HMS codes for the A1, P1S, P2S, X1C and H2D: what each means, what to do first, and when to switch off. Not made by Bambu Lab." />
+<meta property="og:image" content="https://sparkoslab.github.io/guides/assets/bambu-lab-fault-codes.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="720" />
+<meta property="og:image:alt" content="The fault code page with one AMS code typed in and its meaning in plain words" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@sparkoslab" />
+<meta name="twitter:title" content="75 Bambu Lab Fault Codes in Plain Words | Spark OS Lab" />
+<meta name="twitter:description" content="Look up 75 Bambu Lab HMS codes for the A1, P1S, P2S, X1C and H2D: what each means, what to do first, and when to switch off. Not made by Bambu Lab." />
+<meta name="twitter:image" content="https://sparkoslab.github.io/guides/assets/bambu-lab-fault-codes.jpg" />
+<meta name="twitter:image:alt" content="The fault code page with one AMS code typed in and its meaning in plain words" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://sparkoslab.github.io/#org",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/",
+   "logo": "https://sparkoslab.github.io/assets/orb.png",
+   "sameAs": [
+    "https://github.com/sparkoslab",
+    "https://x.com/sparkoslab",
+    "https://www.youtube.com/@SparkOSLab",
+    "https://www.instagram.com/sparkoslab/",
+    "https://www.tiktok.com/@sparkoslab",
+    "https://www.facebook.com/SparkOSLab"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://sparkoslab.github.io/#site",
+   "url": "https://sparkoslab.github.io/",
+   "name": "Spark OS Lab",
+   "inLanguage": "en-US",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#page",
+   "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/",
+   "name": "75 Bambu Lab Fault Codes in Plain Words | Spark OS Lab",
+   "description": "Look up 75 Bambu Lab HMS codes for the A1, P1S, P2S, X1C and H2D: what each means, what to do first, and when to switch off. Not made by Bambu Lab.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://sparkoslab.github.io/#site"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "primaryImageOfPage": "https://sparkoslab.github.io/guides/assets/bambu-lab-fault-codes.jpg",
+   "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Spark OS Lab",
+      "item": "https://sparkoslab.github.io/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://sparkoslab.github.io/guides/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Bambu Lab Fault Codes in Plain Words"
+     }
+    ]
+   }
+  },
+  {
+   "@type": "Article",
+   "@id": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#article",
+   "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/",
+   "mainEntityOfPage": {
+    "@id": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#page"
+   },
+   "headline": "Bambu Lab Fault Codes in Plain Words",
+   "description": "Look up 75 Bambu Lab HMS codes for the A1, P1S, P2S, X1C and H2D: what each means, what to do first, and when to switch off. Not made by Bambu Lab.",
+   "image": "https://sparkoslab.github.io/guides/assets/bambu-lab-fault-codes.jpg",
+   "inLanguage": "en-US",
+   "datePublished": "2027-01-01",
+   "isAccessibleForFree": true,
+   "author": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   }
+  },
+  {
+   "@type": "DefinedTermSet",
+   "@id": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#codes",
+   "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/",
+   "name": "75 Bambu Lab HMS codes",
+   "inLanguage": "en-US",
+   "hasDefinedTerm": [
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0300-0100-0001-0003",
+     "name": "0300-0100-0001-0003: The bed is hotter than it was told",
+     "description": "The bed's real temperature is above its target. Bambu lists two causes: a power board that keeps feeding the heater, or a sensor that reads wrong.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0300-0100-0001-0003",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_0100_0001_0003"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0300-0100-0001-0007",
+     "name": "0300-0100-0001-0007: The bed's temperature sensor isn't answering",
+     "description": "The printer can't read how hot the bed is. The sensor's circuit looks broken or unplugged.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0300-0100-0001-0007",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_0100_0001_0007"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0300-0200-0001-0001",
+     "name": "0300-0200-0001-0001: The nozzle heater may have a short circuit",
+     "description": "The heater, its plug or its wires may be shorted, so the nozzle can't heat.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0300-0200-0001-0001",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_0200_0001_0001"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0300-0200-0001-0002",
+     "name": "0300-0200-0001-0002: The nozzle heater isn't connected",
+     "description": "No current gets through the heater. It may be unplugged or broken, so the nozzle can't heat.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0300-0200-0001-0002",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_0200_0001_0002"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0300-0200-0001-0003",
+     "name": "0300-0200-0001-0003: The nozzle heater was stopped for safety",
+     "description": "Bambu's message says the heater is too hot. Its guide adds that the nozzle didn't reach its target in time. Its list of causes: a torn or badly fitted silicone sock, a heater or sensor that isn't seated, a bad plug, or a faulty board.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0300-0200-0001-0003",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_0200_0001_0003"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0300-0200-0001-0005",
+     "name": "0300-0200-0001-0005: The nozzle's heating part may be damaged",
+     "description": "Bambu's own message for this one says to cut the power at once and stop using the printer.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0300-0200-0001-0005",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_0200_0001_0002"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0300-0200-0001-0006",
+     "name": "0300-0200-0001-0006: The nozzle's temperature sensor may have a short circuit",
+     "description": "The printer can't tell how hot the nozzle is, so it stops heating.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0300-0200-0001-0006",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_0200_0001_0006"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0300-0200-0001-0007",
+     "name": "0300-0200-0001-0007: The nozzle's temperature sensor isn't connected",
+     "description": "The sensor may be unplugged or its wire broken. Bambu warns that the heater can then keep heating.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0300-0200-0001-0007",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_0200_0001_0007"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0300-0200-0001-0009",
+     "name": "0300-0200-0001-0009: The hot end may be missing",
+     "description": "The printer didn't find a hot end, so it won't heat. Heating without one could start a fire.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0300-0200-0001-0009",
+     "sameAs": "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_0200_0001_0009"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0700-8000-0001-0003",
+     "name": "0700-8000-0001-0003: The AMS dryer's heater has a short circuit",
+     "description": "The heater that dries filament in the AMS is shorted. The AMS stops drying and runs its fans.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0700-8000-0001-0003",
+     "sameAs": "https://wiki.bambulab.com/en/h2d/troubleshooting/hmscode/0700_8000_0001_0003"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0700-9600-0001-0001",
+     "name": "0700-9600-0001-0001: The AMS dryer may be overheating by itself",
+     "description": "The AMS noticed heating that doesn't stop. Bambu says to switch the AMS off immediately.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0700-9600-0001-0001",
+     "sameAs": "https://wiki.bambulab.com/en/h2d/troubleshooting/hmscode/0700_9600_0001_0001"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0300-4100-0001-0001",
+     "name": "0300-4100-0001-0001: The power dipped",
+     "description": "The voltage was unstable, so the printer went into its power-failure protection.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0300-4100-0001-0001",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_4100_0001_0001"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0300-0600-0001-0003",
+     "name": "0300-0600-0001-0003: Motor A's wiring reads wrong",
+     "description": "The electrical check of motor A failed at startup. The cable may be loose, or the motor or main board faulty.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0300-0600-0001-0003",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_0600_0001_0003"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0300-0700-0001-0001",
+     "name": "0300-0700-0001-0001: Motor B isn't connected",
+     "description": "The printer measures no circuit through motor B. Bambu says a loose cable is the usual cause.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0300-0700-0001-0001",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_0600_0001_0001"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0300-0800-0001-0001",
+     "name": "0300-0800-0001-0001: The bed's lift motor isn't connected",
+     "description": "The printer measures no circuit through the Z motor.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0300-0800-0001-0001",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_0600_0001_0001"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0700-5000-0002-0001",
+     "name": "0700-5000-0002-0001: The printer and the AMS aren't talking",
+     "description": "The cable between them may be loose or broken, or the AMS board faulty.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0700-5000-0002-0001",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0700_5000_0002_0001"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0700-4000-0002-0001",
+     "name": "0700-4000-0002-0001: The filament buffer's signal is gone",
+     "description": "The buffer sits between the AMS and the printer. Bambu says it is usually its 6-pin cable.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0700-4000-0002-0001",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0700_4000_0002_0001"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0700-3500-0001-0002",
+     "name": "0700-3500-0001-0002: The AMS humidity sensor isn't connected",
+     "description": "The sensor inside the AMS may have come loose.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0700-3500-0001-0002",
+     "sameAs": "https://wiki.bambulab.com/en/h2/troubleshooting/hmscode/0700_3500_0001_0002"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0700-9800-0002-0001",
+     "name": "0700-9800-0002-0001: The AMS power adapter is too weak",
+     "description": "The voltage is low, so drying may not get hot enough. Another brand's adapter, weak wall power or a bad adapter can cause it.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0700-9800-0002-0001",
+     "sameAs": "https://wiki.bambulab.com/en/h2d/troubleshooting/hmscode/0700_9800_0002_0001"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0300-0300-0001-0001",
+     "name": "0300-0300-0001-0001: The hot end's fan is stopped or too slow",
+     "description": "This fan keeps the filament above the nozzle solid. Without it, the filament softens and jams.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0300-0300-0001-0001",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_0300_0002_0002"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0300-0300-0002-0002",
+     "name": "0300-0300-0002-0002: The hot end's fan is running slowly",
+     "description": "An early warning for the fan that keeps the filament above the nozzle solid. Something may be rubbing on the blades.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0300-0300-0002-0002",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_0300_0002_0002"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0300-0400-0002-0001",
+     "name": "0300-0400-0002-0001: The part fan is stopped or too slow",
+     "description": "This fan cools the plastic you just printed. Bits of filament, a loose plug or a worn motor can stop it.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0300-0400-0002-0001",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_0400_0002_0001"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0300-3100-0001-0001",
+     "name": "0300-3100-0001-0001: The part fan is stopped or too slow (P2S and H2D)",
+     "description": "The same fault as 0300-0400-0002-0001, under a newer number.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0300-3100-0001-0001",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_0400_0002_0001"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0300-0D00-0002-0003",
+     "name": "0300-0D00-0002-0003: The build plate may not sit right",
+     "description": "While finding its height, the printer felt something touch in the wrong place.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0300-0d00-0002-0003",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_0D00_0001_0003"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0300-0D00-0002-0001",
+     "name": "0300-0D00-0002-0001: Bed height check failed: dirty nozzle or a bump",
+     "description": "The check needs a clean nozzle tip and a flat plate.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0300-0d00-0002-0001",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_0D00_0002_0001"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0300-0D00-0001-000B",
+     "name": "0300-0D00-0001-000B: The bed got stuck moving up or down",
+     "description": "Something may be jammed in the Z sliders or the belt wheels at the bottom.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0300-0d00-0001-000b",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_0D00_0001_000B"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0300-1000-0002-0001",
+     "name": "0300-1000-0002-0001: The X belt may be loose",
+     "description": "The vibration test found the left-right movement softer than it should be.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0300-1000-0002-0001",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_1000_0002_0001"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0300-1100-0002-0001",
+     "name": "0300-1100-0002-0001: The Y belt may be loose",
+     "description": "The vibration test found the front-back movement softer than it should be.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0300-1100-0002-0001",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_1000_0002_0001"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0300-E500-0002-0001",
+     "name": "0300-E500-0002-0001: The motors lost steps several times",
+     "description": "The head didn't end up where it should. It may have hit something, or there is too much friction.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0300-e500-0002-0001",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_E500_0002_0001"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0300-1200-0002-0001",
+     "name": "0300-1200-0002-0001: The print head's front cover came off",
+     "description": "Magnets hold the cover. It may be crooked, or its fan plug may be loose.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0300-1200-0002-0001",
+     "sameAs": "https://wiki.bambulab.com/en/p1/troubleshooting/hmscode/0300_1200_0002_0001"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0300-9600-0001-0001",
+     "name": "0300-9600-0001-0001: The front door is open",
+     "description": "The print paused because the printer thinks the door isn't closed.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0300-9600-0001-0001",
+     "sameAs": "https://wiki.bambulab.com/en/h2/troubleshooting/hmscode/0300_9600_0001_0001"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0300-9400-0003-0001",
+     "name": "0300-9400-0003-0001: The chamber is cooling down slowly",
+     "description": "The printer waits for a cooler chamber before it goes on.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0300-9400-0003-0001",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_9400_0003_0001"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0300-0900-0002-0001",
+     "name": "0300-0900-0002-0001: The extruder is working too hard",
+     "description": "Pushing the filament takes too much force. It may be stuck, the hot end clogged, or the slicer set to TPU with another filament loaded.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0300-0900-0002-0001",
+     "sameAs": "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_0900_0002_0002"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0300-0900-0002-0003",
+     "name": "0300-0900-0002-0003: The extruder turns but little plastic comes out",
+     "description": "The filament may be too thin or worn down, or the hot end clogged.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0300-0900-0002-0003",
+     "sameAs": "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_0900_0002_0003"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0300-1A00-0002-0001",
+     "name": "0300-1A00-0002-0001: Plastic around the nozzle, or a crooked plate",
+     "description": "The printer felt a wrong force at the nozzle. Plastic may be wrapped around it, or the plate isn't straight.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0300-1a00-0002-0001",
+     "sameAs": "https://wiki.bambulab.com/en/a1-mini/troubleshooting/hmscode/0300_1A00_0002_0001"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0300-1A00-0002-0002",
+     "name": "0300-1A00-0002-0002: The nozzle is clogged (A1)",
+     "description": "Pushing filament took too much force several times in a row.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0300-1a00-0002-0002",
+     "sameAs": "https://wiki.bambulab.com/en/a1-mini/troubleshooting/hmscode/0300_1A00_0002_0002"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0500-0400-0002-0007",
+     "name": "0500-0400-0002-0007: The bed is too hot for this filament",
+     "description": "The bed is above the temperature where this filament goes soft, so it can clog before it reaches the nozzle.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0500-0400-0002-0007",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0500_0400_0002_0007"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0700-7000-0002-0003",
+     "name": "0700-7000-0002-0003: No filament comes out",
+     "description": "The extruder or the nozzle is probably clogged.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0700-7000-0002-0003",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0700_7000_0002_0003"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0700-7000-0002-0006",
+     "name": "0700-7000-0002-0006: Flushing the old filament took too long",
+     "description": "The filament may be stuck, or the extruder or nozzle clogged.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0700-7000-0002-0006",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0700_7000_0002_0006"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0700-2000-0002-0001",
+     "name": "0700-2000-0002-0001: This slot ran out of filament",
+     "description": "The spool was used up during the print.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0700-2000-0002-0001",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0700_2000_0002_0001"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0700-2000-0002-0002",
+     "name": "0700-2000-0002-0002: This slot is empty",
+     "description": "The print wants this slot, but there is no filament in it. Its light turns red.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0700-2000-0002-0002",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0700_2000_0002_0002"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0700-7000-0002-0007",
+     "name": "0700-7000-0002-0007: The AMS ran out and the print is waiting",
+     "description": "The print paused because the slot in use has no filament left.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0700-7000-0002-0007",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0700_7000_0002_0007"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0700-2000-0003-0001",
+     "name": "0700-2000-0003-0001: Ran out, now flushing the rest",
+     "description": "The last piece in the tube can't be pulled back, so the printer pushes it out.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0700-2000-0003-0001",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0700_2000_0003_0001"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0700-2000-0003-0002",
+     "name": "0700-2000-0003-0002: Ran out, switched to the matching spool",
+     "description": "Filament Backup worked. Another slot with the same filament took over.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0700-2000-0003-0002",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0700_2000_0003_0002"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0700-2000-0002-0003",
+     "name": "0700-2000-0002-0003: The filament may have broken inside the AMS",
+     "description": "One sensor still sees filament and the other doesn't, so a piece is probably stuck.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0700-2000-0002-0003",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0700_2000_0002_0003"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0700-2000-0002-0004",
+     "name": "0700-2000-0002-0004: The filament may have broken in the print head",
+     "description": "It was pulled back to the AMS, but the head's sensor still sees some.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0700-2000-0002-0004",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0700_2000_0002_0004"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0700-2000-0002-0006",
+     "name": "0700-2000-0002-0006: A filament tube may have come off",
+     "description": "Filament left the AMS but never showed up at the sensors.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0700-2000-0002-0006",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0700_2000_0002_0006"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0700-2000-0002-0009",
+     "name": "0700-2000-0002-0009: The filament doesn't come out",
+     "description": "The printer noticed it was printing air, pulled the filament back and paused. The filament may be too thin, damp or stuck, or the nozzle clogged.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0700-2000-0002-0009",
+     "sameAs": "https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0700_2000_0002_0009"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0700-2000-0002-0010",
+     "name": "0700-2000-0002-0010: Feeding took too long",
+     "description": "Bambu shows this when none of the causes it can recognize fits.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0700-2000-0002-0010",
+     "sameAs": "https://wiki.bambulab.com/en/h2d/troubleshooting/hmscode/0700_2000_0002_0010"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0700-2000-0002-0011",
+     "name": "0700-2000-0002-0011: Pulling the filament back took too long",
+     "description": "The spool may be tilted, its roller not turning, or the end of the filament has come off the spool.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0700-2000-0002-0011",
+     "sameAs": "https://wiki.bambulab.com/en/h2/troubleshooting/hmscode/0700_2000_0002_0011"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0700-2000-0002-0024",
+     "name": "0700-2000-0002-0024: The spool doesn't turn when the filament goes back",
+     "description": "It may be tilted, too wide, or its roller isn't in place.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0700-2000-0002-0024",
+     "sameAs": "https://wiki.bambulab.com/en/h2/troubleshooting/hmscode/0700_2000_0002_0024"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0700-2000-0002-0025",
+     "name": "0700-2000-0002-0025: The filament is hard to pull",
+     "description": "There is too much drag from the spool, the tubes or the buffer.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0700-2000-0002-0025",
+     "sameAs": "https://wiki.bambulab.com/en/h2/troubleshooting/hmscode/0700_2000_0002_0025"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0700-0100-0002-0002",
+     "name": "0700-0100-0002-0002: The AMS feed motor is overloaded",
+     "description": "The filament may be tangled, a tube bent hard, or the spool too big or made of cardboard.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0700-0100-0002-0002",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0700_0100_0002_0002"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0700-6000-0002-0001",
+     "name": "0700-6000-0002-0001: This slot is overloaded",
+     "description": "The motor of one slot has to pull too hard. The buffer's spring can also be stuck.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0700-6000-0002-0001",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0700_6000_0002_0001"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0700-7000-0002-0001",
+     "name": "0700-7000-0002-0001: The filament won't come out of the extruder",
+     "description": "It may be clogged or broken in the extruder, or a tube is bent too hard.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0700-7000-0002-0001",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0700_7000_0002_0001"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0700-7000-0002-0002",
+     "name": "0700-7000-0002-0002: The filament doesn't reach the head",
+     "description": "The filament or the spool is stuck on the way.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0700-7000-0002-0002",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0700_7000_0002_0002"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0700-7000-0002-0004",
+     "name": "0700-7000-0002-0004: The filament won't go back into the AMS",
+     "description": "The printer pulled, but the AMS still sees filament. This is the jam you can set off in our demo.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0700-7000-0002-0004",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0700_7000_0002_0004"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0700-7000-0002-0005",
+     "name": "0700-7000-0002-0005: The filament doesn't leave the AMS",
+     "description": "Often the end of the filament is bent or chewed.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0700-7000-0002-0005",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0700_7000_0002_0005"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0700-4000-0002-0004",
+     "name": "0700-4000-0002-0004: The filament buffer is stuck",
+     "description": "Its spring may have caught, or the filament is tangled.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0700-4000-0002-0004",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0700_4000_0002_0004"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0700-4500-0002-0003",
+     "name": "0700-4500-0002-0003: The filament cutter didn't spring back",
+     "description": "The cutter's handle or blade is stuck in the head.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0700-4500-0002-0003",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0700_4500_0002_0003"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0700-4500-0002-0002",
+     "name": "0700-4500-0002-0002: The cutter moved too far",
+     "description": "The head probably lost its position just before the cut, or the cutter's sensor is loose.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0700-4500-0002-0002",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0700_4500_0002_0002"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0700-2000-0001-0083",
+     "name": "0700-2000-0001-0083: The spool's tag can't be read",
+     "description": "The tag may be damaged, or the reader in the AMS faulty. You can still set the filament by hand.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0700-2000-0001-0083",
+     "sameAs": "https://wiki.bambulab.com/en/h2d/troubleshooting/hmscode/0700_2000_0001_0083"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0700-2000-0001-0084",
+     "name": "0700-2000-0001-0084: The spool's tag is out of the reader's view",
+     "description": "The tag stopped where the reader can't see it, or it is damaged.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0700-2000-0001-0084",
+     "sameAs": "https://wiki.bambulab.com/en/h2d/troubleshooting/hmscode/0700_2000_0001_0084"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0700-9600-0001-0003",
+     "name": "0700-9600-0001-0003: Drying won't start: filament is in the way",
+     "description": "The AMS won't heat while filament sits in its feed wheels, because it could go soft there.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0700-9600-0001-0003",
+     "sameAs": "https://wiki.bambulab.com/en/h2/troubleshooting/hmscode/0700_9600_0001_0003"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0700-9600-0002-0002",
+     "name": "0700-9600-0002-0002: The room is too cold for good drying",
+     "description": "Below 50°F (10°C) the AMS loses too much heat to dry well.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0700-9600-0002-0002",
+     "sameAs": "https://wiki.bambulab.com/en/h2d/troubleshooting/hmscode/0700_9600_0002_0002"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "07FF-2000-0002-0001",
+     "name": "07FF-2000-0002-0001: The outside spool ran out",
+     "description": "The spool on the back of the printer is empty or not loaded.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#07ff-2000-0002-0001",
+     "sameAs": "https://wiki.bambulab.com/en/h2/troubleshooting/hmscode/07FE_2000_0002_0001"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "07FF-6000-0002-0001",
+     "name": "07FF-6000-0002-0001: The outside spool is tangled or stuck",
+     "description": "The printer felt too much drag, cut the filament and paused.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#07ff-6000-0002-0001",
+     "sameAs": "https://wiki.bambulab.com/en/h2/troubleshooting/hmscode/07FE_6000_0002_0001"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0C00-0300-0003-0008",
+     "name": "0C00-0300-0003-0008: It may be printing spaghetti",
+     "description": "The camera saw something like loose strings. It isn't sure enough to pause the print by itself.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0c00-0300-0003-0008",
+     "sameAs": "https://wiki.bambulab.com/en/h2/troubleshooting/hmscode/0C00_0300_0003_0008"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0C00-0300-0003-0006",
+     "name": "0C00-0300-0003-0006: The waste chute may be full",
+     "description": "The camera saw a pile of purged filament, and the print paused.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0c00-0300-0003-0006",
+     "sameAs": "https://wiki.bambulab.com/en/h2/troubleshooting/hmscode/0C00_0300_0003_0006"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0C00-0300-0003-0007",
+     "name": "0C00-0300-0003-0007: The first layer may have flaws (X1 series)",
+     "description": "The scanner saw small flaws, not bad enough to pause.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0c00-0300-0003-0007",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0C00_0300_0003_0007"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0C00-0100-0001-0004",
+     "name": "0C00-0100-0001-0004: The scanner's lens is dirty (X1 series)",
+     "description": "Dust or vapor from filaments like ABS can cloud the Micro Lidar's lens.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0c00-0100-0001-0004",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0C00_0100_0001_0004"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0500-0200-0002-0001",
+     "name": "0500-0200-0002-0001: The printer can't reach the internet",
+     "description": "The network is down, or something blocks the printer.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0500-0200-0002-0001",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0500_0200_0002_0001"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0500-0500-0001-0007",
+     "name": "0500-0500-0001-0007: The printer refused a command",
+     "description": "The printer checks who sends it commands, and this one didn't pass.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0500-0500-0001-0007",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0500_0500_0001_0007"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0500-0100-0003-0005",
+     "name": "0500-0100-0003-0005: The memory card can't be written to",
+     "description": "The printer can't save video or time-lapses.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0500-0100-0003-0005",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0500_0100_0003_0005"
+    },
+    {
+     "@type": "DefinedTerm",
+     "termCode": "0500-0100-0003-0006",
+     "name": "0500-0100-0003-0006: The memory card needs formatting",
+     "description": "The printer can't read it. It only reads FAT32.",
+     "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#0500-0100-0003-0006",
+     "sameAs": "https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0500_0100_0003_0006"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#faq",
+   "url": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://sparkoslab.github.io/guides/bambu-lab-fault-codes/#page"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Where do I find the code?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "On the printer's screen, and in Bambu Studio and Bambu Handy, under HMS. That is short for Health Management System. The code has 16 characters in four blocks, like 0300-0300-0001-0001."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is it safe to keep printing?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not with a code marked Switch off first, and never if you see smoke, smell burning or find a melted plug. Then switch the printer off and unplug it, if you can reach the plug safely. If something is burning, get out and call the fire department."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "My AMS code looks a little different. Why?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "AMS codes include the unit and the slot. In 0702-2200-0002-0001, the 2 in 0702 means AMS C, and the last 2 in 2200 means slot 3. Type your own code anyway: the search finds the right entry where Bambu lists the same message for every unit."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why isn't my code on this list?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Bambu's lists for the five models we read hold almost 2,000 codes. These are 75 common ones we could match to a page in Bambu's public wiki. Codes with only eight characters, like 0300-8004, come from a second list and aren't here. Look yours up in Bambu's list, or ask their support."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Who wrote this?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Spark OS Lab, in our own words, from Bambu Lab's public wiki. Bambu Lab didn't make or check this page. Each entry links to the page it came from, and if the two ever disagree, theirs is right."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Have you tested these fixes?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. We read Bambu's pages and put them in plain words. We haven't caused these faults on a printer and repaired them."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- /seo -->
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="/assets/orb.png" type="image/png" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --p3-r: 20px;
+      --p3-r2: 14px;
+      --p3-spring: cubic-bezier(.22, 1, .36, 1);
+      --p3-ice: #50d7ff;
+      --p3-opal: #edf6ff;
+      --p3-txt: #f3f6fb;
+      --p3-dim: rgba(214, 224, 240, .68);
+      --p3-faint: rgba(214, 224, 240, .48);
+      --so-ok: #7dffc0;
+      --so-bad: #ff6a5a;
+      --so-line: rgba(206, 220, 244, .1);
+      --so-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Figtree", system-ui, sans-serif;
+      --so-mono: "SF Mono", ui-monospace, Menlo, monospace;
+
+      /* Spark OS Clear Liquid Glass v5 (pure black canvas + whisper-clear frosted glass, zero purple) */
+      --p3-panel: linear-gradient(180deg, rgba(228, 246, 255, .062), transparent min(20%, 24px)), rgba(205, 238, 255, .028);
+      --p3-sub: linear-gradient(180deg, rgba(228, 246, 255, .11), transparent min(20%, 10px)), rgba(205, 238, 255, .045);
+      --p3-on: linear-gradient(180deg, rgba(228, 246, 255, .17), transparent min(20%, 14px)), rgba(40, 155, 255, .20);
+      --p3-edge: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14), 0 12px 28px rgba(0, 0, 0, .55);
+      --p3-edge-sub: inset 0 0 0 1px rgba(210, 240, 255, .16), inset 0 1px .5px rgba(255, 255, 255, .34), inset 0 -1px .5px rgba(100, 215, 255, .14);
+      --p3-lit: inset 0 0 0 1px rgba(150, 226, 255, .44), inset 0 1px .5px rgba(255, 255, 255, .68), inset 0 -1px .5px rgba(100, 215, 255, .40), 0 0 22px -6px rgba(80, 205, 255, .45);
+      --p3-pearl: radial-gradient(circle at 34% 26%, #fff, #f2f5fb 42%, #cdd5e4 78%, #b4bed2);
+      --p3-bar: linear-gradient(90deg, rgba(20, 120, 205, .62), #62c8ff 58%, #edf6ff);
+      --p3-track: rgba(206, 220, 244, .11);
+      --p3-tip: 0 0 6px rgba(237, 246, 255, .82), 0 0 16px rgba(98, 200, 255, .56);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #000000 !important;
+      color: var(--p3-txt);
+      font-family: var(--so-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    ::selection { background: rgba(80, 215, 255, .28); color: #fff; }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 20px 68px;
+    }
+
+    /* Top Status Capsule */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge);
+      margin-bottom: 22px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--p3-dim);
+      font-variant-numeric: tabular-nums;
+    }
+    .topbar-left strong { color: var(--p3-txt); font-weight: 600; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex: none;
+    }
+    .dot.ok { background: var(--so-ok); box-shadow: 0 0 9px var(--so-ok); }
+    .dot.ice { background: var(--p3-ice); box-shadow: 0 0 9px var(--p3-ice); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--p3-opal);
+      background: var(--p3-sub);
+      box-shadow: var(--p3-edge-sub);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      transition: box-shadow .22s ease, transform .28s var(--p3-spring), background .22s ease;
+    }
+    .pill.ok { color: var(--so-ok); }
+    .pill.ice { color: var(--p3-ice); }
+    a.pill:hover { box-shadow: var(--p3-lit); transform: translateY(-1px); }
+
+    footer {
+      margin-top: 16px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--p3-panel);
+      box-shadow: var(--p3-edge-sub);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--p3-faint);
+    }
+    footer a { color: var(--p3-opal); }
+
+    
+    .topbar-left a { display: inline-flex; align-items: center; gap: 10px; }
+    .topbar-left img { width: 26px; height: 26px; border-radius: 50%; }
+    .pill[aria-current] { background: var(--p3-on); box-shadow: var(--p3-lit); color: #fff; }
+    .lead { padding: 22px 4px 20px; max-width: 780px; }
+    .lead h1 { font-size: clamp(28px, 4.6vw, 42px); line-height: 1.1; letter-spacing: -.03em; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .lead p { font-size: 16px; line-height: 1.55; color: var(--p3-dim); }
+    .card { border-radius: var(--p3-r); background: var(--p3-panel); box-shadow: var(--p3-edge); padding: 22px 24px; margin-bottom: 18px; min-width: 0; }
+    .card h2 { font-size: 18px; letter-spacing: -.01em; color: #fff; margin-bottom: 12px; }
+    .card p, .card li { font-size: 14.5px; line-height: 1.6; color: var(--p3-dim); }
+    .card p + p { margin-top: 10px; }
+    .card strong { color: var(--p3-txt); font-weight: 600; }
+    .card p a, .card li a, .card td a { color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px; }
+    .tool { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 18px; align-items: start; }
+    .form { display: grid; gap: 14px; }
+    .form label { display: grid; gap: 6px; font-size: 13px; font-weight: 500; color: var(--p3-dim); }
+    .form small { font-size: 12px; line-height: 1.4; color: var(--p3-dim); font-weight: 400; }
+    .form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
+    input, select { width: 100%; min-height: 46px; padding: 0 14px; border: 0; border-radius: var(--p3-r2); font: inherit; font-size: 16px; color: #fff; background: var(--p3-sub); box-shadow: var(--p3-edge-sub); font-variant-numeric: tabular-nums; }
+    select { appearance: none; -webkit-appearance: none; padding-right: 34px; background: var(--p3-sub), #0b1116; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2350d7ff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; text-overflow: ellipsis; }
+    option { background: #0b1116; color: #fff; }
+    input[type=range] { padding: 0; background: none; box-shadow: none; accent-color: #50d7ff; min-height: 34px; }
+    input:focus-visible, select:focus-visible, a:focus-visible, .tw:focus-visible { outline: 2px solid var(--p3-ice); outline-offset: 2px; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stats.size { grid-template-columns: 1fr 1.35fr 1.1fr; }
+    .stat { border-radius: var(--p3-r2); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); padding: 12px 14px; min-width: 0; }
+    .stat span { display: block; font-size: 12px; color: var(--p3-dim); }
+    .stat b { display: block; font-size: 21px; line-height: 1.25; font-weight: 650; letter-spacing: -.02em; color: #fff; font-variant-numeric: tabular-nums; margin: 3px 0 2px; overflow-wrap: anywhere; }
+    .msg { border-radius: var(--p3-r2); padding: 13px 16px; font-size: 14.5px; line-height: 1.5; color: var(--p3-txt); background: var(--p3-on); box-shadow: var(--p3-edge-sub); margin-bottom: 14px; }
+    .msg.good { box-shadow: inset 3px 0 0 var(--so-ok), var(--p3-edge-sub); }
+    .msg.warn { box-shadow: inset 3px 0 0 #ffd27a, var(--p3-edge-sub); }
+    .msg.bad { box-shadow: inset 3px 0 0 var(--so-bad), var(--p3-edge-sub); }
+    .tw { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+    th { text-align: left; font-weight: 500; color: var(--p3-dim); padding: 7px 14px 7px 0; vertical-align: bottom; }
+    td { padding: 9px 14px 9px 0; border-top: 1px solid var(--so-line); color: var(--p3-opal); vertical-align: top; }
+    tr.on td { color: #fff; font-weight: 600; background: rgba(80, 215, 255, .09); }
+    .yes { color: var(--so-ok); } .no { color: #ff8d80; } .tight { color: #ffd27a; }
+    .note { font-size: 12.5px !important; line-height: 1.5; color: var(--p3-dim); margin-top: 10px; }
+    .draw svg { display: block; width: 100%; height: auto; max-height: 460px; }
+    .bar { display: flex; height: 30px; border-radius: 999px; overflow: hidden; background: var(--p3-track); margin: 4px 0 10px; }
+    .bar i { display: block; height: 100%; min-width: 0; }
+    .bar .w { background: #62c8ff; } .bar .k { background: #edf6ff; } .bar .o { background: var(--so-bad); }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--p3-dim); margin-bottom: 14px; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; }
+    .cta { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: center; background: var(--p3-on); box-shadow: var(--p3-lit); }
+    .cta .go { display: grid; gap: 10px; }
+    .buy, .demo { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 46px; padding: 6px 18px; border-radius: 999px; font-size: 14.5px; font-weight: 600; }
+    .buy { color: #04121c; background: var(--p3-pearl); }
+    .demo { color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); }
+    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .pick { display: flex; flex-direction: column; padding: 0; overflow: hidden; margin: 0; transition: box-shadow .22s ease; }
+    .pick:hover { box-shadow: var(--p3-lit); }
+    .pick img { display: block; width: 100%; height: auto; }
+    .pick div { padding: 18px 20px 20px; }
+    .pick h2 { margin-bottom: 6px; }
+    .pick span { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--p3-ice); }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 860px) { .tool, .cta, .grid3 { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 760px) {
+      .card { padding: 18px 16px; }
+      .pick { padding: 0; }
+      .stats, .stats.size { grid-template-columns: 1fr 1fr; }
+      .stats.size .stat:nth-child(2) { grid-column: 1 / -1; order: -1; }
+      .topbar { border-radius: var(--p3-r); }
+      .topbar .pill, .topbar-left a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
+      footer { border-radius: var(--p3-r2); }
+      .matrix table { min-width: 860px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    /* Guide pages: long-form reading on top of the same Clear Liquid Glass tokens. */
+    .card h3 { font-size: 15.5px; color: #fff; letter-spacing: -.01em; margin: 16px 0 8px; }
+    .card h3:first-child { margin-top: 0; }
+    .card ul, .card ol { margin: 8px 0 0 20px; display: grid; gap: 6px; }
+    .card li::marker { color: var(--p3-ice); }
+    .card p + h3, .card table + h3, .card .tw + h3, .card ul + h3, .card ol + h3 { margin-top: 18px; }
+    .formula { display: block; font-family: var(--so-mono); font-size: 13.5px; line-height: 1.6; color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); border-radius: var(--p3-r2); padding: 13px 16px; margin: 10px 0; overflow-x: auto; white-space: pre; }
+    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .toc a { font-size: 13px; }
+    .faq dt { font-size: 14.5px; font-weight: 600; color: #fff; margin-top: 14px; }
+    .faq dt:first-child { margin-top: 0; }
+    .faq dd { font-size: 14.5px; line-height: 1.6; color: var(--p3-dim); margin: 6px 0 0; }
+    .byline { font-size: 13px; color: var(--p3-faint); margin-top: 10px; }
+    .next { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    @media (max-width: 860px) { .next { grid-template-columns: minmax(0, 1fr); } }
+    /* Guide: label pills, commands and file names inside running text and lists. */
+    .card .tw + p:not(.note), .card ul + p, .card ol + p, .card ul + .tw, .card p + .tw { margin-top: 14px; }
+    .tag { display: inline-block; font-size: 12px; font-weight: 600; line-height: 1.3; padding: 3px 8px; border-radius: 8px; box-shadow: inset 0 0 0 1px currentColor; }
+    .tag.measured { color: #7fe3b0; } .tag.published { color: #9ed8ff; } .tag.estimated { color: #ffd38a; } .tag.none { color: #a9b6c6; }
+    .card code { font-family: var(--so-mono); font-size: .92em; color: var(--p3-opal); overflow-wrap: anywhere; }
+    .card ul, .card ol { grid-template-columns: minmax(0, 1fr); }      /* a long command line scrolls inside its own box instead of widening the list */
+    .card li { min-width: 0; }
+    .card li .formula { margin: 8px 0; }
+    /* Trouble codes */
+    .find label { display: block; font-size: 13px; color: var(--p3-dim); margin-bottom: 8px; }
+    .find .note { margin-top: 8px; }
+    .dtc { padding: 18px 0; border-top: 1px solid var(--so-line); scroll-margin-top: 12px; }
+    .dtc:first-of-type { border-top: 0; padding-top: 4px; }
+    .dtc:last-child { padding-bottom: 0; }
+    .dtc:target { box-shadow: -12px 0 0 -9px var(--p3-ice); }
+    .card .dtc h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 8px; font-size: 16px; line-height: 1.35; }
+    .dtc h3 a { font-family: var(--so-mono); color: var(--p3-ice); padding: 4px 0; }
+    .dtc .src { font-size: 13px; color: var(--p3-dim); margin-top: 10px; } .dtc .src a { display: inline-block; padding: 6px 0; }
+    .dtc h3 a { white-space: nowrap; }
+    .dtc h4 { font-size: 13px; font-weight: 600; color: var(--p3-opal); margin: 12px 0 4px; }
+    .dtc ol { margin-top: 4px; gap: 4px; }
+    .dtc .try { margin-top: 10px; } .dtc .try a { display: inline-block; padding: 6px 0; color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px; }
+    .tag.safe { color: #7dffc0; } .tag.soon { color: #ffd27a; } .tag.stop { color: #ff8d80; }
+    .key { display: grid; gap: 10px; } .key p { margin: 0 !important; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="topbar" aria-label="Main">
+      <div class="topbar-left"><a href="/"><img src="/assets/orb.png" alt="" width="26" height="26" /><strong>Spark OS Lab</strong></a></div>
+      <div class="topbar-right">
+        <a class="pill" href="/">Leaderboard</a>
+        <a class="pill" href="/tools/">Tools</a>
+        <a class="pill" href="/guides/">Guides</a>
+        <a class="pill" href="/kits/">Kits</a>
+        <a class="pill" href="/prints/">Prints</a>
+      </div>
+    </nav>
+
+    <header class="lead">
+      <h1>Bambu Lab Fault Codes in Plain Words</h1>
+      <p>Your printer shows a long number and stops. Here are 75 of those codes: what each means, what to do first, and when to switch the printer off.</p>
+      <p class="byline">Spark OS Lab &middot; January 1, 2027 &middot; not made, checked or approved by Bambu Lab</p>
+    </header>
+
+    <div class="msg bad"><strong>Smoke, a burning smell or a melted plug?</strong> Switch the printer off and unplug it, if you can reach the plug safely. If something is burning, get out and call the fire department. Then contact <a href="https://bambulab.com/en-us/my/support/tickets/create/printer" rel="noopener">Bambu Lab support</a>, whatever the code says.</div>
+
+    <section class="card find" aria-label="Find your code">
+      <label for="q">Type your code, or a word like tangled</label>
+      <input id="q" type="search" placeholder="0300-0300-0001-0001" autocomplete="off" autocapitalize="characters" spellcheck="false" />
+      <p class="note" id="count" role="status">75 codes</p>
+    </section>
+
+    <nav class="toc" aria-label="On this page">
+      <a class="pill" href="#heat-stop-here-first">Heat: stop here first (11)</a>
+      <a class="pill" href="#power-motors-and-cables">Power, motors and cables (8)</a>
+      <a class="pill" href="#fans">Fans (4)</a>
+      <a class="pill" href="#bed-belts-and-movement">Bed, belts and movement (9)</a>
+      <a class="pill" href="#nozzle-and-extruder">Nozzle and extruder (7)</a>
+      <a class="pill" href="#ams-empty-spools-and-notices">AMS: empty spools and notices (5)</a>
+      <a class="pill" href="#ams-stuck-or-broken-filament">AMS: stuck or broken filament (17)</a>
+      <a class="pill" href="#ams-spool-tags-and-drying">AMS: spool tags and drying (4)</a>
+      <a class="pill" href="#outside-spool">Outside spool (2)</a>
+      <a class="pill" href="#camera-and-first-layer">Camera and first layer (4)</a>
+      <a class="pill" href="#network-files-and-storage">Network, files and storage (4)</a>
+      <a class="pill" href="#app">Try the app</a>
+      <a class="pill" href="#faq">FAQ</a>
+    </nav>
+
+    <section class="card" id="key">
+      <h2>What the labels mean</h2>
+      <div class="key">
+        <p><span class="tag stop">Switch off first</span> 17 codes. Switch the printer or the AMS off and unplug it before you look. These are heat and wiring faults. Most of them end with Bambu Lab support.</p>
+        <p><span class="tag soon">Fix, then go on</span> 54 codes. The print stops, or will soon go wrong. Most are jams, empty spools, dirt or a loose part you can fix yourself.</p>
+        <p><span class="tag safe">Just a notice</span> 4 codes. Nothing is broken. Read it and carry on.</p>
+      </div>
+      <p class="note">The labels are ours, not Bambu's. Before you open anything, switch the printer off, unplug it and let it cool.</p>
+    </section>
+
+    <section class="card group" id="heat-stop-here-first">
+      <h2>Heat: stop here first</h2>
+      <article class="dtc" id="0300-0100-0001-0003" data-k="0300010000010003">
+        <h3><a href="#0300-0100-0001-0003">0300-0100-0001-0003</a> <span>The bed is hotter than it was told</span> <span class="tag stop">Switch off first</span></h3>
+        <p>The bed's real temperature is above its target. Bambu lists two causes: a power board that keeps feeding the heater, or a sensor that reads wrong.</p>
+        <h4>What to do</h4>
+        <ol><li>Switch the printer off and unplug it. Let it cool.</li><li>Contact Bambu Lab support before you use it again.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_0100_0001_0003" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0300-0100-0001-0007" data-k="0300010000010007">
+        <h3><a href="#0300-0100-0001-0007">0300-0100-0001-0007</a> <span>The bed's temperature sensor isn't answering</span> <span class="tag stop">Switch off first</span></h3>
+        <p>The printer can't read how hot the bed is. The sensor's circuit looks broken or unplugged.</p>
+        <h4>What to do</h4>
+        <ol><li>Switch the printer off and unplug it. Let it cool.</li><li>Contact Bambu Lab support before you use it again.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_0100_0001_0007" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0300-0200-0001-0001" data-k="0300020000010001">
+        <h3><a href="#0300-0200-0001-0001">0300-0200-0001-0001</a> <span>The nozzle heater may have a short circuit</span> <span class="tag stop">Switch off first</span></h3>
+        <p>The heater, its plug or its wires may be shorted, so the nozzle can't heat.</p>
+        <h4>What to do</h4>
+        <ol><li>Switch the printer off and unplug it. Let it cool.</li><li>Contact Bambu Lab support before you use it again.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_0200_0001_0001" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0300-0200-0001-0002" data-k="0300020000010002">
+        <h3><a href="#0300-0200-0001-0002">0300-0200-0001-0002</a> <span>The nozzle heater isn't connected</span> <span class="tag stop">Switch off first</span></h3>
+        <p>No current gets through the heater. It may be unplugged or broken, so the nozzle can't heat.</p>
+        <h4>What to do</h4>
+        <ol><li>Switch the printer off and unplug it. Let it cool.</li><li>Contact Bambu Lab support before you use it again.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_0200_0001_0002" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0300-0200-0001-0003" data-k="0300020000010003">
+        <h3><a href="#0300-0200-0001-0003">0300-0200-0001-0003</a> <span>The nozzle heater was stopped for safety</span> <span class="tag stop">Switch off first</span></h3>
+        <p>Bambu's message says the heater is too hot. Its guide adds that the nozzle didn't reach its target in time. Its list of causes: a torn or badly fitted silicone sock, a heater or sensor that isn't seated, a bad plug, or a faulty board.</p>
+        <h4>What to do</h4>
+        <ol><li>Switch the printer off and unplug it. Let it cool.</li><li>Look at the silicone sock once it is cold. Is it torn, loose or missing?</li><li>Contact Bambu Lab support before you use it again.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_0200_0001_0003" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0300-0200-0001-0005" data-k="0300020000010005">
+        <h3><a href="#0300-0200-0001-0005">0300-0200-0001-0005</a> <span>The nozzle's heating part may be damaged</span> <span class="tag stop">Switch off first</span></h3>
+        <p>Bambu's own message for this one says to cut the power at once and stop using the printer.</p>
+        <h4>What to do</h4>
+        <ol><li>Switch the printer off and unplug it right away.</li><li>Contact Bambu Lab support before you use it again.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_0200_0001_0002" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0300-0200-0001-0006" data-k="0300020000010006">
+        <h3><a href="#0300-0200-0001-0006">0300-0200-0001-0006</a> <span>The nozzle's temperature sensor may have a short circuit</span> <span class="tag stop">Switch off first</span></h3>
+        <p>The printer can't tell how hot the nozzle is, so it stops heating.</p>
+        <h4>What to do</h4>
+        <ol><li>Switch the printer off and unplug it. Let it cool.</li><li>Contact Bambu Lab support before you use it again.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_0200_0001_0006" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0300-0200-0001-0007" data-k="0300020000010007">
+        <h3><a href="#0300-0200-0001-0007">0300-0200-0001-0007</a> <span>The nozzle's temperature sensor isn't connected</span> <span class="tag stop">Switch off first</span></h3>
+        <p>The sensor may be unplugged or its wire broken. Bambu warns that the heater can then keep heating.</p>
+        <h4>What to do</h4>
+        <ol><li>Switch the printer off and unplug it. Let it cool.</li><li>Contact Bambu Lab support before you use it again.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_0200_0001_0007" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0300-0200-0001-0009" data-k="0300020000010009">
+        <h3><a href="#0300-0200-0001-0009">0300-0200-0001-0009</a> <span>The hot end may be missing</span> <span class="tag stop">Switch off first</span></h3>
+        <p>The printer didn't find a hot end, so it won't heat. Heating without one could start a fire.</p>
+        <h4>What to do</h4>
+        <ol><li>Switch the printer off and unplug it. Let it cool.</li><li>Check that the hot end is in place and locked.</li><li>If it is in place and the code returns, contact Bambu Lab support.</li></ol>
+        <p class="src">In Bambu's list for: A1, P2S, H2D. <a href="https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_0200_0001_0009" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0700-8000-0001-0003" data-k="0700800000010003" data-sib="u">
+        <h3><a href="#0700-8000-0001-0003">0700-8000-0001-0003</a> <span>The AMS dryer's heater has a short circuit</span> <span class="tag stop">Switch off first</span></h3>
+        <p>The heater that dries filament in the AMS is shorted. The AMS stops drying and runs its fans.</p>
+        <h4>What to do</h4>
+        <ol><li>Switch off and unplug the AMS.</li><li>Contact Bambu Lab support before you use it again.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/h2d/troubleshooting/hmscode/0700_8000_0001_0003" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0700-9600-0001-0001" data-k="0700960000010001" data-sib="u" data-ht="ABCDEFGH">
+        <h3><a href="#0700-9600-0001-0001">0700-9600-0001-0001</a> <span>The AMS dryer may be overheating by itself</span> <span class="tag stop">Switch off first</span></h3>
+        <p>The AMS noticed heating that doesn't stop. Bambu says to switch the AMS off immediately.</p>
+        <h4>What to do</h4>
+        <ol><li>Switch off and unplug the AMS right away.</li><li>Contact Bambu Lab support before you use it again.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/h2d/troubleshooting/hmscode/0700_9600_0001_0001" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+    </section>
+
+    <section class="card group" id="power-motors-and-cables">
+      <h2>Power, motors and cables</h2>
+      <article class="dtc" id="0300-4100-0001-0001" data-k="0300410000010001">
+        <h3><a href="#0300-4100-0001-0001">0300-4100-0001-0001</a> <span>The power dipped</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>The voltage was unstable, so the printer went into its power-failure protection.</p>
+        <h4>What to do</h4>
+        <ol><li>Restart the printer. Resuming without a restart won't print properly.</li><li>Choose whether to continue the print.</li><li>If it keeps happening, switch it off and contact Bambu Lab support.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_4100_0001_0001" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0300-0600-0001-0003" data-k="0300060000010003">
+        <h3><a href="#0300-0600-0001-0003">0300-0600-0001-0003</a> <span>Motor A's wiring reads wrong</span> <span class="tag stop">Switch off first</span></h3>
+        <p>The electrical check of motor A failed at startup. The cable may be loose, or the motor or main board faulty.</p>
+        <h4>What to do</h4>
+        <ol><li>Switch the printer off and unplug it. Let it cool.</li><li>Contact Bambu Lab support before you use it again.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_0600_0001_0003" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0300-0700-0001-0001" data-k="0300070000010001">
+        <h3><a href="#0300-0700-0001-0001">0300-0700-0001-0001</a> <span>Motor B isn't connected</span> <span class="tag stop">Switch off first</span></h3>
+        <p>The printer measures no circuit through motor B. Bambu says a loose cable is the usual cause.</p>
+        <h4>What to do</h4>
+        <ol><li>Switch the printer off and unplug it. Let it cool.</li><li>Contact Bambu Lab support before you use it again.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_0600_0001_0001" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0300-0800-0001-0001" data-k="0300080000010001">
+        <h3><a href="#0300-0800-0001-0001">0300-0800-0001-0001</a> <span>The bed's lift motor isn't connected</span> <span class="tag stop">Switch off first</span></h3>
+        <p>The printer measures no circuit through the Z motor.</p>
+        <h4>What to do</h4>
+        <ol><li>Switch the printer off and on again once.</li><li>If the code returns, switch it off, unplug it and contact Bambu Lab support.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_0600_0001_0001" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0700-5000-0002-0001" data-k="0700500000020001" data-sib="u" data-ht="ABCDEFGH">
+        <h3><a href="#0700-5000-0002-0001">0700-5000-0002-0001</a> <span>The printer and the AMS aren't talking</span> <span class="tag stop">Switch off first</span></h3>
+        <p>The cable between them may be loose or broken, or the AMS board faulty.</p>
+        <h4>What to do</h4>
+        <ol><li>Switch the printer off.</li><li>Push in both ends of the AMS cable, then start again.</li><li>If the code returns, switch off and contact Bambu Lab support.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0700_5000_0002_0001" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0700-4000-0002-0001" data-k="0700400000020001" data-sib="u">
+        <h3><a href="#0700-4000-0002-0001">0700-4000-0002-0001</a> <span>The filament buffer's signal is gone</span> <span class="tag stop">Switch off first</span></h3>
+        <p>The buffer sits between the AMS and the printer. Bambu says it is usually its 6-pin cable.</p>
+        <h4>What to do</h4>
+        <ol><li>Switch the printer off.</li><li>Unplug the 6-pin cable, look for bent pins, and plug it back in.</li><li>If the code returns, switch off and contact Bambu Lab support.</li></ol>
+        <p class="src">In Bambu's list for: P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0700_4000_0002_0001" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0700-3500-0001-0002" data-k="0700350000010002" data-sib="u" data-ht="ABCDEFGH">
+        <h3><a href="#0700-3500-0001-0002">0700-3500-0001-0002</a> <span>The AMS humidity sensor isn't connected</span> <span class="tag stop">Switch off first</span></h3>
+        <p>The sensor inside the AMS may have come loose.</p>
+        <h4>What to do</h4>
+        <ol><li>Switch off the AMS and the printer.</li><li>The sensor is inside the AMS, so contact Bambu Lab support before you open it.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/h2/troubleshooting/hmscode/0700_3500_0001_0002" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0700-9800-0002-0001" data-k="0700980000020001" data-sib="u" data-ht="ABCDEFGH">
+        <h3><a href="#0700-9800-0002-0001">0700-9800-0002-0001</a> <span>The AMS power adapter is too weak</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>The voltage is low, so drying may not get hot enough. Another brand's adapter, weak wall power or a bad adapter can cause it.</p>
+        <h4>What to do</h4>
+        <ol><li>Use the original Bambu Lab adapter.</li><li>If you already do, try a different wall outlet.</li><li>If the code stays, unplug the adapter and contact Bambu Lab support.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/h2d/troubleshooting/hmscode/0700_9800_0002_0001" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+    </section>
+
+    <section class="card group" id="fans">
+      <h2>Fans</h2>
+      <article class="dtc" id="0300-0300-0001-0001" data-k="0300030000010001">
+        <h3><a href="#0300-0300-0001-0001">0300-0300-0001-0001</a> <span>The hot end's fan is stopped or too slow</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>This fan keeps the filament above the nozzle solid. Without it, the filament softens and jams.</p>
+        <h4>What to do</h4>
+        <ol><li>Switch the printer off and let it cool.</li><li>Take off the front cover and turn the blades gently with a pen. Remove any plastic.</li><li>If it still doesn't spin, leave the printer off and contact Bambu Lab support.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_0300_0002_0002" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0300-0300-0002-0002" data-k="0300030000020002">
+        <h3><a href="#0300-0300-0002-0002">0300-0300-0002-0002</a> <span>The hot end's fan is running slowly</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>An early warning for the fan that keeps the filament above the nozzle solid. Something may be rubbing on the blades.</p>
+        <h4>What to do</h4>
+        <ol><li>Switch the printer off and let it cool.</li><li>Take off the front cover and clear dust and bits of plastic from the fan.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_0300_0002_0002" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0300-0400-0002-0001" data-k="0300040000020001">
+        <h3><a href="#0300-0400-0002-0001">0300-0400-0002-0001</a> <span>The part fan is stopped or too slow</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>This fan cools the plastic you just printed. Bits of filament, a loose plug or a worn motor can stop it.</p>
+        <h4>What to do</h4>
+        <ol><li>Switch the printer off and let it cool.</li><li>Clear the blades and the air duct.</li><li>If it still doesn't spin, contact Bambu Lab support.</li></ol>
+        <p class="src">In Bambu's list for: P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_0400_0002_0001" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0300-3100-0001-0001" data-k="0300310000010001">
+        <h3><a href="#0300-3100-0001-0001">0300-3100-0001-0001</a> <span>The part fan is stopped or too slow (P2S and H2D)</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>The same fault as 0300-0400-0002-0001, under a newer number.</p>
+        <h4>What to do</h4>
+        <ol><li>Switch the printer off and let it cool.</li><li>Clear the blades and the air duct.</li><li>If it still doesn't spin, contact Bambu Lab support.</li></ol>
+        <p class="src">In Bambu's list for: P1S, P2S, H2D. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_0400_0002_0001" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+    </section>
+
+    <section class="card group" id="bed-belts-and-movement">
+      <h2>Bed, belts and movement</h2>
+      <article class="dtc" id="0300-0d00-0002-0003" data-k="03000D0000020003">
+        <h3><a href="#0300-0d00-0002-0003">0300-0D00-0002-0003</a> <span>The build plate may not sit right</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>While finding its height, the printer felt something touch in the wrong place.</p>
+        <h4>What to do</h4>
+        <ol><li>Take the plate off and put it back against the stops.</li><li>Look for bits of plastic under the plate, on the bed's sliders and at the bottom of the printer.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S, X1C. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_0D00_0001_0003" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0300-0d00-0002-0001" data-k="03000D0000020001">
+        <h3><a href="#0300-0d00-0002-0001">0300-0D00-0002-0001</a> <span>Bed height check failed: dirty nozzle or a bump</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>The check needs a clean nozzle tip and a flat plate.</p>
+        <h4>What to do</h4>
+        <ol><li>Clean old filament off the nozzle tip.</li><li>Look across the plate for a bump or dirt.</li></ol>
+        <p class="src">In Bambu's list for: P1S, X1C. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_0D00_0002_0001" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0300-0d00-0001-000b" data-k="03000D000001000B">
+        <h3><a href="#0300-0d00-0001-000b">0300-0D00-0001-000B</a> <span>The bed got stuck moving up or down</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>Something may be jammed in the Z sliders or the belt wheels at the bottom.</p>
+        <h4>What to do</h4>
+        <ol><li>Switch the printer off.</li><li>Look for prints, tools or waste under the bed, on the sliders and in the chute.</li><li>Check that no cable holds the bed back.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S, X1C. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_0D00_0001_000B" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0300-1000-0002-0001" data-k="0300100000020001">
+        <h3><a href="#0300-1000-0002-0001">0300-1000-0002-0001</a> <span>The X belt may be loose</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>The vibration test found the left-right movement softer than it should be.</p>
+        <h4>What to do</h4>
+        <ol><li>Switch the printer off.</li><li>Tighten the belts the way Bambu's guide for your model shows.</li><li>Run the calibration again.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_1000_0002_0001" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0300-1100-0002-0001" data-k="0300110000020001">
+        <h3><a href="#0300-1100-0002-0001">0300-1100-0002-0001</a> <span>The Y belt may be loose</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>The vibration test found the front-back movement softer than it should be.</p>
+        <h4>What to do</h4>
+        <ol><li>Switch the printer off.</li><li>Tighten the belts the way Bambu's guide for your model shows.</li><li>Run the calibration again.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S, P2S, X1C. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_1000_0002_0001" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0300-e500-0002-0001" data-k="0300E50000020001">
+        <h3><a href="#0300-e500-0002-0001">0300-E500-0002-0001</a> <span>The motors lost steps several times</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>The head didn't end up where it should. It may have hit something, or there is too much friction.</p>
+        <h4>What to do</h4>
+        <ol><li>Look for a warped part, a blob or a tool in the way.</li><li>Watch the head move and listen for a knock.</li><li>If nothing touches and it returns, contact Bambu Lab support.</li></ol>
+        <p class="src">In Bambu's list for: P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_E500_0002_0001" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0300-1200-0002-0001" data-k="0300120000020001">
+        <h3><a href="#0300-1200-0002-0001">0300-1200-0002-0001</a> <span>The print head's front cover came off</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>Magnets hold the cover. It may be crooked, or its fan plug may be loose.</p>
+        <h4>What to do</h4>
+        <ol><li>Put the cover back so the magnets pull it in.</li><li>If the code stays, switch the printer off and check the fan plug inside the cover.</li></ol>
+        <p class="src">In Bambu's list for: P1S, P2S, X1C. <a href="https://wiki.bambulab.com/en/p1/troubleshooting/hmscode/0300_1200_0002_0001" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0300-9600-0001-0001" data-k="0300960000010001">
+        <h3><a href="#0300-9600-0001-0001">0300-9600-0001-0001</a> <span>The front door is open</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>The print paused because the printer thinks the door isn't closed.</p>
+        <h4>What to do</h4>
+        <ol><li>Close the door and resume.</li><li>If it is closed, update the firmware and check that the door's small magnet is still there.</li></ol>
+        <p class="src">In Bambu's list for: P2S, H2D. <a href="https://wiki.bambulab.com/en/h2/troubleshooting/hmscode/0300_9600_0001_0001" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0300-9400-0003-0001" data-k="0300940000030001">
+        <h3><a href="#0300-9400-0003-0001">0300-9400-0003-0001</a> <span>The chamber is cooling down slowly</span> <span class="tag safe">Just a notice</span></h3>
+        <p>The printer waits for a cooler chamber before it goes on.</p>
+        <h4>What to do</h4>
+        <ol><li>Open the front door or the lid to help, unless you printed something with harmful fumes.</li></ol>
+        <p class="src">In Bambu's list for: P1S, P2S, X1C. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0300_9400_0003_0001" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+    </section>
+
+    <section class="card group" id="nozzle-and-extruder">
+      <h2>Nozzle and extruder</h2>
+      <article class="dtc" id="0300-0900-0002-0001" data-k="0300090000020001">
+        <h3><a href="#0300-0900-0002-0001">0300-0900-0002-0001</a> <span>The extruder is working too hard</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>Pushing the filament takes too much force. It may be stuck, the hot end clogged, or the slicer set to TPU with another filament loaded.</p>
+        <h4>What to do</h4>
+        <ol><li>Check that the slicer's filament matches the spool.</li><li>Unload the filament and look for a broken piece.</li><li>Clear the nozzle if nothing comes out.</li></ol>
+        <p class="src">In Bambu's list for: P2S, H2D. <a href="https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_0900_0002_0002" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0300-0900-0002-0003" data-k="0300090000020003">
+        <h3><a href="#0300-0900-0002-0003">0300-0900-0002-0003</a> <span>The extruder turns but little plastic comes out</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>The filament may be too thin or worn down, or the hot end clogged.</p>
+        <h4>What to do</h4>
+        <ol><li>Check that the slicer's filament matches the spool.</li><li>Cut off the worn end and load it again.</li><li>Clear the nozzle if it happens again.</li></ol>
+        <p class="src">In Bambu's list for: P2S, H2D. <a href="https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0300_0900_0002_0003" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0300-1a00-0002-0001" data-k="03001A0000020001">
+        <h3><a href="#0300-1a00-0002-0001">0300-1A00-0002-0001</a> <span>Plastic around the nozzle, or a crooked plate</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>The printer felt a wrong force at the nozzle. Plastic may be wrapped around it, or the plate isn't straight.</p>
+        <h4>What to do</h4>
+        <ol><li>Pause and look at the nozzle.</li><li>Remove the plastic the way Bambu's guide for your model shows.</li><li>Check that the plate sits straight.</li></ol>
+        <p class="src">In Bambu's list for: A1, P2S, H2D. <a href="https://wiki.bambulab.com/en/a1-mini/troubleshooting/hmscode/0300_1A00_0002_0001" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0300-1a00-0002-0002" data-k="03001A0000020002">
+        <h3><a href="#0300-1a00-0002-0002">0300-1A00-0002-0002</a> <span>The nozzle is clogged (A1)</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>Pushing filament took too much force several times in a row.</p>
+        <h4>What to do</h4>
+        <ol><li>Unload the filament.</li><li>Follow Bambu's guide to unclog the A1 nozzle.</li></ol>
+        <p class="src">In Bambu's list for: A1. <a href="https://wiki.bambulab.com/en/a1-mini/troubleshooting/hmscode/0300_1A00_0002_0002" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0500-0400-0002-0007" data-k="0500040000020007">
+        <h3><a href="#0500-0400-0002-0007">0500-0400-0002-0007</a> <span>The bed is too hot for this filament</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>The bed is above the temperature where this filament goes soft, so it can clog before it reaches the nozzle.</p>
+        <h4>What to do</h4>
+        <ol><li>Open the front door, or lower the bed temperature.</li><li>Check that the right filament is set.</li></ol>
+        <p class="src">In Bambu's list for: P1S, X1C. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0500_0400_0002_0007" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0700-7000-0002-0003" data-k="0700700000020003" data-sib="u" data-ht="ABCDEFGH">
+        <h3><a href="#0700-7000-0002-0003">0700-7000-0002-0003</a> <span>No filament comes out</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>The extruder or the nozzle is probably clogged.</p>
+        <h4>What to do</h4>
+        <ol><li>Unload the filament. If it is stuck, the clog is in the extruder.</li><li>If it comes out easily, clear the nozzle.</li></ol>
+        <p class="src">In Bambu's list for: P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0700_7000_0002_0003" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0700-7000-0002-0006" data-k="0700700000020006" data-sib="u">
+        <h3><a href="#0700-7000-0002-0006">0700-7000-0002-0006</a> <span>Flushing the old filament took too long</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>The filament may be stuck, or the extruder or nozzle clogged.</p>
+        <h4>What to do</h4>
+        <ol><li>Check that the filament moves freely from the AMS to the head.</li><li>Look for a clog in the extruder, then in the nozzle.</li></ol>
+        <p class="src">In Bambu's list for: P1S, P2S, X1C. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0700_7000_0002_0006" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+    </section>
+
+    <section class="card group" id="ams-empty-spools-and-notices">
+      <h2>AMS: empty spools and notices</h2>
+      <article class="dtc" id="0700-2000-0002-0001" data-k="0700200000020001" data-sib="us" data-ht="ABCDEFGH">
+        <h3><a href="#0700-2000-0002-0001">0700-2000-0002-0001</a> <span>This slot ran out of filament</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>The spool was used up during the print.</p>
+        <h4>What to do</h4>
+        <ol><li>Put in a new spool.</li><li>Press Retry on the printer, in the app or in the slicer.</li></ol>
+        <p class="src">In Bambu's list for: P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0700_2000_0002_0001" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0700-2000-0002-0002" data-k="0700200000020002" data-sib="us">
+        <h3><a href="#0700-2000-0002-0002">0700-2000-0002-0002</a> <span>This slot is empty</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>The print wants this slot, but there is no filament in it. Its light turns red.</p>
+        <h4>What to do</h4>
+        <ol><li>Put the right filament in the slot with the red light and press Retry.</li><li>If there is filament in it, push it in again. The slot's sensor may be faulty.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S, X1C, H2D. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0700_2000_0002_0002" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0700-7000-0002-0007" data-k="0700700000020007" data-sib="u" data-ht="ABCEFGH">
+        <h3><a href="#0700-7000-0002-0007">0700-7000-0002-0007</a> <span>The AMS ran out and the print is waiting</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>The print paused because the slot in use has no filament left.</p>
+        <h4>What to do</h4>
+        <ol><li>Put the same kind of filament in the same slot.</li><li>Wait until it is loaded, then resume.</li></ol>
+        <p class="src">In Bambu's list for: P1S, X1C. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0700_7000_0002_0007" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0700-2000-0003-0001" data-k="0700200000030001" data-sib="us" data-ht="ABCDEFGH">
+        <h3><a href="#0700-2000-0003-0001">0700-2000-0003-0001</a> <span>Ran out, now flushing the rest</span> <span class="tag safe">Just a notice</span></h3>
+        <p>The last piece in the tube can't be pulled back, so the printer pushes it out.</p>
+        <h4>What to do</h4>
+        <ol><li>Wait until it is done, then put in a new spool.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0700_2000_0003_0001" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0700-2000-0003-0002" data-k="0700200000030002" data-sib="us" data-ht="ABCDEFGH">
+        <h3><a href="#0700-2000-0003-0002">0700-2000-0003-0002</a> <span>Ran out, switched to the matching spool</span> <span class="tag safe">Just a notice</span></h3>
+        <p>Filament Backup worked. Another slot with the same filament took over.</p>
+        <h4>What to do</h4>
+        <ol><li>Nothing to fix. Replace the empty spool when it suits you.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0700_2000_0003_0002" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+    </section>
+
+    <section class="card group" id="ams-stuck-or-broken-filament">
+      <h2>AMS: stuck or broken filament</h2>
+      <article class="dtc" id="0700-2000-0002-0003" data-k="0700200000020003" data-sib="us">
+        <h3><a href="#0700-2000-0002-0003">0700-2000-0002-0003</a> <span>The filament may have broken inside the AMS</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>One sensor still sees filament and the other doesn't, so a piece is probably stuck.</p>
+        <h4>What to do</h4>
+        <ol><li>Take out the spool.</li><li>Push the broken piece out with a fresh length of filament, the way Bambu's guide for your AMS shows.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0700_2000_0002_0003" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0700-2000-0002-0004" data-k="0700200000020004" data-sib="us" data-ht="ABCDEFGH">
+        <h3><a href="#0700-2000-0002-0004">0700-2000-0002-0004</a> <span>The filament may have broken in the print head</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>It was pulled back to the AMS, but the head's sensor still sees some.</p>
+        <h4>What to do</h4>
+        <ol><li>Let the head cool and look for a broken piece in the extruder.</li><li>If there is none, the sensor's small magnet may be stuck.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0700_2000_0002_0004" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0700-2000-0002-0006" data-k="0700200000020006" data-sib="u" data-ht="ABCDEFGH">
+        <h3><a href="#0700-2000-0002-0006">0700-2000-0002-0006</a> <span>A filament tube may have come off</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>Filament left the AMS but never showed up at the sensors.</p>
+        <h4>What to do</h4>
+        <ol><li>Check every tube from the AMS to the buffer to the printer to the head.</li><li>Push loose ends all the way in, then load again.</li></ol>
+        <p class="src">In Bambu's list for: P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0700_2000_0002_0006" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0700-2000-0002-0009" data-k="0700200000020009" data-sib="us" data-ht="ABCDEFGH">
+        <h3><a href="#0700-2000-0002-0009">0700-2000-0002-0009</a> <span>The filament doesn't come out</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>The printer noticed it was printing air, pulled the filament back and paused. The filament may be too thin, damp or stuck, or the nozzle clogged.</p>
+        <h4>What to do</h4>
+        <ol><li>Pull out the filament, cut off the worn end and try again.</li><li>Check the extruder and the nozzle for a clog.</li><li>Layers may be missing, so look at the print before you resume.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/p2s/troubleshooting/hmscode/0700_2000_0002_0009" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0700-2000-0002-0010" data-k="0700200000020010" data-sib="us" data-ht="ABCDEFGH">
+        <h3><a href="#0700-2000-0002-0010">0700-2000-0002-0010</a> <span>Feeding took too long</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>Bambu shows this when none of the causes it can recognize fits.</p>
+        <h4>What to do</h4>
+        <ol><li>Check that the spool turns and no tube is bent hard.</li><li>If it returns, leave it as it is and contact Bambu Lab support.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/h2d/troubleshooting/hmscode/0700_2000_0002_0010" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0700-2000-0002-0011" data-k="0700200000020011" data-sib="us" data-ht="ABCDEFGH">
+        <h3><a href="#0700-2000-0002-0011">0700-2000-0002-0011</a> <span>Pulling the filament back took too long</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>The spool may be tilted, its roller not turning, or the end of the filament has come off the spool.</p>
+        <h4>What to do</h4>
+        <ol><li>Set the spool down straight so it touches the rollers.</li><li>If the end came off the spool, pull the rest out by hand.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/h2/troubleshooting/hmscode/0700_2000_0002_0011" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0700-2000-0002-0024" data-k="0700200000020024" data-sib="us" data-ht="ABCDEFGH">
+        <h3><a href="#0700-2000-0002-0024">0700-2000-0002-0024</a> <span>The spool doesn't turn when the filament goes back</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>It may be tilted, too wide, or its roller isn't in place.</p>
+        <h4>What to do</h4>
+        <ol><li>Set the spool down straight and turn it by hand.</li><li>Try a spool of the normal width.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/h2/troubleshooting/hmscode/0700_2000_0002_0024" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0700-2000-0002-0025" data-k="0700200000020025" data-sib="us" data-ht="ABCDEFGH">
+        <h3><a href="#0700-2000-0002-0025">0700-2000-0002-0025</a> <span>The filament is hard to pull</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>There is too much drag from the spool, the tubes or the buffer.</p>
+        <h4>What to do</h4>
+        <ol><li>Turn the spool by hand. It should move easily.</li><li>Straighten or shorten tubes with tight bends.</li><li>Slide the buffer to both ends. It shouldn't stick.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/h2/troubleshooting/hmscode/0700_2000_0002_0025" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0700-0100-0002-0002" data-k="0700010000020002" data-sib="u" data-ht="ABCDEFGH">
+        <h3><a href="#0700-0100-0002-0002">0700-0100-0002-0002</a> <span>The AMS feed motor is overloaded</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>The filament may be tangled, a tube bent hard, or the spool too big or made of cardboard.</p>
+        <h4>What to do</h4>
+        <ol><li>Look for a tangle on the spool.</li><li>Turn the spool by hand and check the tubes.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0700_0100_0002_0002" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0700-6000-0002-0001" data-k="0700600000020001" data-sib="u">
+        <h3><a href="#0700-6000-0002-0001">0700-6000-0002-0001</a> <span>This slot is overloaded</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>The motor of one slot has to pull too hard. The buffer's spring can also be stuck.</p>
+        <h4>What to do</h4>
+        <ol><li>Look for a tangle on the spool.</li><li>Check the spool's size, the tubes and the buffer.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0700_6000_0002_0001" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0700-7000-0002-0001" data-k="0700700000020001" data-sib="u" data-ht="ABCDEFGH">
+        <h3><a href="#0700-7000-0002-0001">0700-7000-0002-0001</a> <span>The filament won't come out of the extruder</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>It may be clogged or broken in the extruder, or a tube is bent too hard.</p>
+        <h4>What to do</h4>
+        <ol><li>Take the tube off the head and try to pull the filament out by hand.</li><li>If it is stuck, clear the extruder. If it comes easily, straighten the tube.</li></ol>
+        <p class="src">In Bambu's list for: P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0700_7000_0002_0001" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0700-7000-0002-0002" data-k="0700700000020002" data-sib="u" data-ht="ABCDFGH">
+        <h3><a href="#0700-7000-0002-0002">0700-7000-0002-0002</a> <span>The filament doesn't reach the head</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>The filament or the spool is stuck on the way.</p>
+        <h4>What to do</h4>
+        <ol><li>Look for a tangle and turn the spool by hand.</li><li>Check the tubes for tight bends and wear.</li></ol>
+        <p class="src">In Bambu's list for: P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0700_7000_0002_0002" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0700-7000-0002-0004" data-k="0700700000020004" data-sib="u" data-ht="ABCDEFGH">
+        <h3><a href="#0700-7000-0002-0004">0700-7000-0002-0004</a> <span>The filament won't go back into the AMS</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>The printer pulled, but the AMS still sees filament. This is the jam you can set off in our demo.</p>
+        <h4>What to do</h4>
+        <ol><li>Look for filament left in the tube behind the AMS.</li><li>Straighten tight bends, and check that the spool turns.</li><li>Then press Resume or Retry.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0700_7000_0002_0004" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0700-7000-0002-0005" data-k="0700700000020005" data-sib="u" data-ht="ABCDEFGH">
+        <h3><a href="#0700-7000-0002-0005">0700-7000-0002-0005</a> <span>The filament doesn't leave the AMS</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>Often the end of the filament is bent or chewed.</p>
+        <h4>What to do</h4>
+        <ol><li>Pull it out, cut the end off straight and put it back in.</li><li>Check that the spool isn't stuck.</li></ol>
+        <p class="src">In Bambu's list for: P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0700_7000_0002_0005" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0700-4000-0002-0004" data-k="0700400000020004" data-ht="A">
+        <h3><a href="#0700-4000-0002-0004">0700-4000-0002-0004</a> <span>The filament buffer is stuck</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>Its spring may have caught, or the filament is tangled.</p>
+        <h4>What to do</h4>
+        <ol><li>Look in the buffer's window. If the spring is caught, free it with a screwdriver.</li><li>Check the spool for a tangle.</li></ol>
+        <p class="src">In Bambu's list for: P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0700_4000_0002_0004" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0700-4500-0002-0003" data-k="0700450000020003">
+        <h3><a href="#0700-4500-0002-0003">0700-4500-0002-0003</a> <span>The filament cutter didn't spring back</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>The cutter's handle or blade is stuck in the head.</p>
+        <h4>What to do</h4>
+        <ol><li>Press Retry. Support and silk filaments can cause this once in a while.</li><li>If it stays stuck, switch the printer off, unload the filament and check for a clog.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S, P2S, X1C. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0700_4500_0002_0003" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0700-4500-0002-0002" data-k="0700450000020002">
+        <h3><a href="#0700-4500-0002-0002">0700-4500-0002-0002</a> <span>The cutter moved too far</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>The head probably lost its position just before the cut, or the cutter's sensor is loose.</p>
+        <h4>What to do</h4>
+        <ol><li>Look for something in the way of the head, then start again.</li><li>If it returns, switch the printer off and contact Bambu Lab support.</li></ol>
+        <p class="src">In Bambu's list for: P1S, P2S, X1C. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0700_4500_0002_0002" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+    </section>
+
+    <section class="card group" id="ams-spool-tags-and-drying">
+      <h2>AMS: spool tags and drying</h2>
+      <article class="dtc" id="0700-2000-0001-0083" data-k="0700200000010083" data-sib="us" data-ht="ABCDEFGH">
+        <h3><a href="#0700-2000-0001-0083">0700-2000-0001-0083</a> <span>The spool's tag can't be read</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>The tag may be damaged, or the reader in the AMS faulty. You can still set the filament by hand.</p>
+        <h4>What to do</h4>
+        <ol><li>Try another spool in the same slot.</li><li>If that one works, the first spool's tag is the problem. If not, contact Bambu Lab support.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/h2d/troubleshooting/hmscode/0700_2000_0001_0083" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0700-2000-0001-0084" data-k="0700200000010084" data-sib="us">
+        <h3><a href="#0700-2000-0001-0084">0700-2000-0001-0084</a> <span>The spool's tag is out of the reader's view</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>The tag stopped where the reader can't see it, or it is damaged.</p>
+        <h4>What to do</h4>
+        <ol><li>Pull the filament out, cut off about 2 in and put it back.</li><li>Let the AMS read it again.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/h2d/troubleshooting/hmscode/0700_2000_0001_0084" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0700-9600-0001-0003" data-k="0700960000010003" data-sib="u" data-ht="ABCDEFGH">
+        <h3><a href="#0700-9600-0001-0003">0700-9600-0001-0003</a> <span>Drying won't start: filament is in the way</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>The AMS won't heat while filament sits in its feed wheels, because it could go soft there.</p>
+        <h4>What to do</h4>
+        <ol><li>Unload the filament back to the AMS.</li><li>Pull it out of the slot a little, then start drying again.</li></ol>
+        <p class="src">In Bambu's list for: P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/h2/troubleshooting/hmscode/0700_9600_0001_0003" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0700-9600-0002-0002" data-k="0700960000020002" data-sib="u" data-ht="ABCDEFGH">
+        <h3><a href="#0700-9600-0002-0002">0700-9600-0002-0002</a> <span>The room is too cold for good drying</span> <span class="tag safe">Just a notice</span></h3>
+        <p>Below 50°F (10°C) the AMS loses too much heat to dry well.</p>
+        <h4>What to do</h4>
+        <ol><li>Move the AMS somewhere warmer.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/h2d/troubleshooting/hmscode/0700_9600_0002_0002" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+    </section>
+
+    <section class="card group" id="outside-spool">
+      <h2>Outside spool</h2>
+      <article class="dtc" id="07ff-2000-0002-0001" data-k="07FF200000020001">
+        <h3><a href="#07ff-2000-0002-0001">07FF-2000-0002-0001</a> <span>The outside spool ran out</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>The spool on the back of the printer is empty or not loaded.</p>
+        <h4>What to do</h4>
+        <ol><li>Load new filament into the extruder and press Continue.</li></ol>
+        <p class="src">In Bambu's list for: P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/h2/troubleshooting/hmscode/07FE_2000_0002_0001" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="07ff-6000-0002-0001" data-k="07FF600000020001">
+        <h3><a href="#07ff-6000-0002-0001">07FF-6000-0002-0001</a> <span>The outside spool is tangled or stuck</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>The printer felt too much drag, cut the filament and paused.</p>
+        <h4>What to do</h4>
+        <ol><li>Pull the filament out of the extruder.</li><li>Undo the tangle and seat the spool.</li><li>Feed it back in by hand and press Resume.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/h2/troubleshooting/hmscode/07FE_6000_0002_0001" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+    </section>
+
+    <section class="card group" id="camera-and-first-layer">
+      <h2>Camera and first layer</h2>
+      <article class="dtc" id="0c00-0300-0003-0008" data-k="0C00030000030008">
+        <h3><a href="#0c00-0300-0003-0008">0C00-0300-0003-0008</a> <span>It may be printing spaghetti</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>The camera saw something like loose strings. It isn't sure enough to pause the print by itself.</p>
+        <h4>What to do</h4>
+        <ol><li>Look at the print now.</li><li>If it came loose, stop it and clean up. If only one part failed, skip that part.</li><li>Patterns inside a print can cause a false alarm.</li></ol>
+        <p class="src">In Bambu's list for: P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/h2/troubleshooting/hmscode/0C00_0300_0003_0008" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0c00-0300-0003-0006" data-k="0C00030000030006">
+        <h3><a href="#0c00-0300-0003-0006">0C00-0300-0003-0006</a> <span>The waste chute may be full</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>The camera saw a pile of purged filament, and the print paused.</p>
+        <h4>What to do</h4>
+        <ol><li>Clear the chute, then resume.</li></ol>
+        <p class="src">In Bambu's list for: P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/h2/troubleshooting/hmscode/0C00_0300_0003_0006" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0c00-0300-0003-0007" data-k="0C00030000030007">
+        <h3><a href="#0c00-0300-0003-0007">0C00-0300-0003-0007</a> <span>The first layer may have flaws (X1 series)</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>The scanner saw small flaws, not bad enough to pause.</p>
+        <h4>What to do</h4>
+        <ol><li>Look at the first layer. Stop the print if it isn't good.</li></ol>
+        <p class="src">In Bambu's list for: X1C. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0C00_0300_0003_0007" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0c00-0100-0001-0004" data-k="0C00010000010004">
+        <h3><a href="#0c00-0100-0001-0004">0C00-0100-0001-0004</a> <span>The scanner's lens is dirty (X1 series)</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>Dust or vapor from filaments like ABS can cloud the Micro Lidar's lens.</p>
+        <h4>What to do</h4>
+        <ol><li>Switch the printer off.</li><li>Wipe the lens with alcohol, and clean the small calibration plate at the right side of the bed.</li></ol>
+        <p class="src">In Bambu's list for: X1C. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0C00_0100_0001_0004" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+    </section>
+
+    <section class="card group" id="network-files-and-storage">
+      <h2>Network, files and storage</h2>
+      <article class="dtc" id="0500-0200-0002-0001" data-k="0500020000020001">
+        <h3><a href="#0500-0200-0002-0001">0500-0200-0002-0001</a> <span>The printer can't reach the internet</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>The network is down, or something blocks the printer.</p>
+        <h4>What to do</h4>
+        <ol><li>Check your Wi-Fi and your router's settings.</li><li>Try a phone hotspot to see if the router is the cause.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0500_0200_0002_0001" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0500-0500-0001-0007" data-k="0500050000010007">
+        <h3><a href="#0500-0500-0001-0007">0500-0500-0001-0007</a> <span>The printer refused a command</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>The printer checks who sends it commands, and this one didn't pass.</p>
+        <h4>What to do</h4>
+        <ol><li>Update Bambu Studio or Bambu Handy, then restart it.</li><li>Using another app on your own network? It needs Developer Mode.</li></ol>
+        <p class="src">In Bambu's list for: A1, P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0500_0500_0001_0007" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0500-0100-0003-0005" data-k="0500010000030005">
+        <h3><a href="#0500-0100-0003-0005">0500-0100-0003-0005</a> <span>The memory card can't be written to</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>The printer can't save video or time-lapses.</p>
+        <h4>What to do</h4>
+        <ol><li>If it is an SD card in a reader, check the small lock on its side.</li><li>Copy your files off, then format it as FAT32, or use another card.</li></ol>
+        <p class="src">In Bambu's list for: P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0500_0100_0003_0005" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+      <article class="dtc" id="0500-0100-0003-0006" data-k="0500010000030006">
+        <h3><a href="#0500-0100-0003-0006">0500-0100-0003-0006</a> <span>The memory card needs formatting</span> <span class="tag soon">Fix, then go on</span></h3>
+        <p>The printer can't read it. It only reads FAT32.</p>
+        <h4>What to do</h4>
+        <ol><li>Copy anything you need off the card first. Formatting erases it.</li><li>Format it on the printer or as FAT32 on a computer.</li></ol>
+        <p class="src">In Bambu's list for: P1S, P2S, X1C, H2D. <a href="https://wiki.bambulab.com/en/x1/troubleshooting/hmscode/0500_0100_0003_0006" rel="noopener">Bambu Lab's page for this code</a></p>
+      </article>
+    </section>
+
+    <section class="card cta" id="app">
+      <div><h2>Watch a printer jam, and fix itself</h2><p>Spark Printer is a free app that runs on your own computer and watches a Bambu Lab printer with its cloud switched off. Try it here with a made-up printer: pause it, change the speed, set off a pretend AMS jam.</p><p class="note">Nothing in the demo is connected to a real printer. The app itself has not yet been proven on a live printer.</p></div>
+      <div class="go"><a class="buy" href="/demo/printer/">Try it in your browser</a><a class="demo" href="https://github.com/sparkoslab/spark-printer" rel="noopener">Get Spark Printer on GitHub</a></div>
+    </section>
+
+    <section class="card faq" id="faq">
+      <h2>Questions</h2>
+      <dl>
+        <dt>Where do I find the code?</dt>
+        <dd>On the printer's screen, and in Bambu Studio and Bambu Handy, under HMS. That is short for Health Management System. The code has 16 characters in four blocks, like 0300-0300-0001-0001.</dd>
+        <dt>Is it safe to keep printing?</dt>
+        <dd>Not with a code marked Switch off first, and never if you see smoke, smell burning or find a melted plug. Then switch the printer off and unplug it, if you can reach the plug safely. If something is burning, get out and call the fire department.</dd>
+        <dt>My AMS code looks a little different. Why?</dt>
+        <dd>AMS codes include the unit and the slot. In 0702-2200-0002-0001, the 2 in 0702 means AMS C, and the last 2 in 2200 means slot 3. Type your own code anyway: the search finds the right entry where Bambu lists the same message for every unit.</dd>
+        <dt>Why isn't my code on this list?</dt>
+        <dd>Bambu's lists for the five models we read hold almost 2,000 codes. These are 75 common ones we could match to a page in Bambu's public wiki. Codes with only eight characters, like 0300-8004, come from a second list and aren't here. Look yours up in Bambu's list, or ask their support.</dd>
+        <dt>Who wrote this?</dt>
+        <dd>Spark OS Lab, in our own words, from Bambu Lab's public wiki. Bambu Lab didn't make or check this page. Each entry links to the page it came from, and if the two ever disagree, theirs is right.</dd>
+        <dt>Have you tested these fixes?</dt>
+        <dd>No. We read Bambu's pages and put them in plain words. We haven't caused these faults on a printer and repaired them.</dd>
+      </dl>
+      <p class="note">Source: <a href="https://wiki.bambulab.com/en/hms/home" rel="noopener">Bambu Lab's HMS code list</a> and its page for each code, read January 1, 2027, for five models: A1, P1S, P2S, X1C, H2D. Other models may use the same codes. Bambu Lab is a trademark of its owner, and we have no connection with them. Found a mistake? <a href="https://github.com/sparkoslab/spark-printer/issues" rel="noopener">Tell us on GitHub</a>.</p>
+    </section>
+
+    <div class="next">
+      <a class="card pick" href="/guides/3d-printing-cost-profit-guide.html"><div><h2>What a print really costs</h2><p>AMS purge waste, failed prints, wear, your time and store fees, with a worked example.</p><span>Read the 3D print guide</span></div></a>
+      <a class="card pick" href="/guides/check-engine-light-codes/"><div><h2>94 check engine light codes</h2><p>The same kind of list for your car: what each code means and whether you can drive.</p><span>Look up a car code</span></div></a>
+    </div>
+
+    <footer>
+      <span><strong>Spark OS</strong> Lab</span>
+      <a href="https://x.com/sparkoslab">@sparkoslab on X</a>
+    </footer>
+  </main>
+  <script>
+    /* Filters the list as you type. Without JavaScript the whole list is simply there. */
+    (function () {
+      var q = document.getElementById("q"), n = document.getElementById("count"), all = [].slice.call(document.querySelectorAll(".dtc")), text = all.map(function (a) { return a.textContent.toLowerCase(); });
+      function hex(s) { s = s.replace(/^hms/i, "").replace(/[\s_:-]/g, "").toUpperCase(); return /^0[0-9A-F]{3,15}$|^18[0-9A-F]{2,14}$/.test(s) ? s : ""; }
+      /* An AMS code names its unit and slot. The list has the one for AMS A, slot 1, so yours is turned into that one, but only where Bambu gives every unit the same message. */
+      function read(k) {
+        var ht = /^180[0-7]/.test(k), ams = /^070[0-3]/.test(k), slot = /^.{4}2[0-3]/.test(k), u = +k[3];
+        if (!ht && !ams) return { key: k };
+        return { key: "0700" + (slot ? "20" : k.slice(4, 6)) + k.slice(6), ht: ht, u: u, s: slot ? +k[5] : 0, other: ht || u > 0 || (slot && k[5] !== "0"), name: (ht ? "AMS HT " : "AMS ") + "ABCDEFGH"[u] + (slot && !ht ? ", slot " + (+k[5] + 1) : "") };
+      }
+      function fits(a, k, r) {
+        if (a.dataset.k.indexOf(k) === 0) return true;
+        if (!r.other || a.dataset.k.indexOf(r.key) !== 0) return false;
+        if (r.ht) return !r.s && (a.dataset.ht || "").indexOf("ABCDEFGH"[r.u]) >= 0;
+        return a.dataset.sib === "us" || (a.dataset.sib === "u" && !r.s);
+      }
+      function run() {
+        var raw = q.value.trim(), k = hex(raw), r = k && read(k), w = raw.toLowerCase().split(/\s+/).filter(Boolean), hits = 0, moved = false;
+        all.forEach(function (a, i) {
+          var on = k ? fits(a, k, r) : w.every(function (x) { return text[i].indexOf(x) >= 0; });
+          a.hidden = !on; if (on) { hits++; if (k && a.dataset.k.indexOf(k) !== 0) moved = true; }
+        });
+        document.querySelectorAll(".group").forEach(function (g) { g.hidden = !g.querySelector(".dtc:not([hidden])"); });
+        document.querySelectorAll(".toc, #key").forEach(function (x) { x.hidden = w.length > 0; });      // results go right under the search box
+        n.textContent = hits ? hits + (hits === 1 ? " code" : " codes") + (moved ? ". Yours is for " + r.name + ". The entry shows the code for AMS A" + (r.ht ? "." : ", slot 1.") : "")
+          : k && k.length === 8 ? "Not on this list. Codes with eight characters come from Bambu's second list: look yours up in their wiki."
+          : "Not on this list. Look it up in Bambu Lab's own list, linked at the bottom of this page. If you smell burning, switch the printer off.";
+      }
+      q.addEventListener("input", run);
+      addEventListener("hashchange", function () { var t = document.getElementById(location.hash.slice(1)); if (t && t.closest("[hidden]")) { q.value = ""; run(); t.scrollIntoView(); } });
+      if (q.value) run();
+    })();
+  </script>
+  <script src="/assets/analytics.js" defer></script>
+</body>
+</html>

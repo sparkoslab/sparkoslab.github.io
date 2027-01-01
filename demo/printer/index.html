@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Try Spark Printer in Your Browser: a Bambu Lab Demo</title>
+<meta name="description" content="Pause a made-up print, change its speed, fans and light, and set off a pretend smoke alarm. Nothing to install, no account, nothing connected.">
+<meta name="theme-color" content="#171203">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://sparkoslab.github.io/demo/printer/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spark OS Lab">
+<meta property="og:url" content="https://sparkoslab.github.io/demo/printer/">
+<meta property="og:title" content="Try Spark Printer in Your Browser: a Bambu Lab Demo">
+<meta property="og:description" content="Pause a made-up print, change its speed, fans and light, and set off a pretend smoke alarm. Nothing to install, no account, nothing connected.">
+<meta property="og:image" content="https://sparkoslab.github.io/demo/printer/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spark Printer in a browser: a pretend printer making a twisted planter">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@sparkoslab">
+<meta name="twitter:title" content="Try Spark Printer in Your Browser: a Bambu Lab Demo">
+<meta name="twitter:description" content="Pause a made-up print, change its speed, fans and light, and set off a pretend smoke alarm. Nothing to install, no account, nothing connected.">
+<meta name="twitter:image" content="https://sparkoslab.github.io/demo/printer/card.jpg">
+<meta name="twitter:image:alt" content="Spark Printer in a browser: a pretend printer making a twisted planter">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="chamber/88.webp">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://sparkoslab.github.io/#org",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://sparkoslab.github.io/#website",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "@id": "https://sparkoslab.github.io/demo/printer/#app",
+   "url": "https://sparkoslab.github.io/demo/printer/",
+   "name": "Spark Printer browser demo",
+   "description": "Pause a made-up print, change its speed, fans and light, and set off a pretend smoke alarm. Nothing to install, no account, nothing connected.",
+   "image": "https://sparkoslab.github.io/demo/printer/card.jpg",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Needs JavaScript.",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "sameAs": "https://github.com/sparkoslab/spark-printer",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "isPartOf": {
+    "@id": "https://sparkoslab.github.io/#website"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="demobar" role="note">Made-up printer, running only in your browser. Nothing real is connected.</div>
+<header>
+  <h1 class="grow">Spark Printer</h1>
+  <span class="pill plain" id="demo" hidden></span>
+  <nav class="seg" id="tabs" role="tablist"><button role="tab" data-tab="now" aria-selected="true">Now</button><button role="tab" data-tab="safety" aria-selected="false">Safety</button><button role="tab" data-tab="private" aria-selected="false">Keep it private</button></nav>
+</header>
+<noscript><p class="glass">The demo needs JavaScript. <a href="https://github.com/sparkoslab/spark-printer">The app's page on GitHub</a> has pictures of every screen.</p></noscript>
+<section id="alarm" class="glass" role="alert" hidden>
+  <svg class="i" viewBox="0 0 24 24"><path d="M12 3c1 4 5 5.500 5 10.200a5 5 0 0 1-10 0c0-2.800 1.800-4 2-6.200 1.200.8 2 2 2.300 3.200C12.400 8.400 12.300 5.600 12 3Z"/></svg>
+  <div class="grow"><h2 id="why"></h2><p id="power"></p></div><button id="clear">All clear</button>
+</section>
+<p id="trouble" class="glass" role="alert" hidden></p>
+
+<main id="now">
+  <section class="left">
+    <div id="cam" class="glass">
+      <img id="pic" alt="Inside the printer">
+      <p id="nopic" class="dim">Looking for the camera…</p>
+      <div class="over top"><span class="pill" id="state"></span><span class="grow"></span><button id="light" class="round" aria-pressed="false" aria-label="Chamber light"><svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3Z"/></svg></button></div>
+    </div>
+    <div class="glass job">
+      <div class="row">
+        <img id="plate" alt="" hidden>
+        <div class="grow"><h2 id="name" class="ell"></h2><p id="layer" class="dim num"></p></div>
+        <p id="pct" class="num"></p>
+      </div>
+      <div id="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+      <div class="row foot"><div class="grow"><b id="left" class="num"></b><p id="done" class="dim num"></p></div><button id="hold" class="primary"></button></div>
+    </div>
+  </section>
+  <section class="right">
+    <div class="glass temps" id="temps"></div>
+    <div class="glass pad"><div class="row"><h3 class="grow">Speed</h3></div>
+      <div class="seg" id="speed"><button data-v="1">Silent</button><button data-v="2">Standard</button><button data-v="3">Sport</button><button data-v="4">Ludicrous</button></div></div>
+    <div class="glass pad" id="fans"><h3>Fans</h3></div>
+    <div id="ams"></div>
+  </section>
+</main>
+
+<main id="safety" hidden>
+  <section class="left">
+    <div class="glass card" id="fire"><div class="row"><h2 class="grow">Fire watch</h2><span class="pill" id="watching"></span></div>
+      <p class="dim">If the printer gets too hot or a smoke alarm sounds, the installed app switches off the printer's smart plug.</p>
+      <p class="dim honest">Never tested on a live fire. This version has also not yet watched a real printer or switched a real plug. It is not a certified safety device: keep a real smoke alarm in the room.</p>
+      <div id="limits"></div></div>
+    <div class="glass card"><div class="row"><div class="grow"><h3>Smart plug</h3><p id="plug" class="dim num"></p></div><button id="cut" class="danger">Cut the power</button></div>
+      <div class="row line"><div class="grow"><h3>Smoke alarm</h3><p id="ear" class="dim"></p></div></div></div>
+    <div class="glass card" id="tries" hidden><h3>Try it on the demo printer</h3><div class="row wrap"><button data-do="smoke">Sound a smoke alarm</button><button data-do="overheat">Overheat the nozzle</button><button data-do="jam">Jam the AMS</button><button data-do="begin" class="plain">Start over</button></div></div>
+    <div class="glass card"><h3>What happened</h3><ol id="events"></ol></div>
+  </section>
+  <section class="right">
+    <div class="glass card"><div class="row"><h3 class="grow">AMS guard</h3></div>
+      <div class="row line"><div class="grow"><b>Resume after a false jam</b><p id="resume" class="dim"></p></div><button id="leave" hidden>Leave it paused</button></div>
+      <div class="row line"><div class="grow"><b>Backup spool</b><p id="spare" class="dim"></p></div></div></div>
+    <figure class="glass tube"><img src="riser.webp" width="1800" height="1240" loading="lazy" alt="A clear frame between the printer and its glass lid holds a red fire tube from corner to corner"><figcaption><h3>The part that puts a fire out</h3>
+      <p class="dim">A BlazeCut tube bursts by itself where the flames are. It needs no power and no app. Our printed frame holds it under the P2S's glass lid. Ours has never had to go off.</p><p class="dim">Files: <a href="https://github.com/sparkoslab/spark-printer/tree/main/hardware/blazecut_p2s_riser" target="_blank" rel="noopener">hardware/blazecut_p2s_riser</a><br>Steps: <a href="https://github.com/sparkoslab/spark-printer/blob/main/docs/BLAZECUT_FIRE_SAFETY.md" target="_blank" rel="noopener">docs/BLAZECUT_FIRE_SAFETY.md</a></p></figcaption></figure>
+  </section>
+</main>
+
+<main id="private" hidden></main>
+<footer class="after">
+  <section><h2>What you are looking at</h2><p>The real app's page on a pretend printer, ten times faster than life. Refresh to start the print over.</p><p>There is no Stop button because the app has none. It watches, pauses and resumes; you stop a print on the printer.</p></section>
+  <section><h2>What is not proven yet</h2><p>This version has not run a live printer of any model, a real smart plug or a real smoke alarm. We use a bigger version at home with a P2S.</p></section>
+  <section><h2>Use it with your own printer</h2><p>Free, and it talks only to addresses on your own network. It needs a Mac or Linux computer with Python. If you like it, a star on GitHub helps other people find it.</p><a class="btn primary" href="https://github.com/sparkoslab/spark-printer#try-it-in-three-commands" target="_blank" rel="noopener">How to install it</a></section>
+  <p class="small">This page stores nothing and sends nothing. The camera pictures are 3D renders. Not made by or connected with Bambu Lab. <a href="/">Spark OS Lab</a> · <a href="LICENSE.txt">MIT License</a></p>
+</footer>
+<div id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
