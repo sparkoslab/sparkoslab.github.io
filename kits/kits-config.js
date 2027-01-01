@@ -24,5 +24,6 @@ window.SPARK_KITS = {
   "print-hub-comb-makerworld":     "",   // USB-C Hub Mount and Cable Comb, free on MakerWorld
   "print-nightstand-valet-etsy":   "",   // $6.99 iPhone Nightstand Valet, on Etsy or Payhip
   "print-nightstand-valet-makerworld": "",   // iPhone Nightstand Valet, free on MakerWorld
-  "print-all6-bundle":             ""    // $19.99 All-6 Homelab & Desk STL Bundle
+  "print-all6-bundle":             "https://payhip.com/b/fk2Wu",   // $19.99 All-6 Homelab & Desk STL Bundle
+  "print-wave2-pack":              "https://payhip.com/b/YGSVN"    // $14.99 Desk + Workshop STL Pack V2
 };
