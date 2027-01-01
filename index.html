@@ -699,6 +699,11 @@
     .copy, .star { appearance: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; font: 500 13.5px/1.2 var(--so-sans); color: #fff; background: var(--p3-sub); box-shadow: var(--p3-edge-sub); text-align: left; }
     .star { color: var(--p3-ice); flex: none; }
     .star svg { width: 15px; height: 15px; }
+    .app-card.item .shot { aspect-ratio: 16 / 9; }
+    .app-card.item .app-foot { flex-wrap: wrap; justify-content: flex-start; }
+    .buy-now { white-space: nowrap; background: #0b5f9e; box-shadow: var(--p3-lit); font-weight: 600; }
+    .store-more { margin: 14px 2px 0; font-size: 15px; line-height: 1.5; color: var(--p3-dim); }
+    .store-more a { color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px; }
     .copy:hover, .star:hover { box-shadow: var(--p3-lit); }
     a:focus-visible, button:focus-visible, pre:focus-visible { outline: 2px solid var(--p3-ice); outline-offset: 3px; }
     @media (max-width: 900px) { .app-grid, .app-grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } .front { grid-template-columns: minmax(0, 1fr); padding-top: 12px; } .front-run { grid-template-columns: minmax(0, 1fr); gap: 12px; } .front-run .copy { justify-self: start; } }
@@ -716,7 +721,7 @@
         <a class="pill" href="https://github.com/sparkoslab/spark-recipes" target="_blank" rel="noopener">AI Recipes</a>
         <a class="pill" href="/tools/">Tools</a>
         <a class="pill" href="/guides/">Guides</a>
-        <a class="pill" href="/kits/">Kits</a>
+        <a class="pill" href="#store">Store</a>
       </div>
     </nav>
 
@@ -764,6 +769,40 @@ python3 -m spark_os serve --demo" data-port="8330" data-goatcounter-click="demo-
         <p class="net"><span class="net-badge off">Runs in your browser</span></p>
       </a>
     </section>
+
+    <!-- Store -->
+    <div class="sec-head" id="store"><h2>Support the lab</h2><p>The apps, calculators and guides stay free. If they help you, these downloads go further, and buying one supports the lab. Checkout is on Payhip.</p></div>
+    <section class="app-grid four">
+      <article class="app-card item">
+        <a class="shot" href="/kits/#field-guide" tabindex="-1" aria-hidden="true"><img src="/kits/assets/field-guide-cover.jpg" width="1280" height="720" loading="lazy" alt="" /></a>
+        <h3><a href="/kits/#field-guide">DGX Spark Field Guide</a></h3>
+        <p>What to run on one or two Sparks, how to link them, and the mistakes to skip.</p>
+        <p class="net">39-page PDF and 8 launch scripts.</p>
+        <div class="app-foot"><a class="copy buy-now" href="https://payhip.com/b/shqkr" target="_blank" rel="noopener" data-goatcounter-click="buy-shqkr" aria-label="Buy DGX Spark Field Guide for $19">Buy $19</a><a class="star" href="/kits/#field-guide" aria-label="What&rsquo;s inside: DGX Spark Field Guide">Look inside</a></div>
+      </article>
+      <article class="app-card item">
+        <a class="shot" href="/kits/" tabindex="-1" aria-hidden="true"><img src="/kits/assets/all6-suite-cover.jpg" width="1280" height="720" loading="lazy" alt="" /></a>
+        <h3><a href="/kits/">All six kits</a></h3>
+        <p>Local AI, a homelab dashboard, model testing, an MCP server, book checks and audio mastering.</p>
+        <p class="net">$156 if you buy them one at a time.</p>
+        <div class="app-foot"><a class="copy buy-now" href="https://payhip.com/b/QCy4X" target="_blank" rel="noopener" data-goatcounter-click="buy-QCy4X" aria-label="Buy All six kits for $99">Buy $99</a><a class="star" href="/kits/" aria-label="What&rsquo;s inside: All six kits">Look inside</a></div>
+      </article>
+      <article class="app-card item">
+        <a class="shot" href="/tools/#offline-pack" tabindex="-1" aria-hidden="true"><img src="/tools/assets/offline-pack.jpg" width="1280" height="720" loading="lazy" alt="" /></a>
+        <h3><a href="/tools/#offline-pack">Offline calculators and guides</a></h3>
+        <p>All 12 calculators and 13 guides in one folder, plus a 91-page PDF to print.</p>
+        <p class="net">The same pages are free here. This is the offline copy.</p>
+        <div class="app-foot"><a class="copy buy-now" href="https://payhip.com/b/98sWZ" target="_blank" rel="noopener" data-goatcounter-click="buy-98sWZ" aria-label="Buy Offline calculators and guides for $9">Buy $9</a><a class="star" href="/tools/#offline-pack" aria-label="What&rsquo;s inside: Offline calculators and guides">Look inside</a></div>
+      </article>
+      <article class="app-card item">
+        <a class="shot" href="/prints/" tabindex="-1" aria-hidden="true"><img src="/prints/assets/prints-card.jpg" width="1280" height="720" loading="lazy" alt="" /></a>
+        <h3><a href="/prints/">Six desk and homelab prints</a></h3>
+        <p>9 STL files: Mac mini mount, drive dock, Spark riser, hub holder, phone stand and photo frame.</p>
+        <p class="net">Computer renders. Not test-printed yet.</p>
+        <div class="app-foot"><a class="copy buy-now" href="https://payhip.com/b/fk2Wu" target="_blank" rel="noopener" data-goatcounter-click="buy-fk2Wu" aria-label="Buy Six desk and homelab prints for $19.99">Buy $19.99</a><a class="star" href="/prints/" aria-label="What&rsquo;s inside: Six desk and homelab prints">Look inside</a></div>
+      </article>
+    </section>
+    <p class="store-more">See <a href="/kits/">all the kits, from $15</a>, or <a href="/prints/">all the 3D print files</a>.</p>
 
     <!-- Apps -->
     <div class="sec-head" id="apps"><h2>The 16 apps</h2><p>Copy a demo command, paste it in a terminal, and look around with made-up data. Each app&rsquo;s page on GitHub says what has and hasn&rsquo;t been tested on real devices.</p>

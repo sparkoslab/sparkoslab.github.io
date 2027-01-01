@@ -12,6 +12,7 @@ window.SPARK_KITS = {
   "gumroad-all4-bundle":   "https://payhip.com/b/IT48p",   // $69 Complete All-4 Builder Bundle
   "gumroad-master-bundle": "https://payhip.com/b/TmOPQ",   // $49 Complete All-3 Builder Bundle
   "gumroad-bundle":        "https://payhip.com/b/c3Xxa",   // $29 Field Guide + Glass UI Bundle
+  "offline-pack":          "https://payhip.com/b/98sWZ",   // $9 Offline Calculator and Guide Pack
   "print-m4-mount-etsy":           "",   // $7.99 Mac mini M4 Under-Desk Mount, on Etsy or Payhip
   "print-m4-mount-makerworld":     "",   // Mac mini M4 Under-Desk Mount, free on MakerWorld
   "print-ssd-dock-etsy":           "",   // $4.99 SSD and USB-C Cable Dock, on Etsy or Payhip

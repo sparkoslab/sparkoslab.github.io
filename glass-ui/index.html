@@ -395,5 +395,6 @@ function sparkLens(el, strength) {
   if (window.ResizeObserver) { var ro = new ResizeObserver(function () { fit(); lenses(); }); ro.observe($('#stage')); ro.observe($('#view')); all('.cards > .glass').forEach(function (c) { ro.observe(c); }); } else addEventListener('resize', fit);
 })();
 </script>
+  <script src="/assets/analytics.js" defer></script>
 </body>
 </html>
