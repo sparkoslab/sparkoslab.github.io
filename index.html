@@ -3,27 +3,27 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Spark OS Lab — Local-First Personal AI Harness: Everyday Macs (16–32 GB) &amp; DGX Spark</title>
-  <meta name="description" content="A local-first personal AI harness. Learning in public and sharing clean, honest recipes from 16–32 GB Macs to 1× and 2× NVIDIA DGX Sparks." />
+  <title>Spark OS Lab: Free Home and AI Apps That Run on Your Own Computer</title>
+  <meta name="description" content="16 free, open-source apps for your cameras, lights, 3D printer, maps, deliveries, films and AI. No account, no monthly fee, and each one says when it uses the internet." />
 <!-- seo -->
 <link rel="canonical" href="https://sparkoslab.github.io/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Spark OS Lab" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:url" content="https://sparkoslab.github.io/" />
-<meta property="og:title" content="Spark OS Lab — Local-First Personal AI Harness" />
-<meta property="og:description" content="Clean, user-friendly local open-source AI for everyone — Build Your Own Spark OS architecture guide plus firsthand verified 1× &amp; 2× DGX Spark agentic benchmarks (Apple Silicon Mac benchmarks in progress)." />
-<meta property="og:image" content="https://sparkoslab.github.io/assets/orb.png" />
-<meta property="og:image:type" content="image/png" />
-<meta property="og:image:width" content="460" />
-<meta property="og:image:height" content="460" />
-<meta property="og:image:alt" content="Spark OS Lab logo: a glowing orb" />
-<meta name="twitter:card" content="summary" />
+<meta property="og:title" content="Spark OS Lab: Free Home and AI Apps That Run on Your Own Computer" />
+<meta property="og:description" content="16 free, open-source apps for your cameras, lights, 3D printer, maps, deliveries, films and AI. No account, no monthly fee, and each one says when it uses the internet." />
+<meta property="og:image" content="https://sparkoslab.github.io/assets/home-card.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="The Spark OS page with its demo apps running" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:site" content="@sparkoslab" />
-<meta name="twitter:title" content="Spark OS Lab — Local-First Personal AI Harness" />
-<meta name="twitter:description" content="Clean, user-friendly local open-source AI for everyone — Build Your Own Spark OS architecture guide plus firsthand verified 1× &amp; 2× DGX Spark agentic benchmarks (Apple Silicon Mac benchmarks in progress)." />
-<meta name="twitter:image" content="https://sparkoslab.github.io/assets/orb.png" />
-<meta name="twitter:image:alt" content="Spark OS Lab logo: a glowing orb" />
+<meta name="twitter:title" content="Spark OS Lab: Free Home and AI Apps That Run on Your Own Computer" />
+<meta name="twitter:description" content="16 free, open-source apps for your cameras, lights, 3D printer, maps, deliveries, films and AI. No account, no monthly fee, and each one says when it uses the internet." />
+<meta name="twitter:image" content="https://sparkoslab.github.io/assets/home-card.jpg" />
+<meta name="twitter:image:alt" content="The Spark OS page with its demo apps running" />
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -52,7 +52,7 @@
    "publisher": {
     "@id": "https://sparkoslab.github.io/#org"
    },
-   "description": "A local-first personal AI harness. Learning in public and sharing clean, honest recipes from 16–32 GB Macs to 1× and 2× NVIDIA DGX Sparks."
+   "description": "16 free, open-source apps for your cameras, lights, 3D printer, maps, deliveries, films and AI. No account, no monthly fee, and each one says when it uses the internet."
   }
  ]
 }
@@ -654,116 +654,312 @@
       .topbar { border-radius: var(--p3-r); padding: 12px 14px; }
       footer { border-radius: var(--p3-r2); }
       .link-sub { white-space: normal; line-height: 1.35; }
+      .topbar-right .pill { height: 36px; }
     }
+    /* Homepage: hero, live demos, app cards */
+    .brand { display: inline-flex; align-items: center; gap: 9px; font-size: 16px; font-weight: 300; color: var(--p3-dim); white-space: nowrap; }
+    .brand strong { color: #fff; font-weight: 700; margin-right: -4px; }
+    .brand img { border-radius: 50%; }
+    .front { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.16fr); gap: 26px 34px; align-items: center; padding: 26px 0 8px; }
+    .front h1 { font-size: clamp(32px, 4.6vw, 50px); line-height: 1.06; letter-spacing: -.035em; font-weight: 700; color: #fff; text-wrap: balance; }
+    .front-lead { margin: 16px 0 22px; font-size: 17px; line-height: 1.5; color: var(--p3-dim); }
+    .front-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+    .cta-big { display: inline-flex; align-items: center; gap: 9px; min-height: 48px; padding: 0 20px; border-radius: 999px; font-size: 16px; font-weight: 600; color: #fff; background: #0b5f9e; box-shadow: var(--p3-lit); }
+    .cta-big.ghost { background: var(--p3-sub); box-shadow: var(--p3-edge-sub); font-weight: 500; }
+    .cta-big:hover { box-shadow: var(--p3-lit); filter: brightness(1.12); }
+    .cta-big svg, .star svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
+    .front-shot { display: block; border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 1px rgba(210, 240, 255, .2), 0 0 70px -12px rgba(80, 205, 255, .5); }
+    .front-shot img { display: block; width: 100%; height: auto; }
+    .front-run { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.16fr) auto; gap: 20px; align-items: center; padding: 16px 18px; border-radius: var(--p3-r); background: var(--p3-panel); box-shadow: var(--p3-edge-sub); font-size: 14.5px; line-height: 1.5; color: var(--p3-dim); }
+    .front-run strong { color: #fff; }
+    .front-run pre { overflow-x: auto; font-size: 13px; line-height: 1.6; color: var(--p3-opal); }
+    code, pre { font-family: var(--so-mono); }
+    .sec-head { margin: 46px 2px 16px; scroll-margin-top: 16px; }
+    .sec-head h2 { font-size: 27px; line-height: 1.15; letter-spacing: -.025em; color: #fff; }
+    .sec-head p { margin-top: 6px; max-width: 760px; font-size: 15px; line-height: 1.5; color: var(--p3-dim); }
+    .sec-head p a { color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px; }
+    .sec-head .small { font-size: 13.5px; }
+    .legend { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 14px; font-size: 13.5px; color: var(--p3-dim); }
+    .net-badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; border: 1px solid currentColor; }
+    .net-badge.off { color: var(--so-ok); }
+    .net-badge.opt { color: var(--p3-ice); }
+    .net-badge.web { color: #ffd27a; }
+    .app-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .app-grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .app-card { display: flex; flex-direction: column; padding: 0 16px 16px; border-radius: var(--p3-r); overflow: hidden; background: var(--p3-panel); box-shadow: var(--p3-edge-sub); }
+    .app-card .shot { display: block; margin: 0 -16px; aspect-ratio: 16 / 10; overflow: hidden; background: #05080c; }
+    .app-card.try .shot { aspect-ratio: 1200 / 630; }
+    .app-card.try:hover { box-shadow: var(--p3-lit); }
+    .app-card .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .app-card h3 { margin-top: 14px; font-size: 18px; letter-spacing: -.015em; color: #fff; }
+    .app-card h3 a:hover { color: var(--p3-ice); }
+    .app-card p { margin-top: 5px; font-size: 14.5px; line-height: 1.45; color: var(--p3-opal); }
+    .app-card .net { margin-top: 10px; font-size: 13px; line-height: 1.6; color: var(--p3-dim); }
+    .app-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 14px; }
+    .copy, .star { appearance: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; font: 500 13.5px/1.2 var(--so-sans); color: #fff; background: var(--p3-sub); box-shadow: var(--p3-edge-sub); text-align: left; }
+    .star { color: var(--p3-ice); flex: none; }
+    .star svg { width: 15px; height: 15px; }
+    .copy:hover, .star:hover { box-shadow: var(--p3-lit); }
+    a:focus-visible, button:focus-visible, pre:focus-visible { outline: 2px solid var(--p3-ice); outline-offset: 3px; }
+    @media (max-width: 900px) { .app-grid, .app-grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } .front { grid-template-columns: minmax(0, 1fr); padding-top: 12px; } .front-run { grid-template-columns: minmax(0, 1fr); gap: 12px; } .front-run .copy { justify-self: start; } }
+    @media (max-width: 600px) { .app-grid, .app-grid.four { grid-template-columns: minmax(0, 1fr); } .sec-head { margin-top: 38px; } .cta-big { width: 100%; justify-content: center; } }
   </style>
 </head>
 <body>
   <main class="wrap">
-    <!-- Status capsule -->
-    <div class="topbar">
-      <div class="topbar-left">
-        <span class="dot ok"></span>
-        <strong>Local-First AI Harness</strong>
-        <span>&middot; 16&ndash;32 GB Macs &rarr; 1&times; &amp; 2&times; DGX Spark &middot; Learning in public</span>
-      </div>
+    <!-- Top bar -->
+    <nav class="topbar" aria-label="Main">
+      <a class="brand" href="/"><img src="assets/orb.png" width="34" height="34" alt="" /><strong>Spark OS</strong> Lab</a>
       <div class="topbar-right">
-        <a class="pill ok" href="https://github.com/sparkoslab/spark-recipes/tree/main/build-your-own-spark-os" target="_blank" rel="noopener"><span class="dot ok"></span>Build Your Own</a>
-        <a class="pill" href="https://github.com/sparkoslab/spark-recipes/tree/main/harness-ux" target="_blank" rel="noopener"><span class="dot ice"></span>Harness</a>
-        <a class="pill" href="https://github.com/sparkoslab/spark-recipes" target="_blank" rel="noopener"><span class="dot ice"></span>Recipes</a>
-        <a class="pill" href="/kits/"><span class="dot ice"></span>Kits</a>
-        <a class="pill" href="/tools/"><span class="dot ice"></span>Tools</a>
-        <a class="pill" href="/guides/"><span class="dot ice"></span>Guides</a>
+        <a class="pill" href="#apps">Apps</a>
+        <a class="pill" href="https://github.com/sparkoslab/spark-recipes/tree/main/build-your-own-spark-os" target="_blank" rel="noopener">Build Your Own</a>
+        <a class="pill" href="https://github.com/sparkoslab/spark-recipes" target="_blank" rel="noopener">AI Recipes</a>
+        <a class="pill" href="/tools/">Tools</a>
+        <a class="pill" href="/guides/">Guides</a>
+        <a class="pill" href="/kits/">Kits</a>
       </div>
-    </div>
+    </nav>
 
-    <!-- Hero card -->
-    <section class="hero">
-      <div class="orb">
-        <img src="assets/orb.png" alt="Spark OS Lab" />
-      </div>
-      <div class="hero-copy">
-        <h1 class="wordmark">Spark OS<span>Lab</span></h1>
-        <p class="bio">
-          <strong>A local-first personal AI harness.</strong> We are builders learning right alongside the community and sharing clean, plain-English guides for everyone &mdash; from our step-by-step <strong>Build Your Own Spark OS</strong> guide (phone control, unified cloud + local AI, 3D memory &amp; local audio) to firsthand verified <strong>1&times; &amp; 2&times; DGX Spark</strong> recipes with $0/mo lockouts (16&ndash;32 GB Mac benchmarks in progress). Full upstream credit, honest numbers.
-        </p>
-        <div class="hero-meta">
-          <a class="cta-pill" href="https://github.com/sparkoslab/spark-recipes/tree/main/build-your-own-spark-os" target="_blank" rel="noopener">Build Your Own Spark OS &rarr;</a>
-          <a class="cta-pill ghost" href="https://github.com/sparkoslab/spark-recipes/tree/main/harness-ux" target="_blank" rel="noopener">What Is a Harness?</a>
-          <a class="cta-pill ghost" href="https://github.com/sparkoslab/spark-recipes" target="_blank" rel="noopener">All Open Recipes</a>
-          <a class="cta-pill ghost" href="https://github.com/sparkoslab/spark-agent-bench" target="_blank" rel="noopener">Test Your Mac or GPU</a>
+    <!-- Hero -->
+    <section class="front">
+      <div class="front-copy">
+        <h1>Apps for your home that run on your own computer</h1>
+        <p class="front-lead">Spark OS is 16 free, open-source apps for your cameras, lights, 3D printer, maps, deliveries, films and AI. No account, no monthly fee. Each one tells you when it uses the internet.</p>
+        <div class="front-cta">
+          <a class="cta-big" href="https://github.com/sparkoslab/spark-os" target="_blank" rel="noopener" data-goatcounter-click="star-spark-os"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.1 1.2-6.2L3 9.6l6.3-.8z"/></svg>Star Spark OS on GitHub</a>
+          <a class="cta-big ghost" href="#try">Try something now</a>
         </div>
       </div>
+      <a class="front-shot" href="https://github.com/sparkoslab/spark-os" target="_blank" rel="noopener"><img src="assets/apps/spark-os.webp" width="1200" height="780" fetchpriority="high" alt="The Spark OS page with its demo apps running: Cams, Printer, Orders, GPS, Auto and Home" /></a>
+      <div class="front-run">
+        <div><strong>See it in about a minute.</strong> You need a Mac or Linux computer with Python 3.9 or newer, and git. Then open <code>localhost:8330</code>. The demo uses made-up data.</div>
+        <pre tabindex="0">git clone https://github.com/sparkoslab/spark-os
+cd spark-os
+python3 -m spark_os serve --demo</pre>
+        <button type="button" class="copy" data-copy="git clone https://github.com/sparkoslab/spark-os
+cd spark-os
+python3 -m spark_os serve --demo" data-port="8330" data-goatcounter-click="demo-spark-os">Copy</button>
+      </div>
+    </section>
+
+    <!-- Live demos -->
+    <div class="sec-head" id="try"><h2>Try one right now</h2><p>Nothing to install. What you type stays on your computer.</p></div>
+    <section class="app-grid">
+      <a class="app-card try" href="/leak-check/" data-goatcounter-click="try-leak-check">
+        <span class="shot"><img src="/leak-check/card.jpg" width="1200" height="630" loading="lazy" alt="" /></span>
+        <h3>Leak Check</h3>
+        <p>Is there a secret in your Git project? Paste the file list and find out.</p>
+        <p class="net"><span class="net-badge off">Runs in your browser</span></p>
+      </a>
+      <a class="app-card try" href="/tools/vram-calculator/" data-goatcounter-click="try-vram-calculator">
+        <span class="shot"><img src="/tools/assets/vram-calculator.jpg" width="1280" height="720" loading="lazy" alt="" /></span>
+        <h3>Will that AI model fit?</h3>
+        <p>Pick a model and your hardware, and see the memory it needs.</p>
+        <p class="net"><span class="net-badge off">Runs in your browser</span></p>
+      </a>
+      <a class="app-card try" href="/tools/local-vs-api-breakeven.html" data-goatcounter-click="try-local-vs-api-breakeven">
+        <span class="shot"><img src="/tools/assets/local-vs-api-breakeven.jpg" width="1280" height="720" loading="lazy" alt="" /></span>
+        <h3>Local AI or cloud?</h3>
+        <p>See if buying a machine ever beats paying a monthly bill.</p>
+        <p class="net"><span class="net-badge off">Runs in your browser</span></p>
+      </a>
+    </section>
+
+    <!-- Apps -->
+    <div class="sec-head" id="apps"><h2>The 16 apps</h2><p>Copy a demo command, paste it in a terminal, and look around with made-up data. Each app&rsquo;s page on GitHub says what has and hasn&rsquo;t been tested on real devices.</p>
+      <ul class="legend">
+        <li><span class="net-badge off">Works offline</span> Refuses internet addresses.</li>
+        <li><span class="net-badge opt">Offline, online is opt-in</span> Stays offline until you add or download something.</li>
+        <li><span class="net-badge web">Needs the internet</span> Can&rsquo;t do its job without it.</li>
+      </ul>
+      <p class="small">Downloading any app uses the internet. The full list of who talks to what is <a href="https://github.com/sparkoslab/spark-os#privacy" target="_blank" rel="noopener">in the Spark OS guide</a>.</p>
+    </div>
+    <section class="app-grid four">
+      <article class="app-card">
+        <a class="shot" href="https://github.com/sparkoslab/spark-security-cams" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/apps/spark-security-cams.webp" width="720" height="428" loading="lazy" alt="" /></a>
+        <h3><a href="https://github.com/sparkoslab/spark-security-cams" target="_blank" rel="noopener">Cams</a></h3>
+        <p>Every camera on one page, with alerts from Frigate.</p>
+        <p class="net"><span class="net-badge off">Works offline</span> Refuses internet addresses.</p>
+        <div class="app-foot"><button type="button" class="copy" data-copy="git clone https://github.com/sparkoslab/spark-security-cams
+cd spark-security-cams
+python3 app/server.py --demo" data-port="8334" data-goatcounter-click="demo-spark-security-cams">Copy demo</button><a class="star" href="https://github.com/sparkoslab/spark-security-cams" target="_blank" rel="noopener" data-goatcounter-click="star-spark-security-cams" aria-label="Star spark-security-cams on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.1 1.2-6.2L3 9.6l6.3-.8z"/></svg>Star</a></div>
+      </article>
+      <article class="app-card">
+        <a class="shot" href="https://github.com/sparkoslab/spark-home" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/apps/spark-home.webp" width="720" height="440" loading="lazy" alt="" /></a>
+        <h3><a href="https://github.com/sparkoslab/spark-home" target="_blank" rel="noopener">Home</a></h3>
+        <p>Lights, plugs, climate and a wall dashboard.</p>
+        <p class="net"><span class="net-badge opt">Offline, online is opt-in</span> Online only for a device you add at an internet address.</p>
+        <div class="app-foot"><button type="button" class="copy" data-copy="git clone https://github.com/sparkoslab/spark-home
+cd spark-home
+python3 -m spark_home --demo" data-port="8335" data-goatcounter-click="demo-spark-home">Copy demo</button><a class="star" href="https://github.com/sparkoslab/spark-home" target="_blank" rel="noopener" data-goatcounter-click="star-spark-home" aria-label="Star spark-home on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.1 1.2-6.2L3 9.6l6.3-.8z"/></svg>Star</a></div>
+      </article>
+      <article class="app-card">
+        <a class="shot" href="https://github.com/sparkoslab/spark-printer" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/apps/spark-printer.webp" width="720" height="416" loading="lazy" alt="" /></a>
+        <h3><a href="https://github.com/sparkoslab/spark-printer" target="_blank" rel="noopener">Printer</a></h3>
+        <p>Watch and steer a Bambu Lab printer with its cloud switched off.</p>
+        <p class="net"><span class="net-badge off">Works offline</span> Refuses internet addresses.</p>
+        <div class="app-foot"><button type="button" class="copy" data-copy="git clone https://github.com/sparkoslab/spark-printer
+cd spark-printer
+python3 server.py" data-port="8331" data-goatcounter-click="demo-spark-printer">Copy demo</button><a class="star" href="https://github.com/sparkoslab/spark-printer" target="_blank" rel="noopener" data-goatcounter-click="star-spark-printer" aria-label="Star spark-printer on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.1 1.2-6.2L3 9.6l6.3-.8z"/></svg>Star</a></div>
+      </article>
+      <article class="app-card">
+        <a class="shot" href="https://github.com/sparkoslab/spark-auto" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/apps/spark-auto.webp" width="720" height="450" loading="lazy" alt="" /></a>
+        <h3><a href="https://github.com/sparkoslab/spark-auto" target="_blank" rel="noopener">Auto</a></h3>
+        <p>Your car in 3D, trouble codes and a repair chat.</p>
+        <p class="net"><span class="net-badge opt">Offline, online is opt-in</span> Online only if you pick an AI model at an internet address.</p>
+        <div class="app-foot"><button type="button" class="copy" data-copy="git clone https://github.com/sparkoslab/spark-auto
+cd spark-auto
+./start.sh" data-port="8321" data-goatcounter-click="demo-spark-auto">Copy demo</button><a class="star" href="https://github.com/sparkoslab/spark-auto" target="_blank" rel="noopener" data-goatcounter-click="star-spark-auto" aria-label="Star spark-auto on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.1 1.2-6.2L3 9.6l6.3-.8z"/></svg>Star</a></div>
+      </article>
+      <article class="app-card">
+        <a class="shot" href="https://github.com/sparkoslab/spark-gps" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/apps/spark-gps.webp" width="720" height="450" loading="lazy" alt="" /></a>
+        <h3><a href="https://github.com/sparkoslab/spark-gps" target="_blank" rel="noopener">GPS</a></h3>
+        <p>Maps and turn-by-turn directions. Two demo cities included.</p>
+        <p class="net"><span class="net-badge opt">Offline, online is opt-in</span> Online only if you add an internet route server. Map data &copy; OpenStreetMap contributors.</p>
+        <div class="app-foot"><button type="button" class="copy" data-copy="git clone https://github.com/sparkoslab/spark-gps
+cd spark-gps
+python3 server.py" data-port="8332" data-goatcounter-click="demo-spark-gps">Copy demo</button><a class="star" href="https://github.com/sparkoslab/spark-gps" target="_blank" rel="noopener" data-goatcounter-click="star-spark-gps" aria-label="Star spark-gps on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.1 1.2-6.2L3 9.6l6.3-.8z"/></svg>Star</a></div>
+      </article>
+      <article class="app-card">
+        <a class="shot" href="https://github.com/sparkoslab/spark-orders" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/apps/spark-orders.webp" width="720" height="484" loading="lazy" alt="" /></a>
+        <h3><a href="https://github.com/sparkoslab/spark-orders" target="_blank" rel="noopener">Orders</a></h3>
+        <p>Every order and delivery, read from your own mailbox.</p>
+        <p class="net"><span class="net-badge web">Needs the internet</span> Connects to your mail server.</p>
+        <div class="app-foot"><button type="button" class="copy" data-copy="git clone https://github.com/sparkoslab/spark-orders
+cd spark-orders
+python3 server.py" data-port="8333" data-goatcounter-click="demo-spark-orders">Copy demo</button><a class="star" href="https://github.com/sparkoslab/spark-orders" target="_blank" rel="noopener" data-goatcounter-click="star-spark-orders" aria-label="Star spark-orders on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.1 1.2-6.2L3 9.6l6.3-.8z"/></svg>Star</a></div>
+      </article>
+      <article class="app-card">
+        <a class="shot" href="https://github.com/sparkoslab/spark-stream" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/apps/spark-stream.webp" width="720" height="477" loading="lazy" alt="" /></a>
+        <h3><a href="https://github.com/sparkoslab/spark-stream" target="_blank" rel="noopener">Stream</a></h3>
+        <p>A home theater for your own films, shows and music.</p>
+        <p class="net"><span class="net-badge opt">Offline, online is opt-in</span> Online only for addons you add.</p>
+        <div class="app-foot"><button type="button" class="copy" data-copy="git clone https://github.com/sparkoslab/spark-stream
+cd spark-stream
+python3 -m spark_stream --demo" data-port="8341" data-goatcounter-click="demo-spark-stream">Copy demo</button><a class="star" href="https://github.com/sparkoslab/spark-stream" target="_blank" rel="noopener" data-goatcounter-click="star-spark-stream" aria-label="Star spark-stream on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.1 1.2-6.2L3 9.6l6.3-.8z"/></svg>Star</a></div>
+      </article>
+      <article class="app-card">
+        <a class="shot" href="https://github.com/sparkoslab/spark-voice" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/apps/spark-voice.webp" width="720" height="450" loading="lazy" alt="" /></a>
+        <h3><a href="https://github.com/sparkoslab/spark-voice" target="_blank" rel="noopener">Voice</a></h3>
+        <p>Talk to your own AI model and cut in at any time.</p>
+        <p class="net"><span class="net-badge opt">Offline, online is opt-in</span> Online only to fetch a speech model or use a cloud one you add.</p>
+        <div class="app-foot"><button type="button" class="copy" data-copy="git clone https://github.com/sparkoslab/spark-voice
+cd spark-voice
+python3 -m spark_voice --demo" data-port="8336" data-goatcounter-click="demo-spark-voice">Copy demo</button><a class="star" href="https://github.com/sparkoslab/spark-voice" target="_blank" rel="noopener" data-goatcounter-click="star-spark-voice" aria-label="Star spark-voice on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.1 1.2-6.2L3 9.6l6.3-.8z"/></svg>Star</a></div>
+      </article>
+      <article class="app-card">
+        <a class="shot" href="https://github.com/sparkoslab/spark-cortex" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/apps/spark-cortex.webp" width="720" height="442" loading="lazy" alt="" /></a>
+        <h3><a href="https://github.com/sparkoslab/spark-cortex" target="_blank" rel="noopener">Cortex</a></h3>
+        <p>One memory for every AI model you use, in plain files.</p>
+        <p class="net"><span class="net-badge opt">Offline, online is opt-in</span> Online only if you add a cloud AI model.</p>
+        <div class="app-foot"><button type="button" class="copy" data-copy="git clone https://github.com/sparkoslab/spark-cortex
+cd spark-cortex
+python3 -m spark_cortex --demo" data-port="8338" data-goatcounter-click="demo-spark-cortex">Copy demo</button><a class="star" href="https://github.com/sparkoslab/spark-cortex" target="_blank" rel="noopener" data-goatcounter-click="star-spark-cortex" aria-label="Star spark-cortex on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.1 1.2-6.2L3 9.6l6.3-.8z"/></svg>Star</a></div>
+      </article>
+      <article class="app-card">
+        <a class="shot" href="https://github.com/sparkoslab/spark-room" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/apps/spark-room.webp" width="720" height="461" loading="lazy" alt="" /></a>
+        <h3><a href="https://github.com/sparkoslab/spark-room" target="_blank" rel="noopener">Room</a></h3>
+        <p>Your AI agents on one shared board.</p>
+        <p class="net"><span class="net-badge opt">Offline, online is opt-in</span> Online only if you add a cloud AI model.</p>
+        <div class="app-foot"><button type="button" class="copy" data-copy="git clone https://github.com/sparkoslab/spark-room
+cd spark-room
+python3 -m spark_room --demo" data-port="8337" data-goatcounter-click="demo-spark-room">Copy demo</button><a class="star" href="https://github.com/sparkoslab/spark-room" target="_blank" rel="noopener" data-goatcounter-click="star-spark-room" aria-label="Star spark-room on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.1 1.2-6.2L3 9.6l6.3-.8z"/></svg>Star</a></div>
+      </article>
+      <article class="app-card">
+        <a class="shot" href="https://github.com/sparkoslab/sparks-eye" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/apps/sparks-eye.webp" width="720" height="410" loading="lazy" alt="" /></a>
+        <h3><a href="https://github.com/sparkoslab/sparks-eye" target="_blank" rel="noopener">Eye</a></h3>
+        <p>Weather alerts, earthquakes, aircraft and ships on one map. Not a warning system.</p>
+        <p class="net"><span class="net-badge opt">Offline, online is opt-in</span> Public feeds stay off until you switch them on.</p>
+        <div class="app-foot"><button type="button" class="copy" data-copy="git clone https://github.com/sparkoslab/sparks-eye
+cd sparks-eye
+python3 -m sparks_eye --demo" data-port="8340" data-goatcounter-click="demo-sparks-eye">Copy demo</button><a class="star" href="https://github.com/sparkoslab/sparks-eye" target="_blank" rel="noopener" data-goatcounter-click="star-sparks-eye" aria-label="Star sparks-eye on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.1 1.2-6.2L3 9.6l6.3-.8z"/></svg>Star</a></div>
+      </article>
+      <article class="app-card">
+        <a class="shot" href="https://github.com/sparkoslab/spark-remote" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/apps/spark-remote.webp" width="720" height="405" loading="lazy" alt="" /></a>
+        <h3><a href="https://github.com/sparkoslab/spark-remote" target="_blank" rel="noopener">Remote</a></h3>
+        <p>Your phone as a trackpad, keyboard and media remote.</p>
+        <p class="net"><span class="net-badge off">Works offline</span> Refuses internet addresses.</p>
+        <div class="app-foot"><button type="button" class="copy" data-copy="git clone https://github.com/sparkoslab/spark-remote
+cd spark-remote
+python3 -m spark_remote --demo" data-port="8339" data-goatcounter-click="demo-spark-remote">Copy demo</button><a class="star" href="https://github.com/sparkoslab/spark-remote" target="_blank" rel="noopener" data-goatcounter-click="star-spark-remote" aria-label="Star spark-remote on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.1 1.2-6.2L3 9.6l6.3-.8z"/></svg>Star</a></div>
+      </article>
+      <article class="app-card">
+        <a class="shot" href="https://github.com/sparkoslab/spark-vpn" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/apps/spark-vpn.webp" width="720" height="511" loading="lazy" alt="" /></a>
+        <h3><a href="https://github.com/sparkoslab/spark-vpn" target="_blank" rel="noopener">VPN</a></h3>
+        <p>A private tunnel into your own home network.</p>
+        <p class="net"><span class="net-badge web">Needs the internet</span> The tunnel from your phone to your home uses it.</p>
+        <div class="app-foot"><button type="button" class="copy" data-copy="git clone https://github.com/sparkoslab/spark-vpn
+cd spark-vpn
+python3 -m spark_vpn --demo" data-port="8342" data-goatcounter-click="demo-spark-vpn">Copy demo</button><a class="star" href="https://github.com/sparkoslab/spark-vpn" target="_blank" rel="noopener" data-goatcounter-click="star-spark-vpn" aria-label="Star spark-vpn on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.1 1.2-6.2L3 9.6l6.3-.8z"/></svg>Star</a></div>
+      </article>
+      <article class="app-card">
+        <a class="shot" href="https://github.com/sparkoslab/spark-switch" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/apps/spark-switch.webp" width="720" height="587" loading="lazy" alt="" /></a>
+        <h3><a href="https://github.com/sparkoslab/spark-switch" target="_blank" rel="noopener">Switch</a></h3>
+        <p>One address for all your own AI models.</p>
+        <p class="net"><span class="net-badge off">Works offline</span> Refuses internet addresses.</p>
+        <div class="app-foot"><button type="button" class="copy" data-copy="git clone https://github.com/sparkoslab/spark-switch
+cd spark-switch
+python3 -m spark_switch --demo" data-port="8343" data-goatcounter-click="demo-spark-switch">Copy demo</button><a class="star" href="https://github.com/sparkoslab/spark-switch" target="_blank" rel="noopener" data-goatcounter-click="star-spark-switch" aria-label="Star spark-switch on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.1 1.2-6.2L3 9.6l6.3-.8z"/></svg>Star</a></div>
+      </article>
+      <article class="app-card">
+        <a class="shot" href="https://github.com/sparkoslab/spark-gridfinity-glow" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/apps/spark-gridfinity-glow.webp" width="720" height="450" loading="lazy" alt="" /></a>
+        <h3><a href="https://github.com/sparkoslab/spark-gridfinity-glow" target="_blank" rel="noopener">Glow</a></h3>
+        <p>Gridfinity drawers that light up, in any size.</p>
+        <p class="net"><span class="net-badge opt">Offline, online is opt-in</span> Online once, if you download the 3D engine.</p>
+        <div class="app-foot"><button type="button" class="copy" data-copy="git clone https://github.com/sparkoslab/spark-gridfinity-glow
+cd spark-gridfinity-glow
+python3 -m spark_gridfinity_glow --demo" data-port="8344" data-goatcounter-click="demo-spark-gridfinity-glow">Copy demo</button><a class="star" href="https://github.com/sparkoslab/spark-gridfinity-glow" target="_blank" rel="noopener" data-goatcounter-click="star-spark-gridfinity-glow" aria-label="Star spark-gridfinity-glow on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.1 1.2-6.2L3 9.6l6.3-.8z"/></svg>Star</a></div>
+      </article>
+      <article class="app-card">
+        <a class="shot" href="https://github.com/sparkoslab/spark-labels" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/apps/spark-labels.webp" width="720" height="450" loading="lazy" alt="" /></a>
+        <h3><a href="https://github.com/sparkoslab/spark-labels" target="_blank" rel="noopener">Labels</a></h3>
+        <p>Two-color drawer labels from typed or spoken words.</p>
+        <p class="net"><span class="net-badge opt">Offline, online is opt-in</span> Online once, if you download the 3D engine.</p>
+        <div class="app-foot"><button type="button" class="copy" data-copy="git clone https://github.com/sparkoslab/spark-labels
+cd spark-labels
+python3 -m spark_labels --demo" data-port="8345" data-goatcounter-click="demo-spark-labels">Copy demo</button><a class="star" href="https://github.com/sparkoslab/spark-labels" target="_blank" rel="noopener" data-goatcounter-click="star-spark-labels" aria-label="Star spark-labels on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.1 1.2-6.2L3 9.6l6.3-.8z"/></svg>Star</a></div>
+      </article>
+    </section>
+
+    <!-- Things to build -->
+    <div class="sec-head" id="open-source"><h2>Three to print and build</h2><p>Free files for your 3D printer.</p></div>
+    <section class="app-grid">
+      <article class="app-card">
+        <a class="shot" href="https://github.com/sparkoslab/spark-orb-v1" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/apps/spark-orb-v1.webp" width="720" height="450" loading="lazy" alt="" /></a>
+        <h3><a href="https://github.com/sparkoslab/spark-orb-v1" target="_blank" rel="noopener">Glass Orb</a></h3>
+        <p>A round screen under a glass dome. Parts, guide and firmware.</p>
+        <p class="net">Our real orb, v1.0. The v1.1 files aren&rsquo;t printed yet.</p>
+        <div class="app-foot"><a class="copy" href="https://github.com/sparkoslab/spark-orb-v1" target="_blank" rel="noopener">Files and guide</a><a class="star" href="https://github.com/sparkoslab/spark-orb-v1" target="_blank" rel="noopener" data-goatcounter-click="star-spark-orb-v1" aria-label="Star spark-orb-v1 on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.1 1.2-6.2L3 9.6l6.3-.8z"/></svg>Star</a></div>
+      </article>
+      <article class="app-card">
+        <a class="shot" href="https://github.com/sparkoslab/spark-dual-rack" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/apps/spark-dual-rack.webp" width="720" height="450" loading="lazy" alt="" /></a>
+        <h3><a href="https://github.com/sparkoslab/spark-dual-rack" target="_blank" rel="noopener">Dual Rack</a></h3>
+        <p>A printed tower for two small AI computers. No screws, no glue.</p>
+        <p class="net">Our real tower, printed before v1.1. The v1.1 parts and new fan guards aren&rsquo;t printed yet.</p>
+        <div class="app-foot"><a class="copy" href="https://github.com/sparkoslab/spark-dual-rack" target="_blank" rel="noopener">Files and guide</a><a class="star" href="https://github.com/sparkoslab/spark-dual-rack" target="_blank" rel="noopener" data-goatcounter-click="star-spark-dual-rack" aria-label="Star spark-dual-rack on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.1 1.2-6.2L3 9.6l6.3-.8z"/></svg>Star</a></div>
+      </article>
+      <article class="app-card">
+        <a class="shot" href="https://github.com/sparkoslab/spark-ams-stacker" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/apps/spark-ams-stacker.webp" width="720" height="450" loading="lazy" alt="" /></a>
+        <h3><a href="https://github.com/sparkoslab/spark-ams-stacker" target="_blank" rel="noopener">AMS Stacker</a></h3>
+        <p>Holds two AMS 2 Pro units over a Bambu Lab P2S, clear of the glass.</p>
+        <p class="net">A computer picture. Checked in a slicer, not printed yet.</p>
+        <div class="app-foot"><a class="copy" href="https://github.com/sparkoslab/spark-ams-stacker" target="_blank" rel="noopener">Files and guide</a><a class="star" href="https://github.com/sparkoslab/spark-ams-stacker" target="_blank" rel="noopener" data-goatcounter-click="star-spark-ams-stacker" aria-label="Star spark-ams-stacker on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.1 1.2-6.2L3 9.6l6.3-.8z"/></svg>Star</a></div>
+      </article>
     </section>
 
     <!-- Auto Mechanic Guide Banner -->
     <a class="shootout-banner" href="/guides/local-ai-auto-3d-mechanic/">
       <div>
-        <div class="shootout-title">Auto: A Local AI Mechanic with a 3D Vehicle Teardown</div>
+        <div class="shootout-title">How we built Auto, step by step</div>
         <div class="shootout-desc">
-          How we build it from open-source parts: a 3D model you can take apart, a Bluetooth OBD-II code reader and an offline repair assistant that only quotes numbers from your own database. Built in public, with the unproven parts marked.
+          The 3D model you can take apart, the Bluetooth code reader and the repair assistant, with the unproven parts marked.
         </div>
       </div>
       <span class="cta-pill">Read the Auto Guide &rarr;</span>
     </a>
 
-    <!-- Spark Auto Repo Banner -->
-    <a class="shootout-banner" href="https://github.com/sparkoslab/spark-auto" target="_blank" rel="noopener">
-      <div>
-        <div class="shootout-title">spark-auto: The Free Starter for Your Own Car or Truck</div>
-        <div class="shootout-desc">
-          A small, runnable version of the Auto pattern: a 3D viewer with exploded and X-ray views, a read-only OBD-II code reader and a repair chat for any local model. It ships with a made-up demo truck and a simulated scanner, so it runs in three commands. Not yet tried on a real adapter.
-        </div>
-      </div>
-      <span class="cta-pill">View Free Open-Source Repo (GitHub) &rarr;</span>
-    </a>
-
-    <!-- Spark Dual Rack Repo Banner -->
-    <a class="shootout-banner" href="https://github.com/sparkoslab/spark-dual-rack" target="_blank" rel="noopener">
-      <img class="shootout-pic" src="assets/dual-rack-tower.jpg" width="704" height="720" loading="lazy" alt="Our printed white tower with the iris fan cover lit blue" />
-      <div class="shootout-body">
-        <div class="shootout-title">spark-dual-rack: A Printed Tower for Two DGX Sparks</div>
-        <div class="shootout-desc">
-          No screws, no glue. The repo now has fan control that follows GPU and system temperature, ARGB color control, three fan guards that share one mount, and a script that makes your own. The photo is our real tower, printed before v1.1. The new guards and v1.1 parts are not printed yet, and the cleaned-up controller files have not driven real hardware yet.
-        </div>
-      </div>
-      <span class="cta-pill">View Files &amp; Build Guide (GitHub) &rarr;</span>
-    </a>
-
-    <!-- Open-Source Projects -->
-    <div class="sec-label" id="open-source">
-      <span class="left"><span class="dot ok"></span>Free Open-Source Projects</span>
-      <span class="right">7 repos on GitHub &middot; MIT &middot; each README says what is and isn&rsquo;t tested</span>
-    </div>
-    <section class="links">
-      <a class="link-card" href="https://github.com/sparkoslab/spark-auto" target="_blank" rel="noopener">
-        <span class="ic"><svg viewBox="0 0 24 24"><path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5M3 12h18"/></svg></span>
-        <span class="link-text"><div class="link-title">spark-auto</div><div class="link-sub">Your car in 3D, code reader, repair chat</div></span>
-      </a>
-      <a class="link-card" href="https://github.com/sparkoslab/spark-orb-v1" target="_blank" rel="noopener">
-        <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="7"/><path d="M7 20h10M9 16.5 8 20M15 16.5l1 3.5"/></svg></span>
-        <span class="link-text"><div class="link-title">spark-orb-v1</div><div class="link-sub">Private glass orb: parts, firmware, guide</div></span>
-      </a>
-      <a class="link-card" href="https://github.com/sparkoslab/spark-printer" target="_blank" rel="noopener">
-        <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 3h16v18H4zM4 7h16"/><path d="M12 7v4M9 17h6v-3H9z"/></svg></span>
-        <span class="link-text"><div class="link-title">spark-printer</div><div class="link-sub">Watch and steer a Bambu Lab printer, no cloud</div></span>
-      </a>
-      <a class="link-card" href="https://github.com/sparkoslab/spark-gps" target="_blank" rel="noopener">
-        <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-        <span class="link-text"><div class="link-title">spark-gps</div><div class="link-sub">Offline maps, turn-by-turn directions, smooth demo drive</div></span>
-      </a>
-      <a class="link-card" href="https://github.com/sparkoslab/spark-orders" target="_blank" rel="noopener">
-        <span class="ic"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg></span>
-        <span class="link-text"><div class="link-title">spark-orders</div><div class="link-sub">Every delivery from your own mailbox, with alerts inside your home</div></span>
-      </a>
-      <a class="link-card" href="https://github.com/sparkoslab/spark-security-cams" target="_blank" rel="noopener">
-        <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></span>
-        <span class="link-text"><div class="link-title">spark-security-cams</div><div class="link-sub">Local camera app, plus cameras to print</div></span>
-      </a>
-      <a class="link-card" href="https://github.com/sparkoslab/spark-dual-rack" target="_blank" rel="noopener">
-        <span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="7" rx="1.5"/><rect x="4" y="14" width="16" height="7" rx="1.5"/><path d="M8 6.5h.01M8 17.5h.01M7 10v4M17 10v4"/></svg></span>
-        <span class="link-text"><div class="link-title">spark-dual-rack</div><div class="link-sub">Printed tower, fan and LED control, swappable guards</div></span>
-      </a>
-    </section>
+    <!-- AI on DGX Spark -->
+    <div class="sec-head"><h2>AI models on a DGX Spark, measured</h2><p>Tested on our own two machines. New here? Start with <a href="https://github.com/sparkoslab/spark-recipes/tree/main/harness-ux" target="_blank" rel="noopener">what an AI harness is</a>.</p></div>
 
     <!-- Category Winner Spotlight Cards -->
     <div class="sec-label">
@@ -1222,6 +1418,17 @@
   </main>
 
   <script>
+    document.querySelectorAll("button.copy").forEach(function (b) {
+      var label = b.textContent, t;
+      b.addEventListener("click", function () {
+        function say(x) { b.textContent = x; clearTimeout(t); t = setTimeout(function () { b.textContent = label; }, 6000); }
+        try { navigator.clipboard.writeText(b.getAttribute("data-copy")).then(function () { say("Copied. Opens at localhost:" + b.getAttribute("data-port")); }, function () { say("Couldn\u2019t copy. See its GitHub page"); }); }
+        catch (e) { say("Couldn\u2019t copy. See its GitHub page"); }
+      });
+    });
+  </script>
+  <script src="assets/analytics.js" defer></script>
+  <script>
     (function () {
       var BASE = "https://github.com/sparkoslab/spark-recipes/tree/main/";
       var ROWS = [
@@ -1570,7 +1777,7 @@
 
       /* Spark OS pointer-following clear glass sheen (mouse only) */
       if (!window.matchMedia || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      var sel = ".card, .hero, .link-card, .winner-card, .shootout-banner";
+      var sel = ".card, .link-card, .winner-card, .shootout-banner, .app-card";
       var el = null, x = 0, y = 0, tx = 0, ty = 0, g = 0, tg = 0, raf = 0;
       function drop(e) { e.removeAttribute("data-glass"); ["--mx", "--my", "--mg"].forEach(function (k) { e.style.removeProperty(k); }); }
       function step() {

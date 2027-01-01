@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leak Check: find risky file names in your Git project</title>
+<meta name="description" content="Paste git ls-files and see which names often hold secrets: .env files, private keys, saved logins. Runs in your browser and sends nothing.">
+<link rel="canonical" href="https://sparkoslab.github.io/leak-check/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spark OS Lab">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://sparkoslab.github.io/leak-check/">
+<meta property="og:title" content="Leak Check: find risky file names in your Git project">
+<meta property="og:description" content="Paste git ls-files and see which names often hold secrets. Runs in your browser and sends nothing.">
+<meta property="og:image" content="https://sparkoslab.github.io/leak-check/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Leak Check showing three risky file names from an example project">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@sparkoslab">
+<meta name="twitter:title" content="Leak Check: find risky file names in your Git project">
+<meta name="twitter:description" content="Paste git ls-files and see which names often hold secrets. Runs in your browser and sends nothing.">
+<meta name="twitter:image" content="https://sparkoslab.github.io/leak-check/card.jpg">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "Leak Check",
+   "url": "https://sparkoslab.github.io/leak-check/",
+   "description": "Shows which file names in a Git project often hold secrets. Runs in the browser.",
+   "applicationCategory": "DeveloperApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Spark OS Lab",
+    "url": "https://sparkoslab.github.io/"
+   }
+  }
+ ]
+}
+</script>
+<script type="module" src="page.js"></script>
+</head>
+<body>
+<header><a class="brand" href="https://sparkoslab.github.io/"><img src="icon.png" width="28" height="28" alt="">Spark OS <span>Lab</span></a></header>
+<main>
+<h1>Is there a secret in your Git project?</h1>
+<p class="lead">Paste your list of files. Leak Check points out the names that often hold passwords and keys, and writes the lines that fix it.</p>
+
+<ol class="steps">
+<li><p>In your project&rsquo;s top folder, run this. It prints file names, not what is in them.</p>
+<div class="command"><code id="tracked">git ls-files</code><button type="button" data-copy="tracked">Copy</button></div>
+<details><summary>Check files you haven&rsquo;t committed yet</summary>
+<div class="command"><code id="pending">git status --porcelain=v1 --untracked-files=all</code><button type="button" data-copy="pending">Copy</button></div>
+<p>You can paste both lists together.</p></details></li>
+<li><label for="list">Paste what it printed.</label>
+<textarea id="list" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="README.md&#10;src/app.js&#10;.env.production"></textarea>
+<div class="buttons"><button type="button" class="main" id="check" disabled>Check</button><button type="button" id="sample" disabled>Try an example</button><button type="button" id="clear" disabled>Clear</button></div>
+<p id="error" role="alert"></p>
+<noscript><p>This page needs JavaScript, because the check runs on your computer and not on a server.</p></noscript></li>
+</ol>
+
+<section id="result" aria-live="polite" hidden>
+<h2 id="verdict"></h2>
+<p id="counts"></p>
+<div id="high-box"><h3>Nearly always a secret</h3><ul id="high"></ul></div>
+<div id="untrack-box"><h3>Stop tracking them <button type="button" data-copy="untrack">Copy</button></h3><p>Your copies stay on your disk. For Mac, Linux or Git Bash.</p><pre id="untrack" tabindex="0"></pre></div>
+<div id="ignore-box"><h3>Add to .gitignore <button type="button" data-copy="ignore">Copy</button></h3><pre id="ignore" tabindex="0"></pre></div>
+<p id="odd"></p>
+<p id="history"><strong>Already pushed?</strong> Old commits still hold the file. Replace the password or key first; removing the file is not enough.</p>
+<div id="look-box"><h3>Worth a look</h3><p>These can be harmless. Open each one and see.</p><ul id="look"></ul></div>
+</section>
+
+<section class="notes">
+<div><h2>Your list stays here</h2><p>The check runs in this page. The page&rsquo;s own rules block its scripts from making any network request, and it keeps nothing after you close it. Open your browser&rsquo;s network tab and watch, or go offline first.</p></div>
+<div><h2>What it can&rsquo;t tell you</h2><p>It reads names only. A password inside an ordinary file like <code>config.py</code> is not caught, and neither is a file that now exists only in old commits. &ldquo;No risky names&rdquo; is not proof that a project is clean.</p></div>
+</section>
+
+<section class="more">
+<p>Free and open source. Leak Check is from Spark OS Lab, which makes Spark OS: 16 apps for your home that run on your own computer.</p>
+<div class="buttons"><a class="button main" href="https://github.com/sparkoslab/spark-os">&#9733; Star Spark OS on GitHub</a><a class="button" href="https://github.com/sparkoslab/sparkoslab.github.io/tree/main/leak-check">Read this page&rsquo;s code</a></div>
+</section>
+</main>
+</body>
+</html>
