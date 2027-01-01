@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "leak_check",
+      "front_man": "leak_guide",
+      "aliases": [
+        "leak_check",
+        "leak_guide"
+      ],
+      "url": "leak_check"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

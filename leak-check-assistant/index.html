@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leak Check: which local files could an AI app have picked up?</title>
+<meta name="description" content="Paste one git command's output and see which files a tool that uploads local changes could pick up. File names only. Runs in your browser.">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assistant.css">
+<script type="module" src="page.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<main>
+<h1>Which of your files could an AI app have picked up?</h1>
+<p>On December 31, 2026, <a href="https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass">Mooth showed</a> that ChatGPT Desktop sent local code changes to OpenAI with training and analytics turned off. OpenAI <a href="https://blog.gridinsoft.com/codex-sent-code-analytics-off/">confirmed the bug</a>, switched the feature off, and said it was deleting the data. New files that Git wasn't told to ignore went whole, including <code>.env.local</code> in the test.</p>
+<p>This page shows which files in your project fit that description today.</p>
+<ol>
+<li>In your project folder, run <code id="command"></code></li>
+<li>Paste what it prints. It lists file names, not contents.</li>
+</ol>
+<label for="paste">Output of the command</label>
+<textarea id="paste" rows="7" spellcheck="false" autocomplete="off"></textarea>
+<p><button id="check" type="button">Check</button> <button id="sample" type="button" class="quiet">Load an example</button> <button id="clear" type="button" class="quiet">Clear</button></p>
+<p id="message" role="alert"></p>
+<section id="result" hidden aria-live="polite">
+<h2 id="summary"></h2>
+<table><thead><tr><th>File</th><th>How much</th><th>Why look at it</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="more"></p>
+<div id="fix"><h3>Add to .gitignore</h3><pre id="lines"></pre></div>
+<p id="tracked"></p>
+</section>
+<h2>What this can't tell you</h2>
+<ul id="limits"></ul>
+<p>The check above runs in this page and sends nothing. The assistant below is separate: it sends your messages and these file names to the AI model you choose. Choose a model on your own computer and they stay there.</p>
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+<h2 id="assistant-heading">Ask about your list</h2>
+<p>It can check a list, say what to fix first, and write the .gitignore lines.</p>
+<p class="assistant-note">Your messages and the file names on this page go to the AI provider you choose in the settings below.</p>
+<p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. The check above still works.</p>
+<div id="agent-app">
+<div data-ns-slot="header"></div>
+<div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
+<div data-ns-slot="settings"></div>
+</div>
+</section>
+<footer>Made by <a href="https://github.com/sparkoslab">Spark OS Lab</a>. MIT license.</footer>
+</main>
+</body>
+</html>
