@@ -1,0 +1,2 @@
+demo_pickup.glb, vehicle.json and the manual folder were made from scratch for Spark Auto (the shape comes from tools/build_demo_pickup.py).
+CC0 1.0: public domain. Use them for anything, no credit needed. https://creativecommons.org/publicdomain/zero/1.0/
