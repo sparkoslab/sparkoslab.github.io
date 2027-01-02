@@ -130,6 +130,8 @@ a.wiki { color: #a8e3ff; text-decoration: none; border-bottom: 1px solid rgba(16
 .switch { display: flex; align-items: center; gap: 14px; margin: 12px 0; color: var(--ice); font-size: 13px; font-weight: 600; } .switch::before, .switch::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(80,215,255,.5), transparent); }
 .think { color: var(--dim); font-size: 14px; padding: 6px 0 6px 46px; } .think::after { content: "…"; animation: breathe 1.2s infinite; }
 #foot:not(:empty) { padding: 0 14px 14px; display: grid; gap: 10px; }
+#body .empty h2 { color: #fff; }
+#body .empty + #more { margin: 18px auto; }
 #take { padding: 13px 16px; border-radius: 15px; background: var(--on); box-shadow: var(--lit); display: flex; align-items: center; gap: 14px; font-size: 14px; } #take b { display: block; font-size: 15px; } #take span { color: #d6ecf8; }
 #write { display: grid; grid-template-columns: 190px minmax(0, 1fr) auto; gap: 10px; }
 #more { display: flex; margin: 0 auto 10px; }

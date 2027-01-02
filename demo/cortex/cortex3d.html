@@ -127,7 +127,7 @@ svg{width:16px;height:16px;display:block;fill:none;stroke:currentColor;stroke-wi
 #tags{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
 #tags div{position:absolute;left:0;top:0;white-space:nowrap;max-width:230px;overflow:hidden;text-overflow:ellipsis;font-size:11px;font-weight:550;color:var(--mist);text-shadow:0 0 6px #000,0 0 12px #000,0 1px 2px #000;opacity:0;transition:opacity .35s;will-change:transform}
 #tags .hot{font-size:12.5px;color:#fff;font-weight:650}
-#fail{position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:30px;color:var(--dim);z-index:9}
+#fail{position:fixed;inset:0;display:none;align-content:center;justify-items:center;gap:14px;text-align:center;padding:calc(var(--st) + 12px) 24px 24px;color:var(--mist);font-size:16px;line-height:1.45;z-index:9}#fail img{max-width:min(100%,560px);max-height:52vh}#fail p{max-width:34em;margin:0}#fail a{color:#50d7ff}
 @media(max-width:640px){
  #id{height:36px;max-width:calc(100vw - 24px)}#count i,#id img{display:none}
  #tools{left:var(--sl);top:calc(var(--st) + 44px)}
@@ -143,7 +143,7 @@ svg{width:16px;height:16px;display:block;fill:none;stroke:currentColor;stroke-wi
 </style>
 </head>
 <body>
-<p class="demobar"><a href="./">Back to the notes</a><span>Made-up. Tap a star.</span></p>
+<p class="demobar"><a href="./">Back to the notes</a><span>Each star is a made-up note</span></p>
 <noscript><p style="padding:60px 20px">This map needs JavaScript. <a style="color:#50d7ff" href="https://github.com/sparkoslab/spark-cortex">The app's page on GitHub</a> has pictures of it.</p></noscript>
 <canvas id="c" tabindex="0" aria-label="3D map of the memory vault"></canvas>
 <div id="tags"></div>
@@ -158,7 +158,7 @@ svg{width:16px;height:16px;display:block;fill:none;stroke:currentColor;stroke-wi
 <div id="lobes" class="hud g"></div>
 <section id="card" class="g" aria-label="Memory"><header><h1></h1><p id="meta"></p></header><button id="shut" class="ic g" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
  <div id="body"><p id="text"></p><h2 id="kinh"></h2><div id="kin"></div></div></section>
-<div id="fail"></div>
+<div id="fail"><p>This browser can't draw the 3D view, so this is a picture of the example galaxy. Every note is on <a href="./">the main page</a>.</p></div>
 
 <script src="cortex3d.js"></script>
 </body>

@@ -359,8 +359,8 @@ const DEMO = (() => {
   function answer(model, p, use) {
     const merged = []; for (const t of p.turns) { const role = { you: 'user', agent: 'assistant' }[t.who]; if (!role || role === 'assistant' && !merged.length) continue; if (merged.at(-1)?.role === role) merged.at(-1).content += '\n\n' + t.text; else merged.push({ role, content: t.text }); }
     const asked = strip(merged.at(-1).content.split('\n\n').at(-1)), m = rx(`^(?:please${S}+)?(?:remember|save|note)(?:${S}+that|${S}+this)?${S}*[:,]?${S}+([^]+)`, 'iu').exec(asked);
-    if (m) {
-      const fact = strip(m[1]), title = words(fact).slice(0, 6).join(' ').replace(/[.,;:!?]+$/, ''); let key;
+    if (m || /^(?:my|our|the|i|we|there|his|her|their) (?:[^]* )?(?:is|are|was|were|has|have|keep|keeps|put|moved|like|likes|live|lives|need|needs|parked|lent|left) /i.test(asked) && !asked.includes('?')) {
+      const fact = m ? strip(m[1]) : asked, title = words(fact).slice(0, 12).join(' ').replace(/[.,;:!?]+$/, ''); let key;
       try { key = use('save', title, fact); } catch (e) { if (e instanceof Problem) return `I couldn't save that: ${e.message}`; throw e; }
       return `Saved as [[${key}]]. Switch to another model and ask it: it reads the same notes.`;
     }
@@ -368,9 +368,10 @@ const DEMO = (() => {
     const same = s => { const there = s.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []; return [...asks].filter(w => there.some(x => x.startsWith(w))).length; };
     for (let i = 0; i < merged.length - 2; i++) {
       const q = merged[i], a = merged[i + 1]; if (q.role !== 'user' || a.role !== 'assistant') continue;
-      const was = about(q.content.split('\n\n').at(-1)); if (Math.min(was.size, asks.size) > 1 && (within(was, asks) || within(asks, was)) && a.content !== F.NOTHING) return `You asked that earlier in this conversation. The answer was:\n\n${a.content}`;
+      const was = about(q.content.split('\n\n').at(-1)); if (Math.min(was.size, asks.size) > 1 && (within(was, asks) || within(asks, was)) && a.content !== F.NOTHING && !a.content.startsWith('Saved as [[')) return `You asked that earlier in this conversation. The answer was:\n\n${a.content}`;
     }
     const fits = new Map(), hits = searchNotes(asked, 5).filter(h => !h.replaced_by).filter(h => { fits.set(h, 4 * same(h.key) + same(h.description) + same(`${h.title} ${vault.docs.get(h.key).body}`)); return fits.get(h); }).sort((a, b) => fits.get(b) - fits.get(a));
+    if (hits.length && hits[0].title === hits[0].description) { use('card', hits[0].key); return `It's in your notes: [[${hits[0].key}]]`; }
     if (hits.length) {
       const text = strip(strip(use('card', hits[0].key)).replace(/^# [^\n]*\n+/, '')); return `From [[${hits[0].key}]]:\n\n${model === TINY ? hits[0].description : text}`; }
     const old = recall(asked, 5).filter(s => s.who === 'agent');
@@ -503,7 +504,7 @@ const ONE = { rule: 'Rule', now: 'Right now', project: 'Project', howto: 'How to
 const COLOR = ['#50d7ff', '#b79bff', '#7dffc0', '#ffb36b', '#ff9ccf', '#9fd0ff', '#e3f08a'];
 const DID = { added: 'added', changed: 'changed', retired: 'retired', removed: 'deleted the file', renamed: 'renamed', restored: 'brought back' };
 
-let S = null, notes = [], card = null, talk = null, trail = [], kept = null, found = null, door = '', edit = null, set = null, spots = null, ho = null, model = { main: 'New model' }, at = {}, rev = '', bad = '';
+let S = null, notes = [], card = null, talk = null, trail = [], kept = null, found = null, door = '', edit = null, set = null, spots = null, ho = null, model = {}, at = {}, rev = '', bad = '';
 
 // ---- talking to the server ----
 async function ask(path, body) {
@@ -541,9 +542,10 @@ async function load(moved) {
       if (!still()) return;
       notes = n.notes; if (d) door = d.text; if (!edit) card = c;
     } else if (w.tab === 'talk') {
-      const id = w.a || 'main', t = await ask(`session?id=${u(id)}${w.b ? '&at=' + u(w.b) : ''}`);
+      const id = w.a || 'main', [t, n] = await Promise.all([ask(`session?id=${u(id)}${w.b ? '&at=' + u(w.b) : ''}`), ask('notes')]);
       if (!still()) return;
-      talk = t;
+      notes = n.notes;
+      talk = { ...t, open: !!talk && talk.id === t.id && talk.open };
     } else if (w.tab === 'archive') {
       const [t, k] = await Promise.all([ask('archive'), w.a ? ask('kept?name=' + u(w.a)) : null]);
       if (!still()) return;
@@ -616,21 +618,38 @@ function drawNote() {
 
 function message(t) {
   if (t.who === 'switch') return `<div class="switch" data-n="${t.n}">${esc(t.text)}</div>`;
-  return `<article class="m${+at.b === t.n ? ' hit' : ''}" data-n="${t.n}" data-who="${t.who}" style="--c:${color(t.by)}"><span class="face" aria-hidden="true">${esc((t.by || '?')[0].toUpperCase())}</span><div><div class="who"><b>${esc(t.by)}</b>${day(t.at)}</div>${markdown(t.text, titles())}${t.used.length ? `<div class="links"><small>Notes it had</small>${t.used.map(k => `<a class="chip" href="#note/${u(k)}">${esc(titles()[k.toLowerCase()] || k)}</a>`).join('')}</div>` : ''}</div></article>`;
+  return `<article class="m${+at.b === t.n ? ' hit' : ''}" data-n="${t.n}" data-who="${t.who}" style="--c:${color(t.by)}"><span class="face" aria-hidden="true">${esc((t.by || '?')[0].toUpperCase())}</span><div><div class="who"><b>${esc(t.by)}</b>${day(t.at)}</div>${markdown(t.text, titles())}${t.used.length && !(S.demo && /^(Saved as|It's in your notes:) \[\[/.test(t.text)) ? `<div class="links"><small>Notes it was given</small>${t.used.map(k => `<a class="chip" href="#note/${u(k)}">${esc(titles()[k.toLowerCase()] || k)}</a>`).join('')}</div>` : ''}</div></article>`;
 }
 const lastModel = () => { const t = talk.turns.filter(t => t.who !== 'you').pop(); return t && t.by; };
 const chosen = () => { const l = talk && lastModel(), has = n => S.models.some(m => m.name === n); return has(model[talk.id]) ? model[talk.id] : has(l) ? l : (S.models[0] || {}).name || ''; };
+const TELL = 'Remember that the ladder is in the garage', ASK = 'Where is the ladder?';
+function lesson(pick) {                                      // the demo's three steps: tell one model, switch, ask the other
+  if (!S.demo || talk.id !== 'main' || S.busy.main || S.trouble.main) return null;
+  const t = talk.turns, kept = t.map(t => t.who === 'agent' && /^Saved as \[\[(.+?)\]\]/.exec(t.text)), i = kept.findLastIndex(Boolean);
+  if (i < 0) return { step: 1, say: TELL };
+  const told = t[i].by, knew = t.slice(i + 1).find(x => x.who === 'agent' && x.by !== told && x.text.includes(kept[i][0].slice(9))), ask = t.slice(0, i).findLast(x => x.who === 'you');      // it knew only if it answers from that note
+  return knew ? { step: 4, told, knew: knew.by } : { step: pick === told ? 2 : 3, say: ask && ask.text === TELL ? ASK : '', other: (S.models.find(m => m.name !== pick) || {}).name };
+}
+const DAY = 864e5, folds = () => S.demo && talk.id === 'main' && !talk.open && !at.b ? talk.turns.filter(t => Date.now() - Date.parse(t.at) > DAY).length : 0;
+function guide(l, pick, swap) {
+  const card = (b, text, button = '') => `<div id="take"><span class="grow"><b>${b}</b><span>${text}</span></span>${button}</div>`;
+  if (!l || l.step === 3 || l.step === 1 && swap) return '';
+  if (l.step === 1) return card(`1. Tell ${esc(pick)} something`, `Press Send to say “${esc(TELL)}”, or write your own.`);
+  if (l.step === 2) return l.other ? card('2. Switch to another model', 'It has never heard this.', `<button class="primary" data-switch="${esc(l.other)}">Use ${esc(l.other)}</button>`) : '';
+  return card('It knew', `You told ${esc(l.told)}. ${esc(l.knew)} answered from the same notes.`, '<button data-read>See what it reads</button>');
+}
 function drawTalk() {
   if (bad || !talk) return sheet('<div class="grow"><h2>Not there</h2></div>', `<div class="empty"><p>${esc(bad)}.</p></div>`);
   const s = S.sessions.find(s => s.id === talk.id) || { title: talk.id, turns: 0 }, busy = S.busy[talk.id], stuck = S.trouble[talk.id], box = $('#body'), low = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
   if (!notes.length) ask('notes').then(n => { notes = n.notes; draw(); }).catch(() => { });
   const pick = chosen(), had = lastModel(), swap = had && pick && had !== pick;
-  const wrote = put($('#head'), back + `<div class="grow"><h2>${esc(s.title)}</h2><p>${many(s.turns, 'message')}, made up for this demo</p></div>${talk.turns.length ? '<button data-read>What the model reads</button>' : ''}`) | put(box, talk.turns.length || busy ? (talk.more ? '<button id="more" data-more>Earlier messages</button>' : '') + talk.turns.map(message).join('') + (busy ? `<p class="think">${esc(busy)} is reading the notes</p>` : '') + (stuck && !busy ? `<div class="note row"><span class="grow">${esc(stuck)}</span><button data-again>Try again</button></div>` : '')
+  const l = lesson(pick), old = folds(), turns = talk.turns.slice(old);
+  const wrote = put($('#head'), back + `<div class="grow"><h2>${esc(s.title)}</h2><p>${many(s.turns, 'message')}, made up for this demo</p></div>${talk.turns.length ? '<button data-read>What the model reads</button>' : ''}`) | put(box, talk.turns.length || busy ? (old ? (turns.length || busy ? '' : '<div class="empty"><h2>Tell one AI. Ask another.</h2><p>Your notes and this conversation stay yours. Whichever model you switch to gets them.</p></div>') + `<button id="more" data-open>Show ${many(talk.turns.slice(0, old).filter(t => t.who !== 'switch').length, 'earlier message')}</button>` : talk.more ? '<button id="more" data-more>Earlier messages</button>' : '') + turns.map(message).join('') + (busy ? `<p class="think">${esc(busy)} is reading the notes</p>` : '') + (stuck && !busy ? `<div class="note row"><span class="grow">${esc(stuck)}</span><button data-again>Try again</button></div>` : '')
     : `<div class="empty"><h2>One conversation, any model</h2><p>The real app keeps what you say as a plain text file on your computer. This demo forgets it when you leave. Change the model whenever you like: the next one gets your rules, your notes and this conversation.</p></div>`);
   const text = $('#text') ? $('#text').value : '', focus = document.activeElement === $('#text');
   const big = ho && ho.for === talk.id + ' ' + pick ? ho : null;
-  const grew = put($('#foot'), S.models.length ? (swap ? `<div id="take"><span class="grow"><b>${esc(pick)} takes over from ${esc(had)}</b><span>${big ? `It gets your rules, ${many(big.notes.length, 'matching note')} and ${big.left_out ? `the latest ${big.count} of ${big.count + big.left_out} messages` : big.count === 1 ? 'the message' : `all ${big.count} messages`}. ${big.left_out ? 'The rest stays searchable.' : 'Nothing is lost.'}` : 'Looking at what it gets to read'}</span></span><button data-read>See it</button></div>` : '')
-    + `<form id="write"><select id="model" aria-label="Model">${S.models.map(m => `<option ${m.name === pick ? 'selected' : ''} value="${esc(m.name)}">${esc(m.name)}${m.cloud ? ' (cloud)' : ''}</option>`).join('')}</select><input id="text" autocomplete="off" aria-label="Your message" placeholder="${S.demo ? 'How long to run the pump?' : 'Your message'}"><button class="primary" ${busy ? 'disabled' : ''}>Send</button></form>` : '<div class="empty" style="margin:0 auto"><p>To talk here, add a model. Agents that use the MCP server can already read and write this conversation.</p><button class="primary" data-tab="setup">Set up</button></div>');
+  const grew = put($('#foot'), S.models.length ? (swap ? `<div id="take"><span class="grow"><b>${esc(pick)} takes over from ${esc(had)}</b><span>${big ? `It gets your rules, ${many(big.notes.length, 'matching note')} and ${big.left_out ? `the latest ${big.count} of ${big.count + big.left_out} messages` : big.count === 1 ? 'the message' : `all ${big.count} messages`}. ${big.left_out ? 'The rest stays searchable.' : 'Nothing is lost.'}` : 'Looking at what it gets to read'}${l && l.step === 3 ? ` <b>3. Now ask: ${l.say ? `“${esc(l.say)}”` : 'what did you just tell the other one?'}</b>` : ''}</span></span><button data-read>See it</button></div>` : '') + guide(l, pick, swap)
+    + `<form id="write"><select id="model" aria-label="Model">${S.models.map(m => `<option ${m.name === pick ? 'selected' : ''} value="${esc(m.name)}">${esc(m.name)}${m.cloud ? ' (cloud)' : ''}</option>`).join('')}</select><input id="text" autocomplete="off" aria-label="Your message" placeholder="${esc(S.demo ? l && (l.say || l.step < 4 && 'Ask about it') || 'How long to run the pump?' : 'Your message')}" data-say="${esc(S.demo ? l && l.step < 4 ? l.say : 'How long to run the pump?' : '')}"><button class="primary" ${busy ? 'disabled' : ''}>Send</button></form>` : '<div class="empty" style="margin:0 auto"><p>To talk here, add a model. Agents that use the MCP server can already read and write this conversation.</p><button class="primary" data-tab="setup">Set up</button></div>');
   if (grew && $('#text')) { $('#text').value = text; if (focus) $('#text').focus(); }
   if (at.fresh || (wrote || grew) && low) { at.fresh = false; const hit = at.b && $(`#body [data-n="${+at.b}"]`); if (hit) hit.scrollIntoView({ block: 'center' }); else box.scrollTop = box.scrollHeight; }
 }
@@ -642,13 +661,13 @@ async function preview() {                                   // what the chosen 
 }
 function readDialog() {
   if (!ho) return;
-  const box = $('#box'), C = ['#8fa7b5', '#50d7ff', '#b79bff', '#7dffc0'];
+  const share = n => Math.max(1, Math.round(n / ho.size * 100)) + '%', box = $('#box'), C = ['#8fa7b5', '#50d7ff', '#b79bff', '#7dffc0'];
   const c = p => C[p.name.startsWith('Intro') ? 0 : p.name.startsWith('Front') ? 1 : p.name.startsWith('Match') ? 2 : 3];
   box.className = 'glass float wide';
   box.innerHTML = `<form method="dialog"><div class="row"><h2 class="grow">What ${esc(ho.model)} gets to read</h2><button class="round" aria-label="Close">${icon('x')}</button></div>
-<p class="dim">Exactly this text and your new message, no summary. About ${ho.tokens.toLocaleString()} of its ${ho.size.toLocaleString()} tokens (pieces of words); a quarter stays free for the answer. Every new question picks its own matching notes.${ho.left_out ? ` ${many(ho.left_out, 'older message')} didn't fit. They stay in the file, and the model can search them.` : ''}${ho.too_big ? ' <b>That is more than it can hold.</b> Pick a model with more room, or shorten your rules.' : ''}</p>
+<p class="dim">Exactly this text and your new message, no summary. It fills ${share(ho.tokens)} of what this model can hold (${ho.tokens.toLocaleString()} of ${ho.size.toLocaleString()} tokens); a quarter stays free for the answer. Every new question picks its own matching notes.${ho.left_out ? ` ${many(ho.left_out, 'older message')} didn't fit. They stay in the file, and the model can search them.` : ''}${ho.too_big ? ' <b>That is more than it can hold.</b> Pick a model with more room, or shorten your rules.' : ''}</p>
 <div class="meter" aria-hidden="true">${ho.parts.map(p => `<i style="--c:${c(p)};width:${p.tokens / ho.size * 100}%"></i>`).join('')}</div>
-${ho.parts.map(p => `<details class="part"><summary><span style="color:${c(p)}">●</span>${esc(p.name)}<small>${p.tokens.toLocaleString()} tokens</small></summary><pre>${esc(p.text)}</pre></details>`).join('')}</form>`;
+${ho.parts.map(p => `<details class="part"><summary><span style="color:${c(p)}">●</span>${esc(p.name.replace(/^Front door: r/, 'Your r'))}<small>${share(p.tokens)}</small></summary><pre>${esc(p.text)}</pre></details>`).join('')}</form>`;
   pop(box);
 }
 
@@ -725,8 +744,10 @@ addEventListener('click', tried(async e => {
   if ('write' in d) { await ask('write', { name: edit.name, raw: $('#raw').value, version: edit.version }); edit = null; toast('Saved. The version before is in the archive'); return load(); }
   if ('retire' in d) return form(`Retire “${esc(card.title)}”?`, '<p class="dim">It moves to the archive and models stop reading it. You can bring it back.</p><label>Why (optional)<input name="why"></label>', 'Retire', async v => { await ask('retire', { name: card.key, why: v('why'), version: card.version }); go('note'); });
   if ('restore' in d) { const { key } = await ask('restore', { kept: at.a }); toast('It is back in the vault'); return go('note', key); }
-  if ('read' in d) { if (!ho) await preview(); return readDialog(); }
+  if ('read' in d) { if (!ho || ho.for !== talk.id + ' ' + chosen()) await preview(); return readDialog(); }
   if ('more' in d) { const h = $('#body').scrollHeight, t = await ask(`session?id=${u(talk.id)}&before=${talk.turns[0].n}`); talk = { ...talk, turns: [...t.turns, ...talk.turns], more: t.more }; draw(); $('#body').scrollTop = $('#body').scrollHeight - h; return; }
+  if ('open' in d) { talk.open = true; draw(); $('#body').scrollTop = 0; return; }
+  if ('switch' in d) { model[talk.id] = d.switch; draw(); $('#write button').focus({ preventScroll: true }); return preview(); }
   if ('again' in d) { await ask('again', { session: talk.id, model: chosen() }); return poll(); }
   if ('copy' in d) { try { await navigator.clipboard.writeText(JSON.stringify(set.mcp, null, 2)); toast('Copied'); } catch { toast('Your browser blocks copying here. Select the text instead'); } return; }
   if (!set) return;
@@ -752,7 +773,7 @@ addEventListener('input', e => {
 addEventListener('submit', tried(async e => {
   if (e.target.id !== 'write') return;
   e.preventDefault();
-  const el = $('#text'), text = el.value || (S.demo ? el.placeholder : '');      // the demo's example is one press away
+  const el = $('#text'), text = el.value || el.dataset.say;      // the demo's example is one press away
   if (!text.trim()) return;
   el.value = '';
   try { if (at.b) go('talk', talk.id); await ask('say', { session: talk.id, text, model: chosen() }); $('#body').scrollTop = $('#body').scrollHeight; await poll(); } catch (err) { if ($('#text')) $('#text').value = text; throw err; }

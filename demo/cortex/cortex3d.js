@@ -360,8 +360,8 @@ const DEMO = (() => {
   function answer(model, p, use) {
     const merged = []; for (const t of p.turns) { const role = { you: 'user', agent: 'assistant' }[t.who]; if (!role || role === 'assistant' && !merged.length) continue; if (merged.at(-1)?.role === role) merged.at(-1).content += '\n\n' + t.text; else merged.push({ role, content: t.text }); }
     const asked = strip(merged.at(-1).content.split('\n\n').at(-1)), m = rx(`^(?:please${S}+)?(?:remember|save|note)(?:${S}+that|${S}+this)?${S}*[:,]?${S}+([^]+)`, 'iu').exec(asked);
-    if (m) {
-      const fact = strip(m[1]), title = words(fact).slice(0, 6).join(' ').replace(/[.,;:!?]+$/, ''); let key;
+    if (m || /^(?:my|our|the|i|we|there|his|her|their) (?:[^]* )?(?:is|are|was|were|has|have|keep|keeps|put|moved|like|likes|live|lives|need|needs|parked|lent|left) /i.test(asked) && !asked.includes('?')) {
+      const fact = m ? strip(m[1]) : asked, title = words(fact).slice(0, 12).join(' ').replace(/[.,;:!?]+$/, ''); let key;
       try { key = use('save', title, fact); } catch (e) { if (e instanceof Problem) return `I couldn't save that: ${e.message}`; throw e; }
       return `Saved as [[${key}]]. Switch to another model and ask it: it reads the same notes.`;
     }
@@ -369,9 +369,10 @@ const DEMO = (() => {
     const same = s => { const there = s.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []; return [...asks].filter(w => there.some(x => x.startsWith(w))).length; };
     for (let i = 0; i < merged.length - 2; i++) {
       const q = merged[i], a = merged[i + 1]; if (q.role !== 'user' || a.role !== 'assistant') continue;
-      const was = about(q.content.split('\n\n').at(-1)); if (Math.min(was.size, asks.size) > 1 && (within(was, asks) || within(asks, was)) && a.content !== F.NOTHING) return `You asked that earlier in this conversation. The answer was:\n\n${a.content}`;
+      const was = about(q.content.split('\n\n').at(-1)); if (Math.min(was.size, asks.size) > 1 && (within(was, asks) || within(asks, was)) && a.content !== F.NOTHING && !a.content.startsWith('Saved as [[')) return `You asked that earlier in this conversation. The answer was:\n\n${a.content}`;
     }
     const fits = new Map(), hits = searchNotes(asked, 5).filter(h => !h.replaced_by).filter(h => { fits.set(h, 4 * same(h.key) + same(h.description) + same(`${h.title} ${vault.docs.get(h.key).body}`)); return fits.get(h); }).sort((a, b) => fits.get(b) - fits.get(a));
+    if (hits.length && hits[0].title === hits[0].description) { use('card', hits[0].key); return `It's in your notes: [[${hits[0].key}]]`; }
     if (hits.length) {
       const text = strip(strip(use('card', hits[0].key)).replace(/^# [^\n]*\n+/, '')); return `From [[${hits[0].key}]]:\n\n${model === TINY ? hits[0].description : text}`; }
     const old = recall(asked, 5).filter(s => s.who === 'agent');
@@ -445,8 +446,7 @@ const DEMO = (() => {
 const $=s=>document.querySelector(s), TAU=Math.PI*2, clamp=(x,a,b)=>x<a?a:x>b?b:x, mix=(a,b,t)=>a+(b-a)*t;
 const smooth=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
 const cv=$("#c"), gl=cv.getContext("webgl2",{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:"high-performance"});
-const fail=m=>{const f=$("#fail");f.textContent=m;f.style.display="grid"};
-if(!gl){fail("This browser has WebGL turned off, so the star web can't be drawn here.");throw 0}
+if(!gl){const f=$("#fail"),i=new Image;i.src="galaxy-still.webp";i.alt="Hundreds of linked stars on blue spiral arms";f.prepend(i);f.style.display="grid";throw 0}
 const touch=matchMedia("(pointer:coarse)").matches, still=matchMedia("(prefers-reduced-motion:reduce)").matches;
 let seed=9;const rnd=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const gauss=()=>Math.sqrt(-2*Math.log(1-rnd()))*Math.cos(TAU*rnd());
@@ -471,7 +471,7 @@ function vao(attrs,index){ // [loc, buffer, size, stride, offset, divisor] in fl
   if(index){const e=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,e);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,index,gl.STATIC_DRAW)}
   gl.bindVertexArray(null);return v;
 }
-const update=(b,a)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferSubData(gl.ARRAY_BUFFER,0,a)};
+let dirty=true;const update=(b,a)=>{dirty=true;gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferSubData(gl.ARRAY_BUFFER,0,a)};
 
 const COMMON=`
 uniform mat4 uV,uP;uniform float uT,uFocus,uAp,uPx,uDist,uIntro,uDpr;uniform vec4 uShock[4];
@@ -637,6 +637,7 @@ const hash=(a,b)=>{const x=sin(a*127.1+b*311.7)*43758.5453;return x-Math.floor(x
 function sweep(a,b,t){const ra=Math.hypot(a[0],a[2]),rb=Math.hypot(b[0],b[2]),ta=Math.atan2(a[2],a[0]);let d=Math.atan2(b[2],b[0])-ta;d-=Math.round(d/TAU)*TAU;
   const r=mix(ra,rb,t),w=ta+d*t;return [cos(w)*r,mix(a[1],b[1],t),sin(w)*r]}
 function wire(){ // everything that depends on nodes/edges
+  dirty=true;
   const n=G.nodes,e=G.edges;N=n.length;E=e.length;few=clamp(Math.log2(2400/Math.max(1,N))/3.5,0,1);ix=new Map(n.map((x,i)=>[x.id,i]));
   adj=n.map(()=>[]);e.forEach(([a,b,k],i)=>{adj[a].push([b,i,k]);adj[b].push([a,i,k])});
   n.forEach((x,i)=>x.d=adj[i].length);
@@ -670,7 +671,7 @@ function wire(){ // everything that depends on nodes/edges
     if(rnd()<.5){D.set(r.subarray(3,6),i*16);D.set(r.subarray(0,3),i*16+3);D.set(r.subarray(9,12),i*16+6);D.set(r.subarray(6,9),i*16+9)}
     D.set([rnd(),(.10+.12*rnd())/Math.max(.35,r[15]*1.5),.45+.55*rnd(),r[15]],i*16+12)}
   if(spk)gl.deleteBuffer(spk.b);const sb=buf(D);spk={b:sb,n:S,v:vao([...inst(sb),[5,fib.t,2,2,0]])};
-  $("#count").innerHTML=`${N.toLocaleString()} neuron${N===1?"":"s"}<i> · ${E.toLocaleString()} synapses</i>`;
+  $("#count").innerHTML=`${N.toLocaleString()} ${N===1?"memory":"memories"}<i> · ${E.toLocaleString()} links</i>`;
   relight();
 }
 const pos=i=>[G.nodes[i].x,G.nodes[i].y,G.nodes[i].z];
@@ -678,6 +679,7 @@ const pos=i=>[G.nodes[i].x,G.nodes[i].y,G.nodes[i].z];
 /* a wave that travels real edges, hop by hop */
 let T0=performance.now(),now=0;const shocks=[];
 function ignite(i,power=1,hops=3){
+  if(still)return;
   const seen=new Map([[i,now]]);let front=[i],budget=power>.8?900:420;fire[i]=now;
   for(let h=0;h<hops&&budget>0;h++){const next=[],cap=h?Math.max(5,16-h*5):70,s=power*[1,.62,.4,.25][h];
     for(const a of front){const at=seen.get(a);let ns=adj[a];if(ns.length>cap)ns=[...ns].sort((x,y)=>x[2]-y[2]||hash(x[1],h)-hash(y[1],h)).slice(0,cap);
@@ -743,6 +745,7 @@ function fly(o){let y=o.yaw;if(y!==undefined){y+=Math.round((goal.yaw-y)/TAU)*TA
   if(o.pitch!==undefined)goal.pitch=o.pitch;goal.t=[...o.t];goal.d=o.d;cam.vy=cam.vp=0;ease=0;cam.idle=0}
 function home(){fly(HOME())}
 function step(dt){
+  if(still){cam.vy=cam.vp=0;ease=1}
   ease=Math.min(1,ease+dt*.9);const k=1-Math.exp(-dt*mix(1.1,4.6,ease*ease)),kr=1-Math.exp(-dt*(drag?16:mix(1.1,6,ease*ease)));
   goal.yaw+=cam.vy*dt;goal.pitch+=cam.vp*dt;const f=Math.exp(-dt*3.2);cam.vy*=f;cam.vp*=f;
   cam.idle+=dt;if(!still&&!drag)goal.yaw+=dt*smooth(1.5,6,cam.idle)*(sel>=0?.035:.055);
@@ -829,25 +832,35 @@ function target(w,h){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
   HF?gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA16F,w,h,0,gl.RGBA,gl.HALF_FLOAT,null):gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
   for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
   const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);return {t,f,w,h}}
-function resize(){scale=cap()*quality;const w=Math.max(2,Math.round(innerWidth*scale)),h=Math.max(2,Math.round(innerHeight*scale));if(w===W&&h===H)return;W=w;H=h;cv.width=w;cv.height=h;
+function resize(){scale=cap()*quality;const w=Math.max(2,Math.round(innerWidth*scale)),h=Math.max(2,Math.round(innerHeight*scale));if(w===W&&h===H)return;dirty=true;W=w;H=h;cv.width=w;cv.height=h;
   for(const m of [sceneT,...mips])if(m){gl.deleteTexture(m.t);gl.deleteFramebuffer(m.f)}
   sceneT=target(w,h);mips=[];for(let i=0,a=w>>1,b=h>>1;i<6&&a>8&&b>8;i++,a>>=1,b>>=1)mips.push(target(a,b))}
 addEventListener("resize",()=>{const d=HOME();if(sel<0&&lobe<0)goal.d=d.d});
 function pass(p,src,dst,k){gl.useProgram(p.p);gl.bindFramebuffer(gl.FRAMEBUFFER,dst?dst.f:null);gl.viewport(0,0,dst?dst.w:W,dst?dst.h:H);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,src.t);
   gl.uniform1i(p.u.uS,0);p.u.uH&&gl.uniform2f(p.u.uH,(p===pDown?.5:.5)/src.w*(p===pDown?1:1),.5/src.h);p.u.uK&&gl.uniform1f(p.u.uK,k);gl.drawArrays(gl.TRIANGLES,0,3)}
-const shockU=new Float32Array(16),empty=gl.createVertexArray();let intro=0,last=0,slow=0,frames=0,fps=60;
+const shockU=new Float32Array(16),empty=gl.createVertexArray();let intro=0,last=0,slow=0,frames=0,spent=0,warm=false,fps=60,was="";
+document.addEventListener("visibilitychange",()=>{frames=spent=0});
+// hold 60: drop internal resolution first, blur second. Under 27 a second both at once, and further down, so a weak phone is smooth after seconds, not half a minute
+function pace(raw){
+  if(document.hidden||(++frames,spent+=raw)<.7||frames<3)return;
+  fps=frames/spent;frames=spent=0;if(!warm){warm=true;return}
+  if(fps>=50){slow=0;return}
+  if(++slow<2)return; // one hiccup is not a slow machine
+  if(fps<27){slow=1;quality=Math.max(.35,quality*clamp(Math.sqrt(fps/45),.5,.86));document.body.classList.add("lite")}
+  else{slow=0;if(quality>.6)quality*=.86;else document.body.classList.add("lite")}}
 function use(p,foc,ap){gl.useProgram(p.p);const u=p.u;gl.uniformMatrix4fv(u.uV,false,Vm);gl.uniformMatrix4fv(u.uP,false,Pm);
   gl.uniform1f(u.uT,now);gl.uniform1f(u.uFocus,foc);gl.uniform1f(u.uAp,ap);gl.uniform1f(u.uPx,H/2/FOV);gl.uniform1f(u.uDist,cam.d);gl.uniform1f(u.uIntro,intro);gl.uniform1f(u.uDpr,scale);u.uShock&&gl.uniform4fv(u.uShock,shockU)}
 function frame(ts){
-  requestAnimationFrame(frame);const raw=(ts-last)/1000;last=ts;const dt=clamp(raw,.001,.05);if(!G||gl.isContextLost())return;
-  now=(ts-T0)/1000;
+  requestAnimationFrame(frame);const raw=(ts-last)/1000;last=ts;const dt=still?1e3:clamp(raw,.001,.05);if(!G||gl.isContextLost())return;
+  now=still?3:(ts-T0)/1000;
   if(now>3600){ // keep shader clocks small on a screen that stays open for days
     const s=now;T0=ts;now=0;for(let i=0;i<N;i++)fire[i]-=s;for(let i=0;i<E;i++)eWave[i*4]-=s;shocks.length=0;update(neu.f,fire);update(fib.w,eWave)}
-  // hold 60: drop internal resolution first, blur second
-  if(raw<.25){fps=mix(fps,1/raw,.05);if(++frames>90){if(fps<50){if(++slow>45){slow=0;frames=30;if(quality>.6)quality*=.86;else document.body.classList.add("lite")}}else slow=0}}
+  if(!still)pace(raw);
   resize();intro=Math.min(1,intro+dt/(still?.01:2.6));step(dt);matrices();
   if(litMoving){const k=1-Math.exp(-dt*5);let m=0;for(let i=0;i<N;i++){const d=litTo[i]-lit[i];lit[i]+=d*k;if(d>.004||d<-.004)m=1}
     for(let i=0;i<E;i++){const d=eLitTo[i]-eLit[i];eLit[i]+=d*k;if(d>.004||d<-.004)m=1}update(neu.l,lit);update(fib.l,eLit);litMoving=m}
+  if(still){ // reduced motion: no drift, no flight, and no work while nothing changes
+    const at=Vm.join()+Pm.join()+[sel,lobe,hits&&hits.length];if(at===was&&!dirty){tagMove();return}was=at;dirty=false}
   shockU.fill(-1);shocks.forEach((s,i)=>{const a=now-s.t;if(a<5)shockU.set([...s.p,a],i*4)});
   const near=1-smooth(.7,2.4,cam.d),foc=mix(Math.max(.3,cam.d-.42),cam.d,smooth(1.9,.8,cam.d)*0+near),ap=mix(.0085,.0070,near)*mix(1,.62,smooth(1.2,.4,cam.d));
   gl.bindFramebuffer(gl.FRAMEBUFFER,sceneT.f);gl.viewport(0,0,W,H);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);
@@ -890,5 +903,5 @@ async function start(){
   Object.assign(goal,HOME());cam.d=goal.d*1.7;cam.yaw=goal.yaw-1.1;ease=.35;T0=last=performance.now();
   document.body.classList.add("ready");requestAnimationFrame(frame);listen();
 }
-window.vg={select:id=>select(typeof id==="number"?id:ix.get(id)),ignite,toLobe,cam,goal,get fps(){return fps},get scale(){return scale},get G(){return G},get ix(){return ix}};
+window.vg={redraw:()=>{dirty=true},select:id=>select(typeof id==="number"?id:ix.get(id)),ignite,toLobe,cam,goal,get fps(){return fps},get scale(){return scale},get G(){return G},get ix(){return ix}};
 start();
