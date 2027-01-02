@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>AMS 2 Pro Riser and Stacker Generator for Bambu Lab, Free</title>
+<meta name="description" content="Put one or two AMS 2 Pro units over a Bambu Lab P2S, P1S or X1C. Set your size, see it in 3D, download 3MF or STL files. Free, in your browser.">
+<meta name="theme-color" content="#000000">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://sparkoslab.github.io/demo/ams-stacker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spark OS Lab">
+<meta property="og:url" content="https://sparkoslab.github.io/demo/ams-stacker/">
+<meta property="og:title" content="AMS 2 Pro Riser and Stacker Generator for Bambu Lab, Free">
+<meta property="og:description" content="Put one or two AMS 2 Pro units over a Bambu Lab P2S, P1S or X1C. Set your size, see it in 3D, download 3MF or STL files. Free, in your browser.">
+<meta property="og:image" content="https://sparkoslab.github.io/demo/ams-stacker/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two AMS units on a printed frame over a printer in 3D, next to the name of the generator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@sparkoslab">
+<meta name="twitter:title" content="AMS 2 Pro Riser and Stacker Generator for Bambu Lab, Free">
+<meta name="twitter:description" content="Put one or two AMS 2 Pro units over a Bambu Lab P2S, P1S or X1C. Set your size, see it in 3D, download 3MF or STL files. Free, in your browser.">
+<meta name="twitter:image" content="https://sparkoslab.github.io/demo/ams-stacker/card.jpg">
+<meta name="twitter:image:alt" content="Two AMS units on a printed frame over a printer in 3D, next to the name of the generator">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" as="fetch" crossorigin href="manifold.wasm">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://sparkoslab.github.io/#org",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://sparkoslab.github.io/#website",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "@id": "https://sparkoslab.github.io/demo/ams-stacker/#app",
+   "url": "https://sparkoslab.github.io/demo/ams-stacker/",
+   "name": "AMS 2 Pro riser and stacker generator",
+   "description": "Put one or two AMS 2 Pro units over a Bambu Lab P2S, P1S or X1C. Set your size, see it in 3D, download 3MF or STL files. Free, in your browser.",
+   "image": "https://sparkoslab.github.io/demo/ams-stacker/card.jpg",
+   "applicationCategory": "DesignApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Needs JavaScript and WebAssembly.",
+   "isAccessibleForFree": true,
+   "license": "https://github.com/sparkoslab/spark-ams-stacker/blob/main/LICENSE",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "sameAs": "https://github.com/sparkoslab/spark-ams-stacker",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "isPartOf": {
+    "@id": "https://sparkoslab.github.io/#website"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header id="top"><img src="icon.svg" alt="" width="36" height="36"><div><h1>AMS 2 Pro riser and stacker</h1><p class="dim">For Bambu Lab P2S, P1S and X1C. Free.</p></div></header>
+
+<noscript><p class="glass">The generator needs JavaScript. <a href="https://github.com/sparkoslab/spark-ams-stacker/tree/main/models">Our page on GitHub</a> has the files for a P2S, ready to print.</p></noscript>
+<section id="stage" aria-label="Preview">
+  <canvas id="view" tabindex="0" aria-label="3D preview of the finished stacker. Drag to turn, pinch or scroll to zoom, arrow keys also turn it."></canvas>
+  <p id="note" role="status"></p>
+  <div id="look" class="glass float">
+    <div class="seg" id="side" role="group" aria-label="View"><button data-side="front" aria-pressed="true">Front</button><button data-side="back" aria-pressed="false">Back</button></div>
+    <span class="row"><span class="dim" id="ghostn">AMS</span><button class="toggle" id="ghost" role="switch" aria-checked="true" aria-labelledby="ghostn"></button></span>
+    <label class="row slide"><span class="dim">Apart</span><input type="range" id="apart" min="0" max="100" value="0" aria-label="Take it apart"></label>
+  </div>
+</section>
+
+<main id="panel">
+  <section class="glass card" aria-label="Choices">
+    <div class="field tall"><span>Printer</span><div class="seg" data-key="printer"><button value="p2s">P2S</button><button value="p1s">P1S</button><button value="x1c">X1 Carbon</button></div></div>
+    <div class="field tall"><span>AMS 2 Pro units</span><div class="seg" data-key="ams"><button value="1">One</button><button value="2">Two, stacked</button></div></div>
+    <label class="field tall" id="roomrow"><span>Room for the lower AMS (390 opens its lid all the way)</span><span class="row"><input type="range" id="room" min="260" max="450" step="5"><b class="num" id="roomn"></b></span></label>
+    <div class="field tall"><span>Cradles for a BlazeCut fire tube</span><div class="seg" data-key="tube"><button value="true">Yes</button><button value="false">No</button></div></div>
+  </section>
+  <section class="glass card" aria-labelledby="lidh"><h2 id="lidh">Your glass lid, in mm</h2><p id="hint"></p><div id="lid"></div></section>
+  <section class="glass card" aria-labelledby="ht"><h2 id="ht" class="num"></h2><ul id="facts" class="num"></ul></section>
+  <section class="glass card" aria-label="Files">
+    <div id="get"><button class="primary" data-get="3mf" disabled>Download 3MF</button><button class="primary" data-get="zip" disabled>Download STL</button><button data-get="scad" disabled>Download OpenSCAD</button></div>
+    <p class="unproven">Not test-printed yet. Checked by computer and in a slicer, but nobody has built one. Print the four fit_ slices first, and load the finished frame with something you can afford to drop before you trust it with an AMS.</p>
+    <table><thead><tr><th>Print</th><th>Part</th><th>What it does</th></tr></thead><tbody id="parts" class="num"></tbody></table>
+    <p class="dim"><small>The 3MF and the ZIP have every part once. Set the number of copies in your slicer. No supports.</small></p>
+  </section>
+</main>
+<footer class="after"><div>
+  <section><h2>How it carries the weight</h2><p>A ring lifts the glass lid by 2.7 in (68.6 mm). Posts beside the glass take the weight down into the printer's frame, so nothing rests on the lid, and the lid still slides out at the back. With two units, the upper one stands on its own deck.</p><p>It is made for the AMS 2 Pro. In the picture, the AMS and the printer are plain boxes.</p></section>
+  <section><h2>How to print it</h2><p>PETG or ASA, not PLA: PLA goes soft on a warm printer. 0.2 mm layers, 4 walls, 15% infill, no supports. Every part fits a 256 mm printer.</p><p>For two units on a P2S, OrcaSlicer estimates about 2.5 kg of filament and 79 hours, one part after another. The <a href="https://github.com/sparkoslab/spark-ams-stacker/blob/main/docs/BUILD_GUIDE.md">build guide</a> shows how it goes together.</p></section>
+  <section><h2>P1S and X1C: measure first</h2><p>Bambu Lab doesn't publish the lid size of these two, so you fill in five numbers. The frame needs a flat ledge at least 12 mm wide all around. If the underside of your lid has a rim that reaches into the opening, this design doesn't fit.</p></section>
+  <section><h2>What is not proven</h2><p>Nobody has printed, loaded or tested one. We checked by computer that every part is one closed solid, that nothing overlaps, and that this page makes the same shapes as our <a href="https://github.com/sparkoslab/spark-ams-stacker">Python version</a>. Samples slice in OrcaSlicer.</p><p>We found no figure from Bambu Lab for how much the top of these printers can carry. Two loaded units are tall: strap the upper one to a wall if there are children or pets, or if the ground shakes where you live.</p></section>
+  <section><h2>About the fire tube</h2><p>The cradles fit a BlazeCut T045FK. It only works with the glass closed. In a fire the plastic can soften and drop the AMS units. It is one more layer, not a safety system, and nobody has certified it. <a href="https://github.com/sparkoslab/spark-ams-stacker/blob/main/docs/BUILD_GUIDE.md#the-fire-tube">Read the fire notes</a>.</p></section>
+  <section><h2>Stays in your browser</h2><p>Your own browser makes the files. Nothing is sent or stored, and the page has no visitor counter. Your choices are in the address, so you can bookmark them.</p><p>The same files come from a <a href="https://github.com/sparkoslab/spark-ams-stacker">command line</a>. If you like it, a star there helps other people find it.</p></section>
+  <section><h2>More for your printer</h2><p>Also free: <a href="/demo/glow/">Gridfinity drawers that light up</a>, <a href="/demo/labels/">two-color drawer labels</a>, <a href="/guides/bambu-lab-fault-codes/">Bambu Lab fault codes in plain words</a>, and what a <a href="/tools/3d-print-cost-profit.html">3D print costs</a>.</p></section>
+  <section><h2>Our paid STL packs</h2><p>Everything on this page is free, and you may sell what you print: it is MIT licensed. The packs on our <a href="/prints/">3D print page</a> are other models: six for the homelab and desk, and eight for desk and workshop. They add a guide for each model and the right to sell the prints.</p></section>
+  <p class="small">Free, from <a href="/">Spark OS Lab</a>. Our own design. Not made, approved by or connected with Bambu Lab, BlazeCut or OrcaSlicer; the names only say what it fits. <a href="LICENSES.txt">MIT License, and the licenses of the 3D engine</a></p>
+</div></footer>
+<script src="app.js"></script>
+</body>
+</html>

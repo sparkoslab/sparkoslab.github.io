@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Gridfinity Bin Drawer Generator with Light Diffuser, Free</title>
+<meta name="description" content="Pick a size, see the drawer lit up in 3D, and download a two-color 3MF or STL files. Standard Gridfinity bins fit inside. Free, in your browser.">
+<meta name="theme-color" content="#000000">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://sparkoslab.github.io/demo/glow/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spark OS Lab">
+<meta property="og:url" content="https://sparkoslab.github.io/demo/glow/">
+<meta property="og:title" content="Gridfinity Bin Drawer Generator with Light Diffuser, Free">
+<meta property="og:description" content="Pick a size, see the drawer lit up in 3D, and download a two-color 3MF or STL files. Standard Gridfinity bins fit inside. Free, in your browser.">
+<meta property="og:image" content="https://sparkoslab.github.io/demo/glow/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A Gridfinity drawer in 3D, lit from behind in ice blue, next to the name of the generator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@sparkoslab">
+<meta name="twitter:title" content="Gridfinity Bin Drawer Generator with Light Diffuser, Free">
+<meta name="twitter:description" content="Pick a size, see the drawer lit up in 3D, and download a two-color 3MF or STL files. Standard Gridfinity bins fit inside. Free, in your browser.">
+<meta name="twitter:image" content="https://sparkoslab.github.io/demo/glow/card.jpg">
+<meta name="twitter:image:alt" content="A Gridfinity drawer in 3D, lit from behind in ice blue, next to the name of the generator">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" as="fetch" crossorigin href="manifold.wasm">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://sparkoslab.github.io/#org",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://sparkoslab.github.io/#website",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "@id": "https://sparkoslab.github.io/demo/glow/#app",
+   "url": "https://sparkoslab.github.io/demo/glow/",
+   "name": "Gridfinity bin drawer generator with light diffuser",
+   "description": "Pick a size, see the drawer lit up in 3D, and download a two-color 3MF or STL files. Standard Gridfinity bins fit inside. Free, in your browser.",
+   "image": "https://sparkoslab.github.io/demo/glow/card.jpg",
+   "applicationCategory": "DesignApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Needs JavaScript and WebAssembly.",
+   "isAccessibleForFree": true,
+   "license": "https://github.com/sparkoslab/spark-gridfinity-glow/blob/main/LICENSE",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "sameAs": "https://github.com/sparkoslab/spark-gridfinity-glow",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "isPartOf": {
+    "@id": "https://sparkoslab.github.io/#website"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header id="top"><img src="icon.svg" alt="" width="36" height="36"><div><h1>Gridfinity bin drawer generator with light diffuser</h1><p class="dim">Free, in your browser. Nothing to install.</p></div></header>
+
+<noscript><p class="glass">The generator needs JavaScript. <a href="https://github.com/sparkoslab/spark-gridfinity-glow/tree/main/models">Our page on GitHub</a> has 18 sizes ready to print.</p></noscript>
+<section id="stage" aria-label="Preview">
+  <canvas id="view" tabindex="0" aria-label="3D preview. Drag to turn, pinch or scroll to zoom, arrow keys also turn it."></canvas>
+  <p id="note" role="status"></p>
+  <div id="look" class="glass float">
+    <div class="seg" id="side" role="group" aria-label="View"><button data-side="front" aria-pressed="true">Front</button><button data-side="back" aria-pressed="false">Back</button></div>
+    <div class="row" id="colors" role="group" aria-label="LED color"></div>
+    <label class="row slide"><span class="dim">Open</span><input type="range" id="open" min="0" max="100" value="0" aria-label="Open the drawer"></label>
+  </div>
+</section>
+
+<main id="panel">
+  <section class="glass card" aria-label="Size">
+    <div class="field"><span>Width</span><div class="step" data-key="w"></div></div>
+    <div class="field"><span>Depth</span><div class="step" data-key="d"></div></div>
+    <div class="field tall"><span>Height</span><div class="seg" data-key="u"><button value="6">Single</button><button value="12">Double</button><button value="18">Triple</button><button value="custom">Custom</button></div></div>
+    <div class="field" id="custom" hidden><span>Custom height</span><div class="step" data-key="u"></div></div>
+    <div class="field tall"><span>Drawers side by side</span><div class="seg" data-key="dividers"><button value="1">1</button><button value="2">2</button><button value="3">3</button></div></div>
+    <div class="field tall"><span>Drawer floor</span><div class="seg" data-key="floor"><button value="grid">Gridfinity</button><button value="flat">Flat</button></div></div>
+  </section>
+  <section class="glass card" aria-label="Light bar">
+    <div class="field tall"><span>LED strip width</span><div class="seg" data-key="strip"><button value="8">8 mm</button><button value="10">10 mm</button><button value="12">12 mm</button><button value="0">No bar</button></div></div>
+    <div class="field tall led"><span>Strip points</span><div class="seg" data-key="tilt"><button value="0">Forward</button><button value="45">45°</button></div></div>
+    <label class="field led"><span>Behind the frame</span><input type="range" id="standoff" min="15" max="40" step="1"><b class="num" id="standoffn"></b></label>
+  </section>
+  <section class="glass card" aria-labelledby="ht"><h2 id="ht" class="num"></h2><ul id="facts"></ul><ul id="warn" role="alert"></ul></section>
+  <section class="glass card" aria-label="Files">
+    <table><thead><tr><th>Print</th><th>Part</th><th>Size, mm</th><th>Weight</th></tr></thead><tbody id="parts" class="num"></tbody></table>
+    <div id="get"><button class="primary" data-get="3mf" disabled>Download 3MF</button><button class="primary" data-get="zip" disabled>Download STL</button><button data-get="scad" disabled>Download OpenSCAD</button></div>
+    <p class="dim"><small>No supports. Weights are for solid PLA.</small></p>
+    <p class="unproven">Not test-printed yet. Checked by computer and in a slicer, so start with one small size.</p>
+  </section>
+</main>
+<footer class="after"><div>
+  <section><h2>How it glows</h2><p>The drawer is open at the back. A light bar clicks onto the frame behind it and holds an LED strip of 8, 10 or 12 mm under a slide-in diffuser. Print the drawers and the diffuser in translucent filament, so the light comes through to the front.</p><p>The strip isn't part of the download. The <a href="https://github.com/sparkoslab/spark-gridfinity-glow/blob/main/docs/PRINT_AND_LED_GUIDE.md">printing and lighting guide</a> says which one to get.</p></section>
+  <section><h2>How to print it</h2><p>Open the 3MF in Bambu Studio or OrcaSlicer and let it arrange the parts on as many plates as it needs. Filament 1 is the opaque one, filament 2 the translucent one. No supports.</p><p><b>No color changer?</b> No part has two colors, so print the opaque parts first and the translucent ones after.</p></section>
+  <section><h2>Which sizes</h2><p>1 to 8 units wide, 2 to 8 deep, 5 to 24 units high, with 1, 2 or 3 drawers side by side. Sizes are outside sizes: a 4 x 6 frame holds 3 x 5 bins per drawer, because the walls take their share.</p><p>It makes drawers for bins, not the bins. Any standard Gridfinity bin fits the floor grid.</p></section>
+  <section><h2>What is not proven</h2><p>Nobody has printed one yet. We checked that every part is one closed solid, that nothing overlaps when it is assembled, and that this page makes the same shapes as our <a href="https://github.com/sparkoslab/spark-gridfinity-glow">free app</a>. Samples slice in OrcaSlicer.</p></section>
+  <section><h2>Stays in your browser</h2><p>Your own browser makes the files. Nothing is sent or stored, and the page has no visitor counter. The size is in the address, so you can bookmark it or send the link to somebody.</p></section>
+  <section><h2>Labels and offline use</h2><p>The label slots take the 60, 36 and 24 mm labels of our <a href="/demo/labels/">two-color label maker</a>, also free.</p><p>The same generator runs on your own computer, with a command line. <a href="https://github.com/sparkoslab/spark-gridfinity-glow#try-it-in-three-commands">How to install it</a>. If you like it, a star there helps other people find it.</p></section>
+  <section><h2>Our paid STL packs</h2><p>Everything on this page is free, and you may sell what you print: it is MIT licensed. The packs on our <a href="/prints/">3D print page</a> are other models: six for the homelab and desk, and eight for desk and workshop. They add a guide for each model and the right to sell the prints.</p></section>
+  <p class="small">Free, from <a href="/">Spark OS Lab</a>. Gridfinity is an open system by Zack Freedman; the drawers are our own design and follow its published measurements. Not made by or connected with Zack Freedman, Bambu Lab or OrcaSlicer. <a href="LICENSES.txt">MIT License, and the licenses of the 3D engine</a></p>
+</div></footer>
+<script src="app.js"></script>
+</body>
+</html>
