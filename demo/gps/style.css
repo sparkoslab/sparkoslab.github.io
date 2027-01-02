@@ -145,7 +145,7 @@ dialog { max-height: calc(100dvh - 32px); overflow-y: auto; } #demo h3 { font-si
 /* the opening streets as a picture, at the same place and size as the map that replaces it */
 .credit { display: none; position: fixed; z-index: 1; right: 0; bottom: 0; padding: 2px 5px; font-size: 10.5px; color: var(--dim); }
 [data-open] #map { background: #051825 center / 430px 932px no-repeat; } [data-open=san-francisco] #map { background-image: url(open-san-francisco.webp); } [data-open=seattle] #map { background-image: url(open-seattle.webp); }
-[data-open] #map canvas { opacity: 0; } [data-open] .credit { display: block; } [data-open] .maplibregl-ctrl-attrib { visibility: hidden; } .nomap .credit { display: none; }
+[data-open] #map canvas { opacity: 0; } [data-open] .credit { display: block; } [data-open] .maplibregl-ctrl-attrib { visibility: hidden; }
 body.nomap :is(#panel, #tools, #private) { display: none; }
 @media (max-width: 760px) { #panel { top: calc(10px + var(--top)); max-height: none; } #private { top: auto; } #turn { top: calc(10px + var(--top)); } body.trip:not(.driving) .maplibregl-ctrl-bottom-right { top: 0; } }
 @media (max-width: 400px) { .demobar { font-size: 13px; letter-spacing: -.01em; } }
