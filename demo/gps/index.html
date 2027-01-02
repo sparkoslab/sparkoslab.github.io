@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self' blob:; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; base-uri 'none'; form-action 'self'">
+<title>Offline Maps and Directions Demo: No Account, No Tracking</title>
+<meta name="description" content="Try a private map app in your browser: search San Francisco or Seattle, compare up to three routes and ride along in 3D. Nothing to install, no account.">
+<meta name="theme-color" content="#171203">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://sparkoslab.github.io/demo/gps/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spark OS Lab">
+<meta property="og:url" content="https://sparkoslab.github.io/demo/gps/">
+<meta property="og:title" content="Offline Maps and Directions Demo: No Account, No Tracking">
+<meta property="og:description" content="Try a private map app in your browser: search San Francisco or Seattle, compare up to three routes and ride along in 3D. Nothing to install, no account.">
+<meta property="og:image" content="https://sparkoslab.github.io/demo/gps/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spark GPS in a browser: a 3D demo drive through San Francisco with the next turn and the speed limit">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@sparkoslab">
+<meta name="twitter:title" content="Offline Maps and Directions Demo: No Account, No Tracking">
+<meta name="twitter:description" content="Try a private map app in your browser: search San Francisco or Seattle, compare up to three routes and ride along in 3D. Nothing to install, no account.">
+<meta name="twitter:image" content="https://sparkoslab.github.io/demo/gps/card.jpg">
+<meta name="twitter:image:alt" content="Spark GPS in a browser: a 3D demo drive through San Francisco with the next turn and the speed limit">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+<script src="first.js" async></script>
+<link rel="modulepreload" href="vendor/maplibre-gl.mjs">
+<link rel="modulepreload" href="drive.js">
+<link rel="modulepreload" href="style.js">
+<link rel="modulepreload" href="turns.js">
+<link rel="modulepreload" href="vendor/maplibre-gl-worker.mjs?v=6.23.1">
+<script src="vendor/pmtiles.js" defer></script>
+<script type="module" src="app.js"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://sparkoslab.github.io/#org",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://sparkoslab.github.io/#website",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "@id": "https://sparkoslab.github.io/demo/gps/#app",
+   "url": "https://sparkoslab.github.io/demo/gps/",
+   "name": "Spark GPS browser demo",
+   "description": "Try a private map app in your browser: search San Francisco or Seattle, compare up to three routes and ride along in 3D. Nothing to install, no account.",
+   "image": "https://sparkoslab.github.io/demo/gps/card.jpg",
+   "applicationCategory": "TravelApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Needs JavaScript and WebGL 2.",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "sameAs": "https://github.com/sparkoslab/spark-gps",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "isPartOf": {
+    "@id": "https://sparkoslab.github.io/#website"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<h1 class="sr">Offline maps and directions demo</h1>
+<div class="demobar" role="note">Demo drive, pretend car. Not for real driving.</div>
+<noscript><p style="padding:48px 20px">The demo needs JavaScript. <a href="https://github.com/sparkoslab/spark-gps">The app's page on GitHub</a> has pictures of it.</p></noscript>
+<div id="map" aria-label="Map"></div>
+<a class="credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
+
+<main id="panel">
+  <div id="browse">
+    <form id="find" class="glass float" role="search">
+      <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+      <input id="q" type="search" placeholder="Where to?" aria-label="Where to?" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+      <button type="button" id="clear" class="round small" aria-label="Clear" hidden><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </form>
+    <div id="cities" class="seg float" role="group" aria-label="Map"></div>
+    <div id="chips"></div>
+    <div id="results" class="glass float" role="listbox" aria-label="Results" hidden></div>
+  </div>
+  <section id="trip" class="glass float" hidden aria-label="Route"></section>
+</main>
+
+<div id="drive" hidden>
+  <section id="turn" class="glass float" aria-live="polite">
+    <div id="turnicon"></div>
+    <div class="grow"><div id="turndist" class="num"></div><div id="turntext"></div></div>
+  </section>
+  <div id="then" class="glass float" hidden></div>
+  <div id="speed" class="glass float"><div><b id="mph" class="num">0</b><span>mph</span></div><div id="limit" hidden><span>LIMIT</span><b class="num"></b></div></div>
+  <section id="eta" class="glass float">
+    <div class="grow"><div id="mins" class="num"></div><div id="rest" class="num dim"></div></div>
+    <button id="faster" hidden title="Demo speed">1x</button>
+    <button id="voice" class="round" aria-pressed="false" aria-label="Spoken directions"></button>
+    <button id="end" class="danger">End</button>
+  </section>
+</div>
+
+<div id="tools">
+  <button id="what" class="round glass float" aria-label="About this demo">About</button>
+  <button id="tilt" class="round glass float" aria-label="Tilt the map" aria-pressed="false">3D</button>
+</div>
+<button id="private" class="pill ok"><span>0 requests to other sites</span></button>
+
+<dialog id="about" class="glass float">
+  <div class="row"><h2 class="grow">What this page talks to</h2><button id="aboutx" class="round" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="big num"><b id="outside">0</b><span>requests to other sites</span></div>
+  <p class="dim"><span id="local" class="num"></span> That is the app, the fonts, the streets and the map pieces you looked at. Search and directions are worked out in your browser and sent to nobody. The site’s host, GitHub, can see which files and map pieces you load, as on any web page. The browser is told to block every other address.</p>
+  <div class="line"><b>Learn my pace</b><button class="toggle" role="switch" id="learn" aria-checked="false" aria-label="Learn my pace"></button></div>
+  <p class="dim" id="learnsays"></p>
+  <div id="pace"></div>
+  <button id="clearlearn" class="danger" hidden>Clear what it learned</button>
+  <p class="dim">Places you save are gone after a refresh. The trip on the screen is in this page’s address, so you can share it.</p>
+  <button id="forget" class="danger">Forget saved places</button>
+  <p class="fine dim">Map data © OpenStreetMap contributors. Demo times leave out traffic. <a href="maps/LICENSE.txt">Map license</a></p>
+</dialog>
+<dialog id="demo" class="glass float" aria-labelledby="demoh">
+  <div class="row"><h2 class="grow" id="demoh">About this demo</h2><button id="demox" class="round" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <h3>What you are looking at</h3><p>Spark GPS, a free map app, with its two demo cities. Pick a place, choose a route and press Demo drive: a pretend car follows the streets and the speed limits. Nobody asks for your location.</p>
+  <h3>What it can't do</h3><p>It knows nothing about traffic, closed roads or red lights, and it finds streets and landmarks, not house numbers. It was never tested on a real road. Don't drive with it.</p>
+  <h3>Use it without the internet</h3><p>This page loads map pieces as you look around. The installed app has the whole map on your own computer and works with the internet unplugged. It needs Python 3.9 or newer. If you like it, a star on GitHub helps other people find it.</p>
+  <a class="btn primary" href="https://github.com/sparkoslab/spark-gps#try-it-in-three-commands" target="_blank" rel="noopener">How to install it</a>
+  <p class="fine">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, under the <a href="maps/LICENSE.txt">Open Database License</a>. <a href="/">Spark OS Lab</a> · <a href="LICENSE.txt">MIT License</a> · <a href="vendor/LICENSES.txt">Parts by others</a></p>
+</dialog>
+<section id="nomap" class="glass float" role="alert" hidden><h2>No map here</h2><p></p><a class="btn primary" href="https://github.com/sparkoslab/spark-gps" target="_blank" rel="noopener">See pictures of the app</a></section>
+<div id="toast" role="status"></div>
+</body>
+</html>
