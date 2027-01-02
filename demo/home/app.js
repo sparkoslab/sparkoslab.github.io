@@ -681,11 +681,12 @@ async function pictures() {
   for (const id of new Set([...document.querySelectorAll('img[data-cam]')].map(x => x.dataset.cam))) {
     const all = [...document.querySelectorAll(`img[data-cam="${CSS.escape(id)}"]`)], shot = shots[id] ||= { at: 0 };
     if (dev(id)?.state.asleep || dev(id) && hidden(dev(id))) { shot.url = null; all.forEach(x => x.removeAttribute('src')); continue; }
-    const seen = !document.hidden && all.some(x => { const b = x.getBoundingClientRect(); return b.bottom > 0 && b.top < innerHeight; });
+    const seen = !document.hidden;
     shot.url ||= seen ? DEMO.photo(id, () => { draw(); pictures(); }) : null;
     if (shot.url) all.forEach(x => { if (x.getAttribute('src') !== shot.url) x.src = shot.url; });
   }
 }
+setTimeout(pictures, 0);
 setInterval(pictures, 500);
 setInterval(() => { if (tab === '') draw(); }, 5000);          // the clock
 
