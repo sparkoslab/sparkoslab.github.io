@@ -50,13 +50,16 @@ const DEMO = (() => {
   // one piece of a map file, and never more: a host that sends something else is refused
   function file(c) {
     const m = D.MAPS[c.key], url = base + c.tiles, head = Uint8Array.from(atob(m.head), x => x.charCodeAt(0));
-    const get = async (at, size, signal) => {
-      const r = await fetch(`${url}?v=${m.v}`, { signal, headers: { Range: `bytes=${at}-${at + size - 1}` } });
-      if (r.status === 206 && r.headers.get('content-range') === `bytes ${at}-${at + size - 1}/${m.size}`) return { data: await r.arrayBuffer() };
+    const get = async (at, size, signal, cache = 'default') => {
+      const r = await fetch(`${url}?v=${m.v}`, { signal, cache, headers: { Range: `bytes=${at}-${at + size - 1}` } });
+      if (r.status === 206 && r.headers.get('content-range') === `bytes ${at}-${at + size - 1}/${m.size}`) {
+        const data = await r.arrayBuffer(); if (data.byteLength === size) return { data };
+        throw new Error(`asked for ${size} bytes of the map, got ${data.byteLength}`);      // Chromium can keep a cancelled piece and hand it back cut short
+      }
       r.body?.cancel(); throw new Error(`asked for a piece of the map, got ${r.status}`);
     };
     const early = async (at, size) => { const k = `${c.key} ${at} ${size}`, e = window.EARLY?.[k]; if (!e) return null; delete EARLY[k]; const data = await e; return data && { data }; };      // first.js already asked for it
-    return { getKey: () => url, getBytes: async (at, size, signal) => at < head.length ? { data: head.slice(at, at + size).buffer } : await early(at, size) || get(at, size, signal).catch(async e => { if (signal?.aborted) throw e; await new Promise(f => setTimeout(f, 700)); return get(at, size, signal); }) };
+    return { getKey: () => url, getBytes: async (at, size, signal) => at < head.length ? { data: head.slice(at, at + size).buffer } : await early(at, size) || get(at, size, signal).catch(async e => { if (signal?.aborted) throw e; if (!/bytes/.test(e.message)) await new Promise(f => setTimeout(f, 700)); return get(at, size, signal, 'no-store'); }) };
   }
   function protocol() { const p = new pmtiles.Protocol(); D.INFO.cities.forEach(c => p.add(new pmtiles.PMTiles(file(c)))); return p.tile; }
   // first the streets, then their names, then the file for search and routes, so the first picture is as quick as it can be
