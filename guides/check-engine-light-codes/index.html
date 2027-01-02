@@ -1064,6 +1064,7 @@
     .dtc h4 { font-size: 13px; font-weight: 600; color: var(--p3-opal); margin: 12px 0 4px; }
     .dtc ol { margin-top: 4px; gap: 4px; }
     .dtc .try { margin-top: 10px; } .dtc .try a { display: inline-block; padding: 6px 0; color: var(--p3-ice); text-decoration: underline; text-underline-offset: 3px; }
+    .more { display: flex; flex-wrap: wrap; gap: 8px; } .card .more a { min-height: 36px; color: var(--p3-opal); text-decoration: none; }
     .tag.safe { color: #7dffc0; } .tag.soon { color: #ffd27a; } .tag.stop { color: #ff8d80; }
     .key { display: grid; gap: 10px; } .key p { margin: 0 !important; }
     [hidden] { display: none !important; }
@@ -1113,8 +1114,8 @@
       <h2>What the labels mean</h2>
       <div class="key">
         <p><span class="tag safe">Safe to drive</span> 26 codes. Yes. If the light starts FLASHING or the engine runs rough, ease off and stop when it's safe.</p>
-        <p><span class="tag soon">Fix soon</span> 44 codes. Yes for now, gently. Fix it soon: ignoring it can cause damage. If the light starts FLASHING, stop when it's safe.</p>
-        <p><span class="tag stop">Fix before driving</span> 24 codes. Not far. It can leave you stranded or ruin parts. If the light is FLASHING or the engine shakes, stop when it's safe and shut it off.</p>
+        <p><span class="tag soon">Fix soon</span> 43 codes. Yes for now, gently. Fix it soon: ignoring it can cause damage. If the light starts FLASHING, stop when it's safe.</p>
+        <p><span class="tag stop">Fix before driving</span> 25 codes. Not far. It can leave you stranded or ruin parts. If the light is FLASHING or the engine shakes, stop when it's safe and shut it off.</p>
       </div>
     </section>
 
@@ -1127,7 +1128,7 @@
         <ol><li>Spark plugs</li><li>Ignition coils</li><li>Vacuum leaks</li><li>Fuel pressure</li></ol>
         <h4>Can you drive?</h4>
         <p>Not far. It can leave you stranded or ruin parts. If the light is FLASHING or the engine shakes, stop when it's safe and shut it off.</p>
-        <p class="try"><a href="/demo/auto/#P0300">Open P0300 in the demo app</a></p>
+        <p class="try" data-more="1"><a href="/guides/check-engine-light-codes/p0300/">Causes, checks and sources for P0300</a> &nbsp; <a href="/demo/auto/#P0300">Open P0300 in the demo app</a></p>
       </article>
       <article class="dtc" id="p0301">
         <h3><a href="#p0301">P0301</a> <span>Cylinder 1 misfire</span> <span class="tag stop">Fix before driving</span></h3>
@@ -1136,7 +1137,7 @@
         <ol><li>Swap the cylinder 1 coil with a neighbor and see if the misfire moves</li><li>Cylinder 1 spark plug</li><li>Cylinder 1 injector</li><li>Compression, if the easy checks pass</li></ol>
         <h4>Can you drive?</h4>
         <p>Not far. It can leave you stranded or ruin parts. If the light is FLASHING or the engine shakes, stop when it's safe and shut it off.</p>
-        <p class="try"><a href="/demo/auto/#P0301">Open P0301 in the demo app</a></p>
+        <p class="try" data-more="1"><a href="/guides/check-engine-light-codes/p0301/">Causes, checks and sources for P0301 to P0308</a> &nbsp; <a href="/demo/auto/#P0301">Open P0301 in the demo app</a></p>
       </article>
       <article class="dtc" id="p0302">
         <h3><a href="#p0302">P0302</a> <span>Cylinder 2 misfire</span> <span class="tag stop">Fix before driving</span></h3>
@@ -1145,7 +1146,7 @@
         <ol><li>Swap the cylinder 2 coil with a neighbor and see if the misfire moves</li><li>Cylinder 2 spark plug</li><li>Cylinder 2 injector</li><li>Compression, if the easy checks pass</li></ol>
         <h4>Can you drive?</h4>
         <p>Not far. It can leave you stranded or ruin parts. If the light is FLASHING or the engine shakes, stop when it's safe and shut it off.</p>
-        <p class="try"><a href="/demo/auto/#P0302">Open P0302 in the demo app</a></p>
+        <p class="try" data-more="1"><a href="/guides/check-engine-light-codes/p0301/">Causes, checks and sources for P0301 to P0308</a> &nbsp; <a href="/demo/auto/#P0302">Open P0302 in the demo app</a></p>
       </article>
       <article class="dtc" id="p0303">
         <h3><a href="#p0303">P0303</a> <span>Cylinder 3 misfire</span> <span class="tag stop">Fix before driving</span></h3>
@@ -1154,7 +1155,7 @@
         <ol><li>Swap the cylinder 3 coil with a neighbor and see if the misfire moves</li><li>Cylinder 3 spark plug</li><li>Cylinder 3 injector</li><li>Compression, if the easy checks pass</li></ol>
         <h4>Can you drive?</h4>
         <p>Not far. It can leave you stranded or ruin parts. If the light is FLASHING or the engine shakes, stop when it's safe and shut it off.</p>
-        <p class="try"><a href="/demo/auto/#P0303">Open P0303 in the demo app</a></p>
+        <p class="try" data-more="1"><a href="/guides/check-engine-light-codes/p0301/">Causes, checks and sources for P0301 to P0308</a> &nbsp; <a href="/demo/auto/#P0303">Open P0303 in the demo app</a></p>
       </article>
       <article class="dtc" id="p0304">
         <h3><a href="#p0304">P0304</a> <span>Cylinder 4 misfire</span> <span class="tag stop">Fix before driving</span></h3>
@@ -1163,7 +1164,7 @@
         <ol><li>Swap the cylinder 4 coil with a neighbor and see if the misfire moves</li><li>Cylinder 4 spark plug</li><li>Cylinder 4 injector</li><li>Compression, if the easy checks pass</li></ol>
         <h4>Can you drive?</h4>
         <p>Not far. It can leave you stranded or ruin parts. If the light is FLASHING or the engine shakes, stop when it's safe and shut it off.</p>
-        <p class="try"><a href="/demo/auto/#P0304">Open P0304 in the demo app</a></p>
+        <p class="try" data-more="1"><a href="/guides/check-engine-light-codes/p0301/">Causes, checks and sources for P0301 to P0308</a> &nbsp; <a href="/demo/auto/#P0304">Open P0304 in the demo app</a></p>
       </article>
       <article class="dtc" id="p0305">
         <h3><a href="#p0305">P0305</a> <span>Cylinder 5 misfire</span> <span class="tag stop">Fix before driving</span></h3>
@@ -1172,7 +1173,7 @@
         <ol><li>Swap the cylinder 5 coil with a neighbor and see if the misfire moves</li><li>Cylinder 5 spark plug</li><li>Cylinder 5 injector</li><li>Compression, if the easy checks pass</li></ol>
         <h4>Can you drive?</h4>
         <p>Not far. It can leave you stranded or ruin parts. If the light is FLASHING or the engine shakes, stop when it's safe and shut it off.</p>
-        <p class="try"><a href="/demo/auto/#P0305">Open P0305 in the demo app</a></p>
+        <p class="try" data-more="1"><a href="/guides/check-engine-light-codes/p0301/">Causes, checks and sources for P0301 to P0308</a> &nbsp; <a href="/demo/auto/#P0305">Open P0305 in the demo app</a></p>
       </article>
       <article class="dtc" id="p0306">
         <h3><a href="#p0306">P0306</a> <span>Cylinder 6 misfire</span> <span class="tag stop">Fix before driving</span></h3>
@@ -1181,7 +1182,7 @@
         <ol><li>Swap the cylinder 6 coil with a neighbor and see if the misfire moves</li><li>Cylinder 6 spark plug</li><li>Cylinder 6 injector</li><li>Compression, if the easy checks pass</li></ol>
         <h4>Can you drive?</h4>
         <p>Not far. It can leave you stranded or ruin parts. If the light is FLASHING or the engine shakes, stop when it's safe and shut it off.</p>
-        <p class="try"><a href="/demo/auto/#P0306">Open P0306 in the demo app</a></p>
+        <p class="try" data-more="1"><a href="/guides/check-engine-light-codes/p0301/">Causes, checks and sources for P0301 to P0308</a> &nbsp; <a href="/demo/auto/#P0306">Open P0306 in the demo app</a></p>
       </article>
       <article class="dtc" id="p0307">
         <h3><a href="#p0307">P0307</a> <span>Cylinder 7 misfire</span> <span class="tag stop">Fix before driving</span></h3>
@@ -1190,7 +1191,7 @@
         <ol><li>Swap the cylinder 7 coil with a neighbor and see if the misfire moves</li><li>Cylinder 7 spark plug</li><li>Cylinder 7 injector</li><li>Compression, if the easy checks pass</li></ol>
         <h4>Can you drive?</h4>
         <p>Not far. It can leave you stranded or ruin parts. If the light is FLASHING or the engine shakes, stop when it's safe and shut it off.</p>
-        <p class="try"><a href="/demo/auto/#P0307">Open P0307 in the demo app</a></p>
+        <p class="try" data-more="1"><a href="/guides/check-engine-light-codes/p0301/">Causes, checks and sources for P0301 to P0308</a> &nbsp; <a href="/demo/auto/#P0307">Open P0307 in the demo app</a></p>
       </article>
       <article class="dtc" id="p0308">
         <h3><a href="#p0308">P0308</a> <span>Cylinder 8 misfire</span> <span class="tag stop">Fix before driving</span></h3>
@@ -1199,7 +1200,7 @@
         <ol><li>Swap the cylinder 8 coil with a neighbor and see if the misfire moves</li><li>Cylinder 8 spark plug</li><li>Cylinder 8 injector</li><li>Compression, if the easy checks pass</li></ol>
         <h4>Can you drive?</h4>
         <p>Not far. It can leave you stranded or ruin parts. If the light is FLASHING or the engine shakes, stop when it's safe and shut it off.</p>
-        <p class="try"><a href="/demo/auto/#P0308">Open P0308 in the demo app</a></p>
+        <p class="try" data-more="1"><a href="/guides/check-engine-light-codes/p0301/">Causes, checks and sources for P0301 to P0308</a> &nbsp; <a href="/demo/auto/#P0308">Open P0308 in the demo app</a></p>
       </article>
       <article class="dtc" id="p0325">
         <h3><a href="#p0325">P0325</a> <span>Knock sensor 1 circuit problem</span> <span class="tag soon">Fix soon</span></h3>
@@ -1208,7 +1209,7 @@
         <ol><li>Sensor connector</li><li>Wiring</li><li>The sensor</li></ol>
         <h4>Can you drive?</h4>
         <p>Yes for now, gently. Fix it soon: ignoring it can cause damage. If the light starts FLASHING, stop when it's safe.</p>
-        <p class="try"><a href="/demo/auto/#P0325">Open P0325 in the demo app</a></p>
+        <p class="try" data-more="1"><a href="/guides/check-engine-light-codes/p0325/">Causes, checks and sources for P0325</a> &nbsp; <a href="/demo/auto/#P0325">Open P0325 in the demo app</a></p>
       </article>
       <article class="dtc" id="p0335">
         <h3><a href="#p0335">P0335</a> <span>Crankshaft position sensor A circuit problem</span> <span class="tag stop">Fix before driving</span></h3>
@@ -1217,7 +1218,7 @@
         <ol><li>Sensor connector</li><li>Wiring near hot or moving parts</li><li>The sensor</li></ol>
         <h4>Can you drive?</h4>
         <p>Not far. It can leave you stranded or ruin parts. If the light is FLASHING or the engine shakes, stop when it's safe and shut it off.</p>
-        <p class="try"><a href="/demo/auto/#P0335">Open P0335 in the demo app</a></p>
+        <p class="try" data-more="1"><a href="/guides/check-engine-light-codes/p0335/">Causes, checks and sources for P0335</a> &nbsp; <a href="/demo/auto/#P0335">Open P0335 in the demo app</a></p>
       </article>
       <article class="dtc" id="p0340">
         <h3><a href="#p0340">P0340</a> <span>Camshaft position sensor A circuit problem</span> <span class="tag soon">Fix soon</span></h3>
@@ -1226,7 +1227,7 @@
         <ol><li>Sensor connector</li><li>Wiring</li><li>The sensor</li></ol>
         <h4>Can you drive?</h4>
         <p>Yes for now, gently. Fix it soon: ignoring it can cause damage. If the light starts FLASHING, stop when it's safe.</p>
-        <p class="try"><a href="/demo/auto/#P0340">Open P0340 in the demo app</a></p>
+        <p class="try" data-more="1"><a href="/guides/check-engine-light-codes/p0340/">Causes, checks and sources for P0340</a> &nbsp; <a href="/demo/auto/#P0340">Open P0340 in the demo app</a></p>
       </article>
       <article class="dtc" id="p0351">
         <h3><a href="#p0351">P0351</a> <span>Ignition coil A circuit problem</span> <span class="tag stop">Fix before driving</span></h3>
@@ -1235,7 +1236,7 @@
         <ol><li>Coil connector</li><li>Swap the coil with a neighbor and see if the code moves</li><li>Coil wiring</li></ol>
         <h4>Can you drive?</h4>
         <p>Not far. It can leave you stranded or ruin parts. If the light is FLASHING or the engine shakes, stop when it's safe and shut it off.</p>
-        <p class="try"><a href="/demo/auto/#P0351">Open P0351 in the demo app</a></p>
+        <p class="try" data-more="1"><a href="/guides/check-engine-light-codes/p0351/">Causes, checks and sources for P0351 to P0358</a> &nbsp; <a href="/demo/auto/#P0351">Open P0351 in the demo app</a></p>
       </article>
       <article class="dtc" id="p0352">
         <h3><a href="#p0352">P0352</a> <span>Ignition coil B circuit problem</span> <span class="tag stop">Fix before driving</span></h3>
@@ -1244,7 +1245,7 @@
         <ol><li>Coil connector</li><li>Swap the coil with a neighbor and see if the code moves</li><li>Coil wiring</li></ol>
         <h4>Can you drive?</h4>
         <p>Not far. It can leave you stranded or ruin parts. If the light is FLASHING or the engine shakes, stop when it's safe and shut it off.</p>
-        <p class="try"><a href="/demo/auto/#P0352">Open P0352 in the demo app</a></p>
+        <p class="try" data-more="1"><a href="/guides/check-engine-light-codes/p0351/">Causes, checks and sources for P0351 to P0358</a> &nbsp; <a href="/demo/auto/#P0352">Open P0352 in the demo app</a></p>
       </article>
       <article class="dtc" id="p0353">
         <h3><a href="#p0353">P0353</a> <span>Ignition coil C circuit problem</span> <span class="tag stop">Fix before driving</span></h3>
@@ -1253,7 +1254,7 @@
         <ol><li>Coil connector</li><li>Swap the coil with a neighbor and see if the code moves</li><li>Coil wiring</li></ol>
         <h4>Can you drive?</h4>
         <p>Not far. It can leave you stranded or ruin parts. If the light is FLASHING or the engine shakes, stop when it's safe and shut it off.</p>
-        <p class="try"><a href="/demo/auto/#P0353">Open P0353 in the demo app</a></p>
+        <p class="try" data-more="1"><a href="/guides/check-engine-light-codes/p0351/">Causes, checks and sources for P0351 to P0358</a> &nbsp; <a href="/demo/auto/#P0353">Open P0353 in the demo app</a></p>
       </article>
       <article class="dtc" id="p0354">
         <h3><a href="#p0354">P0354</a> <span>Ignition coil D circuit problem</span> <span class="tag stop">Fix before driving</span></h3>
@@ -1262,7 +1263,7 @@
         <ol><li>Coil connector</li><li>Swap the coil with a neighbor and see if the code moves</li><li>Coil wiring</li></ol>
         <h4>Can you drive?</h4>
         <p>Not far. It can leave you stranded or ruin parts. If the light is FLASHING or the engine shakes, stop when it's safe and shut it off.</p>
-        <p class="try"><a href="/demo/auto/#P0354">Open P0354 in the demo app</a></p>
+        <p class="try" data-more="1"><a href="/guides/check-engine-light-codes/p0351/">Causes, checks and sources for P0351 to P0358</a> &nbsp; <a href="/demo/auto/#P0354">Open P0354 in the demo app</a></p>
       </article>
       <article class="dtc" id="p0355">
         <h3><a href="#p0355">P0355</a> <span>Ignition coil E circuit problem</span> <span class="tag stop">Fix before driving</span></h3>
@@ -1271,7 +1272,7 @@
         <ol><li>Coil connector</li><li>Swap the coil with a neighbor and see if the code moves</li><li>Coil wiring</li></ol>
         <h4>Can you drive?</h4>
         <p>Not far. It can leave you stranded or ruin parts. If the light is FLASHING or the engine shakes, stop when it's safe and shut it off.</p>
-        <p class="try"><a href="/demo/auto/#P0355">Open P0355 in the demo app</a></p>
+        <p class="try" data-more="1"><a href="/guides/check-engine-light-codes/p0351/">Causes, checks and sources for P0351 to P0358</a> &nbsp; <a href="/demo/auto/#P0355">Open P0355 in the demo app</a></p>
       </article>
       <article class="dtc" id="p0356">
         <h3><a href="#p0356">P0356</a> <span>Ignition coil F circuit problem</span> <span class="tag stop">Fix before driving</span></h3>
@@ -1280,7 +1281,7 @@
         <ol><li>Coil connector</li><li>Swap the coil with a neighbor and see if the code moves</li><li>Coil wiring</li></ol>
         <h4>Can you drive?</h4>
         <p>Not far. It can leave you stranded or ruin parts. If the light is FLASHING or the engine shakes, stop when it's safe and shut it off.</p>
-        <p class="try"><a href="/demo/auto/#P0356">Open P0356 in the demo app</a></p>
+        <p class="try" data-more="1"><a href="/guides/check-engine-light-codes/p0351/">Causes, checks and sources for P0351 to P0358</a> &nbsp; <a href="/demo/auto/#P0356">Open P0356 in the demo app</a></p>
       </article>
       <article class="dtc" id="p0357">
         <h3><a href="#p0357">P0357</a> <span>Ignition coil G circuit problem</span> <span class="tag stop">Fix before driving</span></h3>
@@ -1289,7 +1290,7 @@
         <ol><li>Coil connector</li><li>Swap the coil with a neighbor and see if the code moves</li><li>Coil wiring</li></ol>
         <h4>Can you drive?</h4>
         <p>Not far. It can leave you stranded or ruin parts. If the light is FLASHING or the engine shakes, stop when it's safe and shut it off.</p>
-        <p class="try"><a href="/demo/auto/#P0357">Open P0357 in the demo app</a></p>
+        <p class="try" data-more="1"><a href="/guides/check-engine-light-codes/p0351/">Causes, checks and sources for P0351 to P0358</a> &nbsp; <a href="/demo/auto/#P0357">Open P0357 in the demo app</a></p>
       </article>
       <article class="dtc" id="p0358">
         <h3><a href="#p0358">P0358</a> <span>Ignition coil H circuit problem</span> <span class="tag stop">Fix before driving</span></h3>
@@ -1298,7 +1299,7 @@
         <ol><li>Coil connector</li><li>Swap the coil with a neighbor and see if the code moves</li><li>Coil wiring</li></ol>
         <h4>Can you drive?</h4>
         <p>Not far. It can leave you stranded or ruin parts. If the light is FLASHING or the engine shakes, stop when it's safe and shut it off.</p>
-        <p class="try"><a href="/demo/auto/#P0358">Open P0358 in the demo app</a></p>
+        <p class="try" data-more="1"><a href="/guides/check-engine-light-codes/p0351/">Causes, checks and sources for P0351 to P0358</a> &nbsp; <a href="/demo/auto/#P0358">Open P0358 in the demo app</a></p>
       </article>
     </section>
 
@@ -1329,7 +1330,7 @@
         <ol><li>Air filter, and that the intake tube is seated with no cracks</li><li>Sensor connector</li><li>Clean the sensor with mass air flow sensor cleaner</li></ol>
         <h4>Can you drive?</h4>
         <p>Yes for now, gently. Fix it soon: ignoring it can cause damage. If the light starts FLASHING, stop when it's safe.</p>
-        <p class="try"><a href="/demo/auto/#P0101">Open P0101 in the demo app</a></p>
+        <p class="try" data-more="1"><a href="/guides/check-engine-light-codes/p0101/">Causes, checks and sources for P0101</a> &nbsp; <a href="/demo/auto/#P0101">Open P0101 in the demo app</a></p>
       </article>
       <article class="dtc" id="p0102">
         <h3><a href="#p0102">P0102</a> <span>Mass air flow sensor: signal too low</span> <span class="tag soon">Fix soon</span></h3>
@@ -1383,7 +1384,7 @@
         <ol><li>Connector at the throttle body</li><li>Wiring for rubbing or corrosion</li><li>Throttle body for heavy carbon</li></ol>
         <h4>Can you drive?</h4>
         <p>Yes for now, gently. Fix it soon: ignoring it can cause damage. If the light starts FLASHING, stop when it's safe.</p>
-        <p class="try"><a href="/demo/auto/#P0121">Open P0121 in the demo app</a></p>
+        <p class="try" data-more="1"><a href="/guides/check-engine-light-codes/p0121/">Causes, checks and sources for P0121</a> &nbsp; <a href="/demo/auto/#P0121">Open P0121 in the demo app</a></p>
       </article>
       <article class="dtc" id="p0122">
         <h3><a href="#p0122">P0122</a> <span>Throttle position sensor A: signal too low</span> <span class="tag soon">Fix soon</span></h3>
@@ -1419,7 +1420,7 @@
         <ol><li>Coolant level, with the engine cold</li><li>Thermostat</li><li>Coolant temperature sensor</li></ol>
         <h4>Can you drive?</h4>
         <p>Yes. If the light starts FLASHING or the engine runs rough, ease off and stop when it's safe.</p>
-        <p class="try"><a href="/demo/auto/#P0128">Open P0128 in the demo app</a></p>
+        <p class="try" data-more="1"><a href="/guides/check-engine-light-codes/p0128/">Causes, checks and sources for P0128</a> &nbsp; <a href="/demo/auto/#P0128">Open P0128 in the demo app</a></p>
       </article>
       <article class="dtc" id="p0130">
         <h3><a href="#p0130">P0130</a> <span>Oxygen sensor (upstream, bank 1 sensor 1): circuit problem</span> <span class="tag soon">Fix soon</span></h3>
@@ -1455,7 +1456,7 @@
         <ol><li>Sensor connector and wiring (keep it away from the hot exhaust)</li><li>Exhaust leaks ahead of the sensor</li><li>The sensor itself</li></ol>
         <h4>Can you drive?</h4>
         <p>Yes for now, gently. Fix it soon: ignoring it can cause damage. If the light starts FLASHING, stop when it's safe.</p>
-        <p class="try"><a href="/demo/auto/#P0133">Open P0133 in the demo app</a></p>
+        <p class="try" data-more="1"><a href="/guides/check-engine-light-codes/p0133/">Causes, checks and sources for P0133</a> &nbsp; <a href="/demo/auto/#P0133">Open P0133 in the demo app</a></p>
       </article>
       <article class="dtc" id="p0134">
         <h3><a href="#p0134">P0134</a> <span>Oxygen sensor (upstream, bank 1 sensor 1): no activity</span> <span class="tag soon">Fix soon</span></h3>
@@ -1473,7 +1474,7 @@
         <ol><li>Sensor connector and wiring (keep it away from the hot exhaust)</li><li>Exhaust leaks ahead of the sensor</li><li>The sensor itself</li></ol>
         <h4>Can you drive?</h4>
         <p>Yes for now, gently. Fix it soon: ignoring it can cause damage. If the light starts FLASHING, stop when it's safe.</p>
-        <p class="try"><a href="/demo/auto/#P0135">Open P0135 in the demo app</a></p>
+        <p class="try" data-more="1"><a href="/guides/check-engine-light-codes/p0135/">Causes, checks and sources for P0135 and P0141</a> &nbsp; <a href="/demo/auto/#P0135">Open P0135 in the demo app</a></p>
       </article>
       <article class="dtc" id="p0136">
         <h3><a href="#p0136">P0136</a> <span>Oxygen sensor (downstream, bank 1 sensor 2): circuit problem</span> <span class="tag safe">Safe to drive</span></h3>
@@ -1527,7 +1528,7 @@
         <ol><li>Sensor connector and wiring (keep it away from the hot exhaust)</li><li>Exhaust leaks ahead of the sensor</li><li>The sensor itself</li></ol>
         <h4>Can you drive?</h4>
         <p>Yes. If the light starts FLASHING or the engine runs rough, ease off and stop when it's safe.</p>
-        <p class="try"><a href="/demo/auto/#P0141">Open P0141 in the demo app</a></p>
+        <p class="try" data-more="1"><a href="/guides/check-engine-light-codes/p0135/">Causes, checks and sources for P0135 and P0141</a> &nbsp; <a href="/demo/auto/#P0141">Open P0141 in the demo app</a></p>
       </article>
       <article class="dtc" id="p0171">
         <h3><a href="#p0171">P0171</a> <span>Fuel mixture too lean, bank 1</span> <span class="tag soon">Fix soon</span></h3>
@@ -1536,7 +1537,7 @@
         <ol><li>Cracked or loose vacuum and intake hoses</li><li>Mass air flow sensor (dirty)</li><li>Fuel pressure</li><li>Exhaust leak ahead of the upstream oxygen sensor</li></ol>
         <h4>Can you drive?</h4>
         <p>Yes for now, gently. Fix it soon: ignoring it can cause damage. If the light starts FLASHING, stop when it's safe.</p>
-        <p class="try"><a href="/demo/auto/#P0171">Open P0171 in the demo app</a></p>
+        <p class="try" data-more="1"><a href="/guides/check-engine-light-codes/p0171/">Causes, checks and sources for P0171 and P0174</a> &nbsp; <a href="/demo/auto/#P0171">Open P0171 in the demo app</a></p>
       </article>
       <article class="dtc" id="p0172">
         <h3><a href="#p0172">P0172</a> <span>Fuel mixture too rich, bank 1</span> <span class="tag soon">Fix soon</span></h3>
@@ -1545,7 +1546,7 @@
         <ol><li>Air filter</li><li>Leaking fuel injector</li><li>Fuel pressure regulator</li><li>Mass air flow sensor</li></ol>
         <h4>Can you drive?</h4>
         <p>Yes for now, gently. Fix it soon: ignoring it can cause damage. If the light starts FLASHING, stop when it's safe.</p>
-        <p class="try"><a href="/demo/auto/#P0172">Open P0172 in the demo app</a></p>
+        <p class="try" data-more="1"><a href="/guides/check-engine-light-codes/p0172/">Causes, checks and sources for P0172</a> &nbsp; <a href="/demo/auto/#P0172">Open P0172 in the demo app</a></p>
       </article>
       <article class="dtc" id="p0174">
         <h3><a href="#p0174">P0174</a> <span>Fuel mixture too lean, bank 2</span> <span class="tag soon">Fix soon</span></h3>
@@ -1554,7 +1555,7 @@
         <ol><li>Cracked or loose vacuum and intake hoses</li><li>Mass air flow sensor (dirty)</li><li>Fuel pressure</li></ol>
         <h4>Can you drive?</h4>
         <p>Yes for now, gently. Fix it soon: ignoring it can cause damage. If the light starts FLASHING, stop when it's safe.</p>
-        <p class="try"><a href="/demo/auto/#P0174">Open P0174 in the demo app</a></p>
+        <p class="try" data-more="1"><a href="/guides/check-engine-light-codes/p0171/">Causes, checks and sources for P0171 and P0174</a> &nbsp; <a href="/demo/auto/#P0174">Open P0174 in the demo app</a></p>
       </article>
       <article class="dtc" id="p2135">
         <h3><a href="#p2135">P2135</a> <span>Throttle position sensors A and B disagree</span> <span class="tag stop">Fix before driving</span></h3>
@@ -1585,7 +1586,7 @@
         <ol><li>EGR valve stuck or clogged with carbon</li><li>EGR passages</li><li>Vacuum or electrical supply to the valve</li></ol>
         <h4>Can you drive?</h4>
         <p>Yes. If the light starts FLASHING or the engine runs rough, ease off and stop when it's safe.</p>
-        <p class="try"><a href="/demo/auto/#P0401">Open P0401 in the demo app</a></p>
+        <p class="try" data-more="1"><a href="/guides/check-engine-light-codes/p0401/">Causes, checks and sources for P0401</a> &nbsp; <a href="/demo/auto/#P0401">Open P0401 in the demo app</a></p>
       </article>
       <article class="dtc" id="p0420">
         <h3><a href="#p0420">P0420</a> <span>Catalytic converter efficiency below threshold, bank 1</span> <span class="tag soon">Fix soon</span></h3>
@@ -1594,7 +1595,7 @@
         <ol><li>Exhaust leaks</li><li>Any misfire or fuel mixture codes first (fix those before judging the converter)</li><li>Downstream oxygen sensor</li><li>The converter itself, last</li></ol>
         <h4>Can you drive?</h4>
         <p>Yes for now, gently. Fix it soon: ignoring it can cause damage. If the light starts FLASHING, stop when it's safe.</p>
-        <p class="try"><a href="/demo/auto/#P0420">Open P0420 in the demo app</a></p>
+        <p class="try" data-more="1"><a href="/guides/check-engine-light-codes/p0420/">Causes, checks and sources for P0420 and P0430</a> &nbsp; <a href="/demo/auto/#P0420">Open P0420 in the demo app</a></p>
       </article>
       <article class="dtc" id="p0430">
         <h3><a href="#p0430">P0430</a> <span>Catalytic converter efficiency below threshold, bank 2</span> <span class="tag soon">Fix soon</span></h3>
@@ -1603,7 +1604,7 @@
         <ol><li>Exhaust leaks</li><li>Any misfire or fuel mixture codes first</li><li>Downstream oxygen sensor</li><li>The converter itself, last</li></ol>
         <h4>Can you drive?</h4>
         <p>Yes for now, gently. Fix it soon: ignoring it can cause damage. If the light starts FLASHING, stop when it's safe.</p>
-        <p class="try"><a href="/demo/auto/#P0430">Open P0430 in the demo app</a></p>
+        <p class="try" data-more="1"><a href="/guides/check-engine-light-codes/p0420/">Causes, checks and sources for P0420 and P0430</a> &nbsp; <a href="/demo/auto/#P0430">Open P0430 in the demo app</a></p>
       </article>
       <article class="dtc" id="p0440">
         <h3><a href="#p0440">P0440</a> <span>EVAP system problem</span> <span class="tag safe">Safe to drive</span></h3>
@@ -1621,7 +1622,7 @@
         <ol><li>Purge valve stuck open or stuck shut</li><li>Cracked or loose hose between the purge valve, the intake and the canister</li><li>Corroded plug or broken wire at the purge valve</li><li>Fuel cap loose or its seal cracked</li></ol>
         <h4>Can you drive?</h4>
         <p>Yes. If the light starts FLASHING or the engine runs rough, ease off and stop when it's safe.</p>
-        <p class="try"><a href="/demo/auto/#P0441">Open P0441 in the demo app</a></p>
+        <p class="try" data-more="1"><a href="/guides/check-engine-light-codes/p0441/">Causes, checks and sources for P0441</a> &nbsp; <a href="/demo/auto/#P0441">Open P0441 in the demo app</a></p>
       </article>
       <article class="dtc" id="p0442">
         <h3><a href="#p0442">P0442</a> <span>EVAP small leak</span> <span class="tag safe">Safe to drive</span></h3>
@@ -1630,7 +1631,7 @@
         <ol><li>Fuel cap: tight, seal not cracked</li><li>EVAP hoses for cracks</li><li>Canister and vent valve</li><li>A smoke test finds small leaks fastest</li></ol>
         <h4>Can you drive?</h4>
         <p>Yes. If the light starts FLASHING or the engine runs rough, ease off and stop when it's safe.</p>
-        <p class="try"><a href="/demo/auto/#P0442">Open P0442 in the demo app</a></p>
+        <p class="try" data-more="1"><a href="/guides/check-engine-light-codes/p0442/">Causes, checks and sources for P0442</a> &nbsp; <a href="/demo/auto/#P0442">Open P0442 in the demo app</a></p>
       </article>
       <article class="dtc" id="p0443">
         <h3><a href="#p0443">P0443</a> <span>EVAP purge valve circuit problem</span> <span class="tag safe">Safe to drive</span></h3>
@@ -1666,7 +1667,7 @@
         <ol><li>Vent valve connector and wiring</li><li>Vent hose and filter for dirt or blockage</li></ol>
         <h4>Can you drive?</h4>
         <p>Yes. If the light starts FLASHING or the engine runs rough, ease off and stop when it's safe.</p>
-        <p class="try"><a href="/demo/auto/#P0446">Open P0446 in the demo app</a></p>
+        <p class="try" data-more="1"><a href="/guides/check-engine-light-codes/p0446/">Causes, checks and sources for P0446</a> &nbsp; <a href="/demo/auto/#P0446">Open P0446 in the demo app</a></p>
       </article>
       <article class="dtc" id="p0455">
         <h3><a href="#p0455">P0455</a> <span>EVAP large leak</span> <span class="tag safe">Safe to drive</span></h3>
@@ -1675,7 +1676,7 @@
         <ol><li>Fuel cap: present, tight, seal not cracked</li><li>Filler neck</li><li>Disconnected EVAP hose</li></ol>
         <h4>Can you drive?</h4>
         <p>Yes. If the light starts FLASHING or the engine runs rough, ease off and stop when it's safe.</p>
-        <p class="try"><a href="/demo/auto/#P0455">Open P0455 in the demo app</a></p>
+        <p class="try" data-more="1"><a href="/guides/check-engine-light-codes/p0455/">Causes, checks and sources for P0455</a> &nbsp; <a href="/demo/auto/#P0455">Open P0455 in the demo app</a></p>
       </article>
       <article class="dtc" id="p0456">
         <h3><a href="#p0456">P0456</a> <span>EVAP very small leak</span> <span class="tag safe">Safe to drive</span></h3>
@@ -1684,7 +1685,7 @@
         <ol><li>Fuel cap: tight, seal not cracked</li><li>A smoke test finds very small leaks fastest</li></ol>
         <h4>Can you drive?</h4>
         <p>Yes. If the light starts FLASHING or the engine runs rough, ease off and stop when it's safe.</p>
-        <p class="try"><a href="/demo/auto/#P0456">Open P0456 in the demo app</a></p>
+        <p class="try" data-more="1"><a href="/guides/check-engine-light-codes/p0456/">Causes, checks and sources for P0456</a> &nbsp; <a href="/demo/auto/#P0456">Open P0456 in the demo app</a></p>
       </article>
       <article class="dtc" id="p0457">
         <h3><a href="#p0457">P0457</a> <span>EVAP leak: fuel cap loose or off</span> <span class="tag safe">Safe to drive</span></h3>
@@ -1693,7 +1694,7 @@
         <ol><li>Tighten the fuel cap until it clicks</li><li>Fuel cap seal</li></ol>
         <h4>Can you drive?</h4>
         <p>Yes. If the light starts FLASHING or the engine runs rough, ease off and stop when it's safe.</p>
-        <p class="try"><a href="/demo/auto/#P0457">Open P0457 in the demo app</a></p>
+        <p class="try" data-more="1"><a href="/guides/check-engine-light-codes/p0457/">Causes, checks and sources for P0457</a> &nbsp; <a href="/demo/auto/#P0457">Open P0457 in the demo app</a></p>
       </article>
       <article class="dtc" id="p0461">
         <h3><a href="#p0461">P0461</a> <span>Fuel level sensor: reading out of its expected range</span> <span class="tag safe">Safe to drive</span></h3>
@@ -1866,13 +1867,13 @@
         <p class="try"><a href="/demo/auto/#P0507">Open P0507 in the demo app</a></p>
       </article>
       <article class="dtc" id="p0562">
-        <h3><a href="#p0562">P0562</a> <span>System voltage low</span> <span class="tag soon">Fix soon</span></h3>
+        <h3><a href="#p0562">P0562</a> <span>System voltage low</span> <span class="tag stop">Fix before driving</span></h3>
         <p>The electrical system voltage is below normal while the engine runs.</p>
         <h4>Check first</h4>
         <ol><li>Battery terminals: clean and tight</li><li>Battery condition</li><li>Alternator output</li><li>Drive belt</li></ol>
         <h4>Can you drive?</h4>
-        <p>Yes for now, gently. Fix it soon: ignoring it can cause damage. If the light starts FLASHING, stop when it's safe.</p>
-        <p class="try"><a href="/demo/auto/#P0562">Open P0562 in the demo app</a></p>
+        <p>Not far. It can leave you stranded or ruin parts. If the light is FLASHING or the engine shakes, stop when it's safe and shut it off.</p>
+        <p class="try" data-more="1"><a href="/guides/check-engine-light-codes/p0562/">Causes, checks and sources for P0562</a> &nbsp; <a href="/demo/auto/#P0562">Open P0562 in the demo app</a></p>
       </article>
       <article class="dtc" id="p0563">
         <h3><a href="#p0563">P0563</a> <span>System voltage high</span> <span class="tag soon">Fix soon</span></h3>
@@ -1925,7 +1926,7 @@
         <ol><li>Other stored transmission codes</li><li>Transmission fluid level and condition</li></ol>
         <h4>Can you drive?</h4>
         <p>Yes for now, gently. Fix it soon: ignoring it can cause damage. If the light starts FLASHING, stop when it's safe.</p>
-        <p class="try"><a href="/demo/auto/#P0700">Open P0700 in the demo app</a></p>
+        <p class="try" data-more="1"><a href="/guides/check-engine-light-codes/p0700/">Causes, checks and sources for P0700</a> &nbsp; <a href="/demo/auto/#P0700">Open P0700 in the demo app</a></p>
       </article>
       <article class="dtc" id="p0715">
         <h3><a href="#p0715">P0715</a> <span>Transmission input speed sensor circuit problem</span> <span class="tag soon">Fix soon</span></h3>
@@ -1974,7 +1975,7 @@
         <ol><li>Battery voltage and terminals</li><li>Engine computer fuses and grounds</li><li>Network wiring</li></ol>
         <h4>Can you drive?</h4>
         <p>Not far. It can leave you stranded or ruin parts. If the light is FLASHING or the engine shakes, stop when it's safe and shut it off.</p>
-        <p class="try"><a href="/demo/auto/#U0100">Open U0100 in the demo app</a></p>
+        <p class="try" data-more="1"><a href="/guides/check-engine-light-codes/u0100/">Causes, checks and sources for U0100</a> &nbsp; <a href="/demo/auto/#U0100">Open U0100 in the demo app</a></p>
       </article>
       <article class="dtc" id="u0101">
         <h3><a href="#u0101">U0101</a> <span>Lost communication with the transmission computer</span> <span class="tag stop">Fix before driving</span></h3>
@@ -1994,6 +1995,17 @@
         <p>Yes for now, gently. Fix it soon: ignoring it can cause damage. If the light starts FLASHING, stop when it's safe.</p>
         <p class="try"><a href="/demo/auto/#U0121">Open U0121 in the demo app</a></p>
       </article>
+    </section>
+
+    <section class="card" id="full">
+      <h2>24 common codes with a page of their own</h2>
+      <p>Each page says whether you can keep driving, what to check without tools, which scanner reading tells the causes apart, and where it comes from. No mechanic has checked them.</p>
+      <p class="more"><a class="pill" href="/guides/check-engine-light-codes/p0101/">P0101</a><a class="pill" href="/guides/check-engine-light-codes/p0121/">P0121</a><a class="pill" href="/guides/check-engine-light-codes/p0128/">P0128</a><a class="pill" href="/guides/check-engine-light-codes/p0133/">P0133</a><a class="pill" href="/guides/check-engine-light-codes/p0135/">P0135 and P0141</a><a class="pill" href="/guides/check-engine-light-codes/p0171/">P0171 and P0174</a><a class="pill" href="/guides/check-engine-light-codes/p0172/">P0172</a><a class="pill" href="/guides/check-engine-light-codes/p0300/">P0300</a><a class="pill" href="/guides/check-engine-light-codes/p0301/">P0301 to P0308</a><a class="pill" href="/guides/check-engine-light-codes/p0325/">P0325</a><a class="pill" href="/guides/check-engine-light-codes/p0335/">P0335</a><a class="pill" href="/guides/check-engine-light-codes/p0340/">P0340</a><a class="pill" href="/guides/check-engine-light-codes/p0351/">P0351 to P0358</a><a class="pill" href="/guides/check-engine-light-codes/p0401/">P0401</a><a class="pill" href="/guides/check-engine-light-codes/p0420/">P0420 and P0430</a><a class="pill" href="/guides/check-engine-light-codes/p0441/">P0441</a><a class="pill" href="/guides/check-engine-light-codes/p0442/">P0442</a><a class="pill" href="/guides/check-engine-light-codes/p0446/">P0446</a><a class="pill" href="/guides/check-engine-light-codes/p0455/">P0455</a><a class="pill" href="/guides/check-engine-light-codes/p0456/">P0456</a><a class="pill" href="/guides/check-engine-light-codes/p0457/">P0457</a><a class="pill" href="/guides/check-engine-light-codes/p0562/">P0562</a><a class="pill" href="/guides/check-engine-light-codes/p0700/">P0700</a><a class="pill" href="/guides/check-engine-light-codes/u0100/">U0100</a></p>
+    </section>
+
+    <section class="card cta" id="car-log-book">
+      <div><h2>Keep a record of your car</h2><p>The Car Care and Check-Engine Log Book is a 66-page PDF to print, in US Letter and A4: a code log, service, tire, battery, fuel and repair-cost pages, a pre-trip list and a three-page used-car checklist.</p><p class="note">No mechanic has checked it, and we haven't test-printed it on paper. AI tools helped make it. The two-page sheet of common codes is free: <a href="/downloads/check-engine-code-sheet-us-letter.pdf">US Letter</a> or <a href="/downloads/check-engine-code-sheet-a4.pdf">A4</a>.</p></div>
+      <div class="go"><a class="buy" data-checkout-slot="car-log-book" data-price="$5" href="https://payhip.com/b/0CfHT" target="_blank" rel="noopener">Buy the Car Care Log Book, $5</a><a class="demo" href="/downloads/check-engine-code-sheet-us-letter.pdf">Get the free code sheet</a></div>
     </section>
 
     <section class="card cta" id="app">
