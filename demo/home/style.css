@@ -2,7 +2,7 @@
 /* Spark OS Lab dark glass: a pure black canvas, near-clear glass, razor-thin ice-blue edges. */
 :root {
   color-scheme: dark;
-  --txt: #f3f8fb; --dim: rgba(214,230,240,.68); --faint: rgba(214,230,240,.5); --line: rgba(170,230,255,.16);
+  --txt: #f3f8fb; --dim: rgba(214,230,240,.68); --faint: rgba(214,230,240,.533); --line: rgba(170,230,255,.16);
   --hair: rgba(170,230,255,.2); --hair-lit: rgba(170,230,255,.42);
   --ice: #50d7ff; --ok: #7dffc0; --warn: #ffc86e; --bad: #ff8576;
   --panel: linear-gradient(180deg, rgba(214,242,255,.05), transparent min(24%, 34px)), linear-gradient(180deg, rgba(120,205,255,.022), transparent);

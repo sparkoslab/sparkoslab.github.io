@@ -373,7 +373,7 @@
       --p3-opal: #edf6ff;
       --p3-txt: #f3f6fb;
       --p3-dim: rgba(214, 224, 240, .68);
-      --p3-faint: rgba(214, 224, 240, .48);
+      --p3-faint: rgba(214, 224, 240, .545);
       --so-ok: #7dffc0;
       --so-bad: #ff6a5a;
       --so-line: rgba(206, 220, 244, .1);
@@ -541,6 +541,7 @@
     .demo { display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--p3-opal); background: var(--p3-sub); box-shadow: var(--p3-edge-sub); }
     .buy:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--p3-ice); outline-offset: 3px; }
     .kit-body { padding: 24px 28px 28px; border-top: 1px solid var(--so-line); display: grid; gap: 22px; }
+    .kit-body > * { min-width: 0; }
     .kit h3 { font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 9px; }
     .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
     .cols ul { list-style: none; display: grid; gap: 8px; font-size: 14px; line-height: 1.5; color: var(--p3-dim); }

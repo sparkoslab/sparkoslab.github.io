@@ -18,6 +18,7 @@ h3 { display: flex; align-items: center; justify-content: space-between; gap: 12
 .command { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 0; padding: 8px 8px 8px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
 code, pre, textarea { font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 14px; }
 code { overflow-wrap: anywhere; }
+textarea::placeholder { color: #808080; opacity: 1; }
 summary { cursor: pointer; color: var(--dim); padding: 4px 0; }
 details p { color: var(--dim); font-size: 14px; }
 textarea { display: block; width: 100%; margin: 10px 0 12px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--text); font-size: 16px; line-height: 1.5; resize: vertical; }

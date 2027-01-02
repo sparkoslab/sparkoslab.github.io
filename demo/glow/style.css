@@ -2,7 +2,7 @@
 /* Spark OS Lab dark glass: a pure black canvas, near-clear glass, light on the edges. Shared by all Spark OS Lab apps. */
 :root {
   color-scheme: dark;
-  --txt: #f3f8fb; --dim: rgba(214,230,240,.68); --faint: rgba(214,230,240,.5); --line: rgba(206,229,244,.11);
+  --txt: #f3f8fb; --dim: rgba(214,230,240,.68); --faint: rgba(214,230,240,.533); --line: rgba(206,229,244,.11);
   --ice: #50d7ff; --ok: #7dffc0; --warn: #ffc86e; --bad: #ff8576;
   --panel: linear-gradient(180deg, rgba(228,246,255,.065), transparent min(20%, 22px)), rgba(205,238,255,.03);
   --sub: linear-gradient(180deg, rgba(228,246,255,.11), transparent min(20%, 10px)), rgba(205,238,255,.045);
