@@ -1,4 +1,4 @@
-/* Made by tools/web_demo/build.py in https://github.com/sparkoslab/spark-gps. Don't edit this copy. MIT License. */
+/* Made by tools/web_demo/build.py in https://github.com/sparkoslab/spark-gps. Don't edit this copy. Free for personal use: PolyForm Noncommercial 1.0.0. */
 import * as maplibre from './vendor/maplibre-gl.mjs';
 import { mapStyle } from './style.js';
 import { TURN } from './turns.js';

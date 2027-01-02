@@ -1,4 +1,4 @@
-/* Made by tools/web_demo/build.py in https://github.com/sparkoslab/spark-auto. Don't edit this copy. MIT License. */
+/* Made by tools/web_demo/build.py in https://github.com/sparkoslab/spark-auto. Don't edit this copy. Free for personal use: PolyForm Noncommercial 1.0.0. */
 "use strict";
 /* The 3D page. Loaded only when it opens. Uses the helpers in app.js. Works with any .glb: every named object in the file is a part,
    and hoods, wheels and engine covers are found by their names. */

@@ -1,4 +1,4 @@
-/* Made by tools/web_demo/build.py in https://github.com/sparkoslab/spark-gps. Don't edit this copy. MIT License. */
+/* Made by tools/web_demo/build.py in https://github.com/sparkoslab/spark-gps. Don't edit this copy. Free for personal use: PolyForm Noncommercial 1.0.0. */
 /* Stands in for server.py, in a worker, so the same page runs with no server and the map never waits for a route.
    It is spark_gps/ function for function: geo.py, router.py, search.py and eta_learn.py, with Python's way of rounding, adding up and breaking ties.
    tests/test_web_demo.py asks this and the real server the same thousands of questions and compares every answer. */

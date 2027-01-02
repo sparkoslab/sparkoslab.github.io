@@ -1,4 +1,4 @@
-/* Made by tools/web_demo/build.py in https://github.com/sparkoslab/spark-gridfinity-glow. Don't edit this copy. MIT License. */
+/* Made by tools/web_demo/build.py in https://github.com/sparkoslab/spark-gridfinity-glow. Don't edit this copy. Free for personal use: PolyForm Noncommercial 1.0.0. */
 "use strict";
 /* Stands in for the app's server, so the same page runs on any web host. The work is done by engine.js in a background thread.
    Everything stays in this browser tab: this script only fetches its own 3D engine, and never sends anything. */

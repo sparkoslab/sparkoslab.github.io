@@ -1,4 +1,4 @@
-/* Made by tools/web_demo/build.py in https://github.com/sparkoslab/spark-ams-stacker. Don't edit this copy. MIT License. */
+/* Made by tools/web_demo/build.py in https://github.com/sparkoslab/spark-ams-stacker. Don't edit this copy. Free for personal use: PolyForm Noncommercial 1.0.0. */
 "use strict";
 const USUAL = {"p2s": [385.4, 357.5, 4.0, 0.0, 25.0]};
 /* Stands in for the app's server, so the same page runs on any web host. The work is done by engine.js in a background thread.
