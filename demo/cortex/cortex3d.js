@@ -445,6 +445,8 @@ const DEMO = (() => {
 "use strict";
 const $=s=>document.querySelector(s), TAU=Math.PI*2, clamp=(x,a,b)=>x<a?a:x>b?b:x, mix=(a,b,t)=>a+(b-a)*t;
 const smooth=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
+// came from the notes: go back to that very page, so what you told the models is still there if the browser kept it
+if(location.hash==="#back"&&history.length>1)for(const a of document.querySelectorAll('a[href="./"]'))a.addEventListener("click",e=>{e.preventDefault();history.back()});
 const cv=$("#c"), gl=cv.getContext("webgl2",{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:"high-performance"});
 if(!gl){const f=$("#fail"),i=new Image;i.src="galaxy-still.webp";i.alt="Hundreds of linked stars on blue spiral arms";f.prepend(i);f.style.display="grid";throw 0}
 const touch=matchMedia("(pointer:coarse)").matches, still=matchMedia("(prefers-reduced-motion:reduce)").matches;

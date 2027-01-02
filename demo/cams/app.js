@@ -15,9 +15,9 @@ const DEMO = (() => {
   }
   function events() {
     const at = now(), newest = Math.trunc((at - born) / D.LOOP), out = [];
-    for (let i = newest; i > Math.max(-1, newest - 11); i--) {
+    for (let i = newest; i > Math.max(-1, newest - 5); i--) {
       const start = born + i * D.LOOP + D.COMES, end = start + D.GONE - D.COMES;
-      if (start <= at && out.length < 10) out.push({ id: 'visit-' + i, camera: 'door', label: 'Person', start, end: end <= at ? end : null });
+      if (start <= at && out.length < 4) out.push({ id: 'visit-' + i, camera: 'door', label: 'Person', start, end: end <= at ? end : null });
     }
     return [...out, ...D.ALWAYS.map(e => ({ ...e, start: born + e.start, end: born + e.end }))];
   }

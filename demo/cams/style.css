@@ -102,6 +102,7 @@ button[aria-disabled="true"] { opacity: .4; cursor: default; }
 .h { color: var(--dim); }
 /* on a phone the time moves up and "Watch live" gets its own line, so names are not cut off */
 @media (max-width: 759px) { .cam .n { right: 11px; } .cam .t { top: 9px; right: 9px; bottom: auto; padding: 4px 8px; border-radius: 99px; background: rgba(4,8,11,.66); line-height: 15px; } .bar { flex-wrap: wrap; } #golive { order: 1; width: 100%; } }
+@media (max-width: 759px) and (orientation: portrait) { .stage img { object-position: top; } .stage { place-items: start center; } .stage p { margin-top: 24px; } }      /* right below its name, not adrift in the middle of a black screen */
 @media (min-width: 760px) { #grid { gap: 14px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); } .cam .n { font-size: 16px; } .cam .t { font-size: 12.5px; } }
 @media (min-width: 1080px) { main { display: grid; grid-template-columns: 1fr 330px; gap: 22px; align-items: start; } #log .h:first-child { margin-top: 2px; } body { padding-left: 24px; padding-right: 24px; } }
 /* ---- only in the browser demo ---- */
