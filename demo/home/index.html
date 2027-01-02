@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Smart Home Dashboard Demo: No Cloud, No Account</title>
+<meta name="description" content="Try a smart home dashboard in your browser: lights, window AC, cameras, house modes, timers. A made-up house, with nothing to install and no account.">
+<meta name="theme-color" content="#171203">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://sparkoslab.github.io/demo/home/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spark OS Lab">
+<meta property="og:url" content="https://sparkoslab.github.io/demo/home/">
+<meta property="og:title" content="Smart Home Dashboard Demo: No Cloud, No Account">
+<meta property="og:description" content="Try a smart home dashboard in your browser: lights, window AC, cameras, house modes, timers. A made-up house, with nothing to install and no account.">
+<meta property="og:image" content="https://sparkoslab.github.io/demo/home/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spark Home in a browser: lights, a window AC, house modes and cameras of a made-up house">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@sparkoslab">
+<meta name="twitter:title" content="Smart Home Dashboard Demo: No Cloud, No Account">
+<meta name="twitter:description" content="Try a smart home dashboard in your browser: lights, window AC, cameras, house modes, timers. A made-up house, with nothing to install and no account.">
+<meta name="twitter:image" content="https://sparkoslab.github.io/demo/home/card.jpg">
+<meta name="twitter:image:alt" content="Spark Home in a browser: lights, a window AC, house modes and cameras of a made-up house">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://sparkoslab.github.io/#org",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://sparkoslab.github.io/#website",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "@id": "https://sparkoslab.github.io/demo/home/#app",
+   "url": "https://sparkoslab.github.io/demo/home/",
+   "name": "Spark Home browser demo",
+   "description": "Try a smart home dashboard in your browser: lights, window AC, cameras, house modes, timers. A made-up house, with nothing to install and no account.",
+   "image": "https://sparkoslab.github.io/demo/home/card.jpg",
+   "applicationCategory": "LifestyleApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Needs JavaScript.",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "sameAs": "https://github.com/sparkoslab/spark-home",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "isPartOf": {
+    "@id": "https://sparkoslab.github.io/#website"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="demobar" role="note">Made-up house. It runs only in your browser.</div>
+<header id="top">
+  <div class="brand"><img src="icon.webp" alt="" width="44" height="44"><div><h1 id="home">Spark Home</h1><p id="sum" class="dim" aria-live="polite">Connecting</p></div><span id="demo" class="pill" hidden>Demo</span></div>
+  <nav id="tabs" class="seg" role="tablist" aria-label="Pages"></nav>
+  <div class="row"><button id="arrange" hidden>Arrange</button><button id="setup" class="round" aria-label="Setup"></button></div>
+  <nav id="roomtabs" aria-label="Rooms"></nav>
+  <div id="strips" hidden></div>
+</header>
+<p id="lost" role="alert" hidden>Can't reach Spark Home on your computer. Trying again.</p>
+<noscript><p class="glass">The demo needs JavaScript. <a href="https://github.com/sparkoslab/spark-home">The app's page on GitHub</a> has pictures of every screen.</p></noscript>
+<main id="main"></main>
+<footer class="after">
+  <section><h2>What you are looking at</h2><p>The real app's page on a made-up house. Tap Theater, then tap it again and everything goes back. Turn the Lab Gimbal under Cams, or press Arrange on Lab Dash.</p><p>The camera pictures are 3D renders, and no real camera is connected.</p></section>
+  <section><h2>What is not proven yet</h2><p>Nobody has tried this app with a real bulb, plug, speaker or infrared blaster yet, on a real phone, or on Windows. It was tested with pretend devices and a running Frigate camera server. It is no fire alarm: keep your real smoke alarms.</p></section>
+  <section><h2>Use it with your own house</h2><p>Free. It needs a computer at home that stays on, with Python 3.9 or newer. Your phone opens it over your own Wi-Fi. If you like it, a star on GitHub helps other people find it.</p><a class="btn primary" href="https://github.com/sparkoslab/spark-home#use-your-own-devices" target="_blank" rel="noopener">How to install it</a></section>
+  <p class="small">This page stores nothing and sends nothing. A refresh starts the house over. Not made by or connected with TP-Link, Bambu Lab or Frigate. <a href="/">Spark OS Lab</a> · <a href="LICENSE.txt">MIT License</a>, and the Night Sky face is <a href="https://github.com/sparkoslab/spark-home#license" target="_blank" rel="noopener">CC BY-SA 4.0</a></p>
+</footer>
+<dialog id="box" class="glass float"></dialog>
+<div id="toast" role="status"></div>
+<datalist id="rooms"></datalist>
+</body>
+</html>
