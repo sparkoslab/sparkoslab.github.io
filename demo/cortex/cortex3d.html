@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>3D Memory Map Demo: 180 Linked Notes | Spark Cortex</title>
+<meta name="description" content="A 3D map of 180 made-up memories. Every star is a note, a conversation or an earlier version. Tap one to read it and see its links.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://sparkoslab.github.io/demo/cortex/cortex3d.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spark OS Lab">
+<meta property="og:url" content="https://sparkoslab.github.io/demo/cortex/cortex3d.html">
+<meta property="og:title" content="3D Memory Map Demo: 180 Linked Notes | Spark Cortex">
+<meta property="og:description" content="A 3D map of 180 made-up memories. Every star is a note, a conversation or an earlier version. Tap one to read it and see its links.">
+<meta property="og:image" content="https://sparkoslab.github.io/demo/cortex/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spark Cortex in a browser: one AI model takes over a conversation from another">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@sparkoslab">
+<meta name="twitter:title" content="3D Memory Map Demo: 180 Linked Notes | Spark Cortex">
+<meta name="twitter:description" content="A 3D map of 180 made-up memories. Every star is a note, a conversation or an earlier version. Tap one to read it and see its links.">
+<meta name="twitter:image" content="https://sparkoslab.github.io/demo/cortex/card.jpg">
+<meta name="twitter:image:alt" content="Spark Cortex in a browser: one AI model takes over a conversation from another">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://sparkoslab.github.io/#org",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://sparkoslab.github.io/#website",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://sparkoslab.github.io/demo/cortex/cortex3d.html#page",
+   "url": "https://sparkoslab.github.io/demo/cortex/cortex3d.html",
+   "name": "3D Memory Map Demo: 180 Linked Notes | Spark Cortex",
+   "description": "A 3D map of 180 made-up memories. Every star is a note, a conversation or an earlier version. Tap one to read it and see its links.",
+   "isPartOf": {
+    "@id": "https://sparkoslab.github.io/#website"
+   },
+   "about": {
+    "@id": "https://sparkoslab.github.io/demo/cortex/#app"
+   }
+  }
+ ]
+}
+</script>
+<link rel="icon" type="image/png" sizes="192x192" href="icon-cortex-192.png">
+<style>
+/* only in the browser demo */ .demobar{position:fixed;z-index:8;left:0;right:0;top:0;height:calc(34px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 12px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#171203;color:#ffd27a;font-size:13.5px;font-weight:600;text-align:center;box-shadow:inset 0 -1px 0 rgba(255,210,122,.32)}.demobar a{color:#ffe9bd;line-height:34px}.demobar a::before{content:"\2039\00a0"}
+:root{--ice:#50d7ff;--mist:#bae6fd;--txt:#eef9ff;--dim:rgba(205,232,248,.78);--faint:rgba(190,224,244,.64);
+ --glass:rgba(205,238,255,.035);--on:rgba(40,155,255,.2);
+ --rim:inset 0 0 0 1px rgba(210,240,255,.14),inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(100,215,255,.12);
+ --spring:cubic-bezier(.2,1.15,.35,1);--st:calc(44px + env(safe-area-inset-top));--sb:max(12px,env(safe-area-inset-bottom));
+ --sl:max(12px,env(safe-area-inset-left));--sr:max(12px,env(safe-area-inset-right))}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#000;overflow:hidden;overscroll-behavior:none;color:var(--txt);
+ font:500 13px/1.45 Figtree,-apple-system,"SF Pro Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:0}
+canvas.grab{cursor:grabbing}canvas.hit{cursor:pointer}
+button,input{font:inherit;color:inherit;background:none;border:0;outline:0}
+button{cursor:pointer}
+svg{width:16px;height:16px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.g{background:var(--glass);box-shadow:var(--rim);-webkit-backdrop-filter:blur(14px) saturate(170%) brightness(1.06);backdrop-filter:blur(14px) saturate(170%) brightness(1.06)}
+.lite .g{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(0,6,12,.6)}
+.hud{position:fixed;z-index:3;opacity:0;transition:opacity 1.2s ease .5s}
+.ready .hud{opacity:1}
+#id{left:var(--sl);top:var(--st);height:34px;padding:0 14px;border-radius:99px;display:flex;align-items:center;gap:9px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--dim)}
+#own{color:var(--ice);text-decoration:none;font-weight:600;padding-left:9px;border-left:1px solid rgba(210,240,255,.16)}#own:hover{color:#fff}#own[hidden]{display:none}
+#id b{font-weight:650;color:var(--txt);letter-spacing:-.01em}
+#live{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px var(--ice);transition:.4s}
+#live.off{background:transparent;box-shadow:inset 0 0 0 1.5px var(--faint)}
+#tools{right:var(--sr);top:var(--st);display:flex;gap:8px}
+#find{height:34px;width:216px;min-width:0;border-radius:99px;display:flex;align-items:center;gap:8px;padding:0 13px;color:var(--faint);transition:box-shadow .2s}
+#find:focus-within{box-shadow:var(--rim),0 0 0 1px rgba(80,215,255,.45),0 0 26px rgba(40,155,255,.22)}
+#find svg{width:14px;height:14px;flex:none}
+#count i{font-style:normal}
+#q{flex:1;min-width:0;color:var(--txt);-webkit-appearance:none;appearance:none}
+#q::placeholder{color:var(--faint)}#q::-webkit-search-cancel-button{display:none}
+#hits{font-size:11.5px;font-variant-numeric:tabular-nums}
+.ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--mist);transition:transform .25s var(--spring),color .2s}
+.ic:hover{color:#fff}.ic:active{transform:scale(.92)}
+.ic:focus-visible,#lobes button:focus-visible,#card button:focus-visible{outline:1.5px solid var(--ice);outline-offset:2px}
+#lobes{left:50%;bottom:var(--sb);transform:translateX(-50%);max-width:calc(100vw - 20px);height:36px;padding:4px;border-radius:99px;display:flex;overflow-x:auto;scrollbar-width:none;transition:opacity .5s,translate .5s var(--spring)}
+#lobes::-webkit-scrollbar{display:none}
+#lobes button{height:28px;padding:0 12px;border-radius:99px;color:var(--dim);white-space:nowrap;font-size:12.5px;transition:color .2s,background .3s;flex:none}
+#lobes button:hover{color:#fff}
+#lobes button.on{color:#fff;background:var(--on);box-shadow:inset 0 0 0 1px rgba(125,211,252,.35),inset 0 1px 0 rgba(255,255,255,.28),0 0 18px rgba(40,155,255,.25)}
+#card{position:fixed;z-index:4;right:var(--sr);top:calc(var(--st) + 46px);width:312px;max-height:calc(100% - var(--st) - 112px);border-radius:22px;display:flex;flex-direction:column;overflow:hidden;
+ background:rgba(0,7,14,.4);opacity:0;visibility:hidden;transform:translateX(18px) scale(.985);transition:opacity .35s,transform .5s var(--spring),visibility 0s .4s}
+#card.on{opacity:1;visibility:visible;transform:none;transition:opacity .4s .25s,transform .6s var(--spring) .25s}
+#card header{padding:15px 48px 10px 17px}
+#card h1{font-size:16px;line-height:1.25;font-weight:650;letter-spacing:-.015em;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#meta{margin-top:5px;font-size:11.5px;color:var(--ice);font-variant-numeric:tabular-nums}
+#card .ic{position:absolute;right:10px;top:10px;width:30px;height:30px}
+#card .ic svg{width:13px;height:13px}
+#body{overflow-y:auto;overscroll-behavior:contain;padding:0 17px 14px;scrollbar-width:none;-webkit-mask:linear-gradient(#000 calc(100% - 26px),transparent);mask:linear-gradient(#000 calc(100% - 26px),transparent)}
+#body::-webkit-scrollbar{display:none}
+#text{white-space:pre-line;color:rgba(222,241,252,.82);font-weight:450;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+#text.all{-webkit-line-clamp:none;display:block}
+#card h2{margin:13px 0 3px;font-size:11.5px;font-weight:600;color:var(--faint)}
+#kin button{display:flex;align-items:center;gap:10px;width:100%;min-height:34px;padding:5px 0;text-align:left;color:var(--mist);border-top:1px solid rgba(186,230,253,.08);font-size:12.5px;line-height:1.3}
+#kin button:first-child{border:0}
+#kin button:hover{color:#fff}
+#kin span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#kin i{flex:none;font-style:normal;font-size:11px;color:var(--faint)}
+#toast{position:fixed;z-index:3;left:50%;top:calc(var(--st) + 46px);transform:translate(-50%,-10px);max-width:min(440px,calc(100vw - 32px));height:32px;padding:0 14px;border-radius:99px;opacity:0;pointer-events:none;transition:.5s var(--spring);display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--dim)}
+#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#toast b{color:#fff;font-weight:600;flex:none}#toast span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tags{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+#tags div{position:absolute;left:0;top:0;white-space:nowrap;max-width:230px;overflow:hidden;text-overflow:ellipsis;font-size:11px;font-weight:550;color:var(--mist);text-shadow:0 0 6px #000,0 0 12px #000,0 1px 2px #000;opacity:0;transition:opacity .35s;will-change:transform}
+#tags .hot{font-size:12.5px;color:#fff;font-weight:650}
+#fail{position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:30px;color:var(--dim);z-index:9}
+@media(max-width:640px){
+ #id{height:36px;max-width:calc(100vw - 24px)}#count i,#id img{display:none}
+ #tools{left:var(--sl);top:calc(var(--st) + 44px)}
+ #find{flex:1;width:auto;height:40px}#q{font-size:16px}
+ #tools .ic{width:40px;height:40px}
+ #toast{top:calc(var(--st) + 94px)}
+ #lobes{height:44px}#lobes button{height:36px;padding:0 14px;font-size:13.5px}
+ #card{left:10px;right:10px;width:auto;top:auto;bottom:max(10px,env(safe-area-inset-bottom));max-height:44%;border-radius:28px;transform:translateY(24px)}
+ #card .ic{width:36px;height:36px}#text{-webkit-line-clamp:4}
+ #kin button{min-height:42px;font-size:14px}
+ .open #lobes{opacity:0;pointer-events:none;translate:0 20px}
+}
+</style>
+</head>
+<body>
+<p class="demobar"><a href="./">Back to the notes</a><span>Made-up. Tap a star.</span></p>
+<noscript><p style="padding:60px 20px">This map needs JavaScript. <a style="color:#50d7ff" href="https://github.com/sparkoslab/spark-cortex">The app's page on GitHub</a> has pictures of it.</p></noscript>
+<canvas id="c" tabindex="0" aria-label="3D map of the memory vault"></canvas>
+<div id="tags"></div>
+<div id="id" class="hud g"><i id="live" class="off"></i><img src="icon-cortex-192.png" alt="" width="18" height="18" style="border-radius:50%"><b>Spark Cortex</b><span id="count"></span><a id="own" hidden></a></div>
+<div id="tools" class="hud">
+ <label id="find" class="g"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="q" type="search" placeholder="Search memories" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><span id="hits"></span></label>
+ <button id="reset" class="ic g" title="Reset view" aria-label="Reset view"><svg viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4.5 4v4.2h4.2"/></svg></button>
+ <a href="./" class="ic g" title="Vault & Eternal Sessions" aria-label="Vault & Eternal Sessions" style="text-decoration:none"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></a>
+ <button id="fire" class="ic g" title="Pulse the latest memory" aria-label="Pulse the latest memory"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.6-7 4.8 14 2.6-7h4"/></svg></button>
+</div>
+<div id="toast" class="g" role="status"><b></b><span></span></div>
+<div id="lobes" class="hud g"></div>
+<section id="card" class="g" aria-label="Memory"><header><h1></h1><p id="meta"></p></header><button id="shut" class="ic g" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+ <div id="body"><p id="text"></p><h2 id="kinh"></h2><div id="kin"></div></div></section>
+<div id="fail"></div>
+
+<script src="cortex3d.js"></script>
+</body>
+</html>

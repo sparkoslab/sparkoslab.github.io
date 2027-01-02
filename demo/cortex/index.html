@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>AI Memory Demo: One Memory for Every Model You Use</title>
+<meta name="description" content="Switch to another AI model and it knows your rules, your notes and the conversation so far. Try it with made-up notes and two pretend models.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://sparkoslab.github.io/demo/cortex/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spark OS Lab">
+<meta property="og:url" content="https://sparkoslab.github.io/demo/cortex/">
+<meta property="og:title" content="AI Memory Demo: One Memory for Every Model You Use">
+<meta property="og:description" content="Switch to another AI model and it knows your rules, your notes and the conversation so far. Try it with made-up notes and two pretend models.">
+<meta property="og:image" content="https://sparkoslab.github.io/demo/cortex/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spark Cortex in a browser: one AI model takes over a conversation from another">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@sparkoslab">
+<meta name="twitter:title" content="AI Memory Demo: One Memory for Every Model You Use">
+<meta name="twitter:description" content="Switch to another AI model and it knows your rules, your notes and the conversation so far. Try it with made-up notes and two pretend models.">
+<meta name="twitter:image" content="https://sparkoslab.github.io/demo/cortex/card.jpg">
+<meta name="twitter:image:alt" content="Spark Cortex in a browser: one AI model takes over a conversation from another">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://sparkoslab.github.io/#org",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://sparkoslab.github.io/#website",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "@id": "https://sparkoslab.github.io/demo/cortex/#app",
+   "url": "https://sparkoslab.github.io/demo/cortex/",
+   "name": "Spark Cortex browser demo",
+   "description": "Switch to another AI model and it knows your rules, your notes and the conversation so far. Try it with made-up notes and two pretend models.",
+   "image": "https://sparkoslab.github.io/demo/cortex/card.jpg",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Needs JavaScript. The 3D view needs WebGL 2.",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "sameAs": "https://github.com/sparkoslab/spark-cortex",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "isPartOf": {
+    "@id": "https://sparkoslab.github.io/#website"
+   }
+  }
+ ]
+}
+</script>
+<link rel="icon" type="image/png" href="icon-cortex-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<button class="demobar"><b>Switch AI models, keep your notes</b> <span>Made-up notes, pretend models. The real app runs on your own computer. <u>How?</u></span></button>
+<noscript><p class="glass">The demo needs JavaScript. <a href="https://github.com/sparkoslab/spark-cortex">The app's page on GitHub</a> has pictures of it.</p></noscript>
+<header id="top">
+  <div class="brand"><img src="icon-cortex-192.png" alt="" width="38" height="38" style="border-radius:10px"><div><h1>Spark Cortex</h1><p id="sum" class="dim">Connecting</p></div></div>
+  <nav id="tabs" class="seg" aria-label="Views"><button data-tab="note">Notes</button><button data-tab="talk">Conversations</button><button data-tab="archive">Archive</button></nav>
+  <div class="row"><a href="cortex3d.html" class="pill" style="text-decoration:none;color:inherit">3D view</a><span id="where" class="pill" hidden></span><button id="gear" class="round" aria-label="Setup"></button></div>
+</header>
+<p id="lost" role="alert" hidden>Can't reach Spark Cortex on your computer. Trying again.</p>
+<main id="main">
+  <section id="side" aria-label="List">
+    <div id="find"><input id="q" type="search" autocomplete="off" aria-label="Search everything" placeholder="Search notes, conversations, archive"></div>
+    <div id="list"></div>
+  </section>
+  <section id="page" class="glass">
+    <div id="head"></div>
+    <div id="body" tabindex="0" aria-label="Content"></div>
+    <div id="foot"></div>
+  </section>
+  <section id="set" hidden aria-label="Setup"></section>
+</main>
+<dialog id="about" class="glass float"><form method="dialog"><div class="row"><h2 class="grow">What this is</h2><button class="round" aria-label="Close"></button></div>
+<p>The real app's page. You switch to another AI model, and it gets your rules, the matching notes and the conversation so far.</p>
+<p><b>Here</b> the notes are made up, and the two models are small scripts that look things up in them. Nothing is stored or sent: a refresh starts again.</p>
+<p><b>The real one</b> runs on your own computer. Your notes are plain Markdown files there, the kind Obsidian opens, and your conversations are plain files too. It is for models you run at home; cloud models are off until you add one, and then they get your rules, matching notes and the conversation.</p>
+<p><b>What it can't do:</b> fetch your old chats from ChatGPT or other services, or encrypt your files. We had one short talk with a real 30B model. Ollama, LM Studio and cloud models haven't been tried yet.</p>
+<a class="btn primary" href="https://github.com/sparkoslab/spark-cortex#try-it-in-three-commands" target="_blank" rel="noopener">How to install it</a>
+<p class="small"><a href="/">Spark OS Lab</a> · <a href="LICENSE.txt">Free for personal use</a> · <a href="/licensing/">Use it for work</a></p></form></dialog>
+<dialog id="box" class="glass float"></dialog>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
