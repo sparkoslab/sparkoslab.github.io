@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Package Tracker Demo: All Your Orders on One Page</title>
+<meta name="description" content="See what arrives today and what is late, on one page, with made-up orders. The real app reads your own mailbox on your own computer.">
+<meta name="theme-color" content="#171203">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://sparkoslab.github.io/demo/orders/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spark OS Lab">
+<meta property="og:url" content="https://sparkoslab.github.io/demo/orders/">
+<meta property="og:title" content="Package Tracker Demo: All Your Orders on One Page">
+<meta property="og:description" content="See what arrives today and what is late, on one page, with made-up orders. The real app reads your own mailbox on your own computer.">
+<meta property="og:image" content="https://sparkoslab.github.io/demo/orders/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spark Orders in a browser: a list of made-up orders by the day they arrive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@sparkoslab">
+<meta name="twitter:title" content="Package Tracker Demo: All Your Orders on One Page">
+<meta name="twitter:description" content="See what arrives today and what is late, on one page, with made-up orders. The real app reads your own mailbox on your own computer.">
+<meta name="twitter:image" content="https://sparkoslab.github.io/demo/orders/card.jpg">
+<meta name="twitter:image:alt" content="Spark Orders in a browser: a list of made-up orders by the day they arrive">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://sparkoslab.github.io/#org",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://sparkoslab.github.io/#website",
+   "name": "Spark OS Lab",
+   "url": "https://sparkoslab.github.io/",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "@id": "https://sparkoslab.github.io/demo/orders/#app",
+   "url": "https://sparkoslab.github.io/demo/orders/",
+   "name": "Spark Orders browser demo",
+   "description": "See what arrives today and what is late, on one page, with made-up orders. The real app reads your own mailbox on your own computer.",
+   "image": "https://sparkoslab.github.io/demo/orders/card.jpg",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Needs JavaScript.",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "sameAs": "https://github.com/sparkoslab/spark-orders",
+   "publisher": {
+    "@id": "https://sparkoslab.github.io/#org"
+   },
+   "isPartOf": {
+    "@id": "https://sparkoslab.github.io/#website"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<button class="demobar">Made-up orders. The real app reads your own mailbox, on your own computer. <u>How?</u></button>
+<noscript><p class="glass">The demo needs JavaScript. <a href="https://github.com/sparkoslab/spark-orders">The app's page on GitHub</a> has pictures of it.</p></noscript>
+<header>
+  <div class="grow"><h1>Orders</h1><p class="dim" id="sum">&nbsp;</p></div>
+  <span id="source" hidden></span>
+  <button id="check"><svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6M20 5v6h-6"/></svg><span>Check mail</span></button>
+</header>
+<nav class="seg" id="tabs" role="tablist">
+  <button role="tab" data-tab="coming" aria-selected="true">Coming <b class="num"></b></button>
+  <button role="tab" data-tab="done" aria-selected="false">Delivered <b class="num"></b></button>
+  <button role="tab" data-tab="mail" aria-selected="false">Mail <b class="num"></b></button>
+  <button role="tab" data-tab="alerts" aria-selected="false">Alerts <b class="num"></b></button>
+</nav>
+<p id="trouble" class="glass" role="alert" hidden></p>
+<main>
+  <section id="list"></section>
+  <aside id="detail" class="glass" aria-label="Order details" tabindex="-1" hidden></aside>
+</main>
+<footer class="after">
+  <section><h2>What the real one reads</h2><p><b>Mailboxes:</b> Gmail, Yahoo, iCloud, Fastmail and others that allow an app password. Not Outlook.com or Hotmail.</p><p><b>Emails from:</b> Amazon, eBay, USPS, UPS, FedEx, DHL and independent shops.</p><p>It only looks. Nothing is marked read, moved or deleted.</p></section>
+  <section><h2>What it can't do</h2><p>It only knows what the emails say: no live carrier tracking, no phone notifications.</p><p>US English emails only. eBay's and FedEx's have only been tried with made-up ones so far.</p></section>
+  <section><h2>Use it with your own mailbox</h2><p>Free for personal use. You need a computer that stays on, Python 3.9 or newer, and an app password. This page never asks for one.</p><a class="btn primary" href="https://github.com/sparkoslab/spark-orders#use-your-own-mailbox" target="_blank" rel="noopener">How to install it</a></section>
+  <p class="small">The shops and the courier are invented. This page stores nothing and sends nothing, so a refresh starts again. Not made by or connected with the shops and carriers named above. <a href="/">Spark OS Lab</a> · <a href="LICENSE.txt">Free for personal use</a> · <a href="/licensing/">Use it for work</a></p>
+</footer>
+<div id="toast" role="status"></div>
+</body>
+</html>
